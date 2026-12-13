@@ -1,2 +1,6 @@
 build/
 *.vcd
+*.goto
+*.o
+*.out
+doc/notes/examples/test_quartile
