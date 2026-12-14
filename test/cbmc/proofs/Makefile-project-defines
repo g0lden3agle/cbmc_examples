@@ -1,0 +1,52 @@
+# -*- mode: makefile -*-
+# Project-wide definitions for CBMC proofs in test/cbmc/proofs.
+# Note: Use deferred '=' assignments here because Makefile.common includes
+# Makefile-project-defines before Makefile-template-defines sets SRCDIR.
+
+X2C_ROOT ?= $(HOME)/Documents/X2C
+MBD_BLINKY_GEN = $(SRCDIR)/mbd/blinky/generated
+HAND_BLINKY_DIR = $(SRCDIR)/hand-code/blinky
+HAND_BLINKY_SUPPORT_SOURCES = $(HAND_BLINKY_DIR)/q15_trig.c
+
+X2C_BLINKY_BLOCKS = Constant_Bool SinGen_FiP16 Constant_FiP16 \
+                    AutoSwitch_FiP16 LoopBreaker_FiP16 \
+                    I_FiP16 Negation_FiP16
+X2C_BLINKY_LIB_SOURCES = $(foreach b,$(X2C_BLINKY_BLOCKS),$(wildcard $(X2C_ROOT)/Library/*/Controller/src/$(b).c))
+X2C_BLINKY_CORE_SOURCES = $(X2C_ROOT)/Controller/Common/CommonFcts.c \
+                          $(X2C_ROOT)/Controller/Common/TableStruct.c \
+                          $(X2C_ROOT)/Controller/Common/Sin_Data.c
+X2C_BLINKY_GEN_SOURCES = $(MBD_BLINKY_GEN)/X2C.c \
+                         $(MBD_BLINKY_GEN)/RamTable.c \
+                         $(MBD_BLINKY_GEN)/FlashTable.c
+
+X2C_BLINKY_SOURCES = $(X2C_BLINKY_GEN_SOURCES) \
+                     $(X2C_BLINKY_LIB_SOURCES) \
+                     $(X2C_BLINKY_CORE_SOURCES)
+
+X2C_BLINKY_INCLUDES = -I$(MBD_BLINKY_GEN) \
+                      -I$(X2C_ROOT)/Controller/Common \
+                      $(foreach d,$(wildcard $(X2C_ROOT)/Library/*/Controller/inc),-I$(d))
+
+INCLUDES += -I$(PROOF_INCLUDE) -I$(HAND_BLINKY_DIR) $(X2C_BLINKY_INCLUDES)
+DEFINES += -D__GENERIC_X86__ -DSCOPE_SIZE=64
+
+COMPILE_FLAGS = -Wall -std=gnu11 -Wno-pointer-to-int-cast -Wno-int-to-pointer-cast
+EXPORT_FILE_LOCAL_SYMBOLS = --export-file-local-symbols
+
+# Loop unwind bounds required by X2C_Init() / initTableStruct() / initRamTables()
+X2C_INIT_UNWINDSET = initRamTables.0:3 initTableStruct.0:3
+
+# X2C's generated/library fixed-point C intentionally relies on two C behaviors
+# documented in X2C's own MISRA Deviation comments:
+#   - DEV0002: narrowing / signed-to-unsigned wrap casts (e.g. lookupTableInt16
+#     casting int16 angle to uint16, SinGen_FiP16 wrapping int16 phi, and
+#     Negation_FiP16 writing (int16)0x8000). Disable --conversion-check when
+#     compiling X2C reference code.
+#   - DEV0003: left-shifting a negative signed int32 in I_FiP16_Update line 111
+#     (((int32)B0 * (int32)IN) << (15u - SFR0)). Disable --undefined-shift-check
+#     on proofs that link I_FiP16.c; proof blinky_06_hand_ub_strict re-enables
+#     strict shift & conversion checks on hand-code/blinky alone.
+# (CBMC 6.x enables --undefined-shift-check by default, so it must be disabled
+# explicitly. '?=' lets individual proofs, e.g. blinky_06, re-enable strict checks.)
+CBMC_FLAG_CONVERSION_CHECK ?=
+CBMC_FLAG_UNDEFINED_SHIFT_CHECK ?= --no-undefined-shift-check

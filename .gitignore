@@ -3,5 +3,10 @@ build/
 *.goto
 *.o
 *.smt2
+*.cnf
+*.drat
 *.out
-doc/notes/examples/test_quartile
+doc/examples/quartile/test_quartile
+**/.litani_cache_dir
+test/mutation/work/
+test/mutation/report/

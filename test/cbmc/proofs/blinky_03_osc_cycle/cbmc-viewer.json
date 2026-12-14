@@ -1,0 +1,5 @@
+{
+  "expected-missing-functions": [],
+  "proof-name": "blinky_03_osc_cycle",
+  "proof-root": "test/cbmc/proofs"
+}

@@ -1,14 +1,16 @@
 # model/blinky
 
-Simple board models that run the generated Blinky code (`../../mbd/blinky/generated`) to confirm it
-works before any CBMC or hand-coding work. Both use X2C's generic targets (`Target.h`), not the
-Arduino Due's vendor code (which is Atmel ASF, and has no FOSS simulator for the SAM3X8E).
+Simple board models that run either the generated Blinky code (`IMPL=mbd`, default, from
+`../../mbd/blinky/generated`) or the hand-coded refactor (`IMPL=hand`, from
+`../../hand-code/blinky`) behind a thin adapter ([controller_port.h](controller_port.h)). Both MBD
+builds use X2C's generic targets (`Target.h`), not the Arduino Due's vendor code (which is Atmel
+ASF, and has no FOSS simulator for the SAM3X8E).
 
 | Tier | Target | Build / run |
 |------|--------|-------------|
-| Host | x86-64 gcc, `__GENERIC_X86__` | `make run` prints LED edges with simulated timestamps |
-| AVR, Level 1 | ATmega328P (Uno), `avr-gcc`, `__GENERIC_MICROCHIP_DSPIC__` (16-bit address/int) | `make avr`, then `make vcd` runs stock `simavr` for ~3 s wall-clock and writes `build/avr/blinky_avr.vcd` (open with `gtkwave`) |
-| AVR, Level 2 | same firmware inside `board_main.c` (libsimavr "board") | `make sim`: deterministic simulated time, LED + BUSY pin parts, VCD at `build/avr/board.vcd`, **PASS/FAIL exit code** |
+| Host | x86-64 gcc | `make run` (or `make run IMPL=hand`) prints LED edges with simulated timestamps |
+| AVR, Level 1 | ATmega328P (Uno), `avr-gcc` | `make avr [IMPL=mbd\|hand]`, then `make vcd [IMPL=...]` writes `build/<IMPL>/avr/blinky_avr.vcd` (open with `gtkwave`) |
+| AVR, Level 2 | same firmware inside `board_main.c` (libsimavr "board") | `make sim [IMPL=mbd\|hand]`: deterministic simulated time, LED + BUSY pin parts, VCD at `build/<IMPL>/avr/board.vcd`, **PASS/FAIL exit code** |
 
 Packages: `avr-gcc avr-libc simavr libsimavr-dev gtkwave` (`MCU=atmega2560` also builds).
 

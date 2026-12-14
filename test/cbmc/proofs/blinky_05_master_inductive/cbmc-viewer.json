@@ -1,0 +1,5 @@
+{
+  "expected-missing-functions": [],
+  "proof-name": "blinky_05_master_inductive",
+  "proof-root": "test/cbmc/proofs"
+}

@@ -1,0 +1,17 @@
+# -*- mode: makefile -*-
+# Interactive TDD helper targets available inside every proof directory:
+#
+#   make check   -> build goto binary (via litani) and run cbmc summary in terminal
+#   make trace   -> build goto binary (via litani) and dump failing counterexample trace
+#   make z3      -> cross-check the proof with Z3 (--z3) as an independent SMT solver
+
+.PHONY: check trace z3
+
+check: goto
+	$(CBMC) $(CBMCFLAGS) $(CBMC_FLAG_UNWINDING_ASSERTIONS) $(CHECKFLAGS) $(HARNESS_GOTO).goto
+
+trace: goto
+	$(CBMC) $(CBMCFLAGS) $(CBMC_FLAG_UNWINDING_ASSERTIONS) $(CHECKFLAGS) --trace $(HARNESS_GOTO).goto
+
+z3: goto
+	$(CBMC) $(CBMCFLAGS) $(CBMC_FLAG_UNWINDING_ASSERTIONS) $(CHECKFLAGS) --z3 $(HARNESS_GOTO).goto

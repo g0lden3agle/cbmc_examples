@@ -12,8 +12,7 @@
 #include <avr/sleep.h>
 #include <stdint.h>
 
-#include "TableStruct.h"
-#include "X2C.h"
+#include "controller_port.h"
 
 #include <simavr/avr/avr_mcu_section.h>
 AVR_MCU(16000000UL, MCU_NAME);
@@ -26,14 +25,11 @@ AVR_MCU_VCD_PORT_PIN('B', 4, "BUSY");
 #endif
 #define OCR_TICK ((F_CPU / 1000000UL) * TICK_US - 1UL)
 
-volatile tTableStruct TheTableStruct;
-volatile tTableStruct *TableStruct = &TheTableStruct;
-
 ISR(TIMER1_COMPA_vect)
 {
     PORTB |= _BV(4);
-    X2C_Update();
-    if (*x2cModel.outports.bLED > 0)
+    controller_port_step();
+    if (controller_port_get_led() > 0)
     {
         PORTB |= _BV(5);
     }
@@ -48,8 +44,7 @@ int main(void)
 {
     DDRB |= _BV(5) | _BV(4);
 
-    initTableStruct();
-    X2C_Init();
+    controller_port_init();
 
     TCCR1A = 0;
     TCCR1B = _BV(WGM12) | _BV(CS10); /* CTC, no prescaler */

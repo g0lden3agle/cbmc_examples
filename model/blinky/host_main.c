@@ -1,26 +1,21 @@
 /*
- * Host (x86-64) "board model" for the X2C Blinky demo.
+ * Host (x86-64) "board model" for the Blinky demo (IMPL=mbd or IMPL=hand).
  *
- * Plays the role of the board: owns the TableStruct, ticks X2C_Update() at the
- * rate the model was designed for (100 us), watches the LED outport, and
- * prints every LED edge with its simulated timestamp.
+ * Plays the role of the board: ticks controller_port_step() at the rate the
+ * model was designed for (100 us), watches the LED outport, and prints every
+ * LED edge with its simulated timestamp.
  */
 #include <stdint.h>
 #include <stdio.h>
 
-#include "TableStruct.h"
-#include "X2C.h"
+#include "controller_port.h"
 
 #define TICK_US 100u
 #define SIM_SECONDS 5u
 
-volatile tTableStruct TheTableStruct;
-volatile tTableStruct *TableStruct = &TheTableStruct;
-
 int main(void)
 {
-    initTableStruct();
-    X2C_Init();
+    controller_port_init();
 
     int led_prev = -1;
     uint64_t now_us = 0;
@@ -29,8 +24,8 @@ int main(void)
 
     for (; now_us < end_us; now_us += TICK_US)
     {
-        X2C_Update();
-        const int led = (*x2cModel.outports.bLED > 0) ? 1 : 0;
+        controller_port_step();
+        const int led = (controller_port_get_led() > 0) ? 1 : 0;
         if (led != led_prev)
         {
             printf("%10llu us  LED=%d\n", (unsigned long long)now_us, led);

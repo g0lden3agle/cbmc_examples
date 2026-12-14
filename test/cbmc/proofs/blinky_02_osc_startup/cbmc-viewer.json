@@ -1,0 +1,5 @@
+{
+  "expected-missing-functions": [],
+  "proof-name": "blinky_02_osc_startup",
+  "proof-root": "test/cbmc/proofs"
+}
