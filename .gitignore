@@ -2,5 +2,6 @@ build/
 *.vcd
 *.goto
 *.o
+*.smt2
 *.out
 doc/notes/examples/test_quartile
