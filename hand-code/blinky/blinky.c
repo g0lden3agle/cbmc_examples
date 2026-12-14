@@ -1,201 +1,113 @@
 /*
- * Hand-coded C99 / MISRA C:2012 / BARR-C:2018 refactor of the X2C Blinky model.
+ * Periodic Blinky signal generator (ISO C99 / MISRA C:2012 / BARR-C:2018).
  *
- * Implements two independent periodic signal generators @ Ts = 100 us:
- *   1. LED blinker: ~7.93 Hz sine wave (0.5 amplitude) driving an inverted
- *      zero-crossing comparator (LED on while sine < 0).
- *   2. Relaxation oscillator: Q30/Q15 integrator with +-0.5 Schmitt-trigger
- *      hysteresis feedback and a 1-tick unit-delay loop breaker.
+ * Runs at a nominal sample rate of f_tick = 10 kHz (Ts = 100 us) using plain
+ * integer accumulators with no lookup tables or signed bit-shifts:
+ *   1. LED blinker: 16-bit wrapping phase accumulator (NCO) driving a
+ *      configurable-duty square wave.
+ *   2. Relaxation oscillator: signed Q30 triangle-ramp accumulator bouncing
+ *      between +-OSC_THRESHOLD with a 1-tick output delay.
  */
 #include "blinky.h"
 
-#include <stdbool.h>
-
-#include "q15_trig.h"
-
-/* Q15 / Q30 fixed-point scaling constants */
-#define Q15_SHIFT (15U)
-#define Q15_ROUND_HALF (16384)
-#define Q15_MAX_SYMMETRIC (32767)
-#define BAM16_WRAP_MASK (0xFFFFU)
+#include <stdint.h>
 
 /*
- * LED sine-generator & zero-crossing parameters (matching X2C model tuning):
- *   - delta_phi = 6554  (2 * Ts * f_max in Q15, for Ts = 100 us, f_max = 1000 Hz)
- *   - frequency = 262   (0.008 * f_max = 8 Hz nominal in Q15)
- *   - amplitude = 16384 (0.5 in Q15)
+ * LED Blinker Tuning (16-bit phase accumulator, full cycle = 65536 counts)
+ *
+ *   Frequency:  LED_PHASE_STEP = round(f_blink_hz * 65536 / f_tick_hz)
+ *               At f_tick = 10 kHz (Ts = 100 us):
+ *                 52U -> ~7.93 Hz (630.15 ticks / ~63 ms per half-period)
+ *                 13U -> ~1.98 Hz
+ *                 66U -> ~10.07 Hz
+ *
+ *   Duty cycle: LED is ON whenever s_led_phase > LED_HALF_CYCLE.
+ *               LED_HALF_CYCLE = round((1 - duty) * 65536)
+ *                 0x8000U -> 50% duty
+ *                 0xC000U -> 25% duty (on for upper quarter-cycle)
+ *                 0x4000U -> 75% duty (on for upper three-quarters)
  */
-#define LED_SINE_DELTA_PHI_Q15 (6554)
-#define LED_SINE_FREQ_Q15 (262)
-#define LED_SINE_AMPLITUDE_Q15 (16384)
-#define LED_OUT_OFF_Q15 ((int16_t)0)
-#define LED_OUT_ON_Q15 ((int16_t)32767)
+#define LED_PHASE_STEP (52U)
+#define LED_PHASE_WRAP_MASK (0xFFFFU)
+#define LED_HALF_CYCLE (0x8000U)
+#define LED_OUT_OFF ((int16_t)0)
+#define LED_OUT_ON ((int16_t)32767)
 
 /*
- * Relaxation-oscillator parameters:
- *   - Initial integrator output I0 = +0.5 (16384 in Q15, 536870912 in Q30)
- *   - Discrete integral gain b0 = 164 (Ki = 50.0, Ts = 100 us in Q15)
- *   - Hysteresis thresholds = +-0.5 (+-16384 in Q15)
- *   - Anti-windup Q30 rail = 32767 * 2^15 = 1073709056
+ * Relaxation Oscillator Tuning (Q30 triangle ramp with +-hysteresis)
+ *
+ *   Half-period (ticks) ~= (2 * OSC_THRESHOLD) / (OSC_STEP_GAIN * 32767) + 1
+ *   At f_tick = 10 kHz (Ts = 100 us), the defaults below correspond to an
+ *   integral gain of Ki = 50.0 with +-0.5 thresholds (~201.5 ticks / ~24.8 Hz):
+ *     - Increase OSC_STEP_GAIN (or decrease OSC_THRESHOLD) to oscillate faster.
+ *     - Operating directly in Q30 integer units avoids signed bit-shifts
+ *       (MISRA C:2012 Rule 10.1).
  */
-#define OSC_INIT_Q30 (536870912)
-#define OSC_KI_GAIN_Q15 (164)
-#define OSC_THRESH_UP_Q15 ((int16_t)16384)
-#define OSC_THRESH_DOWN_Q15 ((int16_t)-16384)
-#define OSC_RAIL_POS_Q15 ((int16_t)32767)
-#define OSC_RAIL_NEG_Q15 ((int16_t)-32767)
-#define OSC_LIMIT_Q30 (1073709056)
+#define OSC_THRESHOLD (536870912)
+#define OSC_STEP_GAIN (164)
+#define OSC_OUT_LOW ((int16_t)-32767)
+#define OSC_OUT_HIGH ((int16_t)32767)
 
 int16_t g_blinky_led_out = 0;
 int16_t g_blinky_osc_out = 0;
 
+static uint16_t s_led_phase = 0U;
+static int32_t s_osc_ramp = OSC_THRESHOLD;
+static int16_t s_osc_next_out = 0;
+
 /*
- * Module-private persistent state.
+ * Advance the LED blinker by one tick using a 16-bit wrapping phase counter:
+ *   phase_next = (phase + LED_PHASE_STEP) mod 65536
  *
- * s_led_phase_bam16 stores the 16-bit two's-complement angle as an unsigned
- * modular accumulator [0x0000, 0xFFFF] so full-circle wrap-around never
- * triggers signed overflow or narrowing-cast warnings.
+ * Think of s_led_phase as a clock hand sweeping 0..65535 around a full blink
+ * cycle; turning the LED on whenever phase > LED_HALF_CYCLE produces a clean
+ * square wave. Widening the addition to uint32_t and masking avoids overflow.
  */
-static uint16_t s_led_phase_bam16 = 0U;
-static bool s_osc_started = false;
-static int32_t s_osc_integrator_q30 = OSC_INIT_Q30;
-static int16_t s_osc_pending_out = 0;
-static bool s_osc_hyst_neg = false;
+static void step_led_blinker(void)
+{
+    const uint32_t sum = (uint32_t)s_led_phase + LED_PHASE_STEP;
+    const uint32_t wrapped = sum & LED_PHASE_WRAP_MASK;
+
+    s_led_phase = (uint16_t)wrapped;
+
+    if (s_led_phase > LED_HALF_CYCLE)
+    {
+        g_blinky_led_out = LED_OUT_ON;
+    }
+    else
+    {
+        g_blinky_led_out = LED_OUT_OFF;
+    }
+}
 
 /*
- * Portable arithmetic right-shift by 15 bits (Q30 -> Q15 floor scaling).
- * Uses unsigned shifting via bitwise complement identity on negative numbers
- * to satisfy MISRA C:2012 Rule 10.1 and avoid C99 implementation-defined shifts.
+ * Advance the relaxation oscillator by one tick:
+ *   1. Output the previous tick's latched polarity (1-tick feedback delay).
+ *   2. Integrate the triangle ramp: ramp_next = ramp + (OSC_STEP_GAIN * output).
+ *   3. Compare the pre-step ramp against +-OSC_THRESHOLD (+-0.5 in Q30) so the
+ *      next tick's polarity flips once the ramp crosses either boundary, and
+ *      holds steady while inside the hysteresis band.
  */
-static int32_t asr15_s32(const int32_t value)
+static void step_oscillator(void)
 {
-    int32_t result = 0;
+    /* Publish the previous tick's command first (1-tick feedback delay). */
+    const int16_t output = s_osc_next_out;
+    const int32_t ramp_before = s_osc_ramp;
 
-    if (value >= 0)
+    g_blinky_osc_out = output;
+    s_osc_ramp += (int32_t)OSC_STEP_GAIN * (int32_t)output;
+
+    if (ramp_before >= OSC_THRESHOLD)
     {
-        const uint32_t uval = (uint32_t)value;
-        const uint32_t shifted = uval >> Q15_SHIFT;
-        result = (int32_t)shifted;
+        s_osc_next_out = OSC_OUT_LOW;
+    }
+    else if (ramp_before < -OSC_THRESHOLD)
+    {
+        s_osc_next_out = OSC_OUT_HIGH;
     }
     else
     {
-        const int32_t inverted = -1 - value;
-        const uint32_t uval = (uint32_t)inverted;
-        const uint32_t shifted = uval >> Q15_SHIFT;
-        result = -1 - (int32_t)shifted;
-    }
-
-    return result;
-}
-
-static int16_t clamp_q15_symmetric(const int32_t value)
-{
-    int32_t clamped = value;
-
-    if (clamped > Q15_MAX_SYMMETRIC)
-    {
-        clamped = Q15_MAX_SYMMETRIC;
-    }
-    else if (clamped < -Q15_MAX_SYMMETRIC)
-    {
-        clamped = -Q15_MAX_SYMMETRIC;
-    }
-    else
-    {
-        /* Value already lies within symmetric Q15 bounds [-32767, +32767]. */
-    }
-
-    return (int16_t)clamped;
-}
-
-static void step_led_path(void)
-{
-    const int32_t raw_step_q30 = ((int32_t)LED_SINE_DELTA_PHI_Q15 * (int32_t)LED_SINE_FREQ_Q15) + Q15_ROUND_HALF;
-    const int32_t phase_step_s32 = asr15_s32(raw_step_q30);
-    const uint32_t phase_step_u32 = (uint32_t)phase_step_s32;
-    const uint32_t next_phase_sum = (uint32_t)s_led_phase_bam16 + phase_step_u32;
-    const uint32_t next_phase_wrapped = next_phase_sum & BAM16_WRAP_MASK;
-
-    s_led_phase_bam16 = (uint16_t)next_phase_wrapped;
-
-    const int16_t unit_sine_q15 = q15_sin_bam16(s_led_phase_bam16);
-    const int32_t scaled_q30 = ((int32_t)LED_SINE_AMPLITUDE_Q15 * (int32_t)unit_sine_q15) + Q15_ROUND_HALF;
-    const int32_t scaled_q15 = asr15_s32(scaled_q30);
-    const int16_t sine_wave_q15 = clamp_q15_symmetric(scaled_q15);
-
-    /* X2C AutoSwitch maps Switch >= 0 to In1 (LED off) and Switch < 0 to In3 (LED on). */
-    if (sine_wave_q15 >= 0)
-    {
-        g_blinky_led_out = LED_OUT_OFF_Q15;
-    }
-    else
-    {
-        g_blinky_led_out = LED_OUT_ON_Q15;
-    }
-}
-
-static void step_oscillator_path(void)
-{
-    /*
-     * Latch the previous tick's Schmitt-trigger output before integrating so
-     * the feedback loop has the exact 1-sample delay of X2C's LoopBreaker block.
-     */
-    const int16_t feedback_q15 = s_osc_pending_out;
-    g_blinky_osc_out = feedback_q15;
-
-    if (!s_osc_started)
-    {
-        s_osc_integrator_q30 = OSC_INIT_Q30;
-        s_osc_started = true;
-    }
-
-    /* ZOH integrator outputs the pre-step accumulator state, then integrates current input. */
-    int32_t y_q15 = asr15_s32(s_osc_integrator_q30);
-    s_osc_integrator_q30 += (int32_t)OSC_KI_GAIN_Q15 * (int32_t)feedback_q15;
-
-    if (y_q15 > Q15_MAX_SYMMETRIC)
-    {
-        y_q15 = Q15_MAX_SYMMETRIC;
-        if (s_osc_integrator_q30 > OSC_LIMIT_Q30)
-        {
-            s_osc_integrator_q30 = OSC_LIMIT_Q30;
-        }
-    }
-    else if (y_q15 < -Q15_MAX_SYMMETRIC)
-    {
-        y_q15 = -Q15_MAX_SYMMETRIC;
-        if (s_osc_integrator_q30 < -OSC_LIMIT_Q30)
-        {
-            s_osc_integrator_q30 = -OSC_LIMIT_Q30;
-        }
-    }
-    else
-    {
-        /* Output within [-32767, +32767]; anti-windup clamp does not engage. */
-    }
-
-    const int16_t integrator_out_q15 = (int16_t)y_q15;
-
-    if (integrator_out_q15 >= OSC_THRESH_UP_Q15)
-    {
-        s_osc_hyst_neg = true;
-    }
-    else if (integrator_out_q15 < OSC_THRESH_DOWN_Q15)
-    {
-        s_osc_hyst_neg = false;
-    }
-    else
-    {
-        /* Inside [-16384, +16383] hysteresis band; hold previous Schmitt-trigger state. */
-    }
-
-    if (s_osc_hyst_neg)
-    {
-        s_osc_pending_out = OSC_RAIL_NEG_Q15;
-    }
-    else
-    {
-        s_osc_pending_out = OSC_RAIL_POS_Q15;
+        /* Inside hysteresis band; retain current output polarity. */
     }
 }
 
@@ -204,15 +116,13 @@ void blinky_init(void)
     g_blinky_led_out = 0;
     g_blinky_osc_out = 0;
 
-    s_led_phase_bam16 = 0U;
-    s_osc_started = false;
-    s_osc_integrator_q30 = OSC_INIT_Q30;
-    s_osc_pending_out = 0;
-    s_osc_hyst_neg = false;
+    s_led_phase = 0U;
+    s_osc_ramp = OSC_THRESHOLD;
+    s_osc_next_out = 0;
 }
 
 void blinky_step(void)
 {
-    step_led_path();
-    step_oscillator_path();
+    step_led_blinker();
+    step_oscillator();
 }

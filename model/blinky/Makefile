@@ -29,7 +29,7 @@ CTRL_INCS := -I. -I$(GEN) -I$(X2C_ROOT)/Controller/Common \
 CTRL_DEFS_HOST := -D__GENERIC_X86__ -DSCOPE_SIZE=64 -Wno-pointer-to-int-cast -Wno-int-to-pointer-cast
 CTRL_DEFS_AVR := -D__GENERIC_MICROCHIP_DSPIC__ -DSCOPE_SIZE=64 -Wno-pointer-to-int-cast -Wno-int-to-pointer-cast
 else ifeq ($(IMPL),hand)
-CTRL_SRC := controller_port_hand.c $(HAND)/blinky.c $(HAND)/q15_trig.c
+CTRL_SRC := controller_port_hand.c $(HAND)/blinky.c
 CTRL_INCS := -I. -I$(HAND)
 CTRL_DEFS_HOST :=
 CTRL_DEFS_AVR :=

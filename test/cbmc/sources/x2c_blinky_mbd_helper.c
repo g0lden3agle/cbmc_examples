@@ -11,13 +11,16 @@ volatile tTableStruct TheTableStruct;
 volatile tTableStruct *TableStruct = &TheTableStruct;
 
 /*
- * Inductively closed Q30 accumulator bounds for I_FiP16 in Blinky
- * (LIMIT_UP = +32767, LIMIT_DOWN = -32767, B0 = 164, |IN| <= 32767):
- *   max post-step i_old = ((32767 << 15) + 32767) + 164 * 32767 = +1079115611
- *   min post-step i_old = (-32767 << 15)          - 164 * 32767 = -1079082844
+ * Tight inductively closed Q30 accumulator envelope for sOscillator in Blinky:
+ *   TH   = 16384 << 15   = 536870912
+ *   STEP = 164 * 32767   =   5373788
+ * Because hysteresis flips at +-TH with a 1-tick LoopBreaker delay, i_old
+ * never exceeds +-(TH + 2*STEP) = +-547618488 (well inside +-32767 Q15).
  */
-#define MBD_OSC_I_OLD_MIN (-1079082844)
-#define MBD_OSC_I_OLD_MAX (1079115611)
+#define MBD_OSC_TH (536870912)
+#define MBD_OSC_STEP (5373788)
+#define MBD_OSC_BOUND_NEAR (MBD_OSC_TH + MBD_OSC_STEP)
+#define MBD_OSC_BOUND_FAR (MBD_OSC_TH + (2 * MBD_OSC_STEP))
 
 void mbd_blinky_init(void)
 {
@@ -72,22 +75,24 @@ void mbd_blinky_set_nondet_all_states(void)
     }
     else
     {
-        /* Any post-init operating tick (t >= 1) */
+        /* Any post-init operating tick (t >= 1) within the reachable oscillator envelope */
         int32_t i_old = nondet_int32();
-        __CPROVER_assume(i_old >= MBD_OSC_I_OLD_MIN && i_old <= MBD_OSC_I_OLD_MAX);
+        bool hyst_neg = nondet_bool();
 
-        x2cModel.blocks.sOscillator.bIntegrator.enable_old = 1u;
-        x2cModel.blocks.sOscillator.bIntegrator.i_old = i_old;
-        x2cModel.blocks.sOscillator.bNegation.Out = -32767;
-
-        if (nondet_bool())
+        if (hyst_neg)
         {
+            __CPROVER_assume(i_old >= -MBD_OSC_BOUND_NEAR && i_old <= MBD_OSC_BOUND_FAR);
             x2cModel.blocks.sOscillator.bAutoSwitch.Status = &x2cModel.blocks.sOscillator.bNegation.Out;
         }
         else
         {
+            __CPROVER_assume(i_old >= -MBD_OSC_BOUND_FAR && i_old <= MBD_OSC_BOUND_NEAR);
             x2cModel.blocks.sOscillator.bAutoSwitch.Status = &x2cModel.blocks.sOscillator.bConstant.Out;
         }
+
+        x2cModel.blocks.sOscillator.bIntegrator.enable_old = 1u;
+        x2cModel.blocks.sOscillator.bIntegrator.i_old = i_old;
+        x2cModel.blocks.sOscillator.bNegation.Out = -32767;
         x2cModel.blocks.sOscillator.bAutoSwitch.Out = *x2cModel.blocks.sOscillator.bAutoSwitch.Status;
     }
 }

@@ -1,8 +1,8 @@
 # Static-analysis, MISRA, clang-tidy, and clang-format verification Makefile
 # for hand-code/blinky (ISO C99).
 
-SRCS := blinky.c q15_trig.c
-HDRS := blinky.h q15_trig.h
+SRCS := blinky.c
+HDRS := blinky.h
 
 COMMON_WARN := -std=c99 \
                -Wall \

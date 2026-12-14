@@ -6,7 +6,6 @@
 X2C_ROOT ?= $(HOME)/Documents/X2C
 MBD_BLINKY_GEN = $(SRCDIR)/mbd/blinky/generated
 HAND_BLINKY_DIR = $(SRCDIR)/hand-code/blinky
-HAND_BLINKY_SUPPORT_SOURCES = $(HAND_BLINKY_DIR)/q15_trig.c
 
 X2C_BLINKY_BLOCKS = Constant_Bool SinGen_FiP16 Constant_FiP16 \
                     AutoSwitch_FiP16 LoopBreaker_FiP16 \
