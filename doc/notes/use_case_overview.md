@@ -46,7 +46,7 @@ In a traditional unit testing framework what you'd do is come up with a case or 
 
 C Bounded Model Checking lets you cover every case! That's pretty dope, you have to admit.
 
-[this example test file](../examples/test_quartile.c) kind of shows a variety of ways to test using cbmc, and the makefile in that same folder will run the tests in various ways. Just type `make help` in the examples folder to get the lay of the land.
+[this example test file](../examples/quartile/test_quartile.c) kind of shows a variety of ways to test using cbmc, and the makefile in that same folder will run the tests in various ways. Just type `make help` in the examples folder to get the lay of the land.
 - one test is a traditional unit test -- one input, one output
 - one test intentionally fails as an incremental change over the traditional unit test 
 - one of the tests `test_no_gaps_in_test_cases` verifies that the ranges have no gaps **and** that the ranges are mutually exclusive
@@ -72,7 +72,7 @@ It turns out this is one of CBMC's best use cases (at least for me lol) and you 
 It sounds painfully obvious ***after*** you see it working, but you just give both versions the exact same uninitialized input `x` and assert that they return the same result!!!
 
 ```c
-// ../examples/equiv_quartile.c
+// ../examples/quartile/equiv_quartile.c
 #include <assert.h>
 
 int quartile_orig(int x);
@@ -88,7 +88,7 @@ int main(void)
 
 #### ... But I wanted to name them the same thing -- it is just a refactor an existing function to be prettier ...
 
-Because both [quartile.c](../examples/quartile.c) and [quartile_refactor.c](../examples/quartile_refactor.c) define `int quartile(int x)`, we can't link them together as-is without a duplicate symbol error (duh). Instead, we'll just make a compile-time macro to rename them -- `goto-cc` (CBMC's `gcc`-like compiler) lets us compile each file separately into a `.goto` object while renaming `quartile` via `-D`, and then `cbmc` links and verifies them together (`make equiv` in [Makefile](../examples/Makefile)):
+Because both [quartile.c](../examples/quartile/quartile.c) and [quartile_refactor.c](../examples/quartile/quartile_refactor.c) define `int quartile(int x)`, we can't link them together as-is without a duplicate symbol error (duh). Instead, we'll just make a compile-time macro to rename them -- `goto-cc` (CBMC's `gcc`-like compiler) lets us compile each file separately into a `.goto` object while renaming `quartile` via `-D`, and then `cbmc` links and verifies them together (`make equiv` in [Makefile](../examples/quartile/Makefile)):
 
 ```text
 $ make equiv

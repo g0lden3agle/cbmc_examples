@@ -63,4 +63,4 @@ equiv: ## Prove quartile.c and quartile_refactor.c are equivalent for all int x
 	$(CBMC) $(CBMC_FLAGS) equiv_quartile.c quartile_orig.goto quartile_new.goto
 
 clean: ## Remove compiled binaries and .goto files
-	rm -f test_quartile *.goto
+	rm -f test_quartile *.goto *.smt2
