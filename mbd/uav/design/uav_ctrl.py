@@ -2,7 +2,8 @@
 
 Structure (book Fig. 1.1 minus the planner/manager, which stay in the Python harness):
 
-    sensors --> [est]  Ch 8: LPF inversion of gyro/pressure/GPS (8.3) + 2-state attitude EKF (8.8)
+    sensors --> [est]  Ch 8: LPF inversion of gyro/pressure (8.3), 2-state attitude EKF (8.8) with
+                  |     gating, fixed-gain GPS smoother propagating position/course between fixes
                   |     truth-bypass switch (mode_est) so Ch 6 can be checked on true states
                   v
     path ---->  [guide] Ch 10: straight-line (Alg. 5) and orbit (Alg. 6) following, orbit roll
@@ -13,7 +14,7 @@ Structure (book Fig. 1.1 minus the planner/manager, which stay in the Python har
                         or Ch 6.2 TECS (mode_lon = 1): energy PI -> throttle, balance PI -> pitch
 
 The I/O lists below are the controller interface (see doc/uav/controller_interface.md); the C
-header model/uav/include/uav_ctrl_io.h is generated from them by `python3 gen_io.py`.
+header model/uav/uav_ctrl_io.h is generated from them by `python3 gen_io.py`.
 """
 import os
 import sys

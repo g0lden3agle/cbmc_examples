@@ -12,3 +12,7 @@ test/mutation/work/
 test/mutation/report/
 __pycache__/
 *.pyc
+# regenerable by mbd/uav/design/gen_x2c.py (scripts hold absolute paths; the XML is 4+ MB)
+mbd/uav/model/*.sce
+mbd/uav/model/uav_ctrl.xml
+*.swp

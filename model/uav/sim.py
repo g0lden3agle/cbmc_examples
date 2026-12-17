@@ -3,7 +3,7 @@
 
 The controller is either the Python float32 reference of the X2C block diagram (`--ctrl py`) or a
 shared library implementing doc/uav/controller_interface.md (`--ctrl mbd`, `--ctrl hand`, or
-`--ctrl-lib path/to/lib.so`). Build the libraries with `make` in this directory.
+`--ctrl path/to/lib.so`). Build the libraries with `make` in this directory.
 
     python3 sim.py --list                               # scenarios
     python3 sim.py ch6_lat                              # headless: summary + PASS/FAIL exit code
@@ -55,6 +55,7 @@ class PyController:
         if os.path.exists(x2c_c):            # use X2C's exact block order once code exists
             import x2c_order
             self.runner.use_order(x2c_order.order_from_x2c(x2c_c, g))
+            self.runner.use_params(x2c_order.params_from_x2c(x2c_c))
 
     def init(self):
         self.runner.reset()

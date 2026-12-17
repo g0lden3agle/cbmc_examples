@@ -17,6 +17,9 @@ blocks in dependency order. Once generated code exists, `Runner.use_order()` can
 order from X2C.c.
 """
 from contextlib import contextmanager
+import ctypes
+import ctypes.util
+
 import numpy as np
 
 F32 = np.float32
@@ -59,6 +62,16 @@ SPECS = {
 INIT_HANDLING = {0: "initialize integral", 1: "initialize output"}
 
 
+# sinf/cosf/asinf/atan2f are not correctly rounded and implementations differ in the last bit (numpy's
+# SIMD float32 sin vs glibc's sinf, for one), so call the C library the generated code links against.
+# sqrtf and fmodf are exact by IEEE 754, numpy is fine for those.
+_LIBM = ctypes.CDLL(ctypes.util.find_library("m"))
+for _fn, _n in (("sinf", 1), ("cosf", 1), ("asinf", 1), ("atan2f", 2)):
+    getattr(_LIBM, _fn).restype = ctypes.c_float
+    getattr(_LIBM, _fn).argtypes = [ctypes.c_float] * _n
+sinf, cosf, asinf, atan2f = _LIBM.sinf, _LIBM.cosf, _LIBM.asinf, _LIBM.atan2f
+
+
 def _wrap_pi(x):
     """uAdd/uSub_Float32 output wrapping (non-union-pointer branch, uses fmodf)."""
     if x >= PI_R32:
@@ -70,6 +83,13 @@ def _wrap_pi(x):
         if x < -PI_R32:
             x = F32(x + TWO_PI_R32)
     return x
+
+
+# X2C.c struct field -> Block attribute, for parameters loaded back from generated code (see use_params)
+C_FIELDS = {("Constant", "K"): "Out", ("Gain", "V"): "V", ("PILimit", "b0"): "b0", ("PILimit", "b1"): "b1",
+            ("TF1", "b0"): "tb0", ("TF1", "b1"): "tb1", ("TF1", "a0"): "ta0",
+            ("Saturation", "max"): "max", ("Saturation", "min"): "min",
+            ("AutoSwitch", "Thresh_up"): "up", ("AutoSwitch", "Thresh_down"): "down"}
 
 
 class Block:
@@ -101,6 +121,8 @@ class Block:
             self.max, self.min = F32(p["max"]), F32(p["min"])
         elif k == "AutoSwitch":
             self.up, self.down = F32(p["Thresh_up"]), F32(p["Thresh_down"])
+        for field, v in getattr(self, "c_params", {}).items():   # values as written into X2C.c
+            setattr(self, C_FIELDS[(k, field)], v)
 
     # -- <Block>_Float32_Update()
     def update(self, u):
@@ -123,13 +145,13 @@ class Block:
         elif k == "Sqrt":
             self.Out = F32(np.sqrt(F32(abs(u[0]))))
         elif k == "Sin":
-            self.Out = F32(np.sin(u[0]))
+            self.Out = F32(sinf(u[0]))
         elif k == "Cos":
-            self.Out = F32(np.cos(u[0]))
+            self.Out = F32(cosf(u[0]))
         elif k == "Asin":
-            self.Out = F32(np.arcsin(u[0]))
+            self.Out = F32(asinf(u[0]))
         elif k == "Atan2":
-            self.Out = F32(np.arctan2(u[0], u[1]))
+            self.Out = F32(atan2f(u[0], u[1]))
         elif k == "uAdd":
             self.Out = _wrap_pi(F32(u[0] + u[1]))
         elif k == "uSub":
@@ -437,6 +459,17 @@ class Runner:
         """Adopt an explicit block order (e.g. parsed from generated X2C.c)."""
         by = {b.name: b for b in self.blocks}
         self.order = [by[n] for n in names if n in by]
+
+    def use_params(self, params):
+        """Adopt the parameter values the code generator actually wrote ({block name: {C field: value}}).
+        X2C prints coefficients with 6 significant digits, so these differ from the design values in the
+        last bits; using them keeps this reference bit-identical to the generated C."""
+        by = {b.name: b for b in self.blocks}
+        for name, fields in params.items():
+            b = by[name]
+            b.c_params = {f: (v if b.impl == "Bool" else F32(v)) for f, v in fields.items()
+                          if (b.kind, f) in C_FIELDS}
+        self.reset()
 
     def reset(self):
         for b in self.blocks:
