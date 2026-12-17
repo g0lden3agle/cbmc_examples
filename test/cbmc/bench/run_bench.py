@@ -71,8 +71,8 @@ def configs():
     # CaDiCaL: same configurations on the builds made by build_cadical.sh
     # (sat_impl="minisat2;cadical"; --sat-solver cadical selects CaDiCaL).
     table.update({
-        "Au": (up_cad, [], "upstream cbmc 6.11.0 (fork's merge base), eager, MiniSat"),
-        "A-cad": (up_cad, cad, "upstream cbmc 6.11.0 (fork's merge base), eager, CaDiCaL"),
+        "Au": (up_cad, [], "cbmc 6.11.0 release, eager, MiniSat"),
+        "A-cad": (up_cad, cad, "cbmc 6.11.0 release, eager, CaDiCaL"),
         "Af-cad": (fork_cad, cad, "fork, eager, CaDiCaL"),
         "R-cad": (fork_cad, ["--refine-arithmetic"] + cad, "fork, classic refinement, CaDiCaL"),
         "B-cad": (fork_cad, dy + cad, "fork, --refine-dyadic, CaDiCaL"),
@@ -163,6 +163,11 @@ def run_one(proof, cfg_name, cfg, timeout, logdir, mem_mb):
     elif "verdict" not in rec:
         oom = ("bad_alloc" in text or "Out of memory" in text or "out of memory" in text
                or "memory exhausted" in text)
+        # SIGKILL that is not our timeout: the kernel OOM killer (machine out of
+        # memory with -j runs in parallel), not this run's own RLIMIT_AS
+        if "terminated by signal 9" in text:
+            oom = True
+            rec["killed_by_system_oom"] = True
         rec["verdict"] = "OOM" if oom else "ERROR"
     return rec
 
@@ -174,6 +179,8 @@ def fmt_cell(r):
     if v == "TIMEOUT":
         return f"TO ({int(r['timeout_s'])}s)"
     if v == "OOM":
+        if r.get("killed_by_system_oom"):
+            return f"OOM (system, {r.get('max_rss_mb', 0):.0f} MB)"
         return f"OOM ({r.get('mem_limit_mb')} MB)"
     rt = r.get("runtime", {})
     solver = rt.get("solver") or rt.get("decision_procedure")

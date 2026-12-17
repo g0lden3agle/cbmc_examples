@@ -10,7 +10,7 @@
 # touched. The same relative layout in every tree lets ccache share objects
 # between the three builds.
 #
-#   upstream  diffblue/cbmc at the fork's merge base (6.11.0)   -> configs Au, A-cad
+#   upstream  diffblue/cbmc release cbmc-6.11.0                -> configs Au, A-cad
 #   fork      the dyadic fork                                    -> Af-cad, B-cad, C-cad, C1-cad, C2-cad, R-cad
 #   patched   fork + test/cbmc/bench/patches/dyadic-lazy-congruence.patch -> D-cad
 #
@@ -24,7 +24,10 @@
 #   PATCHED_SRC   [~/cbmc-lazy-congruence]    created from FORK_SRC + the patch if missing
 #   UPSTREAM_SRC  [~/cbmc-bench/upstream]     created from FORK_SRC if missing
 #   FORK_REV      [9cfe6859de]                base of the patched tree (the fork HEAD the patch was made on)
-#   UPSTREAM_REV  [231236a902]                fork's merge base with diffblue/cbmc develop
+#   UPSTREAM_REV  [cbmc-6.11.0]               latest diffblue/cbmc release: a tag, or any commit
+#                                             already in FORK_SRC (diffblue's master branch stopped
+#                                             in 2017; develop is unreleased)
+#   UPSTREAM_URL  [https://github.com/diffblue/cbmc]  where UPSTREAM_REV is fetched from
 #   JOBS          [3]                         ninja -j
 #   BENCH_CONFIGS [Au,A-cad,B-cad,C-cad,C1-cad,C2-cad,D-cad]
 #   BENCH_TIMEOUT [900]   BENCH_JOBS [3]   BENCH_MEM_MB [2200]   BENCH_PROOFS [uav_*]
@@ -37,7 +40,8 @@ FORK_SRC="${FORK_SRC:-$HOME/cbmc}"
 PATCHED_SRC="${PATCHED_SRC:-$HOME/cbmc-lazy-congruence}"
 UPSTREAM_SRC="${UPSTREAM_SRC:-$HOME/cbmc-bench/upstream}"
 FORK_REV="${FORK_REV:-9cfe6859de}"
-UPSTREAM_REV="${UPSTREAM_REV:-231236a902}"
+UPSTREAM_REV="${UPSTREAM_REV:-cbmc-6.11.0}"
+UPSTREAM_URL="${UPSTREAM_URL:-https://github.com/diffblue/cbmc}"
 JOBS="${JOBS:-3}"
 PATCH="$HERE/patches/dyadic-lazy-congruence.patch"
 
@@ -60,11 +64,16 @@ prepare_trees() {
     git -C "$PATCHED_SRC" apply "$PATCH"
   fi
   if [ ! -d "$UPSTREAM_SRC/.git" ]; then
-    log "creating $UPSTREAM_SRC from $FORK_SRC @ $UPSTREAM_REV (upstream develop, merged into the fork)"
+    # clone the fork locally (shares most objects), then fetch only what the release adds
+    log "creating $UPSTREAM_SRC from $FORK_SRC + $UPSTREAM_URL $UPSTREAM_REV"
     mkdir -p "$(dirname "$UPSTREAM_SRC")"
     git clone --quiet "$FORK_SRC" "$UPSTREAM_SRC"
-    git -C "$UPSTREAM_SRC" checkout --quiet --detach "$UPSTREAM_REV"
   fi
+  if ! git -C "$UPSTREAM_SRC" rev-parse -q --verify "$UPSTREAM_REV^{commit}" >/dev/null; then
+    log "fetching $UPSTREAM_REV from $UPSTREAM_URL"
+    git -C "$UPSTREAM_SRC" fetch --quiet "$UPSTREAM_URL" "+refs/tags/$UPSTREAM_REV:refs/tags/$UPSTREAM_REV"
+  fi
+  git -C "$UPSTREAM_SRC" checkout --quiet --detach "$UPSTREAM_REV"
 }
 
 build_tree() {
@@ -91,11 +100,11 @@ check_cadical() {
   local bin="$1" tmp
   tmp="$(mktemp -d)"
   printf 'int main(void){unsigned x; __CPROVER_assert(x * x != 2u, "p"); return 0;}\n' > "$tmp/t.c"
-  if "$bin" --sat-solver cadical "$tmp/t.c" 2>&1 | grep -q "CaDiCaL"; then
+  if "$bin" --sat-solver cadical --verbosity 10 "$tmp/t.c" 2>&1 | grep -q "Solving with CaDiCaL"; then
     echo "  ok: $bin runs CaDiCaL"
   else
     echo "  FAILED: $bin --sat-solver cadical does not report CaDiCaL" >&2
-    "$bin" --sat-solver cadical "$tmp/t.c" 2>&1 | head -12 >&2
+    "$bin" --sat-solver cadical --verbosity 10 "$tmp/t.c" 2>&1 | grep -iE "solv|available" >&2
     rm -rf "$tmp"
     exit 1
   fi
