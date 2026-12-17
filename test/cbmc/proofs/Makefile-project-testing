@@ -6,3 +6,12 @@
 # unit testing or continuous integration that may depend on targets
 # defined in Makefile.common
 ################################################################
+
+# Print the cbmc arguments the proof's 'check' target uses (minus the goto
+# binary), for test/cbmc/bench/run_bench.py.
+.PHONY: print-cbmc-args print-harness-goto
+print-cbmc-args:
+	@echo $(CBMCFLAGS) $(CBMC_FLAG_UNWINDING_ASSERTIONS) $(CHECKFLAGS)
+
+print-harness-goto:
+	@echo $(HARNESS_GOTO).goto

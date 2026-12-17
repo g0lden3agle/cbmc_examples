@@ -1,0 +1,5 @@
+{
+  "expected-missing-functions": [],
+  "proof-name": "uav_12_step_rudder",
+  "proof-root": "test/cbmc/proofs"
+}

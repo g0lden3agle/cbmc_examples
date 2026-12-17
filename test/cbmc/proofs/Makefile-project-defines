@@ -26,7 +26,51 @@ X2C_BLINKY_INCLUDES = -I$(MBD_BLINKY_GEN) \
                       -I$(X2C_ROOT)/Controller/Common \
                       $(foreach d,$(wildcard $(X2C_ROOT)/Library/*/Controller/inc),-I$(d))
 
+# ---- UAV (mbd/uav, hand-code/uav) -------------------------------------------
+# UAV proofs set X2C_MODEL = uav before including Makefile.common: both models
+# generate an X2C.h, so only one model's include directories may be visible.
+X2C_MODEL ?= blinky
+
+MBD_UAV_GEN = $(SRCDIR)/mbd/uav/generated
+HAND_UAV_DIR = $(SRCDIR)/hand-code/uav
+UAV_IFACE_DIR = $(SRCDIR)/model/uav
+
+# Every X2C block type the generated UAV model uses, read from X2C.h
+# (Scope_Main is stubbed: test/cbmc/stubs/x2c_uav_scope_stub.c).
+X2C_UAV_BLOCKS = $(sort $(patsubst %.h,%,$(shell grep -o '[A-Za-z0-9]*_\(Float32\|Bool\)\.h' $(MBD_UAV_GEN)/X2C.h)))
+X2C_UAV_LIB_SOURCES = $(foreach b,$(X2C_UAV_BLOCKS),$(wildcard $(X2C_ROOT)/Library/*/Controller/src/$(b).c))
+X2C_UAV_CORE_SOURCES = $(X2C_ROOT)/Controller/Common/CommonFcts.c \
+                       $(X2C_ROOT)/Controller/Common/TableStruct.c
+X2C_UAV_GEN_SOURCES = $(MBD_UAV_GEN)/X2C.c \
+                      $(MBD_UAV_GEN)/RamTable.c \
+                      $(MBD_UAV_GEN)/FlashTable.c
+X2C_UAV_SOURCES = $(X2C_UAV_GEN_SOURCES) \
+                  $(X2C_UAV_LIB_SOURCES) \
+                  $(X2C_UAV_CORE_SOURCES)
+X2C_UAV_INCLUDES = -I$(MBD_UAV_GEN) \
+                   -I$(X2C_ROOT)/Controller/Common \
+                   $(foreach d,$(wildcard $(X2C_ROOT)/Library/*/Controller/inc),-I$(d))
+
+# The generated model with X2C's AutoSwitch update replaced by the proof model
+# in test/cbmc/stubs/x2c_autoswitch_model.c (proven equal by
+# uav_05_autoswitch_model; that file also provides the library's other
+# AutoSwitch functions).
+X2C_UAV_AUTOSWITCH_SRC = $(wildcard $(X2C_ROOT)/Library/*/Controller/src/AutoSwitch_Float32.c)
+X2C_UAV_SOURCES_MODELLED = $(filter-out $(X2C_UAV_AUTOSWITCH_SRC),$(X2C_UAV_SOURCES)) \
+                           $(PROOF_STUB)/x2c_autoswitch_model.c
+
+# Hand-code modules other than uav_ctrl.c, which harnesses #include to reach
+# its static state (as the blinky harnesses do with blinky.c).
+HAND_UAV_SOURCES = $(filter-out %/uav_ctrl.c,$(wildcard $(HAND_UAV_DIR)/*.c))
+
+# X2C_Init(): initRamTables() copies 43 RamTable entries.
+X2C_UAV_INIT_UNWINDSET = initRamTables.0:44 initTableStruct.0:3
+
+ifeq ($(X2C_MODEL),uav)
+INCLUDES += -I$(PROOF_INCLUDE) -I$(HAND_UAV_DIR) -I$(UAV_IFACE_DIR) $(X2C_UAV_INCLUDES)
+else
 INCLUDES += -I$(PROOF_INCLUDE) -I$(HAND_BLINKY_DIR) $(X2C_BLINKY_INCLUDES)
+endif
 DEFINES += -D__GENERIC_X86__ -DSCOPE_SIZE=64
 
 COMPILE_FLAGS = -Wall -std=gnu11 -Wno-pointer-to-int-cast -Wno-int-to-pointer-cast
@@ -49,3 +93,4 @@ X2C_INIT_UNWINDSET = initRamTables.0:3 initTableStruct.0:3
 # explicitly. '?=' lets individual proofs, e.g. blinky_06, re-enable strict checks.)
 CBMC_FLAG_CONVERSION_CHECK ?=
 CBMC_FLAG_UNDEFINED_SHIFT_CHECK ?= --no-undefined-shift-check
+

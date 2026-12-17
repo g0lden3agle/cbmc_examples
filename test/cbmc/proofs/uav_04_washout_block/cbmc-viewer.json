@@ -1,0 +1,5 @@
+{
+  "expected-missing-functions": [],
+  "proof-name": "uav_04_washout_block",
+  "proof-root": "test/cbmc/proofs"
+}

@@ -2,10 +2,11 @@
 
 ## Overview
 
-This repo is a scratch space for learning. I've ordered a few textbooks through interlibrary loan, and want to explore the ideas of C bounded model checking over Christmas.
+This repo is a scratch space for learning. I've ordered a few textbooks through interlibrary loan, and want to explore the ideas of C bounded model checking over Christmas 2026.
 
 ### Learning Outcomes
 
+#### Stated Goals Before I Started
 The main goals here are to understang:
 - How is AWS and FreeRTOS using cbmc in their CI/CD pipelines in production to **prove** their code?
     - what are they proving?
@@ -15,9 +16,21 @@ The main goals here are to understang:
     - Is it possible to be certain enough of their equivalence to be certain all the same behavior exists? (good or bad, bugs and all?)
     - Does it matter or make a difference when the C code is being compiled for a specific target?
 
-## Disclaimer
+#### Retrospective of Goals After Finishing `uav`
+I think my main goals were certainly completed. 
+- I'm familiar enough with the format standardized by AWS that I can replicate and benefit from it
+- It is possible to prove a refactor exactly like I wanted to
 
-None of this code is necessarily "done" -- I plan to basially abandon this repo without finishing it when I'm satisfied I understand what I set out to understand and then leave it here as a reminder with notes in the markdown files.
+Now I'd like to explore the mathematical foundations further and prep a fork of the `cbmc` code for a pull request. During this process I ended up coming up with some changes to that repo that appear to be beneficial
+to the state of the art (not that I claim to be up to speed on the state of the art)
+
+#### Mathematical Foundations
+I'm going to deep dive this first in a markdown file then in a LaTeX file --> PDF (for the formulas and such) in `doc/foundations` -- not done yet
+
+## Disclaimer
+None of this code is necessarily "done" -- I plan to basially abandon this repo without finishing it when I'm satisfied I understand what I set out to understand and then leave it here as a reminder with notes in the markdown files. Use it at your own risk.
+
+That being said, the blinky blinks, the UAV flies, etc.
 
 ## Tools Used
 
@@ -33,32 +46,15 @@ I followed the guide [here](https://model-checking.github.io/cbmc-training/insta
 - `litani`: I'm on the latest version (1.29.0) of what is known as the ["AWS Build Accumulator"](https://github.com/awslabs/aws-build-accumulator) (a dashboard system AWS's CI/CD pipeline uses I'm assuming which could help visualize cbmc results? we'll see)
 - `cbmc-viewer` and `cbmc-starter-kit`: I grabbed both of these from pip. ["CBMC Viewer is a tool that scans the output of CBMC and produces a browsable summary of its findings."](https://pypi.org/project/cbmc-viewer/) and the starter kit [seems to be an initialization tool based on this overview](https://model-checking.github.io/cbmc-training/starter-kit/overview/index.html)
 - `universal-ctags`: I have used this to write c programs and make them searchable in `vim` off and on for years. Very nice when you need it. The installation documentation linked above says "The installation of ctags is optional, but without ctags, cbmc-viewer will fail to link some symbols appearing in error traces to their definitions in the source code. The ctags tool has a long history. The original ctags was replaced by exuberant ctags which was replaced by universal ctags. Any version will work better than none, but we recommend universal ctags."
+- `cadical`: I experimented with results of different SAT solvers (this one and the built-in MiniSAT)
 
 I hope to become intamitely familiar with all of the above!
 
 ### AI use
 
-I feel like the biggest elephant in the room with any project like this these days is "what parts did you use AI for?" -- allow me to digress on that topic:
-
-#### Where do I approve of AI use? Why?
-
-AI is really good at getting a working example of something with no thought. It is really bad at helping you learn. Allow me to illustrate where that might be of value in this project with a story: 
-
-> One year during COVID I decided to grow 80 square feet of wheat in my back yard, cut it down when
-> white are ready to harvest, and then I threshed and winnowed it by hand, ground and sifted it into flour and bran, and then baked a loaf
-> of bread with it. It was amazing for two reasons: 
-> 1. My loaf of bread kind of objectively sucked. I did just about every stage sub-optimally. Grew bad wheat, did a bad job threshing it, did a bad job grinding it, and did a bad job baking it.
-> 2. I loved the entire process. It wasn't about the loaf of bread at the end or impressing anyone on the internet. I learned and saw things for myself that I never would have otherwise, and I'm better for it.
-
-So in a nutshell, I approve of AI use only where the experience of making from scratch doesn't add value to what I want to do with learning about `cbmc`:
-- building up a couple of mbd examples
-- the blinky and throttle models, 
-- the simulator boards to test and run things,
-- etc.
-
-#### Where do I not approve of AI use?
-
-From the above you might guess that I don't want to use it in planning the repo (this README was written by me), and in exploring with CBMC and hand-code conversion.
+AI was used in development of most of this repo. The idea behind it was exploring how cbmc can be used to create better guardrails and 
+steering mechanisms for LLMs, so it shouldn't be surprising. The models are based on projects that I've already completed, so there isn't
+a lot of value in me porting them to X2C, generating ugly code, and then porting that to nice-looking hand code.
 
 ### Free MBD Tools Used for MBD model design and C generation
 
@@ -79,9 +75,11 @@ In this repo I'll have a few folders, each of which will carry a detailed README
 - `doc/`: Central spot for a few subfolders of general documentation like clang-format file(s) and notes on intended hand-coded c style and such
 - `doc/notes`: I'll put some notes as I study cbmc's documentation. Not really for any reason other than transcribing helps me think and process things. Might never look in here again
 - `mbd/blinky/`: The X2C Blinky Arduino Due example generated in blinky example to get started before in
-- `mbd/throttle-control/`: This will be the model-based generated c of the controller of the throttle body model
-- `model/throttle/`: This is the model of the throttle that can run with either the generated C as the controller, the model of the controller, or the hand-coded C of the controller
+- `mbd/uav/`: This is a tweaked autopilot controller project from [the book by BYU professors Randy Beard and Tim McLain *Small Unmanned Aircraft: Theory and Practice*](https://github.com/byu-magicc/mavsim_public)
 - `model/blinky/`: This is a model that the compiled code for the blinky examples can run on
+- `model/uav/`: This is a tweaked physics simulator project from [the book by BYU professors Randy Beard and Tim McLain *Small Unmanned Aircraft: Theory and Practice*](https://github.com/byu-magicc/mavsim_public)
 - `hand-code/blinky/`: Hand code conversion of the Blinky Arduino Due
-- `hand-code/throttle-control/`: This is the output of this project mostly. Hand code example of the throttle body controller, following the style documented in `doc/` BUT functionally identical for every possible input and output to the generated model code
-
+- `hand-code/uav/`: Hand code conversion of the 32-bit floating point autopilot module in `mbd/uav/`
+- `test/cbmc/`: Proofs of mbd to hand code equivalence (and hand code superiority due to fixes pointed out by `cbmc` during refactor)
+- `test/mutation/`: These intentionally break small edge cases in the proofs to make sure he proofs don't just pass no matter what, for example by turning a `>` symbol into a `>=` symbol in the proof
+- `test/uav_diff/`: This is a fuzzing module created as a sanity check for the `uav` mbd vs. hand code. The proofs suggest you should be able to start with any state and inputs and get the same outputs, this does so with random numbers for 2,000,000 steps

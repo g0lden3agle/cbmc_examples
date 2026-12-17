@@ -1,0 +1,5 @@
+{
+  "expected-missing-functions": [],
+  "proof-name": "uav_20_master_inductive",
+  "proof-root": "test/cbmc/proofs"
+}
