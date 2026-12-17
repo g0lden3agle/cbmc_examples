@@ -10,3 +10,5 @@ doc/examples/quartile/test_quartile
 **/.litani_cache_dir
 test/mutation/work/
 test/mutation/report/
+__pycache__/
+*.pyc
