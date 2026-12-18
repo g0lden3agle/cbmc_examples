@@ -188,9 +188,9 @@ def _enable_toggle():
     def cmd(t):
         return dict(enable=0 if 0.15 <= t < 0.2 or t < 0.02 else 1, closed_loop=1, w_ref=150.0)
     return Scenario(
-        "enable_toggle", "enable low 0-0.02 s, high, low again 0.15-0.2 s (coasting), high again; w_ref 150 rad/s", 0.4, cmd,
+        "enable_toggle", "enable low 0-0.02 s, high, low again 0.15-0.2 s (duties 1/2: shorted windings brake the rotor), high again; w_ref 150 rad/s", 0.4, cmd,
         checks=[idle_duties(1e-4, 0.02, "enable low at start"), settled("w", 150.0, 0.12, 0.15, T["speed_tol"]),
-                idle_duties(0.1502, 0.2, "enable low, rotor coasting"), flag("fault", 0, 0.0, 0.4, "no fault"),
+                idle_duties(0.1502, 0.2, "enable low, rotor braking"), flag("fault", 0, 0.0, 0.4, "no fault"),
                 settled("w", 150.0, 0.36, 0.4, T["speed_tol"]), duties_in_range])
 
 
