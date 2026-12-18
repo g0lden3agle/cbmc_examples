@@ -11,7 +11,10 @@ Steps:
      diagram from the Xcos editor), runs X2C's ModelTransformation, writes the model XML next to
      the .zcos and the C code (X2C.c/.h, RamTable, FlashTable) into ../generated
 
-Needs Scilab 6.1.1 with X2C set up (SCILAB env var, default ~/Documents/scilab-6.1.1/bin/scilab-adv-cli).
+Needs Scilab 6.1.1 with X2C set up (SCILAB env var, default
+~/Documents/scilab-6.1.1.bin.linux-x86_64/scilab-6.1.1/bin/scilab-adv-cli). X2C_ROOT (default ~/Documents/X2C)
+is passed to Scilab as X2C_Root. Scilab 2027 does not work: X2C's transformation calls an Xcos method whose
+signature changed (NoSuchMethodError on getOrCreateCellIdentifier).
 The X2C GUI flow (open .zcos, "transform X2C Model", Communicator "Create Code") gives the same files.
 """
 import argparse
@@ -24,7 +27,9 @@ import zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODEL_DIR = os.path.abspath(os.path.join(HERE, "..", "model"))
 GEN_DIR = os.path.abspath(os.path.join(HERE, "..", "generated"))
-SCILAB = os.environ.get("SCILAB", os.path.expanduser("~/Documents/scilab-6.1.1/bin/scilab-adv-cli"))
+SCILAB = os.environ.get("SCILAB", os.path.expanduser(
+    "~/Documents/scilab-6.1.1.bin.linux-x86_64/scilab-6.1.1/bin/scilab-adv-cli"))
+X2C_ROOT = os.environ.get("X2C_ROOT", os.path.expanduser("~/Documents/X2C"))
 sys.path.insert(0, HERE)
 
 import uav_ctrl          # noqa: E402
@@ -50,8 +55,9 @@ mprintf("CODEGEN DONE\n");
 
 def run_scilab(script_path, expect):
     print(f"+ scilab {os.path.basename(script_path)}")
+    env = dict(os.environ, X2C_Root=X2C_ROOT)
     p = subprocess.run([SCILAB, "-nb", "-quit", "-f", script_path], stdin=subprocess.DEVNULL,
-                       capture_output=True, text=True, timeout=900)
+                       capture_output=True, text=True, timeout=900, env=env)
     out = p.stdout + p.stderr
     if expect not in out:
         tail = "\n".join(out.splitlines()[-40:])
