@@ -120,8 +120,16 @@ def build():
         i_alpha = ia
         i_beta = g.op("Add", g.gain(ia, 1 / S3, name="ia_k"), g.gain(ib, 2 / S3, name="ib_k"), name="i_beta")
 
+    with g.scope("speed"):
+        theta_z = g.delay(u["theta_enc"], name="theta_z")
+        dtheta = g.op("uSub", u["theta_enc"], theta_z, name="dtheta")
+        started = g.delay(g.bconst(True, "one"), name="started")
+        dtheta_ok = g.switch(g.op("Bool2Q31", started, name="started_q"), dtheta, zero, 0.5, name="dtheta_ok")
+        w_est = g.pt1(g.gain(dtheta_ok, d["k_speed"], name="w_raw"), FC_W, name="w_est")
+
     with g.scope("angle"):
-        w_rl = g.rate_limiter(w_ref, zero, active_prev, T_RAMP, T_RAMP, name="w_ref_rl")
+        # flying restart: the ramp starts from the estimated speed (w_est tracks the encoder while disabled)
+        w_rl = g.rate_limiter(w_ref, w_est, active_prev, T_RAMP, T_RAMP, name="w_ref_rl")
         theta_ol = g.ui(w_rl, u["theta_enc"], active_prev, d["ki_theta"], name="theta_ol")
         theta = g.switch(cl_q, u["theta_enc"], theta_ol, thresh=0.5, name="theta")
 
@@ -131,13 +139,6 @@ def build():
                    name="id")
         iq = g.op("Sub", g.op("Mult", i_beta, cos, name="b_c"), g.op("Mult", i_alpha, sin, name="a_s"),
                   name="iq")
-
-    with g.scope("speed"):
-        theta_z = g.delay(u["theta_enc"], name="theta_z")
-        dtheta = g.op("uSub", u["theta_enc"], theta_z, name="dtheta")
-        started = g.delay(g.bconst(True, "one"), name="started")
-        dtheta_ok = g.switch(g.op("Bool2Q31", started, name="started_q"), dtheta, zero, 0.5, name="dtheta_ok")
-        w_est = g.pt1(g.gain(dtheta_ok, d["k_speed"], name="w_raw"), FC_W, name="w_est")
 
     with g.scope("prot"):
         i_mag = g.op("L2Norm", id_, iq, name="i_mag")

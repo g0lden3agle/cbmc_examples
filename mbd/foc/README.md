@@ -39,7 +39,7 @@ Needs Scilab 6.1.1 with X2C 6.6 (`SCILAB` env var overrides the default path; `X
 
 ## The controller
 
-120 graph blocks (7 inports, 7 outports, 6 constants); X2C emits 101 `*_Update` calls.
+120 graph blocks (7 inports, 7 outports, 6 constants); X2C emits 100 `*_Update` calls.
 
 | block type | n | | block type | n |
 |---|---|---|---|---|
@@ -61,7 +61,7 @@ Bases: I_B = 20 A, V_B = Vdc_B = 32 V, W_B = 600 rad/s (mechanical), angle 1.0 =
 Normal operation uses at most 0.2 pu of current and 0.45 pu of voltage; the clamps (0.95 pu currents,
 vdc in [0.1, 0.999], |w_ref| <= 0.9) exist for the proofs and for out-of-range inputs.
 
-Design (real) and the integers X2C writes (`X2C.c`; X2C's conversion runs in a slightly different precision
+Design (real) and the integers X2C writes (the right column quotes the literals in `generated/X2C.c`; X2C's conversion runs in a slightly different precision
 than `x2cgraph.convert`, so the last bits differ, e.g. `uI` b0 82027862 vs 82027833; the interpreter uses X2C's):
 
 | block | real | X2C integers |
@@ -71,10 +71,21 @@ than `x2cgraph.convert`, so the last bits differ, e.g. `uI` b0 82027862 vs 82027
 | speed PT1 | 80 Hz zoh | a0 -2094184085, b0 53299563 (Q31) |
 | speed gain | pi/(Ts p W_B) = 26.18 | Q26 |
 | open-loop angle `uI` | Ki = p W_B / pi = 763.9 /s | b0 82027862 Q31 |
-| ramp `RateLimiter` | 0.2 s full scale (3000 rad/s^2) | 536870 |
+| ramp `RateLimiter` | 0.2 s full scale (3000 rad/s^2) | RateUp = RateDown = 536871 |
 | decoupling | p W_B L I_B / V_B = 0.75, p W_B psi / V_B = 0.525 | Gain Q31 |
-| modulation | 0.95 / sqrt(3) | 1177857749 Q31 |
+| modulation (`vmax`, `v*_k`) | 0.95 / sqrt(3) | 1177858274 Q31 |
 | over-current | 12 A = 0.6 pu on L2Norm(id, iq) through `AutoSwitch` | |
+
+Flying restart: the speed-command `RateLimiter` has an `Init` input (its output on the rising edge of `Enable`;
+while `Enable` is low it passes `w_ref` through). It is wired to `w_est`, which keeps tracking the encoder while the
+controller is disabled (the Delay/uSub/PT1 chain has no enable). So after a trip or an enable toggle the ramp starts at
+the coasting speed and the speed error is about zero; the speed and current PIs still restart from 0 (the psi*w
+decoupling term already supplies the back-EMF voltage; measured restart peak |i| is 1.5-2 A). No new blocks: the
+block count and types are unchanged, only the `Init` wire moved from the constant `zero` to `w_est`. The `speed`
+superblock is built before `angle` in `foc_ctrl.py` so `w_est` exists; X2C orders `PT1` (w_est) before the
+`RateLimiter` in `X2C_Update_1` because of the data dependency, so the ramp starts from the current sample's estimate
+(no algebraic loop: `w_est` depends only on `theta_enc`; the `Enable` still comes from the previous-sample latch).
+The `uI` (open-loop angle) keeps `theta_enc` as its Init.
 
 Design notes: the unit-disc trick. `Div(vmax, |v|)` saturates to INT32_MAX when |v| <= vmax, so it is
 both the "limit only if above" test and the scale; the same `vmax` (= 0.95 vdc/sqrt(3)) is the denominator of

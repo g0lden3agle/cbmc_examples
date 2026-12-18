@@ -89,6 +89,9 @@ Per-unit bases: I_B = 20 A, V_B = Vdc_B = 32 V, W_B = 600 rad/s mechanical, angl
 - Protection: |(id,iq)| >= 0.6 pu (12 A) sets the latch (`fault` is 1 in that same step); the latch holds
   until `enable` is 0. When `enable` is 0 or `fault` is 1: duties are 1/2 in that same step and the three PI
   blocks are disabled (output 0, state re-initialised on the next enable).
+- Flying restart: on (re-)activation the speed-command ramp starts from the estimated speed `w_est`, which tracks
+  the encoder while the controller is disabled, so enabling on a spinning rotor does not brake it first (the speed
+  and current PIs restart from 0). At standstill `w_est` is 0 and the behaviour is the plain start-up from zero.
 - The open-loop ramp and angle integrator are reset one step after a fault (they use last step's latch, to
   avoid an algebraic loop).
 

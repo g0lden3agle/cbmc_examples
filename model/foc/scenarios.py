@@ -19,6 +19,8 @@ T = dict(
     speed_tol_loose=8.0,  # rad/s, under sag / after re-enable
     load_dip=30.0,        # rad/s, max speed dip on the load step
     trip_latency=1.5e-3,  # s, from disturbance to fault flag
+    restart_dip=3.0,      # rad/s, max speed drop below the coasting speed after a flying restart
+    restart_i=4.0,        # A, max |i| after a flying restart (trip level is 12 A)
     max_i=40.0,           # A, plant phase current should never reach the sensor clip
     id_tol=0.7,           # A, |id| in steady state (id_ref = 0)
 )
@@ -147,6 +149,21 @@ def _load_step():
                 no_fault, duties_in_range])
 
 
+def flying_restart(t_en, t_end, t_ok, w_ref, label):
+    """Re-enable at t_en on the coasting rotor: speed never falls more than T['restart_dip'] below the speed at
+    re-enable, the current stays below T['restart_i'] and the drive reaches w_ref by t_ok."""
+    def c(log):
+        k0 = int(np.searchsorted(log["t"], t_en))
+        w0 = float(log["w"][k0])
+        m = _win(log, t_en, t_end)
+        w_min = float(log["w"][m].min())
+        i_pk = float(log["i_mag"][m].max())
+        ok = (w0 - w_min <= T["restart_dip"]) and i_pk < T["restart_i"] and abs(float(log["w"][_win(log, t_ok, t_end)].mean()) - w_ref) <= T["speed_tol"]
+        return (f"flying restart {label}: speed {w0:.1f} rad/s at re-enable, dip {w0 - w_min:.2f} rad/s (<= {T['restart_dip']:g}), "
+                f"peak |i| {i_pk:.2f} A (< {T['restart_i']:g}), at w_ref by {t_ok:g} s", ok)
+    return c
+
+
 def _overcurrent(asc=False):
     t_f, d_f, t_en0, t_en1 = 0.1, 0.5e-3, 0.2, 0.22
     dur = 0.2 if asc else 0.4
@@ -183,13 +200,6 @@ def _overcurrent(asc=False):
         ok = k0 > 0 and bool(lg["gates_on"][k0] == 1 and np.all(lg["gates_on"][k0 + 1:int(np.searchsorted(lg["t"], t_en0))] == 0))
         return ("gates stay on in the step where fault is first set, off from the next step until enable falls", ok)
 
-    def restart(lg):    # informational: what the controller does when re-enabled on a spinning rotor
-        m = _win(lg, t_en1, t_en1 + 0.03)
-        w_min = float(lg["w"][m].min())
-        i_pk = float(lg["i_mag"][_win(lg, t_en1, 0.4)].max())
-        return (f"re-enable on the coasting rotor: speed dips to {w_min:.1f} rad/s while the ramp restarts, peak |i| {i_pk:.1f} A (< trip)",
-                i_pk < I_TRIP)
-
     if asc:
         return Scenario(
             "asc_trip", "same spike at 0.1 s with --safe-state asc semantics: the duties 1/2 short the windings, the back-EMF brakes the rotor to a stop",
@@ -201,7 +211,7 @@ def _overcurrent(asc=False):
                     lambda lg: ("gates never switched off (duties applied as-is)", bool(np.all(lg["gates_on"] == 1))),
                     duties_in_range])
     return Scenario(
-        "overcurrent_trip", "0.5 ms 30 V q-axis spike at 0.1 s trips the latch and the gates go off (rotor coasts); enable low at 0.2-0.22 s clears it and the drive restarts on the spinning rotor",
+        "overcurrent_trip", "0.5 ms 30 V q-axis spike at 0.1 s trips the latch and the gates go off (rotor coasts); enable low at 0.2-0.22 s clears it and the drive flies back to speed on the spinning rotor",
         dur, cmd, env,
         checks=[settled("w", 150.0, 0.08, 0.1, T["speed_tol"]), latency, peak, hold, gate_timing,
                 flag("fault", 1, 0.11, t_en0, "latched after the spike has gone"),
@@ -210,7 +220,7 @@ def _overcurrent(asc=False):
                 flag("fault", 0, t_en1 + 1e-3, 0.4, "stays clear after re-enable"),
                 idle_duties(t_en0 + 2e-4, t_en1, "enable low"),
                 coasting(t_en0 + 1e-4, t_en1, 130.0, "enable low, gates off"),
-                restart,
+                flying_restart(t_en1, 0.4, 0.37, 150.0, "after the trip"),
                 settled("w", 150.0, 0.37, 0.4, T["speed_tol"]), duties_in_range])
 
 
@@ -233,16 +243,11 @@ def _enable_toggle():
     def cmd(t):
         return dict(enable=0 if 0.15 <= t < 0.2 or t < 0.02 else 1, closed_loop=1, w_ref=150.0)
 
-    def restart(lg):    # informational + sanity: braking restart on a spinning rotor
-        m = _win(lg, 0.2, 0.25)
-        w_min = float(lg["w"][m].min())
-        i_pk = float(lg["i_mag"][_win(lg, 0.2, 0.4)].max())
-        return (f"re-enable at 0.2 s on the spinning rotor: speed dips to {w_min:.1f} rad/s, peak |i| {i_pk:.1f} A (< trip)", i_pk < I_TRIP)
     return Scenario(
         "enable_toggle", "enable low 0-0.02 s, high, low again 0.15-0.2 s (gates off, rotor coasts), high again on the spinning rotor; w_ref 150 rad/s", 0.4, cmd,
         checks=[idle_duties(1e-4, 0.02, "enable low at start"), settled("w", 150.0, 0.12, 0.15, T["speed_tol"]),
                 idle_duties(0.1502, 0.2, "enable low"),
-                coasting(0.15, 0.2, 130.0, "enable low"), restart,
+                coasting(0.15, 0.2, 130.0, "enable low"), flying_restart(0.2, 0.4, 0.36, 150.0, "at 0.2 s"),
                 flag("fault", 0, 0.0, 0.4, "no fault"),
                 settled("w", 150.0, 0.36, 0.4, T["speed_tol"]), duties_in_range])
 

@@ -98,14 +98,16 @@ void foc_ctrl_step(const foc_ctrl_in_t *in, foc_ctrl_out_t *out)
     const bool enable = (in->enable != 0U);
     const foc_measurements_t meas = read_measurements(in);
 
+    /* the estimate keeps tracking the encoder while disabled; it is the ramp's starting point (flying restart) */
+    const q31_t w_est = foc_speed_est_step(&s_ctrl.speed, in->theta_enc);
+
     /* the start-up generator sees the latch of the previous sample, so it is reset one sample after a fault */
-    const foc_startup_cmd_t startup_cmd = {meas.speed_ref, in->theta_enc, enable && !s_ctrl.protection.latched};
+    const foc_startup_cmd_t startup_cmd = {meas.speed_ref, w_est, in->theta_enc, enable && !s_ctrl.protection.latched};
     const foc_startup_out_t startup = foc_startup_step(&s_ctrl.startup, &startup_cmd);
     const q31_t angle = (in->closed_loop != 0U) ? in->theta_enc : startup.angle;
     const foc_sincos_t sc = foc_sincos(angle);
 
     const foc_dq_t i_dq = foc_park(foc_clarke(meas.ia, meas.ib), sc);
-    const q31_t w_est = foc_speed_est_step(&s_ctrl.speed, in->theta_enc);
 
     const bool fault = foc_protection_step(&s_ctrl.protection, enable, foc_over_current(i_dq.d, i_dq.q));
     const bool active = enable && !fault;

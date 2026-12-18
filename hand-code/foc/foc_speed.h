@@ -20,6 +20,7 @@ typedef struct
 typedef struct
 {
     q31_t speed_ref;   /* requested speed                               */
+    q31_t speed_start; /* speed to start the ramp from (flying restart) */
     q31_t theta_start; /* angle to start the open-loop angle from       */
     bool active;       /* generate (true) or pass through (false)       */
 } foc_startup_cmd_t;
@@ -34,8 +35,9 @@ void foc_startup_init(foc_startup_t *s);
 
 /*
  * While inactive the reference passes through unlimited and the angle is 0. On becoming active the ramp starts
- * at 0 and the angle at theta_start (the encoder angle, so the hand-over to closed loop is seamless); then the
- * ramp slews toward the requested speed and the angle integrates the ramped reference.
+ * at speed_start (the estimated speed, so a restart on a spinning rotor is a flying restart) and the angle at
+ * theta_start (the encoder angle, so the hand-over to closed loop is seamless); then the ramp slews toward the
+ * requested speed and the angle integrates the ramped reference.
  */
 foc_startup_out_t foc_startup_step(foc_startup_t *s, const foc_startup_cmd_t *cmd);
 

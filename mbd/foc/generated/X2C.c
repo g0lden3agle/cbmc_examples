@@ -1,7 +1,7 @@
 /* This file is part of X2C. web: x2c.lcm.at                                                                          */
 
 /* Model: foc_ctrl                                                                                                    */
-/* Date:  2026-12-18 09:27                                                                                            */
+/* Date:  2026-12-18 09:58                                                                                            */
 
 /* X2C-Version: 6.6.4297                                                                                              */
 /* X2C-Edition: Free                                                                                                  */
@@ -23,7 +23,7 @@
 struct X2cModel x2cModel;
 
 /* Model identifier                                                                                                   */
-const uint32 x2cModelIdentifier = 0xAB20BEEFu;
+const uint32 x2cModelIdentifier = 0xDFE0B6BEu;
 
 /**********************************************************************************************************************/
 /**                                                       Scope                                                      **/
@@ -526,7 +526,7 @@ void X2C_Init(void)
     x2cModel.blocks.sangle.bw_ref_rl.In =
         &x2cModel.blocks.sinp.bw_ref_s.Out;
     x2cModel.blocks.sangle.bw_ref_rl.Init =
-        &x2cModel.blocks.sinp.bzero.Out;
+        &x2cModel.blocks.sspeed.bw_est.Out;
     x2cModel.blocks.sangle.bw_ref_rl.Enable =
         &x2cModel.blocks.sprot.bactive_prev.Out;
 
@@ -1216,8 +1216,8 @@ void X2C_Update_1(void)
 {
     LoopBreaker_Bool_Update(&x2cModel.blocks.sprot.bfault_prev);
     Delay_Bool_Update(&x2cModel.blocks.sspeed.bstarted);
-    TypeConv_Bool_FiP32_Update(&x2cModel.blocks.sspeed.bstarted_q);
     Real2Int_Float32_FiP32_Update(&x2cModel.blocks.sinp.bvdc_q);
+    TypeConv_Bool_FiP32_Update(&x2cModel.blocks.sspeed.bstarted_q);
     Saturation_FiP32_Update(&x2cModel.blocks.sinp.bvdc_s);
     Gain_FiP32_Update(&x2cModel.blocks.scurr.bvmax);
     Real2Int_Float32_FiP32_Update(&x2cModel.blocks.sinp.bw_ref_q);

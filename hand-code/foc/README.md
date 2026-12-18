@@ -38,7 +38,7 @@ What is **not** restructured, because the rounding is part of the behaviour: eve
 
 - `q31_div`: saturates to +-INT32_MAX when |num| >= |den| (with den = 0 counted as positive) and 0/0 = 0. The voltage-circle limit relies on it: `radius / |v|` saturates to "1.0" exactly when |v| <= radius.
 - Add/sub/gain/negation clamp to +-INT32_MAX, never INT32_MIN; `Real2Int`-style conversion clamps to the design range.
-- While the start-up generator is inactive the ramp passes `w_ref` through unlimited (it feeds the speed-PI error, whose PI is also off) and the angle output is 0; on becoming active the ramp restarts at 0 and the angle at `theta_enc`. It is gated by the *previous* sample's latch, so it restarts one sample after a fault.
+- While the start-up generator is inactive the ramp passes `w_ref` through unlimited (it feeds the speed-PI error, whose PI is also off) and the angle output is 0; on becoming active the ramp restarts at the current sample's estimated speed `w_est` (flying restart; the estimate is computed first in the sample and keeps tracking while disabled) and the angle at `theta_enc`. It is gated by the *previous* sample's latch, so it restarts one sample after a fault.
 - The first sample after init counts the encoder difference as 0 (`primed`).
 - The latch is `enable && (over || latched)`; `fault` is visible in the step where it is set, and the PIs and duties are disabled in that same step (`active = enable && !fault`).
 - Duty upper limit 0.999999 so a float duty is strictly below 1. Any non-zero `enable` / `closed_loop` byte is true.
@@ -65,7 +65,7 @@ One platform assumption remains, documented in `q31.h` and confined to `q31_shif
 
 | Hand field | Type | X2C state it corresponds to (`x2cModel.blocks...`) |
 |---|---|---|
-| `startup.ramp` | `q31_t` | `sangle.bw_ref_rl.Out` (rate limiter output; also its pass-through value while inactive) |
+| `startup.ramp` | `q31_t` | `sangle.bw_ref_rl.Out` (rate limiter output; also its pass-through value while inactive; loaded from `Init` = `w_est` on the rising edge) |
 | `startup.phase` | `uint64_t` (Q62) | `sangle.btheta_ol.i_old` (`int64`, same bits) |
 | `startup.running` | `bool` | `sangle.bw_ref_rl.enable_old` = `sangle.btheta_ol.enable_old` (always equal) |
 | `speed.theta_prev` | `q31_t` | `sspeed.btheta_z.In_old` |
@@ -97,7 +97,8 @@ Every other generated-model state (the three PIs' `enable_old`, which equals the
 |---|---|---|
 | `q31_mul` truncates toward zero (`/ 2^31`) instead of flooring | caught at step 1 | caught |
 | `q31_neg_half` as `-(a >> 1)` (drops the `+ 1` rounding) | caught at step 10 | caught |
-| start-up ramp restarts from `w_ref` instead of 0 | caught at step 0 | not run |
+| start-up ramp restarts from `w_ref` instead of `w_est` | caught at step 0 | not run |
+| start-up ramp restarts from 0 instead of `w_est` (the old behaviour) | caught (1M steps, first mismatch at a re-enable on a spinning rotor) | caught (differs bit-wise) |
 | `q31_div` saturation `>=` -> `>` | caught at step 564 159 | missed |
 | PI anti-windup hold dropped | caught at step 5 040 | missed |
 | latch without the `enable` term | caught at step 362 | caught |

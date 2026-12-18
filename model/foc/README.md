@@ -93,12 +93,13 @@ the spike starts; the gates are on for that sample and off from the next one (bl
 are exactly ½ from there. The current is gone within a fraction of a millisecond (the diodes return the
 inductive energy to the bus) and the rotor coasts on friction from 160 to 136 rad/s over the next 100 ms
 (Te = 0, no phase current). Pulling `enable` low at 0.2-0.22 s clears the latch. Re-enabling at 0.22 s
-happens on a rotor still turning at 132 rad/s with the encoder angle (a flying restart), but the controller
-resets its PIs and restarts its speed-command ramp from zero, so it brakes hard: iq sits at the -8 A limit,
-speed falls to 6 rad/s in about 10 ms, and then the drive accelerates again and settles at 150 rad/s with a
-small overshoot (within 0.03 rad/s by 0.37 s). Peak current in the restart is 7.9 A. This is controller
-behaviour, not a plant artefact; a controller that seeded its ramp and integrators from `w_est` would
-restart without the dip. The check only requires no trip and a return to `w_ref`.
+happens on a rotor still turning at 131.6 rad/s with the encoder angle, and the controller does a flying
+restart: its speed-command ramp starts from the estimated speed (which tracked the encoder while the
+gates were off) instead of from zero, so the speed error starts near zero. The speed never drops below the
+coasting speed (dip 0.04 rad/s), peak current in the restart is 1.95 A (the old restart braked at the -8 A limit
+down to 6 rad/s, peak 7.9 A), and the drive ramps up to 150 rad/s at the 3000 rad/s^2 ramp rate with a small
+overshoot (within 0.03 rad/s by 0.37 s). The check requires a dip of at most 3 rad/s, a peak current below
+4 A and a return to `w_ref`.
 
 ### asc_trip
 
@@ -123,10 +124,10 @@ so the duty amplitude widens as the bus drops and the motor sees the same voltag
 
 `enable` is low for the first 20 ms (duties ½, gates off, rotor at rest, PIs held in reset), high until
 0.15 s, low again until 0.2 s, then high. While it is low the gates are off: the current is zero and the
-rotor coasts from 150 to 137.8 rad/s on friction alone. Re-enabling at 0.2 s happens on the spinning rotor:
-the controller's reset and ramp restart (see overcurrent_trip) make it brake at -8 A down to 7 rad/s by
-0.21 s (peak current 7.9 A, no fault) and then reaccelerate, reaching 150 rad/s with the same transient as
-the first start (within 0.03 rad/s by 0.36 s).
+rotor coasts from 150 to 137.8 rad/s on friction alone. Re-enabling at 0.2 s happens on the spinning rotor
+and is a flying restart (see overcurrent_trip): the ramp starts from the estimated speed, the speed does not
+dip (0.05 rad/s below the 137.8 rad/s at re-enable), the peak current is 1.5 A (no fault), and the speed
+reaches 150 rad/s within 0.03 rad/s by 0.36 s.
 
 ## Interface and units
 
@@ -154,7 +155,7 @@ encoder noise, DC-bus dynamics (ideal source/sink: regenerated energy is not see
 - Start-up: closed_loop = 0 at t = 0 with `w_ref` = 100 rad/s from a standstill, rotor aligned with the controller's initial angle 0; encoder takes over at 0.1 s. Speed must be within 5 rad/s by 0.2 s with no reverse kick below -10 rad/s, and |id| <= 0.7 A.
 - `w_ref` steps are 100 to 250 rad/s and 150 to -100 rad/s; the checks assume the controller rate-limits `w_ref` (reference uses 3000 rad/s^2) and settles within 50 ms (5 rad/s).
 - Load step 0.12 N m (about 2.9 A iq); allowed dip 30 rad/s, recovery in 0.1 s (the reference dips 28 rad/s; loosen `T["load_dip"]` or tune the speed loop if the designed gains differ).
-- Trip: a 0.5 ms, 30 V q-axis voltage spike at 0.1 s must set `fault` within 1.5 ms; from the step after the trip until enable falls duties are exactly 0.5 (and the harness gates are off); fault stays 1 after the spike is gone while the rotor coasts (>= 120 rad/s at 0.2 s); enable low at 0.2-0.22 s clears it and duties are 0.5 while low; the restart on the spinning rotor stays below the trip current and speed recovers by 0.37 s.
-- Enable low: duties exactly 0.5 from the step after `enable` falls (the checks skip the first 0.1-0.2 ms), no fault, and the re-enable on the coasting rotor stays below the trip current and recovers to 150 rad/s.
+- Trip: a 0.5 ms, 30 V q-axis voltage spike at 0.1 s must set `fault` within 1.5 ms; from the step after the trip until enable falls duties are exactly 0.5 (and the harness gates are off); fault stays 1 after the spike is gone while the rotor coasts (>= 120 rad/s at 0.2 s); enable low at 0.2-0.22 s clears it and duties are 0.5 while low; the flying restart on the spinning rotor has a speed dip of at most 3 rad/s, stays below 4 A and speed recovers by 0.37 s.
+- Enable low: duties exactly 0.5 from the step after `enable` falls (the checks skip the first 0.1-0.2 ms), no fault, and the re-enable on the coasting rotor is a flying restart (dip <= 3 rad/s, |i| < 4 A) and reaches 150 rad/s.
 - DC-bus sag 24 to 16 V over 20 ms (0.05 N m load, w_ref 200): speed within 8 rad/s during the sag, 5 rad/s after recovery; no fault.
 - `fault` and duties are only checked at 50 us granularity; outputs `id`, `iq` are not checked against truth in the scenarios.

@@ -46,7 +46,7 @@ foc_startup_out_t foc_startup_step(foc_startup_t *s, const foc_startup_cmd_t *cm
     {
         if (!s->running)
         {
-            s->ramp = 0;
+            s->ramp = cmd->speed_start;
             s->phase = q31_phase_from_angle(cmd->theta_start);
         }
         else
