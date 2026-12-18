@@ -29,7 +29,7 @@ BENCH_ARGS ?=
 PROOF ?= blinky_02_osc_startup
 MUTANTS ?=
 
-.PHONY: help fast dashboard audit check trace z3 report mutation clean-mutation clean uav uav-diff uav-bench
+.PHONY: help fast dashboard audit check trace z3 report mutation clean-mutation clean uav uav-diff uav-bench foc-diff
 
 help:
 	@echo "CBMC TDD Equivalence & Safety Proofs (test/cbmc/proofs)"
@@ -44,6 +44,9 @@ help:
 	@echo "  make uav                      Run the UAV proofs + HTML dashboard (slow; see cbmc/bench/results.md)"
 	@echo "  make uav-diff [STEPS=n]       Differential fuzz test, X2C library vs hand-code library"
 	@echo "  make uav-bench [BENCH_ARGS=]  Solver benchmark (cbmc/bench/run_bench.py --help)"
+	@echo ""
+	@echo "FOC targets (hand-code/foc vs mbd/foc/generated):"
+	@echo "  make foc-diff [STEPS=n]       Differential fuzz test, X2C library vs hand-code library"
 	@echo ""
 	@echo "Single-proof TDD targets (default PROOF=$(PROOF)):"
 	@echo "  make check  PROOF=<name>      Build goto + run CBMC pass/fail summary in terminal"
@@ -68,6 +71,9 @@ uav:
 
 uav-diff:
 	$(MAKE) -C uav_diff run $(if $(STEPS),STEPS=$(STEPS))
+
+foc-diff:
+	$(MAKE) -C foc_diff run $(if $(STEPS),STEPS=$(STEPS))
 
 uav-bench:
 	cbmc/bench/run_bench.py $(BENCH_ARGS)

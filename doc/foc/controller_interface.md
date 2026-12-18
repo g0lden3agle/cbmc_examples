@@ -4,7 +4,7 @@ This spec covers the C interface between the PMSM simulation harness (`model/foc
 implementation. Two implementations exist or are planned:
 
 - **mbd**: the X2C-generated FiP32 code (`mbd/foc/generated/`), with the adapter `model/foc/controller_port_mbd.c`.
-- **hand**: a hand-written refactor in `hand-code/foc/` that must behave *exactly* like the mbd one. CBMC is
+- **hand**: a hand-written refactor in `hand-code/foc/` (see its [README](../../hand-code/foc/README.md)) that must behave *exactly* like the mbd one. CBMC is
   used to prove that.
 
 The controller is a field-oriented current/speed controller for a permanent-magnet synchronous motor

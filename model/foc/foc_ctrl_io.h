@@ -28,8 +28,11 @@ typedef struct {
 } foc_ctrl_in_t;
 
 typedef struct {
-    float   duty_a, duty_b, duty_c;  /* [0,1) */
-    float   id, iq;                  /* [A] */
+    float   duty_a;                  /* [0,1) */
+    float   duty_b;                  /* [0,1) */
+    float   duty_c;                  /* [0,1) */
+    float   id;                      /* [A] */
+    float   iq;                      /* [A] */
     float   w_est;                   /* mechanical [rad/s] */
     uint8_t fault;                   /* 0/1, latched over-current */
 } foc_ctrl_out_t;
