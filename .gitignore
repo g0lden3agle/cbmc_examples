@@ -16,3 +16,5 @@ __pycache__/
 mbd/uav/model/*.sce
 mbd/uav/model/uav_ctrl.xml
 *.swp
+mbd/foc/model/*.sce
+mbd/foc/model/foc_ctrl.xml
