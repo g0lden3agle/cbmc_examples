@@ -9,10 +9,10 @@ A float64 reference controller (`ref`) is included as a sanity check of the harn
 | file | content |
 |---|---|
 | `params.py` | motor (24 V, 4 pole pairs, Rs 0.3 ohm, L 0.5 mH, psi 7 mWb, J 2e-5, B 2e-5, Coulomb 2 mN m), sensors, trip/limit constants |
-| `pmsm.py` | dq electrical and mechanical dynamics (RK4, 10 sub-steps per 50 us sample), Clarke/Park, averaged inverter, DC bus with sag profile |
+| `pmsm.py` | dq electrical and mechanical dynamics (RK4, 10 sub-steps per 50 us sample), Clarke/Park, averaged inverter, gate-off diode-bridge model (coasting), DC bus with sag profile |
 | `sensors.py` | current sensors (float32, clip at +-40 A, optional noise), DC-bus measurement, encoder as Q31 electrical angle |
-| `scenarios.py` | startup, speed_steps, load_step, overcurrent_trip, dc_bus_sag, enable_toggle with PASS/FAIL checks; thresholds in the `T` dict |
-| `sim.py` | CLI: `--ctrl`, `--compare`, `--tol`, `--plot`, `--save-plots`, `--log`, `--list`, `--noise`, `--seed`, `--duration` |
+| `scenarios.py` | startup, speed_steps, load_step, overcurrent_trip, asc_trip, dc_bus_sag, enable_toggle with PASS/FAIL checks; thresholds in the `T` dict |
+| `sim.py` | CLI: `--ctrl`, `--compare`, `--tol`, `--safe-state`, `--plot`, `--save-plots`, `--log`, `--list`, `--noise`, `--seed`, `--duration` |
 | `ref_float_ctrl.py` | float64 FOC with the same I/O (`--ctrl ref`) |
 | `test_pmsm.py` | plant vs closed forms: back-EMF, torque, short-circuit currents, no-load speed, energy balance, encoder Q31, transforms |
 | `foc_ctrl_io.h`, `Makefile`, `controller_port_mbd.c` | C interface and library build (`make lib IMPL=mbd\|hand`) |
@@ -41,10 +41,20 @@ plots are the same). Each figure is one dashboard: speed, dq currents, measured 
 torque, DC bus, mode flags and current magnitude. Shading: gold = open-loop start-up angle, grey =
 `enable` low, red = over-current fault latched. Dashed lines mark the ±8 A q-current limit and the 12 A trip.
 
-A note on "off": with `enable` low or a fault latched, the controller holds every duty at ½. In this averaged
-inverter model that is zero line-to-line voltage, i.e. the windings are actively shorted through the bridge,
-so the back-EMF drives a braking current and the rotor stops within 15–30 ms instead of coasting. A real
-drive would usually switch the gates off instead; that is a driver-layer decision outside the controller.
+A note on "off": with `enable` low or a fault latched, the controller holds every duty at ½. That alone is
+not what a real drive does. If those duties were applied to an averaged inverter they are zero line-to-line
+voltage, i.e. an active short circuit (ASC): the back-EMF drives a braking current and the rotor stops within
+15-30 ms. Real drives instead kill the gates through a hardware path (enable line / over-current comparator
+into the PWM peripheral's fault input). The harness therefore has a driver layer,
+`gates_on = enable && !fault`, where `fault` is the controller's previous-step output: it is produced at
+the end of a step and acts from the next sample (a one-sample hardware-path assumption). With the gates off
+the plant is the diode bridge: each phase with current into the motor is clamped to 0 V by its low-side
+diode, out of the motor to the bus voltage by the high-side diode, and a phase whose current has reached
+zero floats (and stays at zero) until its terminal voltage would leave [0, vdc]. Winding currents decay in
+about 0.15 ms (energy goes back into the bus, treated as an ideal source/sink), after which Te = 0 and the
+rotor coasts on friction. `--safe-state gate_off` (default) selects this; `--safe-state asc` applies the
+duties as-is (ASC); the `asc_trip` scenario always uses ASC so that behaviour stays covered. The coasting
+checks of `overcurrent_trip` and `enable_toggle` assume `gate_off` and fail under `--safe-state asc`.
 
 ### startup
 
@@ -77,10 +87,26 @@ the mirror-image overshoot.
 
 ![overcurrent_trip](figures/foc_overcurrent_trip.png)
 
-A 0.5 ms, 30 V q-axis voltage spike at 0.1 s (a winding fault or driver glitch) drives the current past
-the 12 A trip. `fault` latches 0.35 ms after the spike starts. Duties go to exactly ½ on the next step,
-the shorted windings brake the rotor to a stop, and the latch holds after the spike is gone. Pulling
-`enable` low at 0.2–0.22 s clears it, and the drive restarts and returns to 150 rad/s.
+A 0.5 ms, 30 V q-axis voltage spike at 0.1 s (a winding fault or driver glitch) drives the current to a
+13.9 A peak, past the 12 A trip, and the speed kicks up by about 10 rad/s. `fault` latches 0.35 ms after
+the spike starts; the gates are on for that sample and off from the next one (blue shading), and the duties
+are exactly ½ from there. The current is gone within a fraction of a millisecond (the diodes return the
+inductive energy to the bus) and the rotor coasts on friction from 160 to 136 rad/s over the next 100 ms
+(Te = 0, no phase current). Pulling `enable` low at 0.2-0.22 s clears the latch. Re-enabling at 0.22 s
+happens on a rotor still turning at 132 rad/s with the encoder angle (a flying restart), but the controller
+resets its PIs and restarts its speed-command ramp from zero, so it brakes hard: iq sits at the -8 A limit,
+speed falls to 6 rad/s in about 10 ms, and then the drive accelerates again and settles at 150 rad/s with a
+small overshoot (within 0.03 rad/s by 0.37 s). Peak current in the restart is 7.9 A. This is controller
+behaviour, not a plant artefact; a controller that seeded its ramp and integrators from `w_est` would
+restart without the dip. The check only requires no trip and a return to `w_ref`.
+
+### asc_trip
+
+![asc_trip](figures/foc_asc_trip.png)
+
+The same spike with `--safe-state asc` semantics, for comparison: with duties ½ applied as a short circuit
+the spike current peaks at 18 A (the short circuit keeps the current flowing; speed kicks to 178 rad/s) and the
+short-circuit braking stops the rotor 18 ms after the spike (|w| < 5 rad/s from 0.118 s). Only 0.2 s long; no re-enable.
 
 ### dc_bus_sag
 
@@ -95,10 +121,12 @@ so the duty amplitude widens as the bus drops and the motor sees the same voltag
 
 ![enable_toggle](figures/foc_enable_toggle.png)
 
-`enable` is low for the first 20 ms (duties ½, PIs held in reset), high until 0.15 s, low again until
-0.2 s, then high. While it is low, the PIs reset and the rotor brakes to a stop through the shorted
-windings (see the note above). After each re-enable, the drive starts from the reset state and
-reaches 150 rad/s with the same transient as the first start.
+`enable` is low for the first 20 ms (duties ½, gates off, rotor at rest, PIs held in reset), high until
+0.15 s, low again until 0.2 s, then high. While it is low the gates are off: the current is zero and the
+rotor coasts from 150 to 137.8 rad/s on friction alone. Re-enabling at 0.2 s happens on the spinning rotor:
+the controller's reset and ramp restart (see overcurrent_trip) make it brake at -8 A down to 7 rad/s by
+0.21 s (peak current 7.9 A, no fault) and then reaccelerate, reaching 150 rad/s with the same transient as
+the first start (within 0.03 rad/s by 0.36 s).
 
 ## Interface and units
 
@@ -111,12 +139,13 @@ encoder is aligned (theta_enc = rotor d-axis angle, `SensorParams.enc_offset = 0
 ## What is modelled
 
 - PMSM in the rotor frame with Ld = Lq (saliency terms are in the equations), viscous plus tanh-smoothed Coulomb friction, load torque.
-- Averaged inverter: leg voltage = duty * vdc; the motor sees leg minus common mode, so min-max injection does not change currents. Duties are held for the 50 us sample (ZOH); no dead time, no PWM ripple, no current sampling delay beyond the one-sample ZOH.
+- Driver layer: `gates_on = enable && !fault` (fault from the previous step), `--safe-state {gate_off,asc}`. Gates off: diode bridge in the abc frame with zero-crossing events (no current reverses through a diode, floating phases), ideal bus sink for regeneration (Ld = Lq assumed there; a winding fault `v_dist` is not applied).
+- Averaged inverter (gates on): leg voltage = duty * vdc; the motor sees leg minus common mode, so min-max injection does not change currents. Duties are held for the 50 us sample (ZOH); no dead time, no PWM ripple, no current sampling delay beyond the one-sample ZOH.
 - Sensors: currents sampled at the start of the sample, rounded to float32, optionally noisy; encoder quantised to 4096 counts per mechanical revolution (16384 per electrical turn).
 - Winding fault as an additive dq voltage pulse (`env` v_dist) for the trip scenario.
 
-Not modelled: gate-off (coasting) when disabled, switching/PWM, dead time, inverter or sensor delay, iron losses, saturation, temperature,
-encoder noise, DC-bus dynamics (ideal source), regeneration into the bus.
+Not modelled: switching/PWM, dead time, inverter or sensor delay, iron losses, saturation, temperature,
+encoder noise, DC-bus dynamics (ideal source/sink: regenerated energy is not seen as a bus voltage rise), diode drops, gate-driver delay beyond the one sample.
 
 ## Assumptions the controller must meet (scenario checks)
 
@@ -125,7 +154,7 @@ encoder noise, DC-bus dynamics (ideal source), regeneration into the bus.
 - Start-up: closed_loop = 0 at t = 0 with `w_ref` = 100 rad/s from a standstill, rotor aligned with the controller's initial angle 0; encoder takes over at 0.1 s. Speed must be within 5 rad/s by 0.2 s with no reverse kick below -10 rad/s, and |id| <= 0.7 A.
 - `w_ref` steps are 100 to 250 rad/s and 150 to -100 rad/s; the checks assume the controller rate-limits `w_ref` (reference uses 3000 rad/s^2) and settles within 50 ms (5 rad/s).
 - Load step 0.12 N m (about 2.9 A iq); allowed dip 30 rad/s, recovery in 0.1 s (the reference dips 28 rad/s; loosen `T["load_dip"]` or tune the speed loop if the designed gains differ).
-- Trip: a 0.5 ms, 30 V q-axis voltage spike at 0.1 s must set `fault` within 1.5 ms; from the step after the trip until enable falls duties are exactly 0.5; fault stays 1 after the spike is gone; enable low at 0.2-0.22 s clears it and duties are 0.5 while low; speed recovers by 0.37 s.
-- Enable low: duties exactly 0.5 from the step after `enable` falls (the checks skip the first 0.1-0.2 ms) and no fault.
+- Trip: a 0.5 ms, 30 V q-axis voltage spike at 0.1 s must set `fault` within 1.5 ms; from the step after the trip until enable falls duties are exactly 0.5 (and the harness gates are off); fault stays 1 after the spike is gone while the rotor coasts (>= 120 rad/s at 0.2 s); enable low at 0.2-0.22 s clears it and duties are 0.5 while low; the restart on the spinning rotor stays below the trip current and speed recovers by 0.37 s.
+- Enable low: duties exactly 0.5 from the step after `enable` falls (the checks skip the first 0.1-0.2 ms), no fault, and the re-enable on the coasting rotor stays below the trip current and recovers to 150 rad/s.
 - DC-bus sag 24 to 16 V over 20 ms (0.05 N m load, w_ref 200): speed within 8 rad/s during the sag, 5 rad/s after recovery; no fault.
 - `fault` and duties are only checked at 50 us granularity; outputs `id`, `iq` are not checked against truth in the scenarios.

@@ -112,3 +112,105 @@ def test_sensor_float32_and_clip():
     d = Sensors(m, SensorParams(i_fs=40.0)).measure(24.0)
     assert abs(d["ia"]) == 40.0 and d["vdc"] == 24.0
     assert np.float32(d["ia"]) == d["ia"]
+
+
+# ---------------------------------------------------------------------------------- gate-off (diode bridge)
+def _abc_state(m, i_abc, wm, th_m=0.0):
+    al, be = clarke(i_abc[0], i_abc[1])
+    m.x[3], m.x[2] = th_m, wm
+    m.x[0], m.x[1] = park(al, be, m.theta_e)
+
+
+def test_gate_off_current_decays_and_never_reverses():
+    for wm, th in [(0.0, 0.0), (150.0, 0.3), (-300.0, 1.1), (250.0, 2.0)]:
+        m = Pmsm()
+        _abc_state(m, [5.0, -2.0, -3.0], wm, th)
+        sign = np.sign([5.0, -2.0, -3.0])
+        t_zero = None
+        for k in range(40):
+            m.step_gate_off(24.0)
+            i = np.array(m.phase_currents())
+            assert np.all(i * sign >= -1e-9), (k, i)              # no reversal through a diode
+            assert abs(i.sum()) < 1e-9                            # no neutral wire
+            if t_zero is None and np.max(np.abs(i)) < 1e-9:
+                t_zero = (k + 1) * TS
+        assert t_zero is not None and t_zero < 0.5e-3             # ~ L I / (vdc - ...) = 0.1-0.3 ms
+        for _ in range(5):                                        # stays at zero afterwards
+            m.step_gate_off(24.0)
+            assert np.max(np.abs(m.phase_currents())) < 1e-9
+
+
+def test_gate_off_decay_time_matches_closed_form():
+    # Stopped rotor, i = (I, -I, 0): phase c is open, a is clamped low, b high: L di/dt = -vdc/2*... 2-phase loop
+    # sees vdc across two phases in series: 2L di/dt = -(vdc + 2 R i)  ->  time to zero ~ (2 L/(2 R)) ln(1 + 2 R I/vdc)
+    I = 6.0
+    m = Pmsm()
+    _abc_state(m, [I, -I, 0.0], 0.0)
+    t_exp = (P.Ld / P.Rs) * math.log(1.0 + 2 * P.Rs * I / 24.0)
+    t = 0.0
+    while np.max(np.abs(m.phase_currents())) > 1e-9 and t < 2e-3:
+        m.step_gate_off(24.0)
+        t += TS
+    assert abs(t - t_exp) <= TS + 1e-12, (t, t_exp)
+
+
+def test_gate_off_coasts_on_friction_only():
+    m = Pmsm()
+    m.x[2] = 200.0
+    w0 = m.x[2]
+    for _ in range(200):
+        m.step_gate_off(24.0)
+        assert m.torque() == 0.0 and np.max(np.abs(m.phase_currents())) == 0.0
+    # closed form: J dw/dt = -B w - Tc tanh(w/0.5) ~ -B w - Tc  (w >> 0.5)
+    t = 200 * TS
+    w_exp = (w0 + P.Tc / P.B) * math.exp(-P.B / P.J * t) - P.Tc / P.B
+    assert abs(m.x[2] - w_exp) < 0.01 * w0
+    assert abs(m.x[3] - (w0 * t - 0.5 * (P.B * w0 + P.Tc) / P.J * t * t)) < 0.05      # angle follows the speed
+
+
+def test_gate_off_energy_returns_to_bus():
+    # Magnetic energy + copper loss + (small) mechanical change = energy sunk into the bus.
+    m = Pmsm(MotorParams(Tc=0.0, B=0.0))
+    _abc_state(m, [6.0, -1.0, -5.0], 100.0, 0.4)
+    i0 = np.array(m.phase_currents())
+    E_mag0 = 0.5 * P.Ld * float(np.sum(i0**2))              # 3 phases: 1/2 L sum(i^2) (Ld = Lq, no mutual)
+    W0 = 0.5 * P.J * m.x[2] ** 2
+    E_bus = E_cu = E_back = 0.0
+    for _ in range(40):
+        ia0 = np.array(m.phase_currents())
+        m.step_gate_off(24.0)
+        ia1 = np.array(m.phase_currents())
+        im = 0.5 * (ia0 + ia1)
+        E_cu += P.Rs * float(np.sum(im**2)) * TS
+        # power into the bus = -sum(v_x i_x) with v_x = vdc for i < 0 (negative i delivers power) and 0 for i > 0
+        E_bus += float(np.sum(np.where(im < 0, -24.0 * im, 0.0))) * TS
+    W1 = 0.5 * P.J * m.x[2] ** 2
+    assert E_bus > 0.0                                       # energy flows into the bus, never out of it
+    # E_mag0 + (mechanical -> electrical via back-EMF) = E_cu + E_bus; mechanical change is tiny but accounted
+    assert abs(E_mag0 + (W0 - W1) - (E_cu + E_bus)) < 0.03 * E_mag0
+
+
+def test_gate_off_floating_phase_stays_open():
+    # Spinning at 5 V peak back-EMF with 24 V bus: no conduction from the rotor alone.
+    m = Pmsm()
+    m.x[2] = 150.0
+    for _ in range(100):
+        m.step_gate_off(24.0)
+    assert np.max(np.abs(m.phase_currents())) == 0.0
+    # generic condition: if the line-to-line EMF exceeds the bus, the rectifier conducts (low bus voltage)
+    m = Pmsm()
+    m.x[2] = 450.0
+    for _ in range(200):
+        m.step_gate_off(4.0)                                  # EMF peak ~ 12.6 V line-to-line > 4 V bus
+    assert np.max(np.abs(m.phase_currents())) > 0.1 and m.x[2] < 450.0
+
+
+def test_gate_on_path_unchanged_and_asc_equals_half_duties():
+    a, b = Pmsm(), Pmsm()
+    for m in (a, b):
+        m.x[:] = [-1.0, 2.0, 120.0, 0.2]
+    for _ in range(50):
+        a.step([0.5, 0.5, 0.5], 24.0)
+        b.step((0.5, 0.5, 0.5), 24.0)
+    assert np.array_equal(a.x, b.x)
+    assert a.x[2] < 120.0 and abs(a.torque()) > 0            # ASC brakes (sanity: differs from gate-off coast)

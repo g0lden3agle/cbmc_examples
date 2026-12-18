@@ -123,8 +123,14 @@ class Compare:
                         self.first = (k, nm, x, y, f"{self.names[0]} vs {self.names[j]}")
 
 
-def run(sc, ctrls, motor=None, sp=None, seed=0, cmp=None):
-    """Run scenario `sc`; the first controller drives the plant, the others see identical inputs."""
+def run(sc, ctrls, motor=None, sp=None, seed=0, cmp=None, safe_state="gate_off"):
+    """Run scenario `sc`; the first controller drives the plant, the others see identical inputs.
+
+    Driver layer: gates_on = enable && !fault, with `fault` the controller's previous-step output (one-sample
+    hardware path: the enable line / over-current comparator reaches the PWM fault input the sample after
+    the controller latched it). safe_state "gate_off": gates off means all six switches open (diode
+    bridge, see Pmsm.step_gate_off); "asc": the duties are applied as-is (the controller's 1/2 = active
+    short circuit)."""
     P = motor or MotorParams()
     plant = Pmsm(P)
     sens = Sensors(plant, sp, seed=seed)
@@ -132,9 +138,10 @@ def run(sc, ctrls, motor=None, sp=None, seed=0, cmp=None):
     for c in ctrls:
         c.init()
     n = int(round(sc.duration / TS))
-    keys = ["t"] + scenarios.TRUTH_KEYS + IN_NAMES + OUT_NAMES
+    keys = ["t", "gates_on"] + scenarios.TRUTH_KEYS + IN_NAMES + OUT_NAMES
     log = {k: np.zeros(n) for k in keys}
     duty = (0.5, 0.5, 0.5)
+    prev_fault = 0
     t0 = time.time()
     for k in range(n):
         t = k * TS
@@ -158,7 +165,13 @@ def run(sc, ctrls, motor=None, sp=None, seed=0, cmp=None):
         for nm in OUT_NAMES:
             log[nm][k] = y[nm]
         duty = (y["duty_a"], y["duty_b"], y["duty_c"])
-        plant.step(duty, vdc_t, TL, v_dist)
+        gates_on = bool(int(cmd["enable"]) and not prev_fault) or safe_state == "asc"
+        log["gates_on"][k] = gates_on
+        prev_fault = int(y["fault"])
+        if gates_on:
+            plant.step(duty, vdc_t, TL, v_dist)
+        else:
+            plant.step_gate_off(vdc_t, TL)
         if not np.all(np.isfinite(plant.x)):
             print(f"  plant diverged at t={t:.4f}s")
             for key in log:
@@ -178,7 +191,7 @@ def _spans(t, mask):
 
 def plot(sc, log, show=True, save=None):
     """One 4x2 dashboard per scenario. Shading: red = fault latched, grey = enable low,
-    yellow = open-loop angle (closed_loop = 0)."""
+    yellow = open-loop angle (closed_loop = 0), blue = gates off."""
     import matplotlib.pyplot as plt
     from matplotlib.patches import Patch
     from params import I_TRIP, I_Q_MAX
@@ -188,7 +201,8 @@ def plot(sc, log, show=True, save=None):
     fig.suptitle(f"{sc.name} ({log.get('ctrl', '')})\n{sc.doc}", fontsize=10)
     shade = [(np.asarray(log["closed_loop"]) == 0, "gold", 0.15, "open loop"),
              (np.asarray(log["enable"]) == 0, "grey", 0.25, "enable low"),
-             (np.asarray(log["fault"]) != 0, "red", 0.15, "fault latched")]
+             (np.asarray(log["fault"]) != 0, "red", 0.15, "fault latched"),
+             (np.asarray(log["gates_on"]) == 0, "tab:blue", 0.12, "gates off")]
     for a in ax.flat:
         a.grid(True, alpha=0.3)
         for mask, color, alpha, _ in shade:
@@ -244,7 +258,7 @@ def plot(sc, log, show=True, save=None):
     panel(a, "Current magnitude", "A")
     a.set_xlabel("t (s)")
     fig.legend(handles=[Patch(color=c, alpha=al, label=l) for _, c, al, l in shade],
-               loc="upper right", fontsize=8, ncol=3, frameon=False)
+               loc="upper right", fontsize=8, ncol=4, frameon=False)
     fig.tight_layout(rect=(0, 0, 1, 0.95))
     if save:
         fig.savefig(save + ".png", dpi=100)
@@ -262,6 +276,9 @@ def main(argv=None):
     ap.add_argument("--save-plots", metavar="PREFIX", help="write PNGs (headless-friendly)")
     ap.add_argument("--duration", type=float, help="override scenario duration (s)")
     ap.add_argument("--noise", type=float, default=0.0, help="rms current-sensor noise [A]")
+    ap.add_argument("--safe-state", choices=("gate_off", "asc"), default="gate_off",
+                    help="plant behaviour while enable is low or fault latched: gate_off = diode bridge "
+                         "(coasting), asc = controller duties (1/2) applied as an active short circuit")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--log", help="save log to .npz or .csv")
     ap.add_argument("--tol", type=float, default=1e-4, help="--compare: max allowed output difference (0 = bit-exact)")
@@ -281,7 +298,7 @@ def main(argv=None):
         if a.duration:
             sc.duration = a.duration
         cmp = Compare(specs, a.tol) if a.compare else None
-        log = run(sc, ctrls, sp=sp, seed=a.seed, cmp=cmp)
+        log = run(sc, ctrls, sp=sp, seed=a.seed, cmp=cmp, safe_state=sc.safe_state or a.safe_state)
         results = sc.check(log)
         if cmp:
             what = "bit-exact" if a.tol == 0 else f"within {a.tol:g}"

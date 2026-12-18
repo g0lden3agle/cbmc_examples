@@ -33,6 +33,7 @@ class Scenario:
     env: Callable = lambda t: {}
     bus: Optional[list] = None
     checks: list = field(default_factory=list)
+    safe_state: Optional[str] = None     # force the plant's safe state (None = take the --safe-state option)
 
     def check(self, log):
         return [c(log) for c in self.checks]
@@ -75,6 +76,21 @@ def idle_duties(t0, t1, what):
         d = np.column_stack([log["duty_a"], log["duty_b"], log["duty_c"]])[m]
         ok = bool(m.any() and np.all(d == 0.5))
         return (f"duties == 1/2 in [{t0:g},{t1:g}] s ({what})", ok)
+    return c
+
+
+def coasting(t0, t1, w0, what, w_min_frac=0.8):
+    """Gates off in [t0, t1): winding current zero (after 0.5 ms), Te == 0, speed only lost to friction."""
+    def c(log):
+        m = _win(log, t0 + 5e-4, t1)
+        gate_off = bool(np.all(log["gates_on"][_win(log, t0 + 1e-4, t1)] == 0))
+        i_pk, te_pk = float(np.abs(log["i_mag"][m]).max()), float(np.abs(log["Te"][m]).max())
+        k1 = int(np.searchsorted(log["t"], t1)) - 1
+        w1 = float(log["w"][k1])
+        mono = bool(np.all(np.diff(log["w"][_win(log, t0 + 5e-4, t1)]) <= 1e-9))
+        ok = gate_off and i_pk < 1e-6 and te_pk < 1e-9 and mono and w_min_frac * w0 <= w1 < w0 + 15.0
+        return (f"coasting in [{t0:g},{t1:g}] s ({what}): gates off, |i| {i_pk:.1e} A, |Te| {te_pk:.1e} N m, "
+                f"speed decays only by friction to {w1:.1f} rad/s (>= {w_min_frac * w0:.0f})", ok)
     return c
 
 
@@ -131,8 +147,9 @@ def _load_step():
                 no_fault, duties_in_range])
 
 
-def _overcurrent():
+def _overcurrent(asc=False):
     t_f, d_f, t_en0, t_en1 = 0.1, 0.5e-3, 0.2, 0.22
+    dur = 0.2 if asc else 0.4
 
     def cmd(t):
         return dict(enable=0 if t_en0 <= t < t_en1 else 1, closed_loop=1, w_ref=150.0)
@@ -155,18 +172,46 @@ def _overcurrent():
         if not m.any():
             return ("duties held at 1/2 while latched: no trip", False)
         k0 = int(np.argmax(m))
-        sel = (lg["t"] >= lg["t"][k0 + 1]) & (lg["t"] < t_en0)
+        sel = (lg["t"] >= lg["t"][k0 + 1]) & (lg["t"] < (dur if asc else t_en0))
         d = np.column_stack([lg["duty_a"], lg["duty_b"], lg["duty_c"]])[sel]
-        return (f"duties == 1/2 from the step after the trip until enable falls ({t_en0:g} s)", bool(np.all(d == 0.5)))
+        return (f"duties == 1/2 from the step after the trip until {'the end' if asc else f'enable falls ({t_en0:g} s)'}",
+                bool(np.all(d == 0.5)))
+
+    def gate_timing(lg):    # gates must follow the controller's fault output by exactly one sample
+        m = lg["fault"] > 0
+        k0 = int(np.argmax(m)) if m.any() else -1
+        ok = k0 > 0 and bool(lg["gates_on"][k0] == 1 and np.all(lg["gates_on"][k0 + 1:int(np.searchsorted(lg["t"], t_en0))] == 0))
+        return ("gates stay on in the step where fault is first set, off from the next step until enable falls", ok)
+
+    def restart(lg):    # informational: what the controller does when re-enabled on a spinning rotor
+        m = _win(lg, t_en1, t_en1 + 0.03)
+        w_min = float(lg["w"][m].min())
+        i_pk = float(lg["i_mag"][_win(lg, t_en1, 0.4)].max())
+        return (f"re-enable on the coasting rotor: speed dips to {w_min:.1f} rad/s while the ramp restarts, peak |i| {i_pk:.1f} A (< trip)",
+                i_pk < I_TRIP)
+
+    if asc:
+        return Scenario(
+            "asc_trip", "same spike at 0.1 s with --safe-state asc semantics: the duties 1/2 short the windings, the back-EMF brakes the rotor to a stop",
+            dur, cmd, env, safe_state="asc",
+            checks=[settled("w", 150.0, 0.08, 0.1, T["speed_tol"]), latency, peak, hold,
+                    flag("fault", 1, 0.11, dur, "latched"),
+                    lambda lg: ("ASC brakes the rotor to a stop (|w| < 5 rad/s in [0.17,0.2] s)",
+                                float(np.abs(lg["w"][_win(lg, 0.17, dur)]).max()) < 5.0),
+                    lambda lg: ("gates never switched off (duties applied as-is)", bool(np.all(lg["gates_on"] == 1))),
+                    duties_in_range])
     return Scenario(
-        "overcurrent_trip", "0.5 ms 30 V q-axis spike at 0.1 s trips the latch; stays latched until enable toggles low (0.2-0.22 s)",
-        0.4, cmd, env,
-        checks=[settled("w", 150.0, 0.08, 0.1, T["speed_tol"]), latency, peak, hold,
+        "overcurrent_trip", "0.5 ms 30 V q-axis spike at 0.1 s trips the latch and the gates go off (rotor coasts); enable low at 0.2-0.22 s clears it and the drive restarts on the spinning rotor",
+        dur, cmd, env,
+        checks=[settled("w", 150.0, 0.08, 0.1, T["speed_tol"]), latency, peak, hold, gate_timing,
                 flag("fault", 1, 0.11, t_en0, "latched after the spike has gone"),
+                coasting(t_f + d_f + 1e-3, t_en0, 150.0, "fault latched, gates off"),
                 flag("fault", 0, t_en0 + 2e-4, t_en1, "cleared by enable low"),
                 flag("fault", 0, t_en1 + 1e-3, 0.4, "stays clear after re-enable"),
                 idle_duties(t_en0 + 2e-4, t_en1, "enable low"),
-                settled("w", 150.0, 0.37, 0.4, T["speed_tol_loose"]), duties_in_range])
+                coasting(t_en0 + 1e-4, t_en1, 130.0, "enable low, gates off"),
+                restart,
+                settled("w", 150.0, 0.37, 0.4, T["speed_tol"]), duties_in_range])
 
 
 def _dc_sag():
@@ -187,15 +232,23 @@ def _dc_sag():
 def _enable_toggle():
     def cmd(t):
         return dict(enable=0 if 0.15 <= t < 0.2 or t < 0.02 else 1, closed_loop=1, w_ref=150.0)
+
+    def restart(lg):    # informational + sanity: braking restart on a spinning rotor
+        m = _win(lg, 0.2, 0.25)
+        w_min = float(lg["w"][m].min())
+        i_pk = float(lg["i_mag"][_win(lg, 0.2, 0.4)].max())
+        return (f"re-enable at 0.2 s on the spinning rotor: speed dips to {w_min:.1f} rad/s, peak |i| {i_pk:.1f} A (< trip)", i_pk < I_TRIP)
     return Scenario(
-        "enable_toggle", "enable low 0-0.02 s, high, low again 0.15-0.2 s (duties 1/2: shorted windings brake the rotor), high again; w_ref 150 rad/s", 0.4, cmd,
+        "enable_toggle", "enable low 0-0.02 s, high, low again 0.15-0.2 s (gates off, rotor coasts), high again on the spinning rotor; w_ref 150 rad/s", 0.4, cmd,
         checks=[idle_duties(1e-4, 0.02, "enable low at start"), settled("w", 150.0, 0.12, 0.15, T["speed_tol"]),
-                idle_duties(0.1502, 0.2, "enable low, rotor braking"), flag("fault", 0, 0.0, 0.4, "no fault"),
+                idle_duties(0.1502, 0.2, "enable low"),
+                coasting(0.15, 0.2, 130.0, "enable low"), restart,
+                flag("fault", 0, 0.0, 0.4, "no fault"),
                 settled("w", 150.0, 0.36, 0.4, T["speed_tol"]), duties_in_range])
 
 
 SCENARIOS = {s.name: s for s in (f() for f in (_startup, _speed_steps, _load_step, _overcurrent, _dc_sag,
-                                               _enable_toggle))}
+                                               _enable_toggle, lambda: _overcurrent(asc=True)))}
 
 
 def get(name):
