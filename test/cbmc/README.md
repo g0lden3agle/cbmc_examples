@@ -84,3 +84,21 @@ The cut proof then shows the downstream subsystem equal for *every* value the up
 The cut has to be two-sided. With only the hand-side stub, the model's estimator stays in the formula, and the refinement loop keeps refining its operations even though the miter doesn't depend on them (GPS: 834k variables, timeout). With both sides cut: 341k variables, a pass.
 
 **Status.** Every proof in the chain passes with the dyadic fork plus the lazy-congruence patch (config D: `~/cbmc-lazy-congruence`, [bench/patches/](bench/patches/)). That build is what `make check`/`make uav` use for UAV proofs when it is present; override with `UAV_CBMC=... UAV_SOLVER_FLAGS=...`. `uav_02_math_blocks` is pinned to the unpatched fork, which finishes it in about 15 s; D times out on it. Stock CBMC finishes only the proofs without a float miter. Results and timings: [bench/results.md](bench/results.md), discussion: [bench/README.md](bench/README.md).
+
+## FOC (hand-code/foc vs mbd/foc/generated)
+
+Proofs `proofs/foc_*`, results and the list of abstractions in `bench/foc_results_minisat.md`. **Run them with
+`bench/foc_run.sh <proof>`** (builds the goto binary, then runs plain `cbmc` with its default MiniSat solver in a 2 GB
+cgroup, 900 s timeout, and prints one summary line). A bare `make` / `make foc` in a proof directory runs cbmc without a
+memory limit.
+
+* `foc_01_init`, `foc_02*`, `foc_03`, `foc_04`: base case and unit / block equivalences (hand helper vs the X2C block).
+* `foc_10_step_modes`: the monolithic induction step for fault, latch and start-up registers. Intentionally unchanged: it
+  runs out of memory at 2 GB with stock cbmc + MiniSat and serves as a benchmark for solver work.
+  `foc_10a..f` prove the same claim in pieces, with "wired" harnesses (`include/foc_wired_harness.h`) that run only the
+  statements of each property's cone. `bench/foc_wired_native.sh <proof>` runs such a harness natively against the real code
+  as a check of the transcription.
+* `foc_30_hand_ub_strict` (monolithic, times out) and `foc_30a..j` (hand code free of undefined behaviour, per function).
+* Multiplication abstraction: `include/foc_mul_uf.h`, `stubs/foc_mul_uf.c`, `bench/foc_uf_gen.sh`. Switches in
+  `proofs/Makefile-foc-defines`: `FOC_MUL_UF` (products and quotients), `FOC_FLOAT_UF` (float conversions), `FOC_UF_LEAN`
+  (assertion-free stub), `FOC_UF_MUL_N` / `FOC_UF_DIV_N` / `FOC_UF_FMUL_N` (table sizes). Justification: `foc_02k_mul_uf_facts`.

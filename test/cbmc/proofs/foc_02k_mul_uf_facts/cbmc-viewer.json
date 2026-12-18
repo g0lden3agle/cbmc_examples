@@ -1,0 +1,5 @@
+{
+  "expected-missing-functions": [],
+  "proof-name": "foc_02k_mul_uf_facts",
+  "proof-root": "test/cbmc/proofs"
+}

@@ -66,8 +66,61 @@ HAND_UAV_SOURCES = $(filter-out %/uav_ctrl.c,$(wildcard $(HAND_UAV_DIR)/*.c))
 # X2C_Init(): initRamTables() copies 43 RamTable entries.
 X2C_UAV_INIT_UNWINDSET = initRamTables.0:44 initTableStruct.0:3
 
+# ---- FOC (mbd/foc, hand-code/foc) -------------------------------------------
+# FOC proofs set X2C_MODEL = foc (Makefile-foc-defines).
+MBD_FOC_GEN = $(SRCDIR)/mbd/foc/generated
+HAND_FOC_DIR = $(SRCDIR)/hand-code/foc
+FOC_IFACE_DIR = $(SRCDIR)/model/foc
+
+# Every X2C block type the generated FOC model uses, read from the #includes of
+# X2C.h (Scope_Main is stubbed: test/cbmc/stubs/x2c_uav_scope_stub.c, which only
+# depends on X2C.h; CommonFcts is a core source below).
+X2C_FOC_BLOCKS = $(filter-out Scope_Main CommonFcts,$(sort $(patsubst %.h,%,$(shell grep -o '^\#include "[A-Za-z0-9_]*\.h"' $(MBD_FOC_GEN)/X2C.h | sed 's/.*"\(.*\)"/\1/'))))
+X2C_FOC_LIB_SOURCES = $(foreach b,$(X2C_FOC_BLOCKS),$(wildcard $(X2C_ROOT)/Library/*/Controller/src/$(b).c))
+X2C_FOC_CORE_SOURCES = $(X2C_ROOT)/Controller/Common/CommonFcts.c \
+                       $(X2C_ROOT)/Controller/Common/TableStruct.c \
+                       $(X2C_ROOT)/Controller/Common/Sin_Data.c \
+                       $(X2C_ROOT)/Controller/Common/Sqrt_Data.c
+X2C_FOC_GEN_SOURCES = $(MBD_FOC_GEN)/X2C.c \
+                      $(MBD_FOC_GEN)/RamTable.c \
+                      $(MBD_FOC_GEN)/FlashTable.c
+X2C_FOC_SOURCES = $(X2C_FOC_GEN_SOURCES) \
+                  $(X2C_FOC_LIB_SOURCES) \
+                  $(X2C_FOC_CORE_SOURCES)
+X2C_FOC_INCLUDES = -I$(MBD_FOC_GEN) \
+                   -I$(X2C_ROOT)/Controller/Common \
+                   $(foreach d,$(wildcard $(X2C_ROOT)/Library/*/Controller/inc),-I$(d))
+
+# Hand-code modules other than foc_ctrl.c, which harnesses #include to reach
+# its static state.
+HAND_FOC_SOURCES = $(filter-out %/foc_ctrl.c,$(wildcard $(HAND_FOC_DIR)/*.c))
+
+# Multiplication-abstracted sources (proofs that set FOC_MUL_UF = 1 in Makefile-foc-defines): the real sources with
+# every non-constant `a * b` replaced by foc_mul64 and `n / d` by foc_div64 (bench/foc_uf_gen.sh generates them into
+# the proof directory; test/cbmc/stubs/foc_mul_uf.c defines the functions).
+FOC_UF_GEN = $(CURDIR)/uf_gen
+FOC_UF_BLOCKS = Mult_FiP32 Gain_FiP32 L2Norm_FiP32 PT1_FiP32 PILimit_FiP32 uI_FiP32 Div_FiP32 $(if $(filter 1,$(FOC_FLOAT_UF)),Real2Int_Float32_FiP32 Int2Real_FiP32_Float32)
+FOC_UF_LIB_REPLACED = $(foreach b,$(FOC_UF_BLOCKS),$(wildcard $(X2C_ROOT)/Library/*/Controller/src/$(b).c))
+X2C_FOC_LIB_SOURCES_UF = $(filter-out $(FOC_UF_LIB_REPLACED),$(X2C_FOC_LIB_SOURCES)) \
+                         $(foreach b,$(FOC_UF_BLOCKS),$(FOC_UF_GEN)/$(b).c) $(PROOF_STUB)/foc_mul_uf.c
+X2C_FOC_SOURCES_UF = $(X2C_FOC_GEN_SOURCES) $(X2C_FOC_LIB_SOURCES_UF) $(X2C_FOC_CORE_SOURCES)
+HAND_FOC_SOURCES_UF = $(filter-out %/q31.c,$(HAND_FOC_SOURCES)) $(FOC_UF_GEN)/q31.c
+FOC_UF_INC = $(if $(filter 1,$(FOC_MUL_UF)),-I$(FOC_UF_GEN)/include -DFOC_UF=1 $(if $(filter 1,$(FOC_FLOAT_UF)),-DFOC_FLOAT_UF=1))
+
+# What the proofs link: the real sources, or the multiplication-abstracted ones when FOC_MUL_UF = 1.
+FOC_UF_ON = $(filter 1,$(FOC_MUL_UF))
+X2C_FOC_SOURCES_SEL = $(if $(FOC_UF_ON),$(X2C_FOC_SOURCES_UF),$(X2C_FOC_SOURCES))
+X2C_FOC_LIB_SOURCES_SEL = $(if $(FOC_UF_ON),$(X2C_FOC_LIB_SOURCES_UF),$(X2C_FOC_LIB_SOURCES))
+HAND_FOC_SOURCES_SEL = $(if $(FOC_UF_ON),$(HAND_FOC_SOURCES_UF),$(HAND_FOC_SOURCES))
+HAND_FOC_Q31_SEL = $(if $(FOC_UF_ON),$(FOC_UF_GEN)/q31.c,$(HAND_FOC_DIR)/q31.c)
+
+# X2C_Init(): initRamTables() copies 6 RamTable entries.
+X2C_FOC_INIT_UNWINDSET = initRamTables.0:7 initTableStruct.0:3
+
 ifeq ($(X2C_MODEL),uav)
 INCLUDES += -I$(PROOF_INCLUDE) -I$(HAND_UAV_DIR) -I$(UAV_IFACE_DIR) $(X2C_UAV_INCLUDES)
+else ifeq ($(X2C_MODEL),foc)
+INCLUDES += $(FOC_UF_INC) -I$(PROOF_INCLUDE) -I$(HAND_FOC_DIR) -I$(FOC_IFACE_DIR) $(X2C_FOC_INCLUDES)
 else
 INCLUDES += -I$(PROOF_INCLUDE) -I$(HAND_BLINKY_DIR) $(X2C_BLINKY_INCLUDES)
 endif

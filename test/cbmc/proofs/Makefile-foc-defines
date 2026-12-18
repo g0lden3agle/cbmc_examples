@@ -1,0 +1,66 @@
+# -*- mode: makefile -*-
+# Included by every foc_* proof Makefile before ../Makefile.common.
+
+# Use the FOC model's X2C.h and include paths (see Makefile-project-defines).
+X2C_MODEL = foc
+
+UNWINDSET += $(X2C_FOC_INIT_UNWINDSET)
+
+# Multiplication abstraction (FOC_MUL_UF = 1 in the proof Makefile): generate the abstracted copies of the sources now,
+# while the Makefile is read (bench/foc_uf_gen.sh fails loudly if a product site no longer matches).
+# 1: also abstract the float multiplication of the float <-> Q31 conversions (foc_fmul); default 0 so that proofs
+# written before it existed (foc_10_step_modes, the benchmark) keep their exact formulation
+FOC_FLOAT_UF ?= 0
+X2C_ROOT ?= $(HOME)/Documents/X2C
+ifeq ($(FOC_MUL_UF),1)
+# Table capacities of the abstraction (stubs/foc_mul_uf.c); a proof that needs more fails its `uf table capacity`
+# assertion. Smaller tables make a much smaller formula: a proof may set them before including this file.
+FOC_UF_MUL_N ?= 128
+FOC_UF_DIV_N ?= 16
+FOC_UF_FMUL_N ?= 16
+# 1: assertion-free stub (step proofs; see stubs/foc_mul_uf.c); default 0 keeps the original formulation
+FOC_UF_LEAN ?= 0
+ifeq ($(FOC_UF_LEAN),1)
+DEFINES += -DFOC_UF_LEAN=1
+endif
+DEFINES += -DFOC_UF_MUL_N=$(FOC_UF_MUL_N)U -DFOC_UF_DIV_N=$(FOC_UF_DIV_N)U -DFOC_UF_FMUL_N=$(FOC_UF_FMUL_N)U
+UNWINDSET += foc_mul64.0:$(shell echo $$(($(FOC_UF_MUL_N)+1))) foc_div64.0:$(shell echo $$(($(FOC_UF_DIV_N)+1))) foc_fmul.0:$(shell echo $$(($(FOC_UF_FMUL_N)+1)))
+ifneq ($(shell $(CURDIR)/../../bench/foc_uf_gen.sh $(CURDIR)/uf_gen $(X2C_ROOT) $(CURDIR)/../../../../hand-code/foc $(FOC_FLOAT_UF) >/dev/null 2>&1 || echo failed),)
+$(error bench/foc_uf_gen.sh failed: run it by hand to see why)
+endif
+endif
+
+# Slice the formula to the cone of influence of the asserted properties: the
+# foc_1x step proofs assert one subsystem each.
+CBMCFLAGS += --slice-formula
+
+# Equivalence-only proofs (the step proofs set FOC_EQUIVALENCE_ONLY = 1):
+# check the harness assertions and unwinding, and nothing else. Memory safety
+# and absence of undefined behaviour of the hand code are proven separately
+# (foc_30_hand_ub_strict); the generated code is the reference, not the
+# subject.
+ifeq ($(FOC_EQUIVALENCE_ONLY),1)
+CBMC_FLAG_MALLOC_MAY_FAIL =
+CBMC_FLAG_MALLOC_FAIL_NULL =
+CBMC_FLAG_BOUNDS_CHECK =
+CBMC_FLAG_CONVERSION_CHECK =
+CBMC_FLAG_DIV_BY_ZERO_CHECK =
+CBMC_FLAG_FLOAT_OVERFLOW_CHECK =
+CBMC_FLAG_NAN_CHECK =
+CBMC_FLAG_POINTER_CHECK =
+CBMC_FLAG_POINTER_OVERFLOW_CHECK =
+CBMC_FLAG_POINTER_PRIMITIVE_CHECK =
+CBMC_FLAG_SIGNED_OVERFLOW_CHECK =
+CBMC_FLAG_UNDEFINED_SHIFT_CHECK =
+CBMC_FLAG_UNSIGNED_OVERFLOW_CHECK =
+CBMCFLAGS += --no-standard-checks
+endif
+
+# Which cbmc runs the FOC proofs for `make check` / `make report` / litani:
+# plain cbmc with its default SAT solver (MiniSat). Other solvers are tried by
+# overriding on the command line, e.g.
+#   make check PROOF=foc_10_step_modes FOC_CBMC=$HOME/cbmc/build/bin/cbmc FOC_SOLVER_FLAGS=--refine-dyadic
+#   make check PROOF=foc_10_step_modes FOC_SOLVER_FLAGS=--cadical
+FOC_CBMC ?= cbmc
+FOC_SOLVER_FLAGS ?=
+CBMC = $(FOC_CBMC) $(FOC_SOLVER_FLAGS)

@@ -24,12 +24,50 @@ UAV_PROOFS := uav_01_init \
               uav_16_step_longitudinal \
               uav_20_master_inductive \
               uav_30_hand_ub_strict
+
+# FOC equivalence proofs (hand-code/foc vs mbd/foc/generated), stock cbmc with its default SAT solver (MiniSat);
+# override with FOC_CBMC=... FOC_SOLVER_FLAGS=... (see cbmc/proofs/Makefile-foc-defines). foc_11 .. foc_20 (the
+# remaining step proofs and the master induction) are not written yet. foc_10_step_modes and foc_30_hand_ub_strict are
+# the monolithic benchmarks (out of memory / timeout under stock MiniSat); foc_10a..c and foc_30a..j decompose them.
+FOC_PROOFS := foc_01_init \
+              foc_02_q31_blocks \
+              foc_02b_q31_div \
+              foc_02c_q31_trig \
+              foc_02d_q31_hypot \
+              foc_02e_q31_float \
+              foc_02f_q31_float_out \
+              foc_02g_q31_mul \
+              foc_02h_q31_gain \
+              foc_02i_q31_addsat \
+              foc_02j_q31_phase \
+              foc_02k_mul_uf_facts \
+              foc_02l_mul_commutes \
+              foc_03_pi_block \
+              foc_04_filters \
+              foc_10_step_modes \
+              foc_10a_step_startup \
+              foc_10b_step_idq \
+              foc_10c_step_fault \
+              foc_10d_step_clarke \
+              foc_10e_step_trig \
+              foc_10f_step_park \
+              foc_30_hand_ub_strict \
+              foc_30a_ub_arith \
+              foc_30b_ub_tables \
+              foc_30c_ub_floats \
+              foc_30d_ub_transforms \
+              foc_30e_ub_modulation \
+              foc_30f_ub_protection \
+              foc_30g_ub_pi \
+              foc_30h_ub_loops \
+              foc_30i_ub_glue \
+              foc_30j_ub_products
 BENCH_ARGS ?=
 
 PROOF ?= blinky_02_osc_startup
 MUTANTS ?=
 
-.PHONY: help fast dashboard audit check trace z3 report mutation clean-mutation clean uav uav-diff uav-bench foc-diff
+.PHONY: help fast dashboard audit check trace z3 report mutation clean-mutation clean uav uav-diff uav-bench foc foc-diff
 
 help:
 	@echo "CBMC TDD Equivalence & Safety Proofs (test/cbmc/proofs)"
@@ -46,6 +84,7 @@ help:
 	@echo "  make uav-bench [BENCH_ARGS=]  Solver benchmark (cbmc/bench/run_bench.py --help)"
 	@echo ""
 	@echo "FOC targets (hand-code/foc vs mbd/foc/generated):"
+	@echo "  make foc                      Run the FOC proofs via litani, UNBOUNDED memory: prefer cbmc/bench/foc_run.sh <proof> (2 GB cap); results in cbmc/bench/foc_results_minisat.md"
 	@echo "  make foc-diff [STEPS=n]       Differential fuzz test, X2C library vs hand-code library"
 	@echo ""
 	@echo "Single-proof TDD targets (default PROOF=$(PROOF)):"
@@ -56,7 +95,7 @@ help:
 	@echo "  make clean                    Remove generated gotos, logs, reports, and litani output"
 	@echo ""
 	@echo "Available PROOF names:"
-	@for p in $(ALL_PROOFS) $(UAV_PROOFS); do echo "  - $$p"; done
+	@for p in $(ALL_PROOFS) $(UAV_PROOFS) $(FOC_PROOFS); do echo "  - $$p"; done
 	@echo ""
 	@echo "Dashboard path: test/cbmc/proofs/output/latest/html/index.html"
 
@@ -68,6 +107,9 @@ dashboard:
 
 uav:
 	cd $(PROOFS_DIR) && ./run-cbmc-proofs.py --summarize -p $(UAV_PROOFS)
+
+foc:
+	cd $(PROOFS_DIR) && ./run-cbmc-proofs.py --summarize -p $(FOC_PROOFS)
 
 uav-diff:
 	$(MAKE) -C uav_diff run $(if $(STEPS),STEPS=$(STEPS))
@@ -118,7 +160,7 @@ clean-mutation:
 	rm -rf mutation/work mutation/report
 
 clean: clean-mutation
-	@for p in $(ALL_PROOFS) $(UAV_PROOFS); do \
+	@for p in $(ALL_PROOFS) $(UAV_PROOFS) $(FOC_PROOFS); do \
 		$(MAKE) -C $(PROOFS_DIR)/$$p veryclean; \
 	done
 	$(MAKE) -C uav_diff clean

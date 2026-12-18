@@ -1,0 +1,5 @@
+{
+  "expected-missing-functions": [],
+  "proof-name": "foc_02j_q31_phase",
+  "proof-root": "test/cbmc/proofs"
+}

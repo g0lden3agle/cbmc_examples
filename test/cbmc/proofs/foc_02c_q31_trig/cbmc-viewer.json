@@ -1,0 +1,5 @@
+{
+  "expected-missing-functions": [],
+  "proof-name": "foc_02c_q31_trig",
+  "proof-root": "test/cbmc/proofs"
+}

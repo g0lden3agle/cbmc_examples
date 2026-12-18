@@ -1,0 +1,5 @@
+{
+  "expected-missing-functions": [],
+  "proof-name": "foc_30e_ub_modulation",
+  "proof-root": "test/cbmc/proofs"
+}

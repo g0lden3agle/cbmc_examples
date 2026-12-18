@@ -1,0 +1,5 @@
+{
+  "expected-missing-functions": [],
+  "proof-name": "foc_02l_mul_commutes",
+  "proof-root": "test/cbmc/proofs"
+}

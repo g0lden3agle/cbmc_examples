@@ -1,0 +1,5 @@
+{
+  "expected-missing-functions": [],
+  "proof-name": "foc_02h_q31_gain",
+  "proof-root": "test/cbmc/proofs"
+}

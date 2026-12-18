@@ -1,0 +1,5 @@
+{
+  "expected-missing-functions": [],
+  "proof-name": "foc_10d_step_clarke",
+  "proof-root": "test/cbmc/proofs"
+}

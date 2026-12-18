@@ -1,0 +1,5 @@
+{
+  "expected-missing-functions": [],
+  "proof-name": "foc_10e_step_trig",
+  "proof-root": "test/cbmc/proofs"
+}

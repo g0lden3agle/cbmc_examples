@@ -15,3 +15,8 @@ trace: goto
 
 z3: goto
 	$(CBMC) $(CBMCFLAGS) $(CBMC_FLAG_UNWINDING_ASSERTIONS) $(CHECKFLAGS) --z3 $(HARNESS_GOTO).goto
+
+# Print the exact cbmc command line `make check` runs (used by bench/foc_run.sh).
+.PHONY: show-cbmc-cmd
+show-cbmc-cmd:
+	@echo "$(CBMC) $(CBMCFLAGS) $(CBMC_FLAG_UNWINDING_ASSERTIONS) $(CHECKFLAGS) $(HARNESS_GOTO).goto"

@@ -1,0 +1,5 @@
+{
+  "expected-missing-functions": [],
+  "proof-name": "foc_30c_ub_floats",
+  "proof-root": "test/cbmc/proofs"
+}

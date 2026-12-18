@@ -1,5 +1,6 @@
 # Emitted when running CBMC proofs
 proofs/**/logs
+proofs/**/uf_gen
 proofs/**/gotos
 proofs/**/report
 proofs/**/html

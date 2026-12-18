@@ -1,0 +1,5 @@
+{
+  "expected-missing-functions": [],
+  "proof-name": "foc_10c_step_fault",
+  "proof-root": "test/cbmc/proofs"
+}
