@@ -1,0 +1,5 @@
+{
+  "expected-missing-functions": [],
+  "proof-name": "foc_12c_step_qloop",
+  "proof-root": "test/cbmc/proofs"
+}

@@ -1,0 +1,5 @@
+{
+  "expected-missing-functions": [],
+  "proof-name": "foc_12b_step_dloop",
+  "proof-root": "test/cbmc/proofs"
+}

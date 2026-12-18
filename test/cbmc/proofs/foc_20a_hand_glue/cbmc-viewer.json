@@ -1,0 +1,5 @@
+{
+  "expected-missing-functions": [],
+  "proof-name": "foc_20a_hand_glue",
+  "proof-root": "test/cbmc/proofs"
+}

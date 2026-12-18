@@ -94,10 +94,26 @@ memory limit.
 
 * `foc_01_init`, `foc_02*`, `foc_03`, `foc_04`: base case and unit / block equivalences (hand helper vs the X2C block).
 * `foc_10_step_modes`: the monolithic induction step for fault, latch and start-up registers. Intentionally unchanged: it
-  runs out of memory at 2 GB with stock cbmc + MiniSat and serves as a benchmark for solver work.
-  `foc_10a..f` prove the same claim in pieces, with "wired" harnesses (`include/foc_wired_harness.h`) that run only the
-  statements of each property's cone. `bench/foc_wired_native.sh <proof>` runs such a harness natively against the real code
-  as a check of the transcription.
+  runs out of memory at 2 GB with stock cbmc + MiniSat and serves as a benchmark for solver work. `foc_10b_step_idq`
+  (id and iq as one formula, times out) and `foc_11_step_invpark_clarke` (passes at 854 s of 900) are smaller benchmarks of
+  the same kind.
+* **Cone proofs** (`foc_10a..g`, `foc_11a/b`, `foc_12a..c`, `foc_13`, `foc_14`, `foc_15a..c`): the induction step in pieces.
+  Each uses a "wired" harness (`include/foc_wired_harness.h`) that runs only the statements of one property's cone: on the
+  hand side the pieces `hc_*()` of `include/foc_wired_hand.h` (real helper calls on the real `s_ctrl`), on the model side
+  the real X2C block updates of the cone in `X2C_Update_1()` order (`wired_model_*()`). Upstream values enter as cut
+  values: one free value shared by both sides, each justified by the proof that asserts that signal equal (table in
+  `bench/foc_results_minisat.md`). `bench/foc_wired_native.sh <proof>` runs a harness natively on the real code.
+* `foc_20a_hand_glue`: the transcription gap on the hand side. The REAL `foc_ctrl_step()` against the sequence of the
+  pieces (`hc_step`) with all 22 helpers replaced by uninterpreted functions (`stubs/foc_20_glue_uf.c`): outputs and
+  all of `s_ctrl` equal. The model side (cone lists are closed under input wiring, in update order, every cut asserted
+  elsewhere, every block of `X2C_Update_1()` in a list) is checked structurally by `bench/foc_wired_closure.py`
+  (`make foc-closure` in `test/`), not by CBMC.
+* **Induction argument** (there is no single foc_20 formula; `foc_10_step_modes` is the monolith that does not finish):
+  `foc_01_init` (base case) + the unit proofs `foc_02*`, `foc_03`, `foc_04` + all cone proofs + `foc_20a` + the closure check
+  give: for every in-contract input sequence the outputs are bit-equal at every step. The ordering of the cone proofs, the
+  register and output coverage tables and the list of what is paper-only are in `bench/foc_results_minisat.md`.
+* `bench/foc_mutant_proof.sh <proof> <file> <old> <new>`: applies one mutation to a `hand-code/foc` file, runs the proof
+  through `foc_run.sh`, restores the file (backup + trap). Results for ten mutants are in the results file.
 * `foc_30_hand_ub_strict` (monolithic, times out) and `foc_30a..j` (hand code free of undefined behaviour, per function).
 * Multiplication abstraction: `include/foc_mul_uf.h`, `stubs/foc_mul_uf.c`, `bench/foc_uf_gen.sh`. Switches in
   `proofs/Makefile-foc-defines`: `FOC_MUL_UF` (products and quotients), `FOC_FLOAT_UF` (float conversions), `FOC_UF_LEAN`

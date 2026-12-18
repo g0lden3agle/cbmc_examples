@@ -1,0 +1,5 @@
+{
+  "expected-missing-functions": [],
+  "proof-name": "foc_15c_step_duty",
+  "proof-root": "test/cbmc/proofs"
+}

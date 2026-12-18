@@ -1,0 +1,5 @@
+{
+  "expected-missing-functions": [],
+  "proof-name": "foc_12a_step_radius",
+  "proof-root": "test/cbmc/proofs"
+}

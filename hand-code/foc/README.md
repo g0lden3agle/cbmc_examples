@@ -30,7 +30,7 @@ Per sample: convert and clamp the inputs; run the start-up generator (it sees th
 - **Duty sum and saturation merged**: `1/2 + k m` is formed in 64 bits and clamped to [0, 0.999999] once; the intermediate +-INT32_MAX clamp of the sum can never matter because the final range is inside it.
 - **Over-current compare**: the `AutoSwitch` / `Bool2Q31` / `Q312Bool` chain is `|i| >= 0.6`.
 - **PT1 without the `u(k)` term** (its coefficient is 0 for the zero-order-hold design), **PI integral step without the `31 - sfrb0` shift** (all Ki Ts are Q31, so it is 0), **`Sub(0, id)` as negation**, **L2Norm sum in `uint64_t`** (differs from the generated code only when both inputs are INT32_MIN, which no signal reaches: all sources are saturated to +-INT32_MAX).
-- **`Mult` INT32_MIN fix-up applied locally**, not by writing back into the source signal. The sine table has no INT32_MIN entry and every other multiplier input is saturated, so the fix-up is dead; it is kept so `q31_mul` is total and matches the library for any int32.
+- **`Mult` INT32_MIN fix-up applied locally**, not by writing back into the source signal. `Sin` / `Cos` can return INT32_MIN for some angles (foc_02c), so the fix-up is live for the Park and inverse Park products; the generated `Mult` applies the same fix-up to its input (every reader of a sine or cosine signal is a `Mult`), so the products are equal. Every other multiplier input is saturated. It also keeps `q31_mul` total for any int32.
 
 What is **not** restructured, because the rounding is part of the behaviour: every `(a * b) >> 31` stays where it is, `Div` truncates toward zero, the speed-estimate low-pass floors its two products separately, and the Q62 integrators and the angle accumulator keep their bit layout.
 
@@ -88,8 +88,8 @@ Every other generated-model state (the three PIs' `enable_old`, which equals the
 | Same scenarios, lockstep against the X2C library | `python3 sim.py all --compare mbd,hand --tol 0` | max difference 0 on every output, every step, all 7 scenarios |
 | Differential fuzzing (IEEE edge cases, table-segment angles, trip-level currents, enable / mode toggles, PI wind-up) | `make -C ../../test/foc_diff run STEPS=1000000` (also `make -C ../../test foc-diff`) | 1 000 000 steps, no mismatch; also 2 000 000 (seed 1) and 1 000 000 (seed 7) |
 | Hand code built with UBSan (`-fsanitize=undefined,float-cast-overflow`, no recover) against the generated library | fuzzer, 1 000 000 steps | no report, no mismatch |
-| CBMC equivalence proofs (induction over all states and inputs) | `test/cbmc/proofs/foc_*` | pending |
-| CBMC undefined-behaviour proof, hand code alone, all checks on | `test/cbmc/proofs/foc_*_hand_ub_strict` | pending |
+| CBMC equivalence proofs (induction over all states and inputs): base case, unit proofs, cone proofs `foc_10a..g`, `foc_11a/b`, `foc_12a..c`, `foc_13`, `foc_14`, `foc_15a..c`, glue `foc_20a`, structural check `foc_wired_closure.py`; assembled in `test/cbmc/bench/foc_results_minisat.md` | PASS for every proof of the chain with stock cbmc 6.11 and MiniSat in 2 GB (the monolithic `foc_10_step_modes`, `foc_10b`, `foc_11` and the unit combination `foc_02_q31_blocks` are kept as solver benchmarks and do not finish) |
+| CBMC undefined-behaviour proof, hand code alone, all checks on | `test/cbmc/proofs/foc_30a..j` (the monolithic `foc_30_hand_ub_strict` times out and is kept as a benchmark) | PASS (every function for every argument; the glue with stubbed callees) |
 
 ### Does the fuzzer notice mistakes? (hand-applied mutants, reverted)
 
@@ -106,7 +106,7 @@ Every other generated-model state (the three PIs' `enable_old`, which equals the
 | over-current compare `>=` -> `>` | missed (needs `|i|` exactly 0.6 pu) | missed |
 | PI hold `err > 0` -> `err >= 0` | missed (equivalent: with `err = 0` the integral step is 0) | missed |
 
-The last three are for the proofs: the fix-up and the exact-threshold compare are only visible to an exhaustive check (the second is a genuine difference at a single point of the (id, iq) plane; the first is dead for this model and a proof against the generated code should confirm that), and the third is an equivalent mutant.
+The last three were left to the proofs. Result (`test/cbmc/bench/foc_mutant_proof.sh`): the `>=` -> `>` over-current mutant is caught by `foc_10c_step_fault` (a genuine difference at one point of the (id, iq) plane); the `0x80000000` fix-up mutant is caught by `foc_10f_step_park` (the fix-up is not dead: `Sin`/`Cos` can return INT32_MIN, see `foc_02c`; the fuzzer simply never drew such an angle against a non-trivial operand); the `err >= 0` hold mutant is an equivalent mutant and no proof can or should catch it. All eight mutants in the proof-side list of `test/cbmc/bench/foc_results_minisat.md` are caught.
 
 ## Files
 - `foc_*.h` / `foc_*.c`, `q31.h` / `q31.c`: the controller (see the table above).

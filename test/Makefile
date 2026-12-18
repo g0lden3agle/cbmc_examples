@@ -26,9 +26,11 @@ UAV_PROOFS := uav_01_init \
               uav_30_hand_ub_strict
 
 # FOC equivalence proofs (hand-code/foc vs mbd/foc/generated), stock cbmc with its default SAT solver (MiniSat);
-# override with FOC_CBMC=... FOC_SOLVER_FLAGS=... (see cbmc/proofs/Makefile-foc-defines). foc_11 .. foc_20 (the
-# remaining step proofs and the master induction) are not written yet. foc_10_step_modes and foc_30_hand_ub_strict are
-# the monolithic benchmarks (out of memory / timeout under stock MiniSat); foc_10a..c and foc_30a..j decompose them.
+# override with FOC_CBMC=... FOC_SOLVER_FLAGS=... (see cbmc/proofs/Makefile-foc-defines). foc_10_step_modes,
+# foc_10b_step_idq, foc_11_step_invpark_clarke and foc_30_hand_ub_strict are the monolithic benchmarks (out of memory /
+# timeout under stock MiniSat); foc_10a..g, foc_11a/b and foc_30a..j decompose them. foc_12..15 are the cone proofs of
+# the rest of the step, foc_20a_hand_glue closes the hand-side transcription gap. The model-side closure check
+# (cbmc/bench/foc_wired_closure.py, no CBMC) is `make foc-closure`. Run proofs with cbmc/bench/foc_run.sh (2 GB cap).
 FOC_PROOFS := foc_01_init \
               foc_02_q31_blocks \
               foc_02b_q31_div \
@@ -51,6 +53,19 @@ FOC_PROOFS := foc_01_init \
               foc_10d_step_clarke \
               foc_10e_step_trig \
               foc_10f_step_park \
+              foc_10g_step_speed \
+              foc_11_step_invpark_clarke \
+              foc_11a_step_invpark \
+              foc_11b_step_invclarke \
+              foc_12a_step_radius \
+              foc_12b_step_dloop \
+              foc_12c_step_qloop \
+              foc_13_step_speedpi \
+              foc_14_step_vlim \
+              foc_15a_step_buscomp \
+              foc_15b_step_minmax \
+              foc_15c_step_duty \
+              foc_20a_hand_glue \
               foc_30_hand_ub_strict \
               foc_30a_ub_arith \
               foc_30b_ub_tables \
@@ -67,7 +82,7 @@ BENCH_ARGS ?=
 PROOF ?= blinky_02_osc_startup
 MUTANTS ?=
 
-.PHONY: help fast dashboard audit check trace z3 report mutation clean-mutation clean uav uav-diff uav-bench foc foc-diff
+.PHONY: help fast dashboard audit check trace z3 report mutation clean-mutation clean uav uav-diff uav-bench foc foc-diff foc-closure
 
 help:
 	@echo "CBMC TDD Equivalence & Safety Proofs (test/cbmc/proofs)"
@@ -113,6 +128,9 @@ foc:
 
 uav-diff:
 	$(MAKE) -C uav_diff run $(if $(STEPS),STEPS=$(STEPS))
+
+foc-closure:
+	cbmc/bench/foc_wired_closure.py
 
 foc-diff:
 	$(MAKE) -C foc_diff run $(if $(STEPS),STEPS=$(STEPS))

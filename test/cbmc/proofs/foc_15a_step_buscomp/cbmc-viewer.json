@@ -1,0 +1,5 @@
+{
+  "expected-missing-functions": [],
+  "proof-name": "foc_15a_step_buscomp",
+  "proof-root": "test/cbmc/proofs"
+}
