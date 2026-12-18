@@ -11,24 +11,24 @@
 /* Start-up generator: slew-limited speed reference and the open-loop electrical angle integrated from it. */
 typedef struct
 {
-    q31_t ramp;     /* rate-limited speed reference                          */
-    uint64_t phase; /* open-loop angle accumulator, Q62, wraps at 2 pi       */
-    bool running;   /* the generator was active in the previous sample       */
+    q31_t ramp;     /* rate-limited speed reference */
+    uint64_t phase; /* open-loop angle accumulator, Q62, wraps at 2 pi */
+    bool running;   /* the generator was active in the previous sample */
 } foc_startup_t;
 
 /* Command to the start-up generator for one sample. */
 typedef struct
 {
-    q31_t speed_ref;   /* requested speed                               */
+    q31_t speed_ref;   /* requested speed */
     q31_t speed_start; /* speed to start the ramp from (flying restart) */
-    q31_t theta_start; /* angle to start the open-loop angle from       */
-    bool active;       /* generate (true) or pass through (false)       */
+    q31_t theta_start; /* angle to start the open-loop angle from */
+    bool active;       /* generate (true) or pass through (false) */
 } foc_startup_cmd_t;
 
 typedef struct
 {
     q31_t speed_ref; /* rate-limited speed reference */
-    q31_t angle;     /* open-loop electrical angle   */
+    q31_t angle;     /* open-loop electrical angle */
 } foc_startup_out_t;
 
 void foc_startup_init(foc_startup_t *s);
@@ -44,10 +44,10 @@ foc_startup_out_t foc_startup_step(foc_startup_t *s, const foc_startup_cmd_t *cm
 /* Mechanical speed from encoder angle differences, low-pass filtered. */
 typedef struct
 {
-    q31_t theta_prev; /* encoder angle of the previous sample                  */
-    bool primed;      /* theta_prev is valid (not the first sample)            */
-    q31_t raw_prev;   /* unfiltered speed of the previous sample               */
-    q31_t speed;      /* filtered speed                                        */
+    q31_t theta_prev; /* encoder angle of the previous sample */
+    bool primed;      /* theta_prev is valid (not the first sample) */
+    q31_t raw_prev;   /* unfiltered speed of the previous sample */
+    q31_t speed;      /* filtered speed */
 } foc_speed_est_t;
 
 void foc_speed_est_init(foc_speed_est_t *e);

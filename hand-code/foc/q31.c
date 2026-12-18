@@ -1,5 +1,5 @@
 /*
- * Q31 fixed-point helpers (ISO C99). See q31.h for the conventions.
+ * Q31 fixed-point helpers. See q31.h for the conventions.
  */
 #include "q31.h"
 

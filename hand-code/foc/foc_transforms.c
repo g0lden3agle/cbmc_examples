@@ -1,5 +1,5 @@
 /*
- * Clarke and Park transforms (ISO C99).
+ * Clarke and Park transforms.
  */
 #include "foc_transforms.h"
 

@@ -1,5 +1,5 @@
 /*
- * Q31 fixed-point helpers (ISO C99).
+ * Q31 fixed-point helpers.
  *
  * A q31_t is an int32_t read as value / 2^31, so 1.0 is just out of range. The saturating helpers keep results in
  * [-INT32_MAX, INT32_MAX] (never INT32_MIN), which keeps negation and absolute value total.

@@ -1,5 +1,5 @@
 /*
- * Start-up generator and speed estimate (ISO C99).
+ * Start-up generator and speed estimate.
  */
 #include "foc_speed.h"
 

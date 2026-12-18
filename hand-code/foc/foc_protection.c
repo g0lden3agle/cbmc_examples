@@ -1,5 +1,5 @@
 /*
- * Over-current latch (ISO C99).
+ * Over-current latch.
  */
 #include "foc_protection.h"
 

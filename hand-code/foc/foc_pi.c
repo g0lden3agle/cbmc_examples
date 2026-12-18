@@ -1,5 +1,5 @@
 /*
- * PI controller (ISO C99).
+ * PI controller.
  */
 #include "foc_pi.h"
 

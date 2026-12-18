@@ -1,5 +1,5 @@
 /*
- * Modulation chain from the dq voltage command to the phase duty cycles (ISO C99).
+ * Modulation chain from the dq voltage command to the phase duty cycles.
  */
 #include "foc_modulation.h"
 

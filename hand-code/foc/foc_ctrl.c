@@ -57,11 +57,11 @@ static foc_measurements_t read_measurements(const foc_ctrl_in_t *in)
 /* What the current loops need in one sample. */
 typedef struct
 {
-    foc_dq_t i;   /* measured dq current                     */
+    foc_dq_t i;   /* measured dq current */
     q31_t iq_ref; /* q-current reference from the speed loop */
-    q31_t w_est;  /* estimated speed (for the feed-forward)  */
+    q31_t w_est;  /* estimated speed (for the feed-forward) */
     q31_t radius; /* voltage circle radius = PI output limit */
-    bool active;  /* loops enabled                           */
+    bool active;  /* loops enabled */
 } foc_current_loop_in_t;
 
 /* dq voltage command: PI outputs plus the speed-dependent decoupling feed-forward. */
