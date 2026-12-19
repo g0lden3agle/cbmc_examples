@@ -14,7 +14,7 @@
 # lazy          cbmc-lazy-congruence       b9dcf50190 bench/dyadic-lazy-congruence    build                 D D0 E P Du Pu
 # lazy-cad      cbmc-lazy-congruence       (same tree)                                bench-cadical/build   D-cad
 # upstream-cad  cbmc-upstream              820ff0f555 diffblue tag cbmc-6.11.0        bench-cadical/build   Au A-cad
-# proto-cad     cbmc-refine-congruence     $PROTO_REV, default 17c7683b58 (v6)        bench-cadical/build   Ru Ruc Ruc-cad Rucn Rucs Ap As
+# proto-cad     cbmc-refine-congruence     $PROTO_REV, default 26410a4c15 (v5)        bench-cadical/build   Ru Ruc Ruc-cad Rucn Rucs Ap As
 #                                          bench/refine-congruence                                          Ax Ap-cad Ax-cad Bzb Bzbn Cvb Msb Z3b
 # smt2fix       cbmc-smt2-fpa-struct       df98409328 bench/smt2-fpa-struct           build                 Bz Cv Ms Msa Z3
 # bitwuzla      bitwuzla                   tag 0.11.1, via solvers/build_bitwuzla.sh (BASE=$ROOT)           Bzb Bzbn Bz
@@ -31,9 +31,11 @@
 #
 # Prototype versions (PROTO_REV), all on bench/refine-congruence of the fork:
 #   v1 c4fa41a5fd  v2 54cba3cc5a  v3 9d45cf5ea3  v4 83b5d558c2  v5 26410a4c15  v6 17c7683b58
-# Each benchmark record names the version (patch hash) its binary was built from. The flags that later versions add
-# are off by default. As needs v4 (with v5 and later, --share-float-ops also shares typecasts and integer operations:
-# that is Ax).
+# The default is v5 because every reference result with --share-float-ops (Ax, Ax-cad) and the Ruc-cad results came
+# from v5, and v5 is the version proposed upstream. The flags that later versions add are off by default, so the
+# configurations without them (Ru, Ruc, Ap, Bzb, ...) run the same code on v1-v6. As needs v4 (from v5 on,
+# --share-float-ops also shares typecasts and integer operations: that is Ax). v6 also matches commutative operands
+# (a*b and b*a); the experiments found no difference on the benchmarks. The branch head adds regression tests only.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -43,7 +45,7 @@ FORK_URL=${FORK_URL:-https://github.com/meowFlute/cbmc.git}
 UPSTREAM_URL=${UPSTREAM_URL:-https://github.com/diffblue/cbmc.git}
 FORK_REV=${FORK_REV:-9cfe6859de17d72466f753657d456407da985362}
 LAZY_REV=${LAZY_REV:-b9dcf501902e7d3e0f5f665e92fc61f0857a758e}
-PROTO_REV=${PROTO_REV:-17c7683b58e2c7b1c52a0c377d4af75dd7947f38}
+PROTO_REV=${PROTO_REV:-26410a4c151c4797b3ec330264b28d5e0735f3cb}
 SMT2_REV=${SMT2_REV:-df98409328867d60c3ab95ab452d65a864d73f49}
 UPSTREAM_TAG=${UPSTREAM_TAG:-cbmc-6.11.0}
 UPSTREAM_REV=${UPSTREAM_REV:-820ff0f555b43fb78e0cd9332e498461bd14244b}
