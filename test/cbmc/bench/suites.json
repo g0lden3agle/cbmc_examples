@@ -192,6 +192,72 @@
   ],
   "reference": []
  },
+ "open": {
+  "description": "Cells no configuration settled in the reference runs, with more memory and time: the runs that hit the 2000 MB limit (foc_10_step_modes with every configuration; bit-precise and FP-theory z3 and cvc5 on the UAV step proofs) and the FOC proofs that timed out everywhere (foc_10b with the hand abstraction; six cone proofs with real arithmetic). 3600 s per run and 8000 MB when the machine has the RAM.",
+  "timeout_s": 3600,
+  "mem_target_mb": 8000,
+  "parts": [
+   {
+    "configs": [
+     "A",
+     "Ap-cad",
+     "Ax-cad",
+     "D",
+     "Ruc",
+     "Bzb"
+    ],
+    "proofs": "foc_10_step_modes"
+   },
+   {
+    "configs": [
+     "Z3b"
+    ],
+    "proofs": "uav_1[1-6]_*"
+   },
+   {
+    "configs": [
+     "Z3",
+     "Cv",
+     "Cvb"
+    ],
+    "proofs": "uav_13_step_ekf"
+   },
+   {
+    "configs": [
+     "Z3"
+    ],
+    "proofs": "uav_14_step_gps"
+   },
+   {
+    "configs": [
+     "A",
+     "Ap-cad",
+     "Ax-cad",
+     "D",
+     "Ruc"
+    ],
+    "proofs": "foc_10b_step_idq"
+   },
+   {
+    "configs": [
+     "Ruc-cad",
+     "Ax-cad",
+     "Bzb"
+    ],
+    "proofs": "foc_04_filters,foc_10d_step_clarke,foc_10f_step_park,foc_11a_step_invpark,foc_12c_step_qloop,foc_14_step_vlim",
+    "flags": [
+     "--foc-real-arith"
+    ]
+   }
+  ],
+  "reference": [
+   "experiments/results/foc-hard/results-uf.json",
+   "experiments/results/foc-bitwuzla/results-uf.json",
+   "experiments/results/smt-solvers/results.json",
+   "experiments/results/foc-real-sweep/ruc-cad-900/results.json",
+   "experiments/results/foc-real-sweep/others-900/results.json"
+  ]
+ },
  "all": {
   "description": "Every suite above except smoke and quick (their runs are part of uav).",
   "includes": [

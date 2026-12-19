@@ -197,6 +197,13 @@ def parse_log(text):
     return info
 
 
+# Process groups of the cbmc runs in progress, so that Ctrl-C can stop them (they run in their own sessions and do
+# not get the terminal's SIGINT). STOP tells the workers not to record runs that were cut short.
+RUNNING = set()
+RUNNING_LOCK = threading.Lock()
+STOP = threading.Event()
+
+
 def run_one(proof, cfg_name, cfg, timeout, logdir, mem_mb):
     exe, flags, _ = cfg
     proof_dir = PROOFS / proof
@@ -214,6 +221,8 @@ def run_one(proof, cfg_name, cfg, timeout, logdir, mem_mb):
             if mem_mb:
                 resource.setrlimit(resource.RLIMIT_AS, (mem_mb << 20, mem_mb << 20))
         proc = subprocess.Popen(cmd, stdout=fh, stderr=subprocess.STDOUT, preexec_fn=limit)
+        with RUNNING_LOCK:
+            RUNNING.add(proc.pid)
         try:
             rc = proc.wait(timeout=timeout)
             timed_out = False
@@ -222,6 +231,9 @@ def run_one(proof, cfg_name, cfg, timeout, logdir, mem_mb):
             proc.wait()
             rc = None
             timed_out = True
+        finally:
+            with RUNNING_LOCK:
+                RUNNING.discard(proc.pid)
     wall = time.monotonic() - t0
     text = log.read_text(errors="replace")
     rec = {"proof": proof, "config": cfg_name, "binary": exe, "flags": flags, "timeout_s": timeout,
@@ -340,7 +352,11 @@ def main():
 
     def task(pc):
         p, c = pc
+        if STOP.is_set():
+            return
         rec = run_one(p, c, table[c], a.timeout, Path(a.logdir), a.mem_limit_mb)
+        if STOP.is_set():
+            return  # cut short by Ctrl-C: not a result
         if a.nan_tolerant:
             rec["harness"] = "nan-tolerant"
         if a.foc_real_arith:
@@ -351,8 +367,27 @@ def main():
             write_markdown(results, Path(a.markdown), table)
             print(f"{p:28s} {c:7s} {fmt_cell(rec)}", flush=True)
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as ex:
-        list(ex.map(task, jobs))
+    ex = concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs)
+    futures = [ex.submit(task, j) for j in jobs]
+    try:
+        for f in concurrent.futures.as_completed(futures):
+            f.result()
+    except KeyboardInterrupt:
+        STOP.set()
+        with RUNNING_LOCK:
+            pids = list(RUNNING)
+        for pid in pids:
+            try:
+                os.killpg(pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        for f in futures:
+            f.cancel()
+        ex.shutdown(wait=True)
+        print(f"interrupted: stopped {len(pids)} cbmc run(s); they are not recorded. "
+              f"Finished runs are in {out}; --skip-existing resumes.", flush=True)
+        return 130
+    ex.shutdown(wait=True)
     return 0
 
 

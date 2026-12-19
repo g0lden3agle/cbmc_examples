@@ -103,9 +103,11 @@ def suite(name):
             t = suite(sub)
             parts += t["parts"]
             refs += t["reference"]
-        return {"name": name, "description": d["description"], "parts": parts, "reference": refs}
+        return {"name": name, "description": d["description"], "parts": parts, "reference": refs,
+                "mem_target_mb": REF_MEM_MB}
     parts = [dict(p, timeout_s=p.get("timeout_s", d.get("timeout_s", 900))) for p in d["parts"]]
-    return {"name": name, "description": d["description"], "parts": parts, "reference": d.get("reference", [])}
+    return {"name": name, "description": d["description"], "parts": parts, "reference": d.get("reference", []),
+            "mem_target_mb": d.get("mem_target_mb", REF_MEM_MB)}
 
 
 def expand(globs):
@@ -231,12 +233,17 @@ def check(s, args, quiet=False):
                     machine_info.sh([bitwuzla_path(), "--version"]))), "configurations " + " ".join(
                     c for c in configs if SOLVER.get(c) == "bitwuzla")))
             elif args.no_setup:
-                rows.append(("MISSING", "bitwuzla", "", f"not at {bitwuzla_path()} (set BITWUZLA)"))
+                rows.append(("skip", "bitwuzla", "", f"not at {bitwuzla_path()} (set BITWUZLA); configurations "
+                             + " ".join(c for c in configs if SOLVER.get(c) == "bitwuzla") + " will be skipped"))
             else:
                 for t in ("curl", "m4", "pkg-config", "g++", "ninja"):
                     need(t, "builds Bitwuzla 0.11.1 (solvers/build_bitwuzla.sh)")
         else:
-            need(sv, "configurations " + " ".join(c for c in configs if SOLVER.get(c) == sv), ref=REFERENCE.get(sv))
+            cs = " ".join(c for c in configs if SOLVER.get(c) == sv)
+            if solver_present(sv):
+                need(sv, "configurations " + cs, ref=REFERENCE.get(sv))
+            else:  # an SMT solver is optional: its configurations are skipped and listed in results.json
+                rows.append(("skip", sv, "", f"configurations {cs} will be skipped; install {sv} to include them"))
     missing = [r for r in rows if r[0] == "MISSING"]
     if not quiet or missing:
         print(f"Dependency check for suite '{s['name']}': configurations {' '.join(configs)}")
@@ -255,7 +262,7 @@ def check(s, args, quiet=False):
                 continue
             seen.add((st, n))
             line = f"  [{st:>7}] {n:12s} {v or '':10s} {why}"
-            if st in ("MISSING", "optional"):
+            if st in ("MISSING", "optional", "skip"):
                 line += f"\n            install: {HINT.get(n.split()[0], 'see REPRODUCING.md')}"
             print(line)
     if missing:
@@ -264,7 +271,7 @@ def check(s, args, quiet=False):
 
 
 # --- plan ----------------------------------------------------------------------------------------------------------
-def make_plan(args):
+def make_plan(args, target_mb=REF_MEM_MB):
     mi_cpu, mem = machine_info.cpu(), machine_info.meminfo_mb()
     total = mem["mem_total_mb"] or 4096
     reserve = args.reserve_mb if args.reserve_mb is not None else max(1024, total * 15 // 100)
@@ -273,13 +280,13 @@ def make_plan(args):
     notes = []
     mem_arg, jobs_arg = str(args.mem_limit_mb), str(args.jobs)
     if jobs_arg == "auto":
-        per = None if mem_arg == "max" else (REF_MEM_MB if mem_arg == "auto" else int(mem_arg))
+        per = None if mem_arg == "max" else (target_mb if mem_arg == "auto" else int(mem_arg))
         jobs = cores if per is None else min(cores, usable // per)
         jobs, jobs_src = max(1, jobs), "auto"
     else:
         jobs, jobs_src = int(jobs_arg), "explicit"
     if mem_arg == "auto":
-        mem_mb, mem_src = min(REF_MEM_MB, usable // jobs), "auto"
+        mem_mb, mem_src = min(target_mb, usable // jobs), "auto"
     elif mem_arg == "max":
         mem_mb, mem_src = usable // jobs, "max"
     else:
@@ -287,6 +294,8 @@ def make_plan(args):
     if mem_mb < REF_MEM_MB:
         notes.append(f"{mem_mb} MB per run is below the reference runs' {REF_MEM_MB} MB: a run that needs more ends "
                      "OOM here where the reference finished")
+    elif mem_mb < target_mb:
+        notes.append(f"{mem_mb} MB per run is below this suite's target of {target_mb} MB (not enough RAM for more)")
     if mem_mb * jobs > usable:
         notes.append(f"{jobs} x {mem_mb} MB exceeds the usable {usable} MB: the system may run out of memory")
     if jobs > cores:
@@ -342,7 +351,9 @@ def estimate_s(s, jobs):
             for c in part["configs"]:
                 n += 1
                 r = ref.get((p, c, var))
-                if r and r.get("wall_s") is not None:
+                unsettled_here = r and r["verdict"] != "SUCCESS" and (
+                    part["timeout_s"] > (r.get("timeout_s") or 0) or s["mem_target_mb"] > (r.get("mem_limit_mb") or 0))
+                if r and r.get("wall_s") is not None and not unsettled_here:
                     total += min(r["wall_s"], part["timeout_s"])
                     known += 1
                 else:
@@ -405,7 +416,7 @@ def write_results(out, s, plan, args, mi, started, skipped, status):
                           "local_changes": bool(git("status", "--porcelain", "--untracked-files=no"))},
         "settings": {"timeout_s": sorted({p["timeout_s"] for p in s["parts"]}), "jobs": plan["jobs"],
                      "jobs_source": plan["jobs_source"], "mem_limit_mb": plan["mem_limit_mb"],
-                     "mem_source": plan["mem_source"], "reserve_mb": plan["reserve_mb"], "usable_mb": plan["usable_mb"],
+                     "mem_source": plan["mem_source"], "mem_target_mb": s["mem_target_mb"], "reserve_mb": plan["reserve_mb"], "usable_mb": plan["usable_mb"],
                      "tmpdir": machine_info.tilde(os.environ.get("TMPDIR")),
                      "binaries": "local builds (--local-builds)" if args.local_builds else machine_info.tilde(
                          str(Path(args.root).expanduser())),
@@ -449,7 +460,18 @@ def run(args, s, plan):
         log(f"part {i}/{len(s['parts'])}: {' '.join(cmd[2:])}")
         if args.dry_run:
             continue
-        rc = subprocess.run(cmd).returncode
+        proc = subprocess.Popen(cmd)
+        try:
+            rc = proc.wait()
+        except KeyboardInterrupt:  # run_bench.py got the same SIGINT: let it stop its cbmc runs
+            log("interrupted: waiting for run_bench.py to stop its cbmc runs")
+            try:
+                proc.wait(timeout=120)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+            write_results(out, s, plan, args, mi, started, skipped, "interrupted")
+            log(f"partial results: {out / 'results.json'}; the same command with --tag {out.name} resumes")
+            sys.exit(130)
         if rc:
             log(f"part {i}: run_bench.py exited {rc}")
         write_results(out, s, plan, args, mi, started, skipped, "partial")
@@ -549,6 +571,7 @@ def main():
     ap.add_argument("--jobs", default="auto", help="parallel runs: auto or N")
     ap.add_argument("--mem-limit-mb", default="auto", help="address-space limit per run: auto, max or N")
     ap.add_argument("--reserve-mb", type=int, default=None, help="RAM left for the OS (default 15%%, at least 1024)")
+    ap.add_argument("--timeout", type=int, default=None, help="seconds per run, for every part (default: the suite's)")
     ap.add_argument("--build-jobs", type=int, default=None, help="ninja -j for setup (default: logical CPUs)")
     ap.add_argument("--tag", default=None, help="name of the run directory (default: CPU, cores, RAM, time)")
     ap.add_argument("--out-dir", default=str(HERE / "runs"), help="where run directories go")
@@ -568,17 +591,28 @@ def main():
     if a.command == "compare":
         compare_files(a.files, suite(a.suite) if a.suite else None, a.csv)
         return 0
-    s = suite(a.suite or "quick")
+    if a.timeout is not None and a.timeout < 1:
+        sys.exit("--timeout: must be at least 1")
+
+    def load(name):
+        t = suite(name)
+        if a.timeout:
+            for part in t["parts"]:
+                part["timeout_s"] = a.timeout
+        return t
+
+    s = load(a.suite or "quick")
     if a.command == "suites":
-        p = make_plan(a)
         for name in load_suites():
-            t = suite(name)
+            t = load(name)
+            p = make_plan(a, t["mem_target_mb"])
             n, known, est = estimate_s(t, p["jobs"])
-            print(f"{name:17s} {n:4d} runs  ~{est / 3600:5.1f} h at -j{p['jobs']} ({known} of {n} timed from the reference,"
-                  f" the rest at the timeout)\n    {t['description']}\n    configurations: {' '.join(suite_configs(t))}")
+            print(f"{name:17s} {n:4d} runs  ~{est / 3600:5.1f} h at -j{p['jobs']} x {p['mem_limit_mb']} MB ({known} of {n} "
+                  f"timed from the reference, the rest at the timeout)\n    {t['description']}\n"
+                  f"    configurations: {' '.join(suite_configs(t))}")
         return 0
     if a.command == "plan":
-        print_plan(make_plan(a))
+        print_plan(make_plan(a, s["mem_target_mb"]))
         return 0
     ok, variants, need_build = check(s, a, quiet=a.command not in ("all", "check"))
     if a.command == "check":
@@ -589,7 +623,7 @@ def main():
         setup(a, need_build, s)
         if a.command == "setup":
             return 0
-    p = make_plan(a)
+    p = make_plan(a, s["mem_target_mb"])
     print_plan(p)
     n, known, est = estimate_s(s, p["jobs"])
     log(f"suite {s['name']}: {n} runs, roughly {est / 60:.0f} min at -j{p['jobs']} on the reference machine's timings")
