@@ -120,3 +120,6 @@ memory limit.
 * Multiplication abstraction: `include/foc_mul_uf.h`, `stubs/foc_mul_uf.c`, `bench/foc_uf_gen.sh`. Switches in
   `proofs/Makefile-foc-defines`: `FOC_MUL_UF` (products and quotients), `FOC_FLOAT_UF` (float conversions), `FOC_UF_LEAN`
   (assertion-free stub), `FOC_UF_MUL_N` / `FOC_UF_DIV_N` / `FOC_UF_FMUL_N` (table sizes). Justification: `foc_02k_mul_uf_facts`.
+* Real-arithmetic variant (solver comparisons only): `make FOC_MUL_UF=0 goto` builds a proof that normally abstracts
+  its products and quotients with the real `*` and `/` into `gotos-real/` (logs in `logs-real/`), leaving the default
+  build alone; `bench/run_bench.py --foc-real-arith` runs it. Same property, no abstraction, a much harder formula.

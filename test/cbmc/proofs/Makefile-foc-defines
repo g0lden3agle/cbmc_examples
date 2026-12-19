@@ -30,6 +30,18 @@ $(error bench/foc_uf_gen.sh failed: run it by hand to see why)
 endif
 endif
 
+# Real-arithmetic variant (solver comparisons): `make FOC_MUL_UF=0 ...`, or FOC_MUL_UF=0 in the environment
+# (bench/run_bench.py --foc-real-arith), builds a proof that normally abstracts its products and quotients with the
+# real `*` and `/` instead. Same property, no abstraction; much harder for the solver. Built into gotos-real/ and
+# logs-real/ so the default (abstracted) build is left alone. Only when the 0 comes from the command line or the
+# environment: a proof whose own Makefile sets FOC_MUL_UF = 0 (no abstraction to switch off) keeps gotos/.
+ifeq ($(FOC_MUL_UF),0)
+ifneq ($(origin FOC_MUL_UF),file)
+GOTODIR = $(PROOFDIR)/gotos-real
+LOGDIR = $(PROOFDIR)/logs-real
+endif
+endif
+
 # Slice the formula to the cone of influence of the asserted properties: the
 # foc_1x step proofs assert one subsystem each.
 CBMCFLAGS += --slice-formula

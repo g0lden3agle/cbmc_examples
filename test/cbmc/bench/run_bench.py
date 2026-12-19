@@ -25,6 +25,11 @@ Usage (from anywhere):
 (`make UAV_NAN_TOLERANT=1`, gotos in gotos-nan-tolerant/; see
 test/cbmc/include/uav_fp_compare.h). It proves a weaker property, so its
 results must go to their own --out file.
+
+--foc-real-arith builds and runs the FOC proofs with real multiplication and
+division instead of their uninterpreted-function abstraction (`make
+FOC_MUL_UF=0`, gotos in gotos-real/; see proofs/Makefile-foc-defines). Same
+property, different formula: its results also need their own --out file.
 """
 
 import argparse
@@ -287,6 +292,8 @@ def main():
     ap.add_argument("--no-goto", action="store_true", help="do not run `make goto` first")
     ap.add_argument("--nan-tolerant", action="store_true",
                     help="use the NaN-tolerant harness variant (make UAV_NAN_TOLERANT=1); needs its own --out")
+    ap.add_argument("--foc-real-arith", action="store_true",
+                    help="FOC proofs with real * and / instead of the UF abstraction (make FOC_MUL_UF=0); needs its own --out")
     ap.add_argument("--list-configs", action="store_true")
     a = ap.parse_args()
 
@@ -294,6 +301,10 @@ def main():
         if Path(a.out).resolve() == (HERE / "results.json").resolve():
             sys.exit("--nan-tolerant proves a weaker property: give it its own --out (and --markdown, --logdir)")
         os.environ["UAV_NAN_TOLERANT"] = "1"  # seen by every `make` below
+    if a.foc_real_arith:
+        if Path(a.out).resolve() == (HERE / "results.json").resolve():
+            sys.exit("--foc-real-arith is a different formula: give it its own --out (and --markdown, --logdir)")
+        os.environ["FOC_MUL_UF"] = "0"  # overrides the proofs' `FOC_MUL_UF ?= 1`
 
     table = configs()
     if a.list_configs:
@@ -331,6 +342,8 @@ def main():
         rec = run_one(p, c, table[c], a.timeout, Path(a.logdir), a.mem_limit_mb)
         if a.nan_tolerant:
             rec["harness"] = "nan-tolerant"
+        if a.foc_real_arith:
+            rec["arith"] = "real"
         with lock:
             results[f"{p}|{c}"] = rec
             out.write_text(json.dumps(results, indent=1, sort_keys=True))

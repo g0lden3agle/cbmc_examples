@@ -2,6 +2,8 @@
 proofs/**/logs
 proofs/**/uf_gen
 proofs/**/logs-nan-tolerant
+proofs/**/gotos-real
+proofs/**/logs-real
 proofs/**/gotos
 proofs/**/report
 proofs/**/html
