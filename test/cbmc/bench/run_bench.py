@@ -154,6 +154,18 @@ def configs():
                   "fork, dyadic, both optimisations off, CaDiCaL"),
         "D-cad": (patched_cad, dy + cad, "fork + lazy congruence patch, dyadic, CaDiCaL"),
     })
+    # Change-of-basis experiments (~/change-of-bases-theory/cbmc-experiment-plan.md): one experimental binary,
+    # every new behaviour behind its own option, off by default. XD with no extra option must reproduce D.
+    exp = binary("CBMC_EXP", HOME / "cbmc-exp/build/bin/cbmc")
+    table.update({
+        "XA": (exp, [], "experiment build, eager (flags off)"),
+        "XD": (exp, dy, "experiment build, --refine-dyadic (must equal D)"),
+        "XA-poly": (exp, ["--polynorm"], "XA + word-level polynomial normal form (X1)"),
+        "XD-poly": (exp, dy + ["--polynorm"], "XD + word-level polynomial normal form (X1)"),
+        "XD-shift": (exp, dy + ["--polynorm", "--polynorm-shifts"], "XD-poly + shift quotient/remainder rule (X2)"),
+        "XD-lsb": (exp, dy + ["--dyadic-lsb-cells"], "XD + LSB-exact cells for integer * (X3)"),
+        "XD-class": (exp, dy + ["--dyadic-class-lemmas"], "XD + IEEE class lemmas up front (X4)"),
+    })
     return table
 
 
@@ -190,6 +202,13 @@ def parse_log(text):
     dy = [ln for ln in text.splitlines() if "dyadic" in ln.lower() and ("stat" in ln.lower() or "congruence_hits" in ln)]
     if dy:
         info["dyadic_stats"] = dy[-1].strip()
+    m = re.search(r"^([0-9]+) variables, ([0-9]+) clauses", text, re.M)
+    if m:
+        info["first_cnf"] = [int(m.group(1)), int(m.group(2))]
+    for tag in ("polynorm:", "lsb lemmas", "class lemmas"):
+        tl = [ln.strip() for ln in text.splitlines() if tag in ln]
+        if tl:
+            info.setdefault("exp_stats", []).append(tl[-1])
     m = re.search(r"Total iterations: ([0-9]+)", text) or re.search(r"BV-Refinement: iteration ([0-9]+)(?!.*iteration)",
                                                                        text, re.S)
     if m:

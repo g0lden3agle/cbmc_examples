@@ -1,0 +1,2576 @@
+{
+ "proof": "foc_12c_step_qloop",
+ "csv": "trace-foc_12c_step_qloop.csv",
+ "rows": 10000,
+ "columns": {
+  "in": 30,
+  "hand": 68,
+  "model": 84
+ },
+ "regimes": [
+  {
+   "label": "all rows",
+   "rows": 10000,
+   "columns": 167,
+   "constant": 29,
+   "groups": 57,
+   "groups_by_side": {
+    "in": 30,
+    "hand": 1,
+    "model": 8,
+    "hand/model": 18
+   },
+   "hand_only_groups": [
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.yp",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:scurr.bpi_q.i_old_after",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 13,
+   "bool_groups": 11,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d09_bool == 0",
+   "rows": 5030,
+   "columns": 167,
+   "constant": 31,
+   "groups": 56,
+   "groups_by_side": {
+    "in": 29,
+    "hand": 1,
+    "model": 8,
+    "hand/model": 18
+   },
+   "hand_only_groups": [
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.yp",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:scurr.bpi_q.i_old_after",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 11,
+   "bool_groups": 10,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d09_bool == 1",
+   "rows": 4970,
+   "columns": 167,
+   "constant": 31,
+   "groups": 56,
+   "groups_by_side": {
+    "in": 29,
+    "hand": 1,
+    "model": 8,
+    "hand/model": 18
+   },
+   "hand_only_groups": [
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.yp",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:scurr.bpi_q.i_old_after",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 14,
+   "bool_groups": 10,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d11_bool == 0",
+   "rows": 5019,
+   "columns": 167,
+   "constant": 31,
+   "groups": 56,
+   "groups_by_side": {
+    "in": 29,
+    "hand": 1,
+    "model": 8,
+    "hand/model": 18
+   },
+   "hand_only_groups": [
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.yp",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:scurr.bpi_q.i_old_after",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 13,
+   "bool_groups": 10,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d11_bool == 1",
+   "rows": 4981,
+   "columns": 167,
+   "constant": 31,
+   "groups": 56,
+   "groups_by_side": {
+    "in": 29,
+    "hand": 1,
+    "model": 8,
+    "hand/model": 18
+   },
+   "hand_only_groups": [
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.yp",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:scurr.bpi_q.i_old_after",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 15,
+   "bool_groups": 10,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d17_bool == 0",
+   "rows": 5052,
+   "columns": 167,
+   "constant": 31,
+   "groups": 56,
+   "groups_by_side": {
+    "in": 29,
+    "hand": 1,
+    "model": 8,
+    "hand/model": 18
+   },
+   "hand_only_groups": [
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.yp",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:scurr.bpi_q.i_old_after",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 12,
+   "bool_groups": 10,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d17_bool == 1",
+   "rows": 4948,
+   "columns": 167,
+   "constant": 31,
+   "groups": 56,
+   "groups_by_side": {
+    "in": 29,
+    "hand": 1,
+    "model": 8,
+    "hand/model": 18
+   },
+   "hand_only_groups": [
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.yp",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:scurr.bpi_q.i_old_after",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 12,
+   "bool_groups": 10,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d18_bool == 1",
+   "rows": 9958,
+   "columns": 167,
+   "constant": 31,
+   "groups": 55,
+   "groups_by_side": {
+    "in": 29,
+    "hand": 1,
+    "model": 7,
+    "hand/model": 18
+   },
+   "hand_only_groups": [
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.yp",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:scurr.bpi_q.i_old_after",
+    "model:spark.bid.Out",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 9,
+   "bool_groups": 10,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d20_bool == 1",
+   "rows": 9946,
+   "columns": 167,
+   "constant": 30,
+   "groups": 56,
+   "groups_by_side": {
+    "in": 29,
+    "hand": 1,
+    "model": 8,
+    "hand/model": 18
+   },
+   "hand_only_groups": [
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.yp",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:scurr.bpi_q.i_old_after",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 10,
+   "bool_groups": 10,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d22_bool == 1",
+   "rows": 9935,
+   "columns": 167,
+   "constant": 31,
+   "groups": 55,
+   "groups_by_side": {
+    "in": 29,
+    "hand": 1,
+    "model": 7,
+    "hand/model": 18
+   },
+   "hand_only_groups": [
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.yp",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:scurr.bpi_q.i_old_after",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 11,
+   "bool_groups": 10,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d27_bool == 0",
+   "rows": 5043,
+   "columns": 167,
+   "constant": 32,
+   "groups": 56,
+   "groups_by_side": {
+    "in": 29,
+    "hand": 1,
+    "model": 8,
+    "hand/model": 18
+   },
+   "hand_only_groups": [
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.yp",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:scurr.bpi_q.i_old_after",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 13,
+   "bool_groups": 10,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d27_bool == 1",
+   "rows": 4957,
+   "columns": 167,
+   "constant": 45,
+   "groups": 49,
+   "groups_by_side": {
+    "in": 29,
+    "hand": 0,
+    "model": 7,
+    "hand/model": 13
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.yp",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 9,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and hand:q31_sub[hc_vq@foc_wired_hand.h:116].satflag == 0",
+   "rows": 8295,
+   "columns": 167,
+   "constant": 31,
+   "groups": 55,
+   "groups_by_side": {
+    "in": 30,
+    "hand": 1,
+    "model": 8,
+    "hand/model": 16
+   },
+   "hand_only_groups": [
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.yp",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:scurr.bpi_q.i_old_after",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 15,
+   "bool_groups": 10,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and hand:q31_sub[hc_vq@foc_wired_hand.h:116].satflag == 1",
+   "rows": 1705,
+   "columns": 167,
+   "constant": 31,
+   "groups": 56,
+   "groups_by_side": {
+    "in": 30,
+    "hand": 1,
+    "model": 8,
+    "hand/model": 17
+   },
+   "hand_only_groups": [
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.yp",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:scurr.bpi_q.i_old_after",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 12,
+   "bool_groups": 10,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].enable == 0",
+   "rows": 4977,
+   "columns": 167,
+   "constant": 42,
+   "groups": 50,
+   "groups_by_side": {
+    "in": 30,
+    "hand": 0,
+    "model": 7,
+    "hand/model": 13
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.yp",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 11,
+   "bool_groups": 9,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].enable == 1",
+   "rows": 5023,
+   "columns": 176,
+   "constant": 39,
+   "groups": 56,
+   "groups_by_side": {
+    "in": 29,
+    "hand": 2,
+    "model": 6,
+    "hand/model": 19
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 14,
+   "bool_groups": 9,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and hand:q31_add[hc_vq@foc_wired_hand.h:117].satflag == 0",
+   "rows": 9832,
+   "columns": 167,
+   "constant": 31,
+   "groups": 55,
+   "groups_by_side": {
+    "in": 30,
+    "hand": 1,
+    "model": 8,
+    "hand/model": 16
+   },
+   "hand_only_groups": [
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.yp",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:scurr.bpi_q.i_old_after",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 12,
+   "bool_groups": 10,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and hand:q31_add[hc_vq@foc_wired_hand.h:120].satflag == 0",
+   "rows": 9554,
+   "columns": 167,
+   "constant": 31,
+   "groups": 55,
+   "groups_by_side": {
+    "in": 30,
+    "hand": 1,
+    "model": 8,
+    "hand/model": 16
+   },
+   "hand_only_groups": [
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.yp",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:scurr.bpi_q.i_old_after",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 9,
+   "bool_groups": 10,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and hand:q31_add[hc_vq@foc_wired_hand.h:120].satflag == 1",
+   "rows": 446,
+   "columns": 176,
+   "constant": 43,
+   "groups": 53,
+   "groups_by_side": {
+    "in": 28,
+    "hand": 2,
+    "model": 5,
+    "hand/model": 18
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 12,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].a is present",
+   "rows": 5023,
+   "columns": 176,
+   "constant": 39,
+   "groups": 56,
+   "groups_by_side": {
+    "in": 29,
+    "hand": 2,
+    "model": 6,
+    "hand/model": 19
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 14,
+   "bool_groups": 9,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].a is present; and in:d09_bool == 0",
+   "rows": 2497,
+   "columns": 176,
+   "constant": 41,
+   "groups": 55,
+   "groups_by_side": {
+    "in": 28,
+    "hand": 2,
+    "model": 6,
+    "hand/model": 19
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 14,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].a is present; and in:d09_bool == 1",
+   "rows": 2526,
+   "columns": 176,
+   "constant": 41,
+   "groups": 55,
+   "groups_by_side": {
+    "in": 28,
+    "hand": 2,
+    "model": 6,
+    "hand/model": 19
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 13,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].a is present; and in:d11_bool == 0",
+   "rows": 2546,
+   "columns": 176,
+   "constant": 41,
+   "groups": 55,
+   "groups_by_side": {
+    "in": 28,
+    "hand": 2,
+    "model": 6,
+    "hand/model": 19
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 12,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].a is present; and in:d11_bool == 1",
+   "rows": 2477,
+   "columns": 176,
+   "constant": 41,
+   "groups": 55,
+   "groups_by_side": {
+    "in": 28,
+    "hand": 2,
+    "model": 6,
+    "hand/model": 19
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 12,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].a is present; and in:d17_bool == 0",
+   "rows": 2546,
+   "columns": 176,
+   "constant": 41,
+   "groups": 55,
+   "groups_by_side": {
+    "in": 28,
+    "hand": 2,
+    "model": 6,
+    "hand/model": 19
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 12,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].a is present; and in:d17_bool == 1",
+   "rows": 2477,
+   "columns": 176,
+   "constant": 41,
+   "groups": 55,
+   "groups_by_side": {
+    "in": 28,
+    "hand": 2,
+    "model": 6,
+    "hand/model": 19
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 13,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].a is present; and in:d18_bool == 1",
+   "rows": 4999,
+   "columns": 176,
+   "constant": 41,
+   "groups": 54,
+   "groups_by_side": {
+    "in": 28,
+    "hand": 2,
+    "model": 5,
+    "hand/model": 19
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:spark.bid.Out",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 11,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].a is present; and in:d20_bool == 1",
+   "rows": 4995,
+   "columns": 176,
+   "constant": 40,
+   "groups": 55,
+   "groups_by_side": {
+    "in": 28,
+    "hand": 2,
+    "model": 6,
+    "hand/model": 19
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 13,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].a is present; and in:d22_bool == 1",
+   "rows": 4990,
+   "columns": 176,
+   "constant": 41,
+   "groups": 54,
+   "groups_by_side": {
+    "in": 28,
+    "hand": 2,
+    "model": 5,
+    "hand/model": 19
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 10,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].a is present; and hand:q31_sub[hc_vq@foc_wired_hand.h:116].satflag == 0",
+   "rows": 4173,
+   "columns": 176,
+   "constant": 41,
+   "groups": 54,
+   "groups_by_side": {
+    "in": 29,
+    "hand": 2,
+    "model": 6,
+    "hand/model": 17
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 13,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].a is present; and hand:q31_sub[hc_vq@foc_wired_hand.h:116].satflag == 1",
+   "rows": 850,
+   "columns": 176,
+   "constant": 41,
+   "groups": 55,
+   "groups_by_side": {
+    "in": 29,
+    "hand": 2,
+    "model": 6,
+    "hand/model": 18
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 15,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].a is present; and hand:q31_add[hc_vq@foc_wired_hand.h:117].satflag == 0",
+   "rows": 4929,
+   "columns": 176,
+   "constant": 41,
+   "groups": 54,
+   "groups_by_side": {
+    "in": 29,
+    "hand": 2,
+    "model": 6,
+    "hand/model": 17
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 14,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].a is present; and hand:q31_add[hc_vq@foc_wired_hand.h:120].satflag == 0",
+   "rows": 4577,
+   "columns": 176,
+   "constant": 41,
+   "groups": 54,
+   "groups_by_side": {
+    "in": 29,
+    "hand": 2,
+    "model": 6,
+    "hand/model": 17
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 10,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].a is present; and hand:q31_add[hc_vq@foc_wired_hand.h:120].satflag == 1",
+   "rows": 446,
+   "columns": 176,
+   "constant": 43,
+   "groups": 53,
+   "groups_by_side": {
+    "in": 28,
+    "hand": 2,
+    "model": 5,
+    "hand/model": 18
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.y_pre",
+    "model:scurr.bpi_q.iterm",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 12,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].a is present",
+   "rows": 1301,
+   "columns": 182,
+   "constant": 40,
+   "groups": 56,
+   "groups_by_side": {
+    "in": 29,
+    "hand": 2,
+    "model": 5,
+    "hand/model": 20
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 15,
+   "bool_groups": 9,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].a is present; and in:d09_bool == 0",
+   "rows": 663,
+   "columns": 182,
+   "constant": 42,
+   "groups": 55,
+   "groups_by_side": {
+    "in": 28,
+    "hand": 2,
+    "model": 5,
+    "hand/model": 20
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 14,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].a is present; and in:d09_bool == 1",
+   "rows": 638,
+   "columns": 182,
+   "constant": 42,
+   "groups": 55,
+   "groups_by_side": {
+    "in": 28,
+    "hand": 2,
+    "model": 5,
+    "hand/model": 20
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 14,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].a is present; and in:d11_bool == 0",
+   "rows": 646,
+   "columns": 182,
+   "constant": 42,
+   "groups": 55,
+   "groups_by_side": {
+    "in": 28,
+    "hand": 2,
+    "model": 5,
+    "hand/model": 20
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 15,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].a is present; and in:d11_bool == 1",
+   "rows": 655,
+   "columns": 182,
+   "constant": 42,
+   "groups": 55,
+   "groups_by_side": {
+    "in": 28,
+    "hand": 2,
+    "model": 5,
+    "hand/model": 20
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 14,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].a is present; and in:d17_bool == 0",
+   "rows": 638,
+   "columns": 182,
+   "constant": 42,
+   "groups": 55,
+   "groups_by_side": {
+    "in": 28,
+    "hand": 2,
+    "model": 5,
+    "hand/model": 20
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 13,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].a is present; and in:d17_bool == 1",
+   "rows": 663,
+   "columns": 182,
+   "constant": 42,
+   "groups": 55,
+   "groups_by_side": {
+    "in": 28,
+    "hand": 2,
+    "model": 5,
+    "hand/model": 20
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 16,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].a is present; and in:d18_bool == 1",
+   "rows": 1296,
+   "columns": 182,
+   "constant": 42,
+   "groups": 54,
+   "groups_by_side": {
+    "in": 28,
+    "hand": 2,
+    "model": 4,
+    "hand/model": 20
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:spark.bid.Out",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 12,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].a is present; and in:d20_bool == 1",
+   "rows": 1294,
+   "columns": 182,
+   "constant": 41,
+   "groups": 55,
+   "groups_by_side": {
+    "in": 28,
+    "hand": 2,
+    "model": 5,
+    "hand/model": 20
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 15,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].a is present; and in:d22_bool == 1",
+   "rows": 1292,
+   "columns": 182,
+   "constant": 42,
+   "groups": 54,
+   "groups_by_side": {
+    "in": 28,
+    "hand": 2,
+    "model": 4,
+    "hand/model": 20
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.y_pre",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 12,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].a is present; and hand:q31_sub[hc_vq@foc_wired_hand.h:116].satflag == 0",
+   "rows": 1257,
+   "columns": 182,
+   "constant": 42,
+   "groups": 54,
+   "groups_by_side": {
+    "in": 29,
+    "hand": 2,
+    "model": 5,
+    "hand/model": 18
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 16,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].a is present; and hand:q31_add[hc_vq@foc_wired_hand.h:117].satflag == 0",
+   "rows": 1278,
+   "columns": 182,
+   "constant": 42,
+   "groups": 54,
+   "groups_by_side": {
+    "in": 29,
+    "hand": 2,
+    "model": 5,
+    "hand/model": 18
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 13,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].a is present; and hand:q31_add[hc_vq@foc_wired_hand.h:120].satflag == 0",
+   "rows": 1199,
+   "columns": 182,
+   "constant": 42,
+   "groups": 54,
+   "groups_by_side": {
+    "in": 29,
+    "hand": 2,
+    "model": 5,
+    "hand/model": 18
+   },
+   "hand_only_groups": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret"
+   ],
+   "model_only_groups": [
+    "model:scurr.bpi_q.i_old_before",
+    "model:scurr.bpi_q.y_pre",
+    "model:spark.bid.Out",
+    "model:scurr.sw.bpi.i_old",
+    "model:sspeed.bw_est.Out"
+   ],
+   "nullspace_dim_mod_p": 15,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  }
+ ],
+ "equalities": [
+  {
+   "category": "by-construction",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "in:d12_int32",
+    "model:sspeed.bw_est.in_old",
+    "hand:s_ctrl.speed.raw_prev"
+   ],
+   "form": [
+    "model:sspeed.bw_est.in_old = in:d12_int32",
+    "hand:s_ctrl.speed.raw_prev = in:d12_int32"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "by-construction",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "in:d24_int32",
+    "hand:q31_sub[hc_vq@foc_wired_hand.h:116].a",
+    "model:scurr.berr_q.in1",
+    "model:scurr.sw.bpi.Out"
+   ],
+   "form": [
+    "hand:q31_sub[hc_vq@foc_wired_hand.h:116].a = in:d24_int32",
+    "model:scurr.berr_q.in1 = in:d24_int32",
+    "model:scurr.sw.bpi.Out = in:d24_int32"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "by-construction",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "in:d25_int32",
+    "hand:q31_scale[hc_vq@foc_wired_hand.h:117/1].a",
+    "hand:q31_mul[hc_vq@foc_wired_hand.h:117].b",
+    "model:scurr.bff_q_psi.in",
+    "model:scurr.bw_id.in1"
+   ],
+   "form": [
+    "hand:q31_scale[hc_vq@foc_wired_hand.h:117/1].a = in:d25_int32",
+    "hand:q31_mul[hc_vq@foc_wired_hand.h:117].b = in:d25_int32",
+    "model:scurr.bff_q_psi.in = in:d25_int32",
+    "model:scurr.bw_id.in1 = in:d25_int32"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "by-construction",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "in:d26_int32",
+    "hand:q31_neg[hc_vq@foc_wired_hand.h:115].a",
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].hi",
+    "model:scurr.bvmin.in",
+    "model:scurr.bpi_q.hi",
+    "model:scurr.bvmax.Out"
+   ],
+   "form": [
+    "hand:q31_neg[hc_vq@foc_wired_hand.h:115].a = in:d26_int32",
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].hi = in:d26_int32",
+    "model:scurr.bvmin.in = in:d26_int32",
+    "model:scurr.bpi_q.hi = in:d26_int32",
+    "model:scurr.bvmax.Out = in:d26_int32"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "by-construction",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "in:d28_int32",
+    "hand:q31_mul[hc_vq@foc_wired_hand.h:117].a",
+    "model:scurr.bw_id.in2"
+   ],
+   "form": [
+    "hand:q31_mul[hc_vq@foc_wired_hand.h:117].a = in:d28_int32",
+    "model:scurr.bw_id.in2 = in:d28_int32"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "by-construction",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "in:d29_int32",
+    "hand:q31_sub[hc_vq@foc_wired_hand.h:116].b",
+    "model:scurr.berr_q.in2",
+    "model:spark.biq.Out"
+   ],
+   "form": [
+    "hand:q31_sub[hc_vq@foc_wired_hand.h:116].b = in:d29_int32",
+    "model:scurr.berr_q.in2 = in:d29_int32",
+    "model:spark.biq.Out = in:d29_int32"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_neg[hc_vq@foc_wired_hand.h:115].ret",
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].lo",
+    "model:scurr.bvmin.ret",
+    "model:scurr.bpi_q.lo",
+    "model:scurr.bvmin.Out"
+   ],
+   "form": [
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].lo = hand:q31_neg[hc_vq@foc_wired_hand.h:115].ret",
+    "model:scurr.bvmin.ret = hand:q31_neg[hc_vq@foc_wired_hand.h:115].ret",
+    "model:scurr.bpi_q.lo = hand:q31_neg[hc_vq@foc_wired_hand.h:115].ret",
+    "model:scurr.bvmin.Out = hand:q31_neg[hc_vq@foc_wired_hand.h:115].ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide",
+    "model:scurr.berr_q.wide"
+   ],
+   "form": [
+    "model:scurr.berr_q.wide = hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_sub[hc_vq@foc_wired_hand.h:116].ret",
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].err",
+    "model:scurr.berr_q.ret",
+    "model:scurr.bpi_q.in",
+    "model:scurr.berr_q.Out"
+   ],
+   "form": [
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].err = hand:q31_sub[hc_vq@foc_wired_hand.h:116].ret",
+    "model:scurr.berr_q.ret = hand:q31_sub[hc_vq@foc_wired_hand.h:116].ret",
+    "model:scurr.bpi_q.in = hand:q31_sub[hc_vq@foc_wired_hand.h:116].ret",
+    "model:scurr.berr_q.Out = hand:q31_sub[hc_vq@foc_wired_hand.h:116].ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_sub[hc_vq@foc_wired_hand.h:116].satflag",
+    "model:scurr.berr_q.satflag"
+   ],
+   "form": [
+    "model:scurr.berr_q.satflag = hand:q31_sub[hc_vq@foc_wired_hand.h:116].satflag"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].enable",
+    "model:scurr.bpi_q.enable",
+    "model:sprot.bactive.Out",
+    "model:scurr.bpi_q.enable_old"
+   ],
+   "form": [
+    "model:scurr.bpi_q.enable = hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].enable",
+    "model:sprot.bactive.Out = hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].enable",
+    "model:scurr.bpi_q.enable_old = hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].enable"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].ret",
+    "hand:q31_add[hc_vq@foc_wired_hand.h:120].a",
+    "model:scurr.bpi_q.ret",
+    "model:scurr.bvq.in1",
+    "model:scurr.bpi_q.Out"
+   ],
+   "form": [
+    "hand:q31_add[hc_vq@foc_wired_hand.h:120].a = hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].ret",
+    "model:scurr.bpi_q.ret = hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].ret",
+    "model:scurr.bvq.in1 = hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].ret",
+    "model:scurr.bpi_q.Out = hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_scale[hc_vq@foc_wired_hand.h:117/1].wide",
+    "model:scurr.bff_q_psi.wide"
+   ],
+   "form": [
+    "model:scurr.bff_q_psi.wide = hand:q31_scale[hc_vq@foc_wired_hand.h:117/1].wide"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_scale[hc_vq@foc_wired_hand.h:117/1].shifted",
+    "hand:q31_scale[hc_vq@foc_wired_hand.h:117/1].ret",
+    "hand:q31_add[hc_vq@foc_wired_hand.h:117].b",
+    "model:scurr.bff_q_psi.shifted",
+    "model:scurr.bff_q_psi.ret",
+    "model:scurr.bff_q.in2",
+    "model:scurr.bff_q_psi.Out"
+   ],
+   "form": [
+    "hand:q31_scale[hc_vq@foc_wired_hand.h:117/1].ret = hand:q31_scale[hc_vq@foc_wired_hand.h:117/1].shifted",
+    "hand:q31_add[hc_vq@foc_wired_hand.h:117].b = hand:q31_scale[hc_vq@foc_wired_hand.h:117/1].shifted",
+    "model:scurr.bff_q_psi.shifted = hand:q31_scale[hc_vq@foc_wired_hand.h:117/1].shifted",
+    "model:scurr.bff_q_psi.ret = hand:q31_scale[hc_vq@foc_wired_hand.h:117/1].shifted",
+    "model:scurr.bff_q.in2 = hand:q31_scale[hc_vq@foc_wired_hand.h:117/1].shifted",
+    "model:scurr.bff_q_psi.Out = hand:q31_scale[hc_vq@foc_wired_hand.h:117/1].shifted"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_mul[hc_vq@foc_wired_hand.h:117].wide",
+    "model:scurr.bw_id.wide"
+   ],
+   "form": [
+    "model:scurr.bw_id.wide = hand:q31_mul[hc_vq@foc_wired_hand.h:117].wide"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_mul[hc_vq@foc_wired_hand.h:117].ret",
+    "hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].a",
+    "model:scurr.bw_id.ret",
+    "model:scurr.bff_q_l.in",
+    "model:scurr.bw_id.Out"
+   ],
+   "form": [
+    "hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].a = hand:q31_mul[hc_vq@foc_wired_hand.h:117].ret",
+    "model:scurr.bw_id.ret = hand:q31_mul[hc_vq@foc_wired_hand.h:117].ret",
+    "model:scurr.bff_q_l.in = hand:q31_mul[hc_vq@foc_wired_hand.h:117].ret",
+    "model:scurr.bw_id.Out = hand:q31_mul[hc_vq@foc_wired_hand.h:117].ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].wide",
+    "model:scurr.bff_q_l.wide"
+   ],
+   "form": [
+    "model:scurr.bff_q_l.wide = hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].wide"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].shifted",
+    "hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].ret",
+    "hand:q31_add[hc_vq@foc_wired_hand.h:117].a",
+    "model:scurr.bff_q_l.shifted",
+    "model:scurr.bff_q_l.ret",
+    "model:scurr.bff_q.in1",
+    "model:scurr.bff_q_l.Out"
+   ],
+   "form": [
+    "hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].ret = hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].shifted",
+    "hand:q31_add[hc_vq@foc_wired_hand.h:117].a = hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].shifted",
+    "model:scurr.bff_q_l.shifted = hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].shifted",
+    "model:scurr.bff_q_l.ret = hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].shifted",
+    "model:scurr.bff_q.in1 = hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].shifted",
+    "model:scurr.bff_q_l.Out = hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].shifted"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_add[hc_vq@foc_wired_hand.h:117].wide",
+    "model:scurr.bff_q.wide"
+   ],
+   "form": [
+    "model:scurr.bff_q.wide = hand:q31_add[hc_vq@foc_wired_hand.h:117].wide"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_add[hc_vq@foc_wired_hand.h:117].ret",
+    "hand:q31_add[hc_vq@foc_wired_hand.h:120].b",
+    "model:scurr.bff_q.ret",
+    "model:scurr.bvq.in2",
+    "model:scurr.bff_q.Out"
+   ],
+   "form": [
+    "hand:q31_add[hc_vq@foc_wired_hand.h:120].b = hand:q31_add[hc_vq@foc_wired_hand.h:117].ret",
+    "model:scurr.bff_q.ret = hand:q31_add[hc_vq@foc_wired_hand.h:117].ret",
+    "model:scurr.bvq.in2 = hand:q31_add[hc_vq@foc_wired_hand.h:117].ret",
+    "model:scurr.bff_q.Out = hand:q31_add[hc_vq@foc_wired_hand.h:117].ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_add[hc_vq@foc_wired_hand.h:117].satflag",
+    "model:scurr.bff_q.satflag"
+   ],
+   "form": [
+    "model:scurr.bff_q.satflag = hand:q31_add[hc_vq@foc_wired_hand.h:117].satflag"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_add[hc_vq@foc_wired_hand.h:120].wide",
+    "model:scurr.bvq.wide"
+   ],
+   "form": [
+    "model:scurr.bvq.wide = hand:q31_add[hc_vq@foc_wired_hand.h:120].wide"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_add[hc_vq@foc_wired_hand.h:120].ret",
+    "model:scurr.bvq.ret",
+    "model:scurr.bvq.Out"
+   ],
+   "form": [
+    "model:scurr.bvq.ret = hand:q31_add[hc_vq@foc_wired_hand.h:120].ret",
+    "model:scurr.bvq.Out = hand:q31_add[hc_vq@foc_wired_hand.h:120].ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_add[hc_vq@foc_wired_hand.h:120].satflag",
+    "model:scurr.bvq.satflag"
+   ],
+   "form": [
+    "model:scurr.bvq.satflag = hand:q31_add[hc_vq@foc_wired_hand.h:120].satflag"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "by-construction",
+   "regime": "all rows; and in:d18_bool == 1",
+   "rows": 9958,
+   "columns": [
+    "in:d14_int64",
+    "model:scurr.sw.bpi.i_old",
+    "hand:s_ctrl.speed_pi.integral"
+   ],
+   "form": [
+    "model:scurr.sw.bpi.i_old = in:d14_int64",
+    "hand:s_ctrl.speed_pi.integral = in:d14_int64"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "by-construction",
+   "regime": "all rows; and in:d22_bool == 1",
+   "rows": 9935,
+   "columns": [
+    "in:d16_int64",
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_before",
+    "model:scurr.bpi_q.i_old_before"
+   ],
+   "form": [
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_before = in:d16_int64",
+    "model:scurr.bpi_q.i_old_before = in:d16_int64"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "asserted",
+   "regime": "all rows; and in:d27_bool == 1",
+   "rows": 4957,
+   "columns": [
+    "hand:q31_add[hc_vq@foc_wired_hand.h:117].ret",
+    "hand:q31_add[hc_vq@foc_wired_hand.h:120].b",
+    "hand:q31_add[hc_vq@foc_wired_hand.h:120].wide",
+    "hand:q31_add[hc_vq@foc_wired_hand.h:120].ret",
+    "model:scurr.bff_q.ret",
+    "model:scurr.bvq.in2",
+    "model:scurr.bvq.wide",
+    "model:scurr.bvq.ret",
+    "model:scurr.bff_q.Out",
+    "model:scurr.bvq.Out"
+   ],
+   "form": [
+    "hand:q31_add[hc_vq@foc_wired_hand.h:120].b = hand:q31_add[hc_vq@foc_wired_hand.h:117].ret",
+    "hand:q31_add[hc_vq@foc_wired_hand.h:120].wide = hand:q31_add[hc_vq@foc_wired_hand.h:117].ret",
+    "hand:q31_add[hc_vq@foc_wired_hand.h:120].ret = hand:q31_add[hc_vq@foc_wired_hand.h:117].ret",
+    "model:scurr.bff_q.ret = hand:q31_add[hc_vq@foc_wired_hand.h:117].ret",
+    "model:scurr.bvq.in2 = hand:q31_add[hc_vq@foc_wired_hand.h:117].ret",
+    "model:scurr.bvq.wide = hand:q31_add[hc_vq@foc_wired_hand.h:117].ret",
+    "model:scurr.bvq.ret = hand:q31_add[hc_vq@foc_wired_hand.h:117].ret",
+    "model:scurr.bff_q.Out = hand:q31_add[hc_vq@foc_wired_hand.h:117].ret",
+    "model:scurr.bvq.Out = hand:q31_add[hc_vq@foc_wired_hand.h:117].ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows; and hand:q31_sub[hc_vq@foc_wired_hand.h:116].satflag == 0",
+   "rows": 8295,
+   "columns": [
+    "hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide",
+    "hand:q31_sub[hc_vq@foc_wired_hand.h:116].ret",
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].err",
+    "model:scurr.berr_q.wide",
+    "model:scurr.berr_q.ret",
+    "model:scurr.bpi_q.in",
+    "model:scurr.berr_q.Out"
+   ],
+   "form": [
+    "hand:q31_sub[hc_vq@foc_wired_hand.h:116].ret = hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide",
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].err = hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide",
+    "model:scurr.berr_q.wide = hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide",
+    "model:scurr.berr_q.ret = hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide",
+    "model:scurr.bpi_q.in = hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide",
+    "model:scurr.berr_q.Out = hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows; and hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].enable == 1",
+   "rows": 5023,
+   "columns": [
+    "hand:q31_sub[hc_vq@foc_wired_hand.h:116].ret",
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].b",
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].err",
+    "model:scurr.berr_q.ret",
+    "model:scurr.bpi_q.in",
+    "model:scurr.berr_q.Out"
+   ],
+   "form": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].b = hand:q31_sub[hc_vq@foc_wired_hand.h:116].ret",
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].err = hand:q31_sub[hc_vq@foc_wired_hand.h:116].ret",
+    "model:scurr.berr_q.ret = hand:q31_sub[hc_vq@foc_wired_hand.h:116].ret",
+    "model:scurr.bpi_q.in = hand:q31_sub[hc_vq@foc_wired_hand.h:116].ret",
+    "model:scurr.berr_q.Out = hand:q31_sub[hc_vq@foc_wired_hand.h:116].ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows; and hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].enable == 1",
+   "rows": 5023,
+   "columns": [
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:17].ret",
+    "model:scurr.bpi_q.yp"
+   ],
+   "form": [
+    "model:scurr.bpi_q.yp = hand:q31_shift_right[foc_pi_step@foc_pi.c:17].ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "asserted",
+   "regime": "all rows; and hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].enable == 1",
+   "rows": 5023,
+   "columns": [
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after",
+    "model:scurr.bpi_q.i_old_after",
+    "model:scurr.bpi_q.i_old",
+    "hand:s_ctrl.q_pi.integral"
+   ],
+   "form": [
+    "model:scurr.bpi_q.i_old_after = hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after",
+    "model:scurr.bpi_q.i_old = hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after",
+    "hand:s_ctrl.q_pi.integral = hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows; and hand:q31_add[hc_vq@foc_wired_hand.h:117].satflag == 0",
+   "rows": 9832,
+   "columns": [
+    "hand:q31_add[hc_vq@foc_wired_hand.h:117].wide",
+    "hand:q31_add[hc_vq@foc_wired_hand.h:117].ret",
+    "hand:q31_add[hc_vq@foc_wired_hand.h:120].b",
+    "model:scurr.bff_q.wide",
+    "model:scurr.bff_q.ret",
+    "model:scurr.bvq.in2",
+    "model:scurr.bff_q.Out"
+   ],
+   "form": [
+    "hand:q31_add[hc_vq@foc_wired_hand.h:117].ret = hand:q31_add[hc_vq@foc_wired_hand.h:117].wide",
+    "hand:q31_add[hc_vq@foc_wired_hand.h:120].b = hand:q31_add[hc_vq@foc_wired_hand.h:117].wide",
+    "model:scurr.bff_q.wide = hand:q31_add[hc_vq@foc_wired_hand.h:117].wide",
+    "model:scurr.bff_q.ret = hand:q31_add[hc_vq@foc_wired_hand.h:117].wide",
+    "model:scurr.bvq.in2 = hand:q31_add[hc_vq@foc_wired_hand.h:117].wide",
+    "model:scurr.bff_q.Out = hand:q31_add[hc_vq@foc_wired_hand.h:117].wide"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "by-construction",
+   "regime": "all rows; and hand:q31_add[hc_vq@foc_wired_hand.h:120].satflag == 1",
+   "rows": 446,
+   "columns": [
+    "in:d16_int64",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].x",
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_before",
+    "model:scurr.bpi_q.i_old_before"
+   ],
+   "form": [
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].x = in:d16_int64",
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_before = in:d16_int64",
+    "model:scurr.bpi_q.i_old_before = in:d16_int64"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].a is present; and hand:q31_sub[hc_vq@foc_wired_hand.h:116].satflag == 0",
+   "rows": 4173,
+   "columns": [
+    "hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide",
+    "hand:q31_sub[hc_vq@foc_wired_hand.h:116].ret",
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].b",
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].err",
+    "model:scurr.berr_q.wide",
+    "model:scurr.berr_q.ret",
+    "model:scurr.bpi_q.in",
+    "model:scurr.berr_q.Out"
+   ],
+   "form": [
+    "hand:q31_sub[hc_vq@foc_wired_hand.h:116].ret = hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide",
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].b = hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide",
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].err = hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide",
+    "model:scurr.berr_q.wide = hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide",
+    "model:scurr.berr_q.ret = hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide",
+    "model:scurr.bpi_q.in = hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide",
+    "model:scurr.berr_q.Out = hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].a is present",
+   "rows": 1301,
+   "columns": [
+    "hand:q31_sub[hc_vq@foc_wired_hand.h:116].ret",
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].b",
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].err",
+    "model:scurr.berr_q.ret",
+    "model:scurr.bpi_q.in",
+    "model:scurr.berr_q.Out",
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].b"
+   ],
+   "form": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].b = hand:q31_sub[hc_vq@foc_wired_hand.h:116].ret",
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].err = hand:q31_sub[hc_vq@foc_wired_hand.h:116].ret",
+    "model:scurr.berr_q.ret = hand:q31_sub[hc_vq@foc_wired_hand.h:116].ret",
+    "model:scurr.bpi_q.in = hand:q31_sub[hc_vq@foc_wired_hand.h:116].ret",
+    "model:scurr.berr_q.Out = hand:q31_sub[hc_vq@foc_wired_hand.h:116].ret",
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].b = hand:q31_sub[hc_vq@foc_wired_hand.h:116].ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "asserted",
+   "regime": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].a is present",
+   "rows": 1301,
+   "columns": [
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after",
+    "model:scurr.bpi_q.i_old_after",
+    "model:scurr.bpi_q.i_old",
+    "hand:s_ctrl.q_pi.integral",
+    "hand:q31_acc_add[foc_pi_step@foc_pi.c:38].after"
+   ],
+   "form": [
+    "model:scurr.bpi_q.i_old_after = hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after",
+    "model:scurr.bpi_q.i_old = hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after",
+    "hand:s_ctrl.q_pi.integral = hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after",
+    "hand:q31_acc_add[foc_pi_step@foc_pi.c:38].after = hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].a is present",
+   "rows": 1301,
+   "columns": [
+    "model:scurr.bpi_q.iterm",
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].ret",
+    "hand:q31_acc_add[foc_pi_step@foc_pi.c:38].term"
+   ],
+   "form": [
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].ret = model:scurr.bpi_q.iterm",
+    "hand:q31_acc_add[foc_pi_step@foc_pi.c:38].term = model:scurr.bpi_q.iterm"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "by-construction",
+   "regime": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].a is present; and in:d22_bool == 1",
+   "rows": 1292,
+   "columns": [
+    "in:d16_int64",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].x",
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_before",
+    "model:scurr.bpi_q.i_old_before",
+    "hand:q31_acc_add[foc_pi_step@foc_pi.c:38].before"
+   ],
+   "form": [
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].x = in:d16_int64",
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_before = in:d16_int64",
+    "model:scurr.bpi_q.i_old_before = in:d16_int64",
+    "hand:q31_acc_add[foc_pi_step@foc_pi.c:38].before = in:d16_int64"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].a is present; and hand:q31_sub[hc_vq@foc_wired_hand.h:116].satflag == 0",
+   "rows": 1257,
+   "columns": [
+    "hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide",
+    "hand:q31_sub[hc_vq@foc_wired_hand.h:116].ret",
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].b",
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].err",
+    "model:scurr.berr_q.wide",
+    "model:scurr.berr_q.ret",
+    "model:scurr.bpi_q.in",
+    "model:scurr.berr_q.Out",
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].b"
+   ],
+   "form": [
+    "hand:q31_sub[hc_vq@foc_wired_hand.h:116].ret = hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide",
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].b = hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide",
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].err = hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide",
+    "model:scurr.berr_q.wide = hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide",
+    "model:scurr.berr_q.ret = hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide",
+    "model:scurr.bpi_q.in = hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide",
+    "model:scurr.berr_q.Out = hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide",
+    "hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].b = hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  }
+ ],
+ "linear": [
+  {
+   "regime": "all rows",
+   "rows": 10000,
+   "crossness": "via-shared-group",
+   "columns": [
+    "in:d24_int32",
+    "in:d29_int32",
+    "hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide"
+   ],
+   "coefficients": [
+    1,
+    -1,
+    -1
+   ],
+   "constant": 0,
+   "relation": "in:d24_int32 - in:d29_int32 - hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide = 0",
+   "aliases": {
+    "in:d24_int32": [
+     "hand:q31_sub[hc_vq@foc_wired_hand.h:116].a",
+     "model:scurr.berr_q.in1",
+     "model:scurr.sw.bpi.Out"
+    ],
+    "in:d29_int32": [
+     "hand:q31_sub[hc_vq@foc_wired_hand.h:116].b",
+     "model:scurr.berr_q.in2",
+     "model:spark.biq.Out"
+    ],
+    "hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide": [
+     "model:scurr.berr_q.wide"
+    ]
+   },
+   "conditional": false
+  },
+  {
+   "regime": "all rows",
+   "rows": 10000,
+   "crossness": "via-shared-group",
+   "columns": [
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].ret",
+    "hand:q31_add[hc_vq@foc_wired_hand.h:117].ret",
+    "hand:q31_add[hc_vq@foc_wired_hand.h:120].wide"
+   ],
+   "coefficients": [
+    1,
+    1,
+    -1
+   ],
+   "constant": 0,
+   "relation": "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].ret + hand:q31_add[hc_vq@foc_wired_hand.h:117].ret - hand:q31_add[hc_vq@foc_wired_hand.h:120].wide = 0",
+   "aliases": {
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].ret": [
+     "hand:q31_add[hc_vq@foc_wired_hand.h:120].a",
+     "model:scurr.bpi_q.ret",
+     "model:scurr.bvq.in1",
+     "model:scurr.bpi_q.Out"
+    ],
+    "hand:q31_add[hc_vq@foc_wired_hand.h:117].ret": [
+     "hand:q31_add[hc_vq@foc_wired_hand.h:120].b",
+     "model:scurr.bff_q.ret",
+     "model:scurr.bvq.in2",
+     "model:scurr.bff_q.Out"
+    ],
+    "hand:q31_add[hc_vq@foc_wired_hand.h:120].wide": [
+     "model:scurr.bvq.wide"
+    ]
+   },
+   "conditional": false
+  },
+  {
+   "regime": "all rows",
+   "rows": 10000,
+   "crossness": "via-shared-group",
+   "columns": [
+    "hand:q31_scale[hc_vq@foc_wired_hand.h:117/1].shifted",
+    "hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].shifted",
+    "hand:q31_add[hc_vq@foc_wired_hand.h:117].wide"
+   ],
+   "coefficients": [
+    1,
+    1,
+    -1
+   ],
+   "constant": 0,
+   "relation": "hand:q31_scale[hc_vq@foc_wired_hand.h:117/1].shifted + hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].shifted - hand:q31_add[hc_vq@foc_wired_hand.h:117].wide = 0",
+   "aliases": {
+    "hand:q31_scale[hc_vq@foc_wired_hand.h:117/1].shifted": [
+     "hand:q31_scale[hc_vq@foc_wired_hand.h:117/1].ret",
+     "hand:q31_add[hc_vq@foc_wired_hand.h:117].b",
+     "model:scurr.bff_q_psi.shifted",
+     "model:scurr.bff_q_psi.ret",
+     "model:scurr.bff_q.in2",
+     "model:scurr.bff_q_psi.Out"
+    ],
+    "hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].shifted": [
+     "hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].ret",
+     "hand:q31_add[hc_vq@foc_wired_hand.h:117].a",
+     "model:scurr.bff_q_l.shifted",
+     "model:scurr.bff_q_l.ret",
+     "model:scurr.bff_q.in1",
+     "model:scurr.bff_q_l.Out"
+    ],
+    "hand:q31_add[hc_vq@foc_wired_hand.h:117].wide": [
+     "model:scurr.bff_q.wide"
+    ]
+   },
+   "conditional": false
+  },
+  {
+   "regime": "all rows; and hand:q31_add[hc_vq@foc_wired_hand.h:117].satflag == 0",
+   "rows": 9832,
+   "crossness": "via-shared-group",
+   "columns": [
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].ret",
+    "hand:q31_add[hc_vq@foc_wired_hand.h:117].wide",
+    "hand:q31_add[hc_vq@foc_wired_hand.h:120].wide"
+   ],
+   "coefficients": [
+    1,
+    1,
+    -1
+   ],
+   "constant": 0,
+   "relation": "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].ret + hand:q31_add[hc_vq@foc_wired_hand.h:117].wide - hand:q31_add[hc_vq@foc_wired_hand.h:120].wide = 0",
+   "aliases": {
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].ret": [
+     "hand:q31_add[hc_vq@foc_wired_hand.h:120].a",
+     "model:scurr.bpi_q.ret",
+     "model:scurr.bvq.in1",
+     "model:scurr.bpi_q.Out"
+    ],
+    "hand:q31_add[hc_vq@foc_wired_hand.h:117].wide": [
+     "hand:q31_add[hc_vq@foc_wired_hand.h:117].ret",
+     "hand:q31_add[hc_vq@foc_wired_hand.h:120].b",
+     "model:scurr.bff_q.wide",
+     "model:scurr.bff_q.ret",
+     "model:scurr.bvq.in2",
+     "model:scurr.bff_q.Out"
+    ],
+    "hand:q31_add[hc_vq@foc_wired_hand.h:120].wide": [
+     "model:scurr.bvq.wide"
+    ]
+   },
+   "conditional": true
+  },
+  {
+   "regime": "all rows; and hand:q31_add[hc_vq@foc_wired_hand.h:120].satflag == 1",
+   "rows": 446,
+   "crossness": "pure",
+   "columns": [
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:17].ret",
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret",
+    "model:scurr.bpi_q.y_pre"
+   ],
+   "coefficients": [
+    1,
+    1,
+    -1
+   ],
+   "constant": 0,
+   "relation": "hand:q31_shift_right[foc_pi_step@foc_pi.c:17].ret + hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret - model:scurr.bpi_q.y_pre = 0",
+   "aliases": {
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:17].ret": [
+     "model:scurr.bpi_q.yp"
+    ],
+    "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret": [],
+    "model:scurr.bpi_q.y_pre": []
+   },
+   "conditional": true
+  },
+  {
+   "regime": "rows where hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].a is present",
+   "rows": 1301,
+   "crossness": "via-shared-group",
+   "columns": [
+    "in:d16_int64",
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after",
+    "model:scurr.bpi_q.iterm"
+   ],
+   "coefficients": [
+    1,
+    -1,
+    1
+   ],
+   "constant": 0,
+   "relation": "in:d16_int64 - hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after + model:scurr.bpi_q.iterm = 0",
+   "aliases": {
+    "in:d16_int64": [
+     "hand:q31_shift_right[foc_pi_step@foc_pi.c:18].x",
+     "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_before",
+     "hand:q31_acc_add[foc_pi_step@foc_pi.c:38].before"
+    ],
+    "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after": [
+     "model:scurr.bpi_q.i_old_after",
+     "model:scurr.bpi_q.i_old",
+     "hand:s_ctrl.q_pi.integral",
+     "hand:q31_acc_add[foc_pi_step@foc_pi.c:38].after"
+    ],
+    "model:scurr.bpi_q.iterm": [
+     "hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].ret",
+     "hand:q31_acc_add[foc_pi_step@foc_pi.c:38].term"
+    ]
+   },
+   "conditional": true
+  }
+ ],
+ "approximate": [
+  {
+   "regime": "all rows",
+   "rows": 10000,
+   "crossness": "via-shared-group",
+   "columns": [
+    "hand:q31_neg[hc_vq@foc_wired_hand.h:115].ret",
+    "in:d26_int32"
+   ],
+   "coefficients": [
+    1,
+    1
+   ],
+   "constant": 1,
+   "relation": "hand:q31_neg[hc_vq@foc_wired_hand.h:115].ret + in:d26_int32 +1 = 0",
+   "aliases": {
+    "hand:q31_neg[hc_vq@foc_wired_hand.h:115].ret": [
+     "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].lo",
+     "model:scurr.bvmin.ret",
+     "model:scurr.bpi_q.lo",
+     "model:scurr.bvmin.Out"
+    ],
+    "in:d26_int32": [
+     "hand:q31_neg[hc_vq@foc_wired_hand.h:115].a",
+     "hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].hi",
+     "model:scurr.bvmin.in",
+     "model:scurr.bpi_q.hi",
+     "model:scurr.bvmax.Out"
+    ]
+   },
+   "residual_hist": {
+    "0": 166,
+    "1": 9834
+   },
+   "conditional": false
+  },
+  {
+   "regime": "all rows",
+   "rows": 10000,
+   "crossness": "via-shared-group",
+   "columns": [
+    "hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].shifted",
+    "hand:q31_mul[hc_vq@foc_wired_hand.h:117].ret"
+   ],
+   "coefficients": [
+    4,
+    -3
+   ],
+   "constant": 2,
+   "relation": "4*hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].shifted - 3*hand:q31_mul[hc_vq@foc_wired_hand.h:117].ret +2 = 0",
+   "aliases": {
+    "hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].shifted": [
+     "hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].ret",
+     "hand:q31_add[hc_vq@foc_wired_hand.h:117].a",
+     "model:scurr.bff_q_l.shifted",
+     "model:scurr.bff_q_l.ret",
+     "model:scurr.bff_q.in1",
+     "model:scurr.bff_q_l.Out"
+    ],
+    "hand:q31_mul[hc_vq@foc_wired_hand.h:117].ret": [
+     "hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].a",
+     "model:scurr.bw_id.ret",
+     "model:scurr.bff_q_l.in",
+     "model:scurr.bw_id.Out"
+    ]
+   },
+   "residual_hist": {
+    "-1": 2321,
+    "0": 2218,
+    "1": 2563,
+    "2": 2898
+   },
+   "conditional": false
+  }
+ ],
+ "xor": [],
+ "planted": {},
+ "seconds": 232.7,
+ "counts": {
+  "cross_equality_classes": {
+   "by-construction": 6,
+   "beyond-asserted": 16,
+   "asserted": 2,
+   "conditional by-construction": 4,
+   "conditional asserted": 3,
+   "conditional beyond-asserted": 8
+  },
+  "linear": {
+   "via-shared-group": 3,
+   "conditional via-shared-group": 2,
+   "conditional pure": 1
+  },
+  "approximate": {
+   "via-shared-group": 2
+  },
+  "xor": {}
+ }
+}

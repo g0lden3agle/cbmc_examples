@@ -1,0 +1,60 @@
+Reading GOTO program from 'nco_631_acc.goto'
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+__CPROVER__start /* __CPROVER__start */
+        // 0 file <built-in-additions> line 26
+        // Labels: __CPROVER_HIDE
+        LOCATION
+        // 1 file <built-in-additions> line 26
+        ASSIGN __CPROVER_dead_object := NULL
+        // 2 file <built-in-additions> line 26
+        ASSIGN __CPROVER_deallocated := NULL
+        // 3 file <built-in-additions> line 26
+        ASSIGN __CPROVER_max_malloc_size := 36028797018963968
+        // 4 file <built-in-additions> line 26
+        ASSIGN __CPROVER_memory_leak := NULL
+        // 5 file <built-in-additions> line 26
+        ASSIGN __CPROVER_rounding_mode := 0
+        // 6 file <built-in-additions> line 26
+        LOCATION
+        // 7 file /home/scott/cbmc_examples/test/cbmc/bench/theory/x7/nco_first_toggle.c line 15
+        LOCATION
+        // 8 file /home/scott/cbmc_examples/test/cbmc/bench/theory/x7/nco_first_toggle.c line 15
+        DECL harness::1::phase : unsignedbv[16]
+        // 9 file /home/scott/cbmc_examples/test/cbmc/bench/theory/x7/nco_first_toggle.c line 15
+        ASSIGN harness::1::phase := cast(0, unsignedbv[16])
+        // 10 file /home/scott/cbmc_examples/test/cbmc/bench/theory/x7/nco_first_toggle.c line 15
+        DECL harness::1::t : unsignedbv[32]
+        // 11 file /home/scott/cbmc_examples/test/cbmc/bench/theory/x7/nco_first_toggle.c line 15
+        ASSIGN harness::1::t := 0
+        // 12 no location
+     1: ASSIGN accelerate::overflow_0 := false
+        // 13 no location
+        ASSIGN accelerate::overflow_0 := accelerate::overflow_0 ∨ ((overflow-+((100 - cast(50, unsignedbv[32])) * 65536, 50) ∨ overflow-*(100 - cast(50, unsignedbv[32]), 65536)) ∨ overflow--(100, cast(50, unsignedbv[32])))
+        // 14 file /home/scott/cbmc_examples/test/cbmc/bench/theory/x7/nco_first_toggle.c line 15
+        IF ¬(cast(harness::1::phase, unsignedbv[32]) ≤ ((100 - cast(50, unsignedbv[32])) * 65536 + 50) / 100) THEN GOTO 3
+        // 15 no location
+        ASSIGN accelerate::overflow_0 := accelerate::overflow_0 ∨ ((((overflow-+(cast(harness::1::phase, unsignedbv[32]), (8000 * 65536 + (cast(10000, unsignedbv[32]) * 1000) / 2) / (cast(10000, unsignedbv[32]) * 1000)) ∨ overflow-+(8000 * 65536, (cast(10000, unsignedbv[32]) * 1000) / 2)) ∨ bitand(cast(harness::1::phase, unsignedbv[32]) + (8000 * 65536 + (cast(10000, unsignedbv[32]) * 1000) / 2) / (cast(10000, unsignedbv[32]) * 1000), 65535) > 32767) ∨ overflow-*(cast(10000, unsignedbv[32]), 1000)) ∨ overflow-*(8000, 65536))
+        // 16 no location
+        ASSIGN accelerate::overflow_0 := accelerate::overflow_0 ∨ ((((overflow-+(cast(harness::1::phase, unsignedbv[32]), (8000 * 65536 + (cast(10000, unsignedbv[32]) * 1000) / 2) / (cast(10000, unsignedbv[32]) * 1000)) ∨ overflow-+(8000 * 65536, (cast(10000, unsignedbv[32]) * 1000) / 2)) ∨ bitand(cast(harness::1::phase, unsignedbv[32]) + (8000 * 65536 + (cast(10000, unsignedbv[32]) * 1000) / 2) / (cast(10000, unsignedbv[32]) * 1000), 65535) > 32767) ∨ overflow-*(cast(10000, unsignedbv[32]), 1000)) ∨ overflow-*(8000, 65536))
+        // 17 file /home/scott/cbmc_examples/test/cbmc/bench/theory/x7/nco_first_toggle.c line 15
+        ASSIGN harness::1::phase := cast(bitand(cast(harness::1::phase, unsignedbv[32]) + (8000 * 65536 + (cast(10000, unsignedbv[32]) * 1000) / 2) / (cast(10000, unsignedbv[32]) * 1000), 65535), unsignedbv[16])
+        // 18 no location
+        ASSIGN accelerate::overflow_0 := accelerate::overflow_0 ∨ overflow-+(harness::1::t, 1)
+        // 19 file /home/scott/cbmc_examples/test/cbmc/bench/theory/x7/nco_first_toggle.c line 15
+        ASSIGN harness::1::t := harness::1::t + 1
+        // 20 no location
+        IF ¬accelerate::overflow_0 THEN GOTO 2
+        // 21 file /home/scott/cbmc_examples/test/cbmc/bench/theory/x7/nco_first_toggle.c line 15
+     2: GOTO 1
+        // 22 file /home/scott/cbmc_examples/test/cbmc/bench/theory/x7/nco_first_toggle.c line 15
+     3: ASSERT harness::1::t ≤ 631 // assertion t <= FIRST_TOGGLE_BOUND
+        // 23 file /home/scott/cbmc_examples/test/cbmc/bench/theory/x7/nco_first_toggle.c line 15
+        DEAD harness::1::t
+        // 24 file /home/scott/cbmc_examples/test/cbmc/bench/theory/x7/nco_first_toggle.c line 15
+        DEAD harness::1::phase
+        // 25 file /home/scott/cbmc_examples/test/cbmc/bench/theory/x7/nco_first_toggle.c line 15
+        LOCATION
+        // 26 no location
+        END_FUNCTION
+

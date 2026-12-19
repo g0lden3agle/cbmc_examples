@@ -1,0 +1,8 @@
+4 runs: 2 proofs x 2 configs, timeout 300s, -j1
+uav_04_washout_block         XD      ✓ 0s (sat 0s)
+uav_04_washout_block         D       ✓ 0s (sat 0s)
+uav_10_step_modes            XD      ✓ 106s (sat 1s)
+uav_10_step_modes            D       ✓ 102s (sat 1s)
+2 runs: 1 proofs x 2 configs, timeout 120s, -j1
+uav_02_math_blocks           XD      TO (120s)
+uav_02_math_blocks           D       TO (120s)

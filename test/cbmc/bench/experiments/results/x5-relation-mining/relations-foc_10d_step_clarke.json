@@ -1,0 +1,723 @@
+{
+ "proof": "foc_10d_step_clarke",
+ "csv": "trace-foc_10d_step_clarke.csv",
+ "rows": 10000,
+ "columns": {
+  "in": 24,
+  "hand": 36,
+  "model": 32
+ },
+ "regimes": [
+  {
+   "label": "all rows",
+   "rows": 10000,
+   "columns": 92,
+   "constant": 16,
+   "groups": 37,
+   "groups_by_side": {
+    "in": 24,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 11
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sinp.bib_q.Out",
+    "model:sinp.bia_q.Out"
+   ],
+   "nullspace_dim_mod_p": 4,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d09_bool == 0",
+   "rows": 4942,
+   "columns": 92,
+   "constant": 18,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 23,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 11
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sinp.bib_q.Out",
+    "model:sinp.bia_q.Out"
+   ],
+   "nullspace_dim_mod_p": 6,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d09_bool == 1",
+   "rows": 5058,
+   "columns": 92,
+   "constant": 18,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 23,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 11
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sinp.bib_q.Out",
+    "model:sinp.bia_q.Out"
+   ],
+   "nullspace_dim_mod_p": 6,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d11_bool == 0",
+   "rows": 4999,
+   "columns": 92,
+   "constant": 18,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 23,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 11
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sinp.bib_q.Out",
+    "model:sinp.bia_q.Out"
+   ],
+   "nullspace_dim_mod_p": 5,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d11_bool == 1",
+   "rows": 5001,
+   "columns": 92,
+   "constant": 18,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 23,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 11
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sinp.bib_q.Out",
+    "model:sinp.bia_q.Out"
+   ],
+   "nullspace_dim_mod_p": 5,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d17_bool == 0",
+   "rows": 5052,
+   "columns": 92,
+   "constant": 18,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 23,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 11
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sinp.bib_q.Out",
+    "model:sinp.bia_q.Out"
+   ],
+   "nullspace_dim_mod_p": 4,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d17_bool == 1",
+   "rows": 4948,
+   "columns": 92,
+   "constant": 18,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 23,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 11
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sinp.bib_q.Out",
+    "model:sinp.bia_q.Out"
+   ],
+   "nullspace_dim_mod_p": 6,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d18_bool == 1",
+   "rows": 9947,
+   "columns": 92,
+   "constant": 17,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 23,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 11
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sinp.bib_q.Out",
+    "model:sinp.bia_q.Out"
+   ],
+   "nullspace_dim_mod_p": 5,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d20_bool == 1",
+   "rows": 9938,
+   "columns": 92,
+   "constant": 17,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 23,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 11
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sinp.bib_q.Out",
+    "model:sinp.bia_q.Out"
+   ],
+   "nullspace_dim_mod_p": 5,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d22_bool == 1",
+   "rows": 9944,
+   "columns": 92,
+   "constant": 17,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 23,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 11
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sinp.bib_q.Out",
+    "model:sinp.bia_q.Out"
+   ],
+   "nullspace_dim_mod_p": 5,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and hand:q31_scale[foc_clarke@foc_transforms.c:13/1].satflag == 0",
+   "rows": 6445,
+   "columns": 92,
+   "constant": 18,
+   "groups": 34,
+   "groups_by_side": {
+    "in": 24,
+    "hand": 0,
+    "model": 1,
+    "hand/model": 9
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sinp.bia_q.Out"
+   ],
+   "nullspace_dim_mod_p": 5,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and hand:q31_scale[foc_clarke@foc_transforms.c:13/1].satflag == 1",
+   "rows": 3555,
+   "columns": 92,
+   "constant": 18,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 24,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 10
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sinp.bib_q.Out",
+    "model:sinp.bia_q.Out"
+   ],
+   "nullspace_dim_mod_p": 4,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and hand:q31_add[foc_clarke@foc_transforms.c:13].satflag == 0",
+   "rows": 7481,
+   "columns": 92,
+   "constant": 18,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 24,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 9
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sinp.bib_q.Out",
+    "model:sinp.bia_q.Out"
+   ],
+   "nullspace_dim_mod_p": 5,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and hand:q31_add[foc_clarke@foc_transforms.c:13].satflag == 1",
+   "rows": 2519,
+   "columns": 92,
+   "constant": 18,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 24,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 10
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sinp.bib_q.Out",
+    "model:sinp.bia_q.Out"
+   ],
+   "nullspace_dim_mod_p": 5,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  }
+ ],
+ "equalities": [
+  {
+   "category": "asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_from_float[hc_current_in@foc_wired_hand.h:25/1].ret",
+    "hand:q31_scale[foc_clarke@foc_transforms.c:13/2].a",
+    "hand:foc_clarke[hc_clarke@foc_wired_hand.h:67].alpha",
+    "model:sclarke.bia_k.in",
+    "model:sinp.bia_s.Out"
+   ],
+   "form": [
+    "hand:q31_scale[foc_clarke@foc_transforms.c:13/2].a = hand:q31_from_float[hc_current_in@foc_wired_hand.h:25/1].ret",
+    "hand:foc_clarke[hc_clarke@foc_wired_hand.h:67].alpha = hand:q31_from_float[hc_current_in@foc_wired_hand.h:25/1].ret",
+    "model:sclarke.bia_k.in = hand:q31_from_float[hc_current_in@foc_wired_hand.h:25/1].ret",
+    "model:sinp.bia_s.Out = hand:q31_from_float[hc_current_in@foc_wired_hand.h:25/1].ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_from_float[hc_current_in@foc_wired_hand.h:25/2].ret",
+    "hand:q31_scale[foc_clarke@foc_transforms.c:13/1].a",
+    "model:sclarke.bib_k.in",
+    "model:sinp.bib_s.Out"
+   ],
+   "form": [
+    "hand:q31_scale[foc_clarke@foc_transforms.c:13/1].a = hand:q31_from_float[hc_current_in@foc_wired_hand.h:25/2].ret",
+    "model:sclarke.bib_k.in = hand:q31_from_float[hc_current_in@foc_wired_hand.h:25/2].ret",
+    "model:sinp.bib_s.Out = hand:q31_from_float[hc_current_in@foc_wired_hand.h:25/2].ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_scale[foc_clarke@foc_transforms.c:13/1].wide",
+    "model:sclarke.bib_k.wide"
+   ],
+   "form": [
+    "model:sclarke.bib_k.wide = hand:q31_scale[foc_clarke@foc_transforms.c:13/1].wide"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_scale[foc_clarke@foc_transforms.c:13/1].shifted",
+    "model:sclarke.bib_k.shifted"
+   ],
+   "form": [
+    "model:sclarke.bib_k.shifted = hand:q31_scale[foc_clarke@foc_transforms.c:13/1].shifted"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_scale[foc_clarke@foc_transforms.c:13/1].ret",
+    "hand:q31_add[foc_clarke@foc_transforms.c:13].b",
+    "model:sclarke.bib_k.ret",
+    "model:sclarke.bi_beta.in2",
+    "model:sclarke.bib_k.Out"
+   ],
+   "form": [
+    "hand:q31_add[foc_clarke@foc_transforms.c:13].b = hand:q31_scale[foc_clarke@foc_transforms.c:13/1].ret",
+    "model:sclarke.bib_k.ret = hand:q31_scale[foc_clarke@foc_transforms.c:13/1].ret",
+    "model:sclarke.bi_beta.in2 = hand:q31_scale[foc_clarke@foc_transforms.c:13/1].ret",
+    "model:sclarke.bib_k.Out = hand:q31_scale[foc_clarke@foc_transforms.c:13/1].ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_scale[foc_clarke@foc_transforms.c:13/1].satflag",
+    "model:sclarke.bib_k.satflag"
+   ],
+   "form": [
+    "model:sclarke.bib_k.satflag = hand:q31_scale[foc_clarke@foc_transforms.c:13/1].satflag"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_scale[foc_clarke@foc_transforms.c:13/2].wide",
+    "model:sclarke.bia_k.wide"
+   ],
+   "form": [
+    "model:sclarke.bia_k.wide = hand:q31_scale[foc_clarke@foc_transforms.c:13/2].wide"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_scale[foc_clarke@foc_transforms.c:13/2].shifted",
+    "hand:q31_scale[foc_clarke@foc_transforms.c:13/2].ret",
+    "hand:q31_add[foc_clarke@foc_transforms.c:13].a",
+    "model:sclarke.bia_k.shifted",
+    "model:sclarke.bia_k.ret",
+    "model:sclarke.bi_beta.in1",
+    "model:sclarke.bia_k.Out"
+   ],
+   "form": [
+    "hand:q31_scale[foc_clarke@foc_transforms.c:13/2].ret = hand:q31_scale[foc_clarke@foc_transforms.c:13/2].shifted",
+    "hand:q31_add[foc_clarke@foc_transforms.c:13].a = hand:q31_scale[foc_clarke@foc_transforms.c:13/2].shifted",
+    "model:sclarke.bia_k.shifted = hand:q31_scale[foc_clarke@foc_transforms.c:13/2].shifted",
+    "model:sclarke.bia_k.ret = hand:q31_scale[foc_clarke@foc_transforms.c:13/2].shifted",
+    "model:sclarke.bi_beta.in1 = hand:q31_scale[foc_clarke@foc_transforms.c:13/2].shifted",
+    "model:sclarke.bia_k.Out = hand:q31_scale[foc_clarke@foc_transforms.c:13/2].shifted"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_add[foc_clarke@foc_transforms.c:13].wide",
+    "model:sclarke.bi_beta.wide"
+   ],
+   "form": [
+    "model:sclarke.bi_beta.wide = hand:q31_add[foc_clarke@foc_transforms.c:13].wide"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_add[foc_clarke@foc_transforms.c:13].ret",
+    "hand:foc_clarke[hc_clarke@foc_wired_hand.h:67].beta",
+    "model:sclarke.bi_beta.ret",
+    "model:sclarke.bi_beta.Out"
+   ],
+   "form": [
+    "hand:foc_clarke[hc_clarke@foc_wired_hand.h:67].beta = hand:q31_add[foc_clarke@foc_transforms.c:13].ret",
+    "model:sclarke.bi_beta.ret = hand:q31_add[foc_clarke@foc_transforms.c:13].ret",
+    "model:sclarke.bi_beta.Out = hand:q31_add[foc_clarke@foc_transforms.c:13].ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_add[foc_clarke@foc_transforms.c:13].satflag",
+    "model:sclarke.bi_beta.satflag"
+   ],
+   "form": [
+    "model:sclarke.bi_beta.satflag = hand:q31_add[foc_clarke@foc_transforms.c:13].satflag"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows; and hand:q31_scale[foc_clarke@foc_transforms.c:13/1].satflag == 0",
+   "rows": 6445,
+   "columns": [
+    "hand:q31_from_float[hc_current_in@foc_wired_hand.h:25/2].ret",
+    "hand:q31_scale[foc_clarke@foc_transforms.c:13/1].a",
+    "model:sclarke.bib_k.in",
+    "model:sinp.bib_q.Out",
+    "model:sinp.bib_s.Out"
+   ],
+   "form": [
+    "hand:q31_scale[foc_clarke@foc_transforms.c:13/1].a = hand:q31_from_float[hc_current_in@foc_wired_hand.h:25/2].ret",
+    "model:sclarke.bib_k.in = hand:q31_from_float[hc_current_in@foc_wired_hand.h:25/2].ret",
+    "model:sinp.bib_q.Out = hand:q31_from_float[hc_current_in@foc_wired_hand.h:25/2].ret",
+    "model:sinp.bib_s.Out = hand:q31_from_float[hc_current_in@foc_wired_hand.h:25/2].ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows; and hand:q31_scale[foc_clarke@foc_transforms.c:13/1].satflag == 0",
+   "rows": 6445,
+   "columns": [
+    "hand:q31_scale[foc_clarke@foc_transforms.c:13/1].shifted",
+    "hand:q31_scale[foc_clarke@foc_transforms.c:13/1].ret",
+    "hand:q31_add[foc_clarke@foc_transforms.c:13].b",
+    "model:sclarke.bib_k.shifted",
+    "model:sclarke.bib_k.ret",
+    "model:sclarke.bi_beta.in2",
+    "model:sclarke.bib_k.Out"
+   ],
+   "form": [
+    "hand:q31_scale[foc_clarke@foc_transforms.c:13/1].ret = hand:q31_scale[foc_clarke@foc_transforms.c:13/1].shifted",
+    "hand:q31_add[foc_clarke@foc_transforms.c:13].b = hand:q31_scale[foc_clarke@foc_transforms.c:13/1].shifted",
+    "model:sclarke.bib_k.shifted = hand:q31_scale[foc_clarke@foc_transforms.c:13/1].shifted",
+    "model:sclarke.bib_k.ret = hand:q31_scale[foc_clarke@foc_transforms.c:13/1].shifted",
+    "model:sclarke.bi_beta.in2 = hand:q31_scale[foc_clarke@foc_transforms.c:13/1].shifted",
+    "model:sclarke.bib_k.Out = hand:q31_scale[foc_clarke@foc_transforms.c:13/1].shifted"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "asserted",
+   "regime": "all rows; and hand:q31_add[foc_clarke@foc_transforms.c:13].satflag == 0",
+   "rows": 7481,
+   "columns": [
+    "hand:q31_add[foc_clarke@foc_transforms.c:13].wide",
+    "hand:q31_add[foc_clarke@foc_transforms.c:13].ret",
+    "hand:foc_clarke[hc_clarke@foc_wired_hand.h:67].beta",
+    "model:sclarke.bi_beta.wide",
+    "model:sclarke.bi_beta.ret",
+    "model:sclarke.bi_beta.Out"
+   ],
+   "form": [
+    "hand:q31_add[foc_clarke@foc_transforms.c:13].ret = hand:q31_add[foc_clarke@foc_transforms.c:13].wide",
+    "hand:foc_clarke[hc_clarke@foc_wired_hand.h:67].beta = hand:q31_add[foc_clarke@foc_transforms.c:13].wide",
+    "model:sclarke.bi_beta.wide = hand:q31_add[foc_clarke@foc_transforms.c:13].wide",
+    "model:sclarke.bi_beta.ret = hand:q31_add[foc_clarke@foc_transforms.c:13].wide",
+    "model:sclarke.bi_beta.Out = hand:q31_add[foc_clarke@foc_transforms.c:13].wide"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  }
+ ],
+ "linear": [
+  {
+   "regime": "all rows",
+   "rows": 10000,
+   "crossness": "via-shared-group",
+   "columns": [
+    "hand:q31_scale[foc_clarke@foc_transforms.c:13/1].ret",
+    "hand:q31_scale[foc_clarke@foc_transforms.c:13/2].shifted",
+    "hand:q31_add[foc_clarke@foc_transforms.c:13].wide"
+   ],
+   "coefficients": [
+    1,
+    1,
+    -1
+   ],
+   "constant": 0,
+   "relation": "hand:q31_scale[foc_clarke@foc_transforms.c:13/1].ret + hand:q31_scale[foc_clarke@foc_transforms.c:13/2].shifted - hand:q31_add[foc_clarke@foc_transforms.c:13].wide = 0",
+   "aliases": {
+    "hand:q31_scale[foc_clarke@foc_transforms.c:13/1].ret": [
+     "hand:q31_add[foc_clarke@foc_transforms.c:13].b",
+     "model:sclarke.bib_k.ret",
+     "model:sclarke.bi_beta.in2",
+     "model:sclarke.bib_k.Out"
+    ],
+    "hand:q31_scale[foc_clarke@foc_transforms.c:13/2].shifted": [
+     "hand:q31_scale[foc_clarke@foc_transforms.c:13/2].ret",
+     "hand:q31_add[foc_clarke@foc_transforms.c:13].a",
+     "model:sclarke.bia_k.shifted",
+     "model:sclarke.bia_k.ret",
+     "model:sclarke.bi_beta.in1",
+     "model:sclarke.bia_k.Out"
+    ],
+    "hand:q31_add[foc_clarke@foc_transforms.c:13].wide": [
+     "model:sclarke.bi_beta.wide"
+    ]
+   },
+   "conditional": false
+  },
+  {
+   "regime": "all rows; and hand:q31_scale[foc_clarke@foc_transforms.c:13/1].satflag == 0",
+   "rows": 6445,
+   "crossness": "via-shared-group",
+   "columns": [
+    "hand:q31_scale[foc_clarke@foc_transforms.c:13/1].shifted",
+    "hand:q31_scale[foc_clarke@foc_transforms.c:13/2].shifted",
+    "hand:q31_add[foc_clarke@foc_transforms.c:13].wide"
+   ],
+   "coefficients": [
+    1,
+    1,
+    -1
+   ],
+   "constant": 0,
+   "relation": "hand:q31_scale[foc_clarke@foc_transforms.c:13/1].shifted + hand:q31_scale[foc_clarke@foc_transforms.c:13/2].shifted - hand:q31_add[foc_clarke@foc_transforms.c:13].wide = 0",
+   "aliases": {
+    "hand:q31_scale[foc_clarke@foc_transforms.c:13/1].shifted": [
+     "hand:q31_scale[foc_clarke@foc_transforms.c:13/1].ret",
+     "hand:q31_add[foc_clarke@foc_transforms.c:13].b",
+     "model:sclarke.bib_k.shifted",
+     "model:sclarke.bib_k.ret",
+     "model:sclarke.bi_beta.in2",
+     "model:sclarke.bib_k.Out"
+    ],
+    "hand:q31_scale[foc_clarke@foc_transforms.c:13/2].shifted": [
+     "hand:q31_scale[foc_clarke@foc_transforms.c:13/2].ret",
+     "hand:q31_add[foc_clarke@foc_transforms.c:13].a",
+     "model:sclarke.bia_k.shifted",
+     "model:sclarke.bia_k.ret",
+     "model:sclarke.bi_beta.in1",
+     "model:sclarke.bia_k.Out"
+    ],
+    "hand:q31_add[foc_clarke@foc_transforms.c:13].wide": [
+     "model:sclarke.bi_beta.wide"
+    ]
+   },
+   "conditional": true
+  }
+ ],
+ "approximate": [],
+ "xor": [],
+ "planted": {},
+ "seconds": 22.5,
+ "counts": {
+  "cross_equality_classes": {
+   "asserted": 2,
+   "beyond-asserted": 9,
+   "conditional beyond-asserted": 2,
+   "conditional asserted": 1
+  },
+  "linear": {
+   "via-shared-group": 1,
+   "conditional via-shared-group": 1
+  },
+  "approximate": {},
+  "xor": {}
+ }
+}

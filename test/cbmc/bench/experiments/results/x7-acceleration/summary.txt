@@ -1,0 +1,12 @@
+nco_631_unwind700                        rc=0   VERIFICATION SUCCESSFUL  BENCH_TIME 0.14 16692
+accelerate rc=0 14 lines mentioning acceleration
+nco_631_acc_unwind3                      rc=10  VERIFICATION FAILED      BENCH_TIME 0.03 14540
+full_631_unwind700                       rc=124 TIMEOUT 120s             BENCH_TIME 120.07 391396
+accelerate rc=134 74 lines mentioning acceleration
+full_631_acc_unwind3                     rc=6   ERROR                    BENCH_TIME 0.03 11532
+nco_630_unwind700                        rc=10  VERIFICATION FAILED      BENCH_TIME 0.16 17768
+accelerate rc=0 14 lines mentioning acceleration
+nco_630_acc_unwind3                      rc=10  VERIFICATION FAILED      BENCH_TIME 0.03 14236
+full_630_unwind700                       rc=124 TIMEOUT 120s             BENCH_TIME 120.06 379656
+accelerate rc=134 74 lines mentioning acceleration
+full_630_acc_unwind3                     rc=6   ERROR                    BENCH_TIME 0.04 11556

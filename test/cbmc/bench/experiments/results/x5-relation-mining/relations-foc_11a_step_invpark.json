@@ -1,0 +1,799 @@
+{
+ "proof": "foc_11a_step_invpark",
+ "csv": "trace-foc_11a_step_invpark.csv",
+ "rows": 10000,
+ "columns": {
+  "in": 28,
+  "hand": 39,
+  "model": 36
+ },
+ "regimes": [
+  {
+   "label": "all rows",
+   "rows": 10000,
+   "columns": 103,
+   "constant": 0,
+   "groups": 46,
+   "groups_by_side": {
+    "in": 28,
+    "hand": 0,
+    "model": 4,
+    "hand/model": 14
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:smod.bd_s.in1",
+    "model:smod.bq_c.in2",
+    "model:smod.bq_s.in1",
+    "model:smod.bq_s.in2"
+   ],
+   "nullspace_dim_mod_p": 5,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d09_bool == 0",
+   "rows": 5023,
+   "columns": 103,
+   "constant": 2,
+   "groups": 45,
+   "groups_by_side": {
+    "in": 27,
+    "hand": 0,
+    "model": 4,
+    "hand/model": 14
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:smod.bd_s.in1",
+    "model:smod.bq_c.in2",
+    "model:smod.bq_s.in1",
+    "model:smod.bq_s.in2"
+   ],
+   "nullspace_dim_mod_p": 9,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d09_bool == 1",
+   "rows": 4977,
+   "columns": 103,
+   "constant": 2,
+   "groups": 45,
+   "groups_by_side": {
+    "in": 27,
+    "hand": 0,
+    "model": 4,
+    "hand/model": 14
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:smod.bd_s.in1",
+    "model:smod.bq_c.in2",
+    "model:smod.bq_s.in1",
+    "model:smod.bq_s.in2"
+   ],
+   "nullspace_dim_mod_p": 6,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d11_bool == 0",
+   "rows": 5018,
+   "columns": 103,
+   "constant": 2,
+   "groups": 45,
+   "groups_by_side": {
+    "in": 27,
+    "hand": 0,
+    "model": 4,
+    "hand/model": 14
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:smod.bd_s.in1",
+    "model:smod.bq_c.in2",
+    "model:smod.bq_s.in1",
+    "model:smod.bq_s.in2"
+   ],
+   "nullspace_dim_mod_p": 5,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d11_bool == 1",
+   "rows": 4982,
+   "columns": 103,
+   "constant": 2,
+   "groups": 45,
+   "groups_by_side": {
+    "in": 27,
+    "hand": 0,
+    "model": 4,
+    "hand/model": 14
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:smod.bd_s.in1",
+    "model:smod.bq_c.in2",
+    "model:smod.bq_s.in1",
+    "model:smod.bq_s.in2"
+   ],
+   "nullspace_dim_mod_p": 9,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d17_bool == 0",
+   "rows": 4997,
+   "columns": 103,
+   "constant": 2,
+   "groups": 45,
+   "groups_by_side": {
+    "in": 27,
+    "hand": 0,
+    "model": 4,
+    "hand/model": 14
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:smod.bd_s.in1",
+    "model:smod.bq_c.in2",
+    "model:smod.bq_s.in1",
+    "model:smod.bq_s.in2"
+   ],
+   "nullspace_dim_mod_p": 7,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d17_bool == 1",
+   "rows": 5003,
+   "columns": 103,
+   "constant": 2,
+   "groups": 45,
+   "groups_by_side": {
+    "in": 27,
+    "hand": 0,
+    "model": 4,
+    "hand/model": 14
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:smod.bd_s.in1",
+    "model:smod.bq_c.in2",
+    "model:smod.bq_s.in1",
+    "model:smod.bq_s.in2"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d18_bool == 1",
+   "rows": 9951,
+   "columns": 103,
+   "constant": 1,
+   "groups": 45,
+   "groups_by_side": {
+    "in": 27,
+    "hand": 0,
+    "model": 4,
+    "hand/model": 14
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:smod.bd_s.in1",
+    "model:smod.bq_c.in2",
+    "model:smod.bq_s.in1",
+    "model:smod.bq_s.in2"
+   ],
+   "nullspace_dim_mod_p": 6,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d20_bool == 1",
+   "rows": 9943,
+   "columns": 103,
+   "constant": 1,
+   "groups": 45,
+   "groups_by_side": {
+    "in": 27,
+    "hand": 0,
+    "model": 4,
+    "hand/model": 14
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:smod.bd_s.in1",
+    "model:smod.bq_c.in2",
+    "model:smod.bq_s.in1",
+    "model:smod.bq_s.in2"
+   ],
+   "nullspace_dim_mod_p": 5,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d22_bool == 1",
+   "rows": 9926,
+   "columns": 103,
+   "constant": 1,
+   "groups": 45,
+   "groups_by_side": {
+    "in": 27,
+    "hand": 0,
+    "model": 4,
+    "hand/model": 14
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:smod.bd_s.in1",
+    "model:smod.bq_c.in2",
+    "model:smod.bq_s.in1",
+    "model:smod.bq_s.in2"
+   ],
+   "nullspace_dim_mod_p": 5,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and hand:q31_sub[foc_inv_park@foc_transforms.c:39].satflag == 0",
+   "rows": 9832,
+   "columns": 103,
+   "constant": 2,
+   "groups": 44,
+   "groups_by_side": {
+    "in": 28,
+    "hand": 0,
+    "model": 4,
+    "hand/model": 12
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:smod.bd_s.in1",
+    "model:smod.bq_c.in2",
+    "model:smod.bq_s.in1",
+    "model:smod.bq_s.in2"
+   ],
+   "nullspace_dim_mod_p": 6,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and hand:q31_add[foc_inv_park@foc_transforms.c:40].satflag == 0",
+   "rows": 9847,
+   "columns": 103,
+   "constant": 2,
+   "groups": 44,
+   "groups_by_side": {
+    "in": 28,
+    "hand": 0,
+    "model": 4,
+    "hand/model": 12
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:smod.bd_s.in1",
+    "model:smod.bq_c.in2",
+    "model:smod.bq_s.in1",
+    "model:smod.bq_s.in2"
+   ],
+   "nullspace_dim_mod_p": 5,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  }
+ ],
+ "equalities": [
+  {
+   "category": "by-construction",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "in:d24_int32",
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:39/2].a",
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:40/2].b",
+    "model:smod.bd_c.in1"
+   ],
+   "form": [
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:39/2].a = in:d24_int32",
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:40/2].b = in:d24_int32",
+    "model:smod.bd_c.in1 = in:d24_int32"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "by-construction",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "in:d25_int32",
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:39/1].a",
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:40/1].b",
+    "model:smod.bq_c.in1"
+   ],
+   "form": [
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:39/1].a = in:d25_int32",
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:40/1].b = in:d25_int32",
+    "model:smod.bq_c.in1 = in:d25_int32"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "by-construction",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "in:d26_int32",
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:39/1].b",
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:40/2].a",
+    "model:smod.bd_s.in2"
+   ],
+   "form": [
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:39/1].b = in:d26_int32",
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:40/2].a = in:d26_int32",
+    "model:smod.bd_s.in2 = in:d26_int32"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "by-construction",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "in:d27_int32",
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:39/2].b",
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:40/1].a",
+    "model:smod.bd_c.in2"
+   ],
+   "form": [
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:39/2].b = in:d27_int32",
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:40/1].a = in:d27_int32",
+    "model:smod.bd_c.in2 = in:d27_int32"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:39/1].wide",
+    "model:smod.bq_s.wide"
+   ],
+   "form": [
+    "model:smod.bq_s.wide = hand:q31_mul[foc_inv_park@foc_transforms.c:39/1].wide"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:39/1].ret",
+    "hand:q31_sub[foc_inv_park@foc_transforms.c:39].b",
+    "model:smod.bq_s.ret",
+    "model:smod.bm_alpha.in2",
+    "model:smod.bq_s.Out"
+   ],
+   "form": [
+    "hand:q31_sub[foc_inv_park@foc_transforms.c:39].b = hand:q31_mul[foc_inv_park@foc_transforms.c:39/1].ret",
+    "model:smod.bq_s.ret = hand:q31_mul[foc_inv_park@foc_transforms.c:39/1].ret",
+    "model:smod.bm_alpha.in2 = hand:q31_mul[foc_inv_park@foc_transforms.c:39/1].ret",
+    "model:smod.bq_s.Out = hand:q31_mul[foc_inv_park@foc_transforms.c:39/1].ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:39/2].wide",
+    "model:smod.bd_c.wide"
+   ],
+   "form": [
+    "model:smod.bd_c.wide = hand:q31_mul[foc_inv_park@foc_transforms.c:39/2].wide"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:39/2].ret",
+    "hand:q31_sub[foc_inv_park@foc_transforms.c:39].a",
+    "model:smod.bd_c.ret",
+    "model:smod.bm_alpha.in1",
+    "model:smod.bd_c.Out"
+   ],
+   "form": [
+    "hand:q31_sub[foc_inv_park@foc_transforms.c:39].a = hand:q31_mul[foc_inv_park@foc_transforms.c:39/2].ret",
+    "model:smod.bd_c.ret = hand:q31_mul[foc_inv_park@foc_transforms.c:39/2].ret",
+    "model:smod.bm_alpha.in1 = hand:q31_mul[foc_inv_park@foc_transforms.c:39/2].ret",
+    "model:smod.bd_c.Out = hand:q31_mul[foc_inv_park@foc_transforms.c:39/2].ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_sub[foc_inv_park@foc_transforms.c:39].wide",
+    "model:smod.bm_alpha.wide"
+   ],
+   "form": [
+    "model:smod.bm_alpha.wide = hand:q31_sub[foc_inv_park@foc_transforms.c:39].wide"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_sub[foc_inv_park@foc_transforms.c:39].ret",
+    "hand:foc_inv_park[hc_inv_park@foc_wired_hand.h:137].alpha",
+    "model:smod.bm_alpha.ret",
+    "model:smod.bm_alpha.Out"
+   ],
+   "form": [
+    "hand:foc_inv_park[hc_inv_park@foc_wired_hand.h:137].alpha = hand:q31_sub[foc_inv_park@foc_transforms.c:39].ret",
+    "model:smod.bm_alpha.ret = hand:q31_sub[foc_inv_park@foc_transforms.c:39].ret",
+    "model:smod.bm_alpha.Out = hand:q31_sub[foc_inv_park@foc_transforms.c:39].ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_sub[foc_inv_park@foc_transforms.c:39].satflag",
+    "model:smod.bm_alpha.satflag"
+   ],
+   "form": [
+    "model:smod.bm_alpha.satflag = hand:q31_sub[foc_inv_park@foc_transforms.c:39].satflag"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:40/1].wide",
+    "model:smod.bq_c.wide"
+   ],
+   "form": [
+    "model:smod.bq_c.wide = hand:q31_mul[foc_inv_park@foc_transforms.c:40/1].wide"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:40/1].ret",
+    "hand:q31_add[foc_inv_park@foc_transforms.c:40].b",
+    "model:smod.bq_c.ret",
+    "model:smod.bm_beta.in2",
+    "model:smod.bq_c.Out"
+   ],
+   "form": [
+    "hand:q31_add[foc_inv_park@foc_transforms.c:40].b = hand:q31_mul[foc_inv_park@foc_transforms.c:40/1].ret",
+    "model:smod.bq_c.ret = hand:q31_mul[foc_inv_park@foc_transforms.c:40/1].ret",
+    "model:smod.bm_beta.in2 = hand:q31_mul[foc_inv_park@foc_transforms.c:40/1].ret",
+    "model:smod.bq_c.Out = hand:q31_mul[foc_inv_park@foc_transforms.c:40/1].ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:40/2].wide",
+    "model:smod.bd_s.wide"
+   ],
+   "form": [
+    "model:smod.bd_s.wide = hand:q31_mul[foc_inv_park@foc_transforms.c:40/2].wide"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:40/2].ret",
+    "hand:q31_add[foc_inv_park@foc_transforms.c:40].a",
+    "model:smod.bd_s.ret",
+    "model:smod.bm_beta.in1",
+    "model:smod.bd_s.Out"
+   ],
+   "form": [
+    "hand:q31_add[foc_inv_park@foc_transforms.c:40].a = hand:q31_mul[foc_inv_park@foc_transforms.c:40/2].ret",
+    "model:smod.bd_s.ret = hand:q31_mul[foc_inv_park@foc_transforms.c:40/2].ret",
+    "model:smod.bm_beta.in1 = hand:q31_mul[foc_inv_park@foc_transforms.c:40/2].ret",
+    "model:smod.bd_s.Out = hand:q31_mul[foc_inv_park@foc_transforms.c:40/2].ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_add[foc_inv_park@foc_transforms.c:40].wide",
+    "model:smod.bm_beta.wide"
+   ],
+   "form": [
+    "model:smod.bm_beta.wide = hand:q31_add[foc_inv_park@foc_transforms.c:40].wide"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_add[foc_inv_park@foc_transforms.c:40].ret",
+    "hand:foc_inv_park[hc_inv_park@foc_wired_hand.h:137].beta",
+    "model:smod.bm_beta.ret",
+    "model:smod.bm_beta.Out"
+   ],
+   "form": [
+    "hand:foc_inv_park[hc_inv_park@foc_wired_hand.h:137].beta = hand:q31_add[foc_inv_park@foc_transforms.c:40].ret",
+    "model:smod.bm_beta.ret = hand:q31_add[foc_inv_park@foc_transforms.c:40].ret",
+    "model:smod.bm_beta.Out = hand:q31_add[foc_inv_park@foc_transforms.c:40].ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_add[foc_inv_park@foc_transforms.c:40].satflag",
+    "model:smod.bm_beta.satflag"
+   ],
+   "form": [
+    "model:smod.bm_beta.satflag = hand:q31_add[foc_inv_park@foc_transforms.c:40].satflag"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "asserted",
+   "regime": "all rows; and hand:q31_sub[foc_inv_park@foc_transforms.c:39].satflag == 0",
+   "rows": 9832,
+   "columns": [
+    "hand:q31_sub[foc_inv_park@foc_transforms.c:39].wide",
+    "hand:q31_sub[foc_inv_park@foc_transforms.c:39].ret",
+    "hand:foc_inv_park[hc_inv_park@foc_wired_hand.h:137].alpha",
+    "model:smod.bm_alpha.wide",
+    "model:smod.bm_alpha.ret",
+    "model:smod.bm_alpha.Out"
+   ],
+   "form": [
+    "hand:q31_sub[foc_inv_park@foc_transforms.c:39].ret = hand:q31_sub[foc_inv_park@foc_transforms.c:39].wide",
+    "hand:foc_inv_park[hc_inv_park@foc_wired_hand.h:137].alpha = hand:q31_sub[foc_inv_park@foc_transforms.c:39].wide",
+    "model:smod.bm_alpha.wide = hand:q31_sub[foc_inv_park@foc_transforms.c:39].wide",
+    "model:smod.bm_alpha.ret = hand:q31_sub[foc_inv_park@foc_transforms.c:39].wide",
+    "model:smod.bm_alpha.Out = hand:q31_sub[foc_inv_park@foc_transforms.c:39].wide"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "asserted",
+   "regime": "all rows; and hand:q31_add[foc_inv_park@foc_transforms.c:40].satflag == 0",
+   "rows": 9847,
+   "columns": [
+    "hand:q31_add[foc_inv_park@foc_transforms.c:40].wide",
+    "hand:q31_add[foc_inv_park@foc_transforms.c:40].ret",
+    "hand:foc_inv_park[hc_inv_park@foc_wired_hand.h:137].beta",
+    "model:smod.bm_beta.wide",
+    "model:smod.bm_beta.ret",
+    "model:smod.bm_beta.Out"
+   ],
+   "form": [
+    "hand:q31_add[foc_inv_park@foc_transforms.c:40].ret = hand:q31_add[foc_inv_park@foc_transforms.c:40].wide",
+    "hand:foc_inv_park[hc_inv_park@foc_wired_hand.h:137].beta = hand:q31_add[foc_inv_park@foc_transforms.c:40].wide",
+    "model:smod.bm_beta.wide = hand:q31_add[foc_inv_park@foc_transforms.c:40].wide",
+    "model:smod.bm_beta.ret = hand:q31_add[foc_inv_park@foc_transforms.c:40].wide",
+    "model:smod.bm_beta.Out = hand:q31_add[foc_inv_park@foc_transforms.c:40].wide"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  }
+ ],
+ "linear": [
+  {
+   "regime": "all rows",
+   "rows": 10000,
+   "crossness": "via-shared-group",
+   "columns": [
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:39/1].ret",
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:39/2].ret",
+    "hand:q31_sub[foc_inv_park@foc_transforms.c:39].wide"
+   ],
+   "coefficients": [
+    1,
+    -1,
+    1
+   ],
+   "constant": 0,
+   "relation": "hand:q31_mul[foc_inv_park@foc_transforms.c:39/1].ret - hand:q31_mul[foc_inv_park@foc_transforms.c:39/2].ret + hand:q31_sub[foc_inv_park@foc_transforms.c:39].wide = 0",
+   "aliases": {
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:39/1].ret": [
+     "hand:q31_sub[foc_inv_park@foc_transforms.c:39].b",
+     "model:smod.bq_s.ret",
+     "model:smod.bm_alpha.in2",
+     "model:smod.bq_s.Out"
+    ],
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:39/2].ret": [
+     "hand:q31_sub[foc_inv_park@foc_transforms.c:39].a",
+     "model:smod.bd_c.ret",
+     "model:smod.bm_alpha.in1",
+     "model:smod.bd_c.Out"
+    ],
+    "hand:q31_sub[foc_inv_park@foc_transforms.c:39].wide": [
+     "model:smod.bm_alpha.wide"
+    ]
+   },
+   "conditional": false
+  },
+  {
+   "regime": "all rows",
+   "rows": 10000,
+   "crossness": "via-shared-group",
+   "columns": [
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:40/1].ret",
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:40/2].ret",
+    "hand:q31_add[foc_inv_park@foc_transforms.c:40].wide"
+   ],
+   "coefficients": [
+    1,
+    1,
+    -1
+   ],
+   "constant": 0,
+   "relation": "hand:q31_mul[foc_inv_park@foc_transforms.c:40/1].ret + hand:q31_mul[foc_inv_park@foc_transforms.c:40/2].ret - hand:q31_add[foc_inv_park@foc_transforms.c:40].wide = 0",
+   "aliases": {
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:40/1].ret": [
+     "hand:q31_add[foc_inv_park@foc_transforms.c:40].b",
+     "model:smod.bq_c.ret",
+     "model:smod.bm_beta.in2",
+     "model:smod.bq_c.Out"
+    ],
+    "hand:q31_mul[foc_inv_park@foc_transforms.c:40/2].ret": [
+     "hand:q31_add[foc_inv_park@foc_transforms.c:40].a",
+     "model:smod.bd_s.ret",
+     "model:smod.bm_beta.in1",
+     "model:smod.bd_s.Out"
+    ],
+    "hand:q31_add[foc_inv_park@foc_transforms.c:40].wide": [
+     "model:smod.bm_beta.wide"
+    ]
+   },
+   "conditional": false
+  }
+ ],
+ "approximate": [],
+ "xor": [],
+ "planted": {},
+ "seconds": 23.0,
+ "counts": {
+  "cross_equality_classes": {
+   "by-construction": 4,
+   "beyond-asserted": 12,
+   "asserted": 2,
+   "conditional asserted": 2
+  },
+  "linear": {
+   "via-shared-group": 2
+  },
+  "approximate": {},
+  "xor": {}
+ }
+}

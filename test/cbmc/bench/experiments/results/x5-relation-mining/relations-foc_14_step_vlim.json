@@ -1,0 +1,525 @@
+{
+ "proof": "foc_14_step_vlim",
+ "csv": "trace-foc_14_step_vlim.csv",
+ "rows": 10000,
+ "columns": {
+  "in": 27,
+  "hand": 29,
+  "model": 26
+ },
+ "regimes": [
+  {
+   "label": "all rows",
+   "rows": 10000,
+   "columns": 82,
+   "constant": 2,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 27,
+    "hand": 0,
+    "model": 1,
+    "hand/model": 8
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:svlim.bv_mag.sumsq_shifted"
+   ],
+   "nullspace_dim_mod_p": 1,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d09_bool == 0",
+   "rows": 5019,
+   "columns": 82,
+   "constant": 4,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 26,
+    "hand": 0,
+    "model": 1,
+    "hand/model": 8
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:svlim.bv_mag.sumsq_shifted"
+   ],
+   "nullspace_dim_mod_p": 1,
+   "bool_groups": 6,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d09_bool == 1",
+   "rows": 4981,
+   "columns": 82,
+   "constant": 4,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 26,
+    "hand": 0,
+    "model": 1,
+    "hand/model": 8
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:svlim.bv_mag.sumsq_shifted"
+   ],
+   "nullspace_dim_mod_p": 3,
+   "bool_groups": 6,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d11_bool == 0",
+   "rows": 5045,
+   "columns": 82,
+   "constant": 4,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 26,
+    "hand": 0,
+    "model": 1,
+    "hand/model": 8
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:svlim.bv_mag.sumsq_shifted"
+   ],
+   "nullspace_dim_mod_p": 2,
+   "bool_groups": 6,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d11_bool == 1",
+   "rows": 4955,
+   "columns": 82,
+   "constant": 4,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 26,
+    "hand": 0,
+    "model": 1,
+    "hand/model": 8
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:svlim.bv_mag.sumsq_shifted"
+   ],
+   "nullspace_dim_mod_p": 3,
+   "bool_groups": 6,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d17_bool == 0",
+   "rows": 4999,
+   "columns": 82,
+   "constant": 4,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 26,
+    "hand": 0,
+    "model": 1,
+    "hand/model": 8
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:svlim.bv_mag.sumsq_shifted"
+   ],
+   "nullspace_dim_mod_p": 1,
+   "bool_groups": 6,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d17_bool == 1",
+   "rows": 5001,
+   "columns": 82,
+   "constant": 4,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 26,
+    "hand": 0,
+    "model": 1,
+    "hand/model": 8
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:svlim.bv_mag.sumsq_shifted"
+   ],
+   "nullspace_dim_mod_p": 3,
+   "bool_groups": 6,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d18_bool == 1",
+   "rows": 9945,
+   "columns": 82,
+   "constant": 3,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 26,
+    "hand": 0,
+    "model": 1,
+    "hand/model": 8
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:svlim.bv_mag.sumsq_shifted"
+   ],
+   "nullspace_dim_mod_p": 2,
+   "bool_groups": 6,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d20_bool == 1",
+   "rows": 9936,
+   "columns": 82,
+   "constant": 3,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 26,
+    "hand": 0,
+    "model": 1,
+    "hand/model": 8
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:svlim.bv_mag.sumsq_shifted"
+   ],
+   "nullspace_dim_mod_p": 1,
+   "bool_groups": 6,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d22_bool == 1",
+   "rows": 9921,
+   "columns": 82,
+   "constant": 3,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 26,
+    "hand": 0,
+    "model": 1,
+    "hand/model": 8
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:svlim.bv_mag.sumsq_shifted"
+   ],
+   "nullspace_dim_mod_p": 2,
+   "bool_groups": 6,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and hand:q31_div[foc_limit_voltage@foc_modulation.c:16].satflag == 0",
+   "rows": 6835,
+   "columns": 82,
+   "constant": 4,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 27,
+    "hand": 0,
+    "model": 1,
+    "hand/model": 7
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:svlim.bv_mag.sumsq_shifted"
+   ],
+   "nullspace_dim_mod_p": 2,
+   "bool_groups": 6,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and hand:q31_div[foc_limit_voltage@foc_modulation.c:16].satflag == 1",
+   "rows": 3165,
+   "columns": 82,
+   "constant": 4,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 27,
+    "hand": 0,
+    "model": 1,
+    "hand/model": 7
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:svlim.bv_mag.sumsq_shifted"
+   ],
+   "nullspace_dim_mod_p": 3,
+   "bool_groups": 6,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  }
+ ],
+ "equalities": [
+  {
+   "category": "by-construction",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "in:d24_int32",
+    "hand:q31_div[foc_limit_voltage@foc_modulation.c:16].num",
+    "model:svlim.bscale.num",
+    "model:scurr.bvmax.Out"
+   ],
+   "form": [
+    "hand:q31_div[foc_limit_voltage@foc_modulation.c:16].num = in:d24_int32",
+    "model:svlim.bscale.num = in:d24_int32",
+    "model:scurr.bvmax.Out = in:d24_int32"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "by-construction",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "in:d25_int32",
+    "hand:q31_hypot[foc_limit_voltage@foc_modulation.c:16].a",
+    "hand:q31_mul[foc_limit_voltage@foc_modulation.c:19].a",
+    "model:svlim.bv_mag.u1",
+    "model:svlim.bvd_l.in1",
+    "model:scurr.bvd.Out"
+   ],
+   "form": [
+    "hand:q31_hypot[foc_limit_voltage@foc_modulation.c:16].a = in:d25_int32",
+    "hand:q31_mul[foc_limit_voltage@foc_modulation.c:19].a = in:d25_int32",
+    "model:svlim.bv_mag.u1 = in:d25_int32",
+    "model:svlim.bvd_l.in1 = in:d25_int32",
+    "model:scurr.bvd.Out = in:d25_int32"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "by-construction",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "in:d26_int32",
+    "hand:q31_hypot[foc_limit_voltage@foc_modulation.c:16].b",
+    "hand:q31_mul[foc_limit_voltage@foc_modulation.c:20].b",
+    "model:svlim.bv_mag.u2",
+    "model:svlim.bvq_l.in1",
+    "model:scurr.bvq.Out"
+   ],
+   "form": [
+    "hand:q31_hypot[foc_limit_voltage@foc_modulation.c:16].b = in:d26_int32",
+    "hand:q31_mul[foc_limit_voltage@foc_modulation.c:20].b = in:d26_int32",
+    "model:svlim.bv_mag.u2 = in:d26_int32",
+    "model:svlim.bvq_l.in1 = in:d26_int32",
+    "model:scurr.bvq.Out = in:d26_int32"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_hypot[foc_limit_voltage@foc_modulation.c:16].sumsq",
+    "model:svlim.bv_mag.sumsq"
+   ],
+   "form": [
+    "model:svlim.bv_mag.sumsq = hand:q31_hypot[foc_limit_voltage@foc_modulation.c:16].sumsq"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_hypot[foc_limit_voltage@foc_modulation.c:16].ret",
+    "hand:q31_div[foc_limit_voltage@foc_modulation.c:16].den",
+    "model:svlim.bv_mag.ret",
+    "model:svlim.bscale.den",
+    "model:svlim.bv_mag.Out"
+   ],
+   "form": [
+    "hand:q31_div[foc_limit_voltage@foc_modulation.c:16].den = hand:q31_hypot[foc_limit_voltage@foc_modulation.c:16].ret",
+    "model:svlim.bv_mag.ret = hand:q31_hypot[foc_limit_voltage@foc_modulation.c:16].ret",
+    "model:svlim.bscale.den = hand:q31_hypot[foc_limit_voltage@foc_modulation.c:16].ret",
+    "model:svlim.bv_mag.Out = hand:q31_hypot[foc_limit_voltage@foc_modulation.c:16].ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_div[foc_limit_voltage@foc_modulation.c:16].ret",
+    "hand:q31_mul[foc_limit_voltage@foc_modulation.c:19].b",
+    "hand:q31_mul[foc_limit_voltage@foc_modulation.c:20].a",
+    "model:svlim.bscale.ret",
+    "model:svlim.bvd_l.in2",
+    "model:svlim.bvq_l.in2",
+    "model:svlim.bscale.Out"
+   ],
+   "form": [
+    "hand:q31_mul[foc_limit_voltage@foc_modulation.c:19].b = hand:q31_div[foc_limit_voltage@foc_modulation.c:16].ret",
+    "hand:q31_mul[foc_limit_voltage@foc_modulation.c:20].a = hand:q31_div[foc_limit_voltage@foc_modulation.c:16].ret",
+    "model:svlim.bscale.ret = hand:q31_div[foc_limit_voltage@foc_modulation.c:16].ret",
+    "model:svlim.bvd_l.in2 = hand:q31_div[foc_limit_voltage@foc_modulation.c:16].ret",
+    "model:svlim.bvq_l.in2 = hand:q31_div[foc_limit_voltage@foc_modulation.c:16].ret",
+    "model:svlim.bscale.Out = hand:q31_div[foc_limit_voltage@foc_modulation.c:16].ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_div[foc_limit_voltage@foc_modulation.c:16].satflag",
+    "model:svlim.bscale.satflag"
+   ],
+   "form": [
+    "model:svlim.bscale.satflag = hand:q31_div[foc_limit_voltage@foc_modulation.c:16].satflag"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_mul[foc_limit_voltage@foc_modulation.c:19].wide",
+    "model:svlim.bvd_l.wide"
+   ],
+   "form": [
+    "model:svlim.bvd_l.wide = hand:q31_mul[foc_limit_voltage@foc_modulation.c:19].wide"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_mul[foc_limit_voltage@foc_modulation.c:19].ret",
+    "hand:foc_limit_voltage[hc_limit@foc_wired_hand.h:127].d",
+    "model:svlim.bvd_l.ret",
+    "model:svlim.bvd_l.Out"
+   ],
+   "form": [
+    "hand:foc_limit_voltage[hc_limit@foc_wired_hand.h:127].d = hand:q31_mul[foc_limit_voltage@foc_modulation.c:19].ret",
+    "model:svlim.bvd_l.ret = hand:q31_mul[foc_limit_voltage@foc_modulation.c:19].ret",
+    "model:svlim.bvd_l.Out = hand:q31_mul[foc_limit_voltage@foc_modulation.c:19].ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_mul[foc_limit_voltage@foc_modulation.c:20].wide",
+    "model:svlim.bvq_l.wide"
+   ],
+   "form": [
+    "model:svlim.bvq_l.wide = hand:q31_mul[foc_limit_voltage@foc_modulation.c:20].wide"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "hand:q31_mul[foc_limit_voltage@foc_modulation.c:20].ret",
+    "hand:foc_limit_voltage[hc_limit@foc_wired_hand.h:127].q",
+    "model:svlim.bvq_l.ret",
+    "model:svlim.bvq_l.Out"
+   ],
+   "form": [
+    "hand:foc_limit_voltage[hc_limit@foc_wired_hand.h:127].q = hand:q31_mul[foc_limit_voltage@foc_modulation.c:20].ret",
+    "model:svlim.bvq_l.ret = hand:q31_mul[foc_limit_voltage@foc_modulation.c:20].ret",
+    "model:svlim.bvq_l.Out = hand:q31_mul[foc_limit_voltage@foc_modulation.c:20].ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  }
+ ],
+ "linear": [],
+ "approximate": [],
+ "xor": [],
+ "planted": {},
+ "seconds": 8.8,
+ "counts": {
+  "cross_equality_classes": {
+   "by-construction": 3,
+   "beyond-asserted": 6,
+   "asserted": 2
+  },
+  "linear": {},
+  "approximate": {},
+  "xor": {}
+ }
+}

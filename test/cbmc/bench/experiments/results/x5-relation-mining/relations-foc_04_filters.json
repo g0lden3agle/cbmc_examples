@@ -1,0 +1,2573 @@
+{
+ "proof": "foc_04_filters",
+ "csv": "trace-foc_04_filters.csv",
+ "rows": 10000,
+ "columns": {
+  "in": 20,
+  "hand": 45,
+  "model": 61
+ },
+ "regimes": [
+  {
+   "label": "all rows",
+   "rows": 10000,
+   "columns": 113,
+   "constant": 29,
+   "groups": 37,
+   "groups_by_side": {
+    "in": 20,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 10,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d00_bool == 0",
+   "rows": 5000,
+   "columns": 113,
+   "constant": 30,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 19,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 9,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d00_bool == 1",
+   "rows": 5000,
+   "columns": 113,
+   "constant": 30,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 19,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 7,
+   "bool_groups": 9,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d01_bool == 0",
+   "rows": 5062,
+   "columns": 113,
+   "constant": 43,
+   "groups": 31,
+   "groups_by_side": {
+    "in": 19,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 10
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 7,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d01_bool == 1",
+   "rows": 4938,
+   "columns": 116,
+   "constant": 31,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 19,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 9,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d06_bool == 0",
+   "rows": 5019,
+   "columns": 113,
+   "constant": 30,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 19,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 9,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d06_bool == 1",
+   "rows": 4981,
+   "columns": 113,
+   "constant": 30,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 19,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 9,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d07_bool == 0",
+   "rows": 5078,
+   "columns": 113,
+   "constant": 32,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 19,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 9,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d07_bool == 1",
+   "rows": 4922,
+   "columns": 113,
+   "constant": 32,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 19,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 9,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d10_bool == 0",
+   "rows": 4998,
+   "columns": 113,
+   "constant": 30,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 19,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 9,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d10_bool == 1",
+   "rows": 5002,
+   "columns": 113,
+   "constant": 30,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 19,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 9,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d12_bool == 0",
+   "rows": 4856,
+   "columns": 113,
+   "constant": 30,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 19,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 9,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d12_bool == 1",
+   "rows": 5144,
+   "columns": 113,
+   "constant": 30,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 19,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 9,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d14_bool == 0",
+   "rows": 5008,
+   "columns": 113,
+   "constant": 30,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 19,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 9,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d14_bool == 1",
+   "rows": 4992,
+   "columns": 113,
+   "constant": 30,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 19,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 9,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and model:sspeed.bw_raw.satflag == 0",
+   "rows": 5602,
+   "columns": 113,
+   "constant": 31,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 20,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 13
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 9,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and model:sspeed.bw_raw.satflag == 1",
+   "rows": 4398,
+   "columns": 116,
+   "constant": 33,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 19,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 14
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and model:sspeed.bw_est.satflag == 0",
+   "rows": 9992,
+   "columns": 113,
+   "constant": 31,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 20,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 13
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 6,
+   "bool_groups": 9,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d19_bool == 0",
+   "rows": 4964,
+   "columns": 113,
+   "constant": 39,
+   "groups": 33,
+   "groups_by_side": {
+    "in": 19,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 12
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 9,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "all rows; and in:d19_bool == 1",
+   "rows": 5036,
+   "columns": 121,
+   "constant": 37,
+   "groups": 37,
+   "groups_by_side": {
+    "in": 19,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 16
+   },
+   "hand_only_groups": [
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 9,
+   "bool_groups": 9,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase is present",
+   "rows": 5036,
+   "columns": 121,
+   "constant": 37,
+   "groups": 37,
+   "groups_by_side": {
+    "in": 19,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 16
+   },
+   "hand_only_groups": [
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 9,
+   "bool_groups": 9,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase is present; and in:d00_bool == 0",
+   "rows": 2556,
+   "columns": 121,
+   "constant": 38,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 16
+   },
+   "hand_only_groups": [
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase is present; and in:d00_bool == 1",
+   "rows": 2480,
+   "columns": 121,
+   "constant": 38,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 16
+   },
+   "hand_only_groups": [
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 9,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase is present; and in:d01_bool == 0",
+   "rows": 2585,
+   "columns": 121,
+   "constant": 53,
+   "groups": 29,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 9
+   },
+   "hand_only_groups": [
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 6,
+   "bool_groups": 6,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase is present; and in:d01_bool == 1",
+   "rows": 2451,
+   "columns": 124,
+   "constant": 39,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 16
+   },
+   "hand_only_groups": [
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 9,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase is present; and in:d06_bool == 0",
+   "rows": 2494,
+   "columns": 121,
+   "constant": 38,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 16
+   },
+   "hand_only_groups": [
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 9,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase is present; and in:d06_bool == 1",
+   "rows": 2542,
+   "columns": 121,
+   "constant": 40,
+   "groups": 34,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 14
+   },
+   "hand_only_groups": [
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 7,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase is present; and in:d07_bool == 0",
+   "rows": 2540,
+   "columns": 123,
+   "constant": 40,
+   "groups": 34,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 14
+   },
+   "hand_only_groups": [
+    "hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].ret"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 10,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase is present; and in:d07_bool == 1",
+   "rows": 2496,
+   "columns": 121,
+   "constant": 40,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 0,
+    "model": 1,
+    "hand/model": 16
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 9,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase is present; and in:d10_bool == 0",
+   "rows": 2488,
+   "columns": 121,
+   "constant": 40,
+   "groups": 34,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 14
+   },
+   "hand_only_groups": [
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 7,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase is present; and in:d10_bool == 1",
+   "rows": 2548,
+   "columns": 121,
+   "constant": 38,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 16
+   },
+   "hand_only_groups": [
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 9,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase is present; and in:d12_bool == 0",
+   "rows": 2459,
+   "columns": 121,
+   "constant": 38,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 16
+   },
+   "hand_only_groups": [
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 9,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase is present; and in:d12_bool == 1",
+   "rows": 2577,
+   "columns": 121,
+   "constant": 38,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 16
+   },
+   "hand_only_groups": [
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 9,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase is present; and in:d14_bool == 0",
+   "rows": 2548,
+   "columns": 121,
+   "constant": 40,
+   "groups": 34,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 14
+   },
+   "hand_only_groups": [
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 7,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase is present; and in:d14_bool == 1",
+   "rows": 2488,
+   "columns": 121,
+   "constant": 38,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 16
+   },
+   "hand_only_groups": [
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 9,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase is present; and model:sspeed.bw_raw.satflag == 0",
+   "rows": 2828,
+   "columns": 121,
+   "constant": 41,
+   "groups": 33,
+   "groups_by_side": {
+    "in": 19,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 12
+   },
+   "hand_only_groups": [
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 7,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase is present; and model:sspeed.bw_raw.satflag == 1",
+   "rows": 2208,
+   "columns": 124,
+   "constant": 41,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 15
+   },
+   "hand_only_groups": [
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 9,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase is present; and model:sspeed.bw_est.satflag == 0",
+   "rows": 5034,
+   "columns": 121,
+   "constant": 39,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 19,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 14
+   },
+   "hand_only_groups": [
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 7,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_sub[foc_speed_est_step@foc_speed.c:74].a is present",
+   "rows": 4938,
+   "columns": 116,
+   "constant": 31,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 19,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 9,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_sub[foc_speed_est_step@foc_speed.c:74].a is present; and in:d00_bool == 0",
+   "rows": 2498,
+   "columns": 116,
+   "constant": 32,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_sub[foc_speed_est_step@foc_speed.c:74].a is present; and in:d00_bool == 1",
+   "rows": 2440,
+   "columns": 116,
+   "constant": 32,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_sub[foc_speed_est_step@foc_speed.c:74].a is present; and in:d06_bool == 0",
+   "rows": 2492,
+   "columns": 116,
+   "constant": 32,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_sub[foc_speed_est_step@foc_speed.c:74].a is present; and in:d06_bool == 1",
+   "rows": 2446,
+   "columns": 116,
+   "constant": 32,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_sub[foc_speed_est_step@foc_speed.c:74].a is present; and in:d07_bool == 0",
+   "rows": 2495,
+   "columns": 116,
+   "constant": 34,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_sub[foc_speed_est_step@foc_speed.c:74].a is present; and in:d07_bool == 1",
+   "rows": 2443,
+   "columns": 116,
+   "constant": 34,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_sub[foc_speed_est_step@foc_speed.c:74].a is present; and in:d10_bool == 0",
+   "rows": 2480,
+   "columns": 116,
+   "constant": 32,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_sub[foc_speed_est_step@foc_speed.c:74].a is present; and in:d10_bool == 1",
+   "rows": 2458,
+   "columns": 116,
+   "constant": 32,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_sub[foc_speed_est_step@foc_speed.c:74].a is present; and in:d12_bool == 0",
+   "rows": 2392,
+   "columns": 116,
+   "constant": 32,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_sub[foc_speed_est_step@foc_speed.c:74].a is present; and in:d12_bool == 1",
+   "rows": 2546,
+   "columns": 116,
+   "constant": 32,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_sub[foc_speed_est_step@foc_speed.c:74].a is present; and in:d14_bool == 0",
+   "rows": 2459,
+   "columns": 116,
+   "constant": 32,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 7,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_sub[foc_speed_est_step@foc_speed.c:74].a is present; and in:d14_bool == 1",
+   "rows": 2479,
+   "columns": 116,
+   "constant": 32,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 15
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 7,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_sub[foc_speed_est_step@foc_speed.c:74].a is present; and model:sspeed.bw_raw.satflag == 0",
+   "rows": 540,
+   "columns": 116,
+   "constant": 35,
+   "groups": 32,
+   "groups_by_side": {
+    "in": 19,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 11
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 7,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_sub[foc_speed_est_step@foc_speed.c:74].a is present; and model:sspeed.bw_raw.satflag == 1",
+   "rows": 4398,
+   "columns": 116,
+   "constant": 33,
+   "groups": 35,
+   "groups_by_side": {
+    "in": 19,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 14
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_sub[foc_speed_est_step@foc_speed.c:74].a is present; and model:sspeed.bw_est.satflag == 0",
+   "rows": 4931,
+   "columns": 116,
+   "constant": 33,
+   "groups": 34,
+   "groups_by_side": {
+    "in": 19,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 13
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 6,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_sub[foc_speed_est_step@foc_speed.c:74].a is present; and in:d19_bool == 0",
+   "rows": 2487,
+   "columns": 116,
+   "constant": 41,
+   "groups": 32,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 0,
+    "model": 2,
+    "hand/model": 12
+   },
+   "hand_only_groups": [],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff",
+    "model:sangle.btheta_ol.iterm"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_angle_sub[foc_speed_est_step@foc_speed.c:74].a is present; and in:d19_bool == 1",
+   "rows": 2451,
+   "columns": 124,
+   "constant": 39,
+   "groups": 36,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 16
+   },
+   "hand_only_groups": [
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 9,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].angle is present",
+   "rows": 2540,
+   "columns": 123,
+   "constant": 40,
+   "groups": 34,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 14
+   },
+   "hand_only_groups": [
+    "hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].ret"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 10,
+   "bool_groups": 8,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].angle is present; and in:d00_bool == 0",
+   "rows": 1348,
+   "columns": 123,
+   "constant": 41,
+   "groups": 33,
+   "groups_by_side": {
+    "in": 17,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 14
+   },
+   "hand_only_groups": [
+    "hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].ret"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 10,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].angle is present; and in:d00_bool == 1",
+   "rows": 1192,
+   "columns": 123,
+   "constant": 43,
+   "groups": 31,
+   "groups_by_side": {
+    "in": 17,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 12
+   },
+   "hand_only_groups": [
+    "hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].ret"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 6,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].angle is present; and in:d01_bool == 0",
+   "rows": 1297,
+   "columns": 123,
+   "constant": 56,
+   "groups": 26,
+   "groups_by_side": {
+    "in": 17,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 7
+   },
+   "hand_only_groups": [
+    "hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].ret"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 7,
+   "bool_groups": 5,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].angle is present; and in:d01_bool == 1",
+   "rows": 1243,
+   "columns": 126,
+   "constant": 42,
+   "groups": 33,
+   "groups_by_side": {
+    "in": 17,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 14
+   },
+   "hand_only_groups": [
+    "hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].ret"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 10,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].angle is present; and in:d06_bool == 0",
+   "rows": 1275,
+   "columns": 123,
+   "constant": 41,
+   "groups": 33,
+   "groups_by_side": {
+    "in": 17,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 14
+   },
+   "hand_only_groups": [
+    "hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].ret"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 10,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].angle is present; and in:d06_bool == 1",
+   "rows": 1265,
+   "columns": 123,
+   "constant": 43,
+   "groups": 31,
+   "groups_by_side": {
+    "in": 17,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 12
+   },
+   "hand_only_groups": [
+    "hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].ret"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 6,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].angle is present; and in:d10_bool == 0",
+   "rows": 1275,
+   "columns": 123,
+   "constant": 43,
+   "groups": 31,
+   "groups_by_side": {
+    "in": 17,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 12
+   },
+   "hand_only_groups": [
+    "hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].ret"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 6,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].angle is present; and in:d10_bool == 1",
+   "rows": 1265,
+   "columns": 123,
+   "constant": 41,
+   "groups": 33,
+   "groups_by_side": {
+    "in": 17,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 14
+   },
+   "hand_only_groups": [
+    "hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].ret"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 10,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].angle is present; and in:d12_bool == 0",
+   "rows": 1213,
+   "columns": 123,
+   "constant": 43,
+   "groups": 31,
+   "groups_by_side": {
+    "in": 17,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 12
+   },
+   "hand_only_groups": [
+    "hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].ret"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 6,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].angle is present; and in:d12_bool == 1",
+   "rows": 1327,
+   "columns": 123,
+   "constant": 41,
+   "groups": 33,
+   "groups_by_side": {
+    "in": 17,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 14
+   },
+   "hand_only_groups": [
+    "hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].ret"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 10,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].angle is present; and in:d14_bool == 0",
+   "rows": 1268,
+   "columns": 123,
+   "constant": 43,
+   "groups": 31,
+   "groups_by_side": {
+    "in": 17,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 12
+   },
+   "hand_only_groups": [
+    "hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].ret"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 6,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].angle is present; and in:d14_bool == 1",
+   "rows": 1272,
+   "columns": 123,
+   "constant": 41,
+   "groups": 33,
+   "groups_by_side": {
+    "in": 17,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 14
+   },
+   "hand_only_groups": [
+    "hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].ret"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 10,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].angle is present; and model:sspeed.bw_raw.satflag == 0",
+   "rows": 1423,
+   "columns": 123,
+   "constant": 44,
+   "groups": 30,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 10
+   },
+   "hand_only_groups": [
+    "hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].ret"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 9,
+   "bool_groups": 6,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].angle is present; and model:sspeed.bw_raw.satflag == 1",
+   "rows": 1117,
+   "columns": 126,
+   "constant": 44,
+   "groups": 32,
+   "groups_by_side": {
+    "in": 17,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 13
+   },
+   "hand_only_groups": [
+    "hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].ret"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 10,
+   "bool_groups": 6,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 1,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  },
+  {
+   "label": "rows where hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].angle is present; and model:sspeed.bw_est.satflag == 0",
+   "rows": 2539,
+   "columns": 123,
+   "constant": 42,
+   "groups": 32,
+   "groups_by_side": {
+    "in": 18,
+    "hand": 1,
+    "model": 1,
+    "hand/model": 12
+   },
+   "hand_only_groups": [
+    "hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].ret"
+   ],
+   "model_only_groups": [
+    "model:sangle.bw_ref_rl.diff"
+   ],
+   "nullspace_dim_mod_p": 8,
+   "bool_groups": 7,
+   "linear_implied_skipped": 0,
+   "approx_implied_skipped": 0,
+   "linear_search_truncated": false,
+   "approx_search_truncated": false
+  }
+ ],
+ "equalities": [
+  {
+   "category": "by-construction",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "in:d03_int32",
+    "model:sspeed.bw_est.in_old_before",
+    "hand:q31_wide_mul[foc_speed_est_step@foc_speed.c:77].b",
+    "model:sspeed.bw_est.in_old"
+   ],
+   "form": [
+    "model:sspeed.bw_est.in_old_before = in:d03_int32",
+    "hand:q31_wide_mul[foc_speed_est_step@foc_speed.c:77].b = in:d03_int32",
+    "model:sspeed.bw_est.in_old = in:d03_int32"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "by-construction",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "in:d04_int32",
+    "model:sspeed.bw_est.out_before",
+    "hand:q31_wide_mul[foc_speed_est_step@foc_speed.c:78].b"
+   ],
+   "form": [
+    "model:sspeed.bw_est.out_before = in:d04_int32",
+    "hand:q31_wide_mul[foc_speed_est_step@foc_speed.c:78].b = in:d04_int32"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "model:sspeed.bw_raw.in",
+    "hand:q31_scale[foc_speed_est_step@foc_speed.c:75].a"
+   ],
+   "form": [
+    "hand:q31_scale[foc_speed_est_step@foc_speed.c:75].a = model:sspeed.bw_raw.in"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "model:sspeed.bw_raw.wide",
+    "hand:q31_scale[foc_speed_est_step@foc_speed.c:75].wide"
+   ],
+   "form": [
+    "hand:q31_scale[foc_speed_est_step@foc_speed.c:75].wide = model:sspeed.bw_raw.wide"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "model:sspeed.bw_raw.shifted",
+    "hand:q31_scale[foc_speed_est_step@foc_speed.c:75].shifted"
+   ],
+   "form": [
+    "hand:q31_scale[foc_speed_est_step@foc_speed.c:75].shifted = model:sspeed.bw_raw.shifted"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "model:sspeed.bw_raw.ret",
+    "model:sspeed.bw_est.in",
+    "hand:q31_scale[foc_speed_est_step@foc_speed.c:75].ret",
+    "hand:foc_speed_est_step[harness@foc_04_filters_harness.c:76].raw_prev_after"
+   ],
+   "form": [
+    "model:sspeed.bw_est.in = model:sspeed.bw_raw.ret",
+    "hand:q31_scale[foc_speed_est_step@foc_speed.c:75].ret = model:sspeed.bw_raw.ret",
+    "hand:foc_speed_est_step[harness@foc_04_filters_harness.c:76].raw_prev_after = model:sspeed.bw_raw.ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "model:sspeed.bw_raw.satflag",
+    "hand:q31_scale[foc_speed_est_step@foc_speed.c:75].satflag"
+   ],
+   "form": [
+    "hand:q31_scale[foc_speed_est_step@foc_speed.c:75].satflag = model:sspeed.bw_raw.satflag"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "model:sspeed.bw_est.b0_term",
+    "hand:q31_wide_mul[foc_speed_est_step@foc_speed.c:77].ret",
+    "hand:q31_shift_right[foc_speed_est_step@foc_speed.c:77].x"
+   ],
+   "form": [
+    "hand:q31_wide_mul[foc_speed_est_step@foc_speed.c:77].ret = model:sspeed.bw_est.b0_term",
+    "hand:q31_shift_right[foc_speed_est_step@foc_speed.c:77].x = model:sspeed.bw_est.b0_term"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "model:sspeed.bw_est.drive",
+    "hand:q31_shift_right[foc_speed_est_step@foc_speed.c:77].ret"
+   ],
+   "form": [
+    "hand:q31_shift_right[foc_speed_est_step@foc_speed.c:77].ret = model:sspeed.bw_est.drive"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "model:sspeed.bw_est.a0_term",
+    "hand:q31_wide_mul[foc_speed_est_step@foc_speed.c:78].ret",
+    "hand:q31_shift_right[foc_speed_est_step@foc_speed.c:78].x"
+   ],
+   "form": [
+    "hand:q31_wide_mul[foc_speed_est_step@foc_speed.c:78].ret = model:sspeed.bw_est.a0_term",
+    "hand:q31_shift_right[foc_speed_est_step@foc_speed.c:78].x = model:sspeed.bw_est.a0_term"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "model:sspeed.bw_est.decay",
+    "hand:q31_shift_right[foc_speed_est_step@foc_speed.c:78].ret"
+   ],
+   "form": [
+    "hand:q31_shift_right[foc_speed_est_step@foc_speed.c:78].ret = model:sspeed.bw_est.decay"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "model:sspeed.bw_est.pre_sat",
+    "hand:q31_sat[foc_speed_est_step@foc_speed.c:80].x"
+   ],
+   "form": [
+    "hand:q31_sat[foc_speed_est_step@foc_speed.c:80].x = model:sspeed.bw_est.pre_sat"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "model:sspeed.bw_est.ret",
+    "hand:q31_sat[foc_speed_est_step@foc_speed.c:80].ret",
+    "hand:foc_speed_est_step[harness@foc_04_filters_harness.c:76].ret",
+    "hand:foc_speed_est_step[harness@foc_04_filters_harness.c:76].speed_after"
+   ],
+   "form": [
+    "hand:q31_sat[foc_speed_est_step@foc_speed.c:80].ret = model:sspeed.bw_est.ret",
+    "hand:foc_speed_est_step[harness@foc_04_filters_harness.c:76].ret = model:sspeed.bw_est.ret",
+    "hand:foc_speed_est_step[harness@foc_04_filters_harness.c:76].speed_after = model:sspeed.bw_est.ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "model:sspeed.bw_est.satflag",
+    "hand:q31_sat[foc_speed_est_step@foc_speed.c:80].satflag"
+   ],
+   "form": [
+    "hand:q31_sat[foc_speed_est_step@foc_speed.c:80].satflag = model:sspeed.bw_est.satflag"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "by-construction",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "in:d19_bool",
+    "model:sangle.bw_ref_rl.enable",
+    "model:sangle.btheta_ol.enable",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].running_after",
+    "model:sangle.bw_ref_rl.enable_old",
+    "model:sangle.btheta_ol.enable_old",
+    "model:sprot.bactive_prev.Out"
+   ],
+   "form": [
+    "model:sangle.bw_ref_rl.enable = in:d19_bool",
+    "model:sangle.btheta_ol.enable = in:d19_bool",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].running_after = in:d19_bool",
+    "model:sangle.bw_ref_rl.enable_old = in:d19_bool",
+    "model:sangle.btheta_ol.enable_old = in:d19_bool",
+    "model:sprot.bactive_prev.Out = in:d19_bool"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "model:sangle.bw_ref_rl.ret",
+    "model:sangle.btheta_ol.in",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].speed_ref",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].ramp_after",
+    "model:sangle.bw_ref_rl.Out"
+   ],
+   "form": [
+    "model:sangle.btheta_ol.in = model:sangle.bw_ref_rl.ret",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].speed_ref = model:sangle.bw_ref_rl.ret",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].ramp_after = model:sangle.bw_ref_rl.ret",
+    "model:sangle.bw_ref_rl.Out = model:sangle.bw_ref_rl.ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "model:sangle.btheta_ol.i_old_after",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].phase_after",
+    "model:sangle.btheta_ol.i_old"
+   ],
+   "form": [
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].phase_after = model:sangle.btheta_ol.i_old_after",
+    "model:sangle.btheta_ol.i_old = model:sangle.btheta_ol.i_old_after"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "asserted",
+   "regime": "all rows",
+   "rows": 10000,
+   "columns": [
+    "model:sangle.btheta_ol.ret",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].angle",
+    "model:sangle.btheta_ol.Out"
+   ],
+   "form": [
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].angle = model:sangle.btheta_ol.ret",
+    "model:sangle.btheta_ol.Out = model:sangle.btheta_ol.ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": false
+  },
+  {
+   "category": "by-construction",
+   "regime": "all rows; and in:d01_bool == 1",
+   "rows": 4938,
+   "columns": [
+    "in:d02_int32",
+    "model:sspeed.btheta_z.In_old",
+    "hand:q31_angle_sub[foc_speed_est_step@foc_speed.c:74].b"
+   ],
+   "form": [
+    "model:sspeed.btheta_z.In_old = in:d02_int32",
+    "hand:q31_angle_sub[foc_speed_est_step@foc_speed.c:74].b = in:d02_int32"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows; and in:d01_bool == 1",
+   "rows": 4938,
+   "columns": [
+    "model:sspeed.bw_raw.in",
+    "hand:q31_scale[foc_speed_est_step@foc_speed.c:75].a",
+    "hand:q31_angle_sub[foc_speed_est_step@foc_speed.c:74].ret"
+   ],
+   "form": [
+    "hand:q31_scale[foc_speed_est_step@foc_speed.c:75].a = model:sspeed.bw_raw.in",
+    "hand:q31_angle_sub[foc_speed_est_step@foc_speed.c:74].ret = model:sspeed.bw_raw.in"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows; and model:sspeed.bw_raw.satflag == 0",
+   "rows": 5602,
+   "columns": [
+    "model:sspeed.bw_raw.shifted",
+    "model:sspeed.bw_raw.ret",
+    "model:sspeed.bw_est.in",
+    "hand:q31_scale[foc_speed_est_step@foc_speed.c:75].shifted",
+    "hand:q31_scale[foc_speed_est_step@foc_speed.c:75].ret",
+    "hand:foc_speed_est_step[harness@foc_04_filters_harness.c:76].raw_prev_after"
+   ],
+   "form": [
+    "model:sspeed.bw_raw.ret = model:sspeed.bw_raw.shifted",
+    "model:sspeed.bw_est.in = model:sspeed.bw_raw.shifted",
+    "hand:q31_scale[foc_speed_est_step@foc_speed.c:75].shifted = model:sspeed.bw_raw.shifted",
+    "hand:q31_scale[foc_speed_est_step@foc_speed.c:75].ret = model:sspeed.bw_raw.shifted",
+    "hand:foc_speed_est_step[harness@foc_04_filters_harness.c:76].raw_prev_after = model:sspeed.bw_raw.shifted"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows; and model:sspeed.bw_est.satflag == 0",
+   "rows": 9992,
+   "columns": [
+    "model:sspeed.bw_est.pre_sat",
+    "model:sspeed.bw_est.ret",
+    "hand:q31_sat[foc_speed_est_step@foc_speed.c:80].x",
+    "hand:q31_sat[foc_speed_est_step@foc_speed.c:80].ret",
+    "hand:foc_speed_est_step[harness@foc_04_filters_harness.c:76].ret",
+    "hand:foc_speed_est_step[harness@foc_04_filters_harness.c:76].speed_after"
+   ],
+   "form": [
+    "model:sspeed.bw_est.ret = model:sspeed.bw_est.pre_sat",
+    "hand:q31_sat[foc_speed_est_step@foc_speed.c:80].x = model:sspeed.bw_est.pre_sat",
+    "hand:q31_sat[foc_speed_est_step@foc_speed.c:80].ret = model:sspeed.bw_est.pre_sat",
+    "hand:foc_speed_est_step[harness@foc_04_filters_harness.c:76].ret = model:sspeed.bw_est.pre_sat",
+    "hand:foc_speed_est_step[harness@foc_04_filters_harness.c:76].speed_after = model:sspeed.bw_est.pre_sat"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "by-construction",
+   "regime": "all rows; and in:d19_bool == 0",
+   "rows": 4964,
+   "columns": [
+    "in:d08_int64",
+    "model:sangle.btheta_ol.i_old_before",
+    "model:sangle.btheta_ol.i_old_after",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].phase_after",
+    "model:sangle.btheta_ol.i_old"
+   ],
+   "form": [
+    "model:sangle.btheta_ol.i_old_before = in:d08_int64",
+    "model:sangle.btheta_ol.i_old_after = in:d08_int64",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].phase_after = in:d08_int64",
+    "model:sangle.btheta_ol.i_old = in:d08_int64"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "by-construction",
+   "regime": "all rows; and in:d19_bool == 0",
+   "rows": 4964,
+   "columns": [
+    "in:d16_int32",
+    "model:sangle.bw_ref_rl.in",
+    "model:sangle.bw_ref_rl.ret",
+    "model:sangle.btheta_ol.in",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].speed_ref",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].ramp_after",
+    "model:sangle.bw_ref_rl.Out",
+    "model:sinp.bw_ref_s.Out"
+   ],
+   "form": [
+    "model:sangle.bw_ref_rl.in = in:d16_int32",
+    "model:sangle.bw_ref_rl.ret = in:d16_int32",
+    "model:sangle.btheta_ol.in = in:d16_int32",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].speed_ref = in:d16_int32",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].ramp_after = in:d16_int32",
+    "model:sangle.bw_ref_rl.Out = in:d16_int32",
+    "model:sinp.bw_ref_s.Out = in:d16_int32"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "asserted",
+   "regime": "all rows; and in:d19_bool == 1",
+   "rows": 5036,
+   "columns": [
+    "model:sangle.bw_ref_rl.ret",
+    "model:sangle.btheta_ol.in",
+    "hand:q31_wide_mul[foc_startup_step@foc_speed.c:57].b",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].speed_ref",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].ramp_after",
+    "model:sangle.bw_ref_rl.Out"
+   ],
+   "form": [
+    "model:sangle.btheta_ol.in = model:sangle.bw_ref_rl.ret",
+    "hand:q31_wide_mul[foc_startup_step@foc_speed.c:57].b = model:sangle.bw_ref_rl.ret",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].speed_ref = model:sangle.bw_ref_rl.ret",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].ramp_after = model:sangle.bw_ref_rl.ret",
+    "model:sangle.bw_ref_rl.Out = model:sangle.bw_ref_rl.ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "beyond-asserted",
+   "regime": "all rows; and in:d19_bool == 1",
+   "rows": 5036,
+   "columns": [
+    "model:sangle.btheta_ol.iterm",
+    "hand:q31_wide_mul[foc_startup_step@foc_speed.c:57].ret",
+    "hand:q31_phase_add[foc_startup_step@foc_speed.c:57].term"
+   ],
+   "form": [
+    "hand:q31_wide_mul[foc_startup_step@foc_speed.c:57].ret = model:sangle.btheta_ol.iterm",
+    "hand:q31_phase_add[foc_startup_step@foc_speed.c:57].term = model:sangle.btheta_ol.iterm"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "asserted",
+   "regime": "all rows; and in:d19_bool == 1",
+   "rows": 5036,
+   "columns": [
+    "model:sangle.btheta_ol.i_old_after",
+    "hand:q31_phase_add[foc_startup_step@foc_speed.c:57].after",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].phase_after",
+    "model:sangle.btheta_ol.i_old"
+   ],
+   "form": [
+    "hand:q31_phase_add[foc_startup_step@foc_speed.c:57].after = model:sangle.btheta_ol.i_old_after",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].phase_after = model:sangle.btheta_ol.i_old_after",
+    "model:sangle.btheta_ol.i_old = model:sangle.btheta_ol.i_old_after"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "asserted",
+   "regime": "all rows; and in:d19_bool == 1",
+   "rows": 5036,
+   "columns": [
+    "model:sangle.btheta_ol.ret",
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].ret",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].angle",
+    "model:sangle.btheta_ol.Out"
+   ],
+   "form": [
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].ret = model:sangle.btheta_ol.ret",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].angle = model:sangle.btheta_ol.ret",
+    "model:sangle.btheta_ol.Out = model:sangle.btheta_ol.ret"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "by-construction",
+   "regime": "rows where hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase is present; and in:d07_bool == 0",
+   "rows": 2540,
+   "columns": [
+    "in:d17_int32",
+    "model:sangle.bw_ref_rl.ret",
+    "model:sangle.btheta_ol.in",
+    "hand:q31_wide_mul[foc_startup_step@foc_speed.c:57].b",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].speed_ref",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].ramp_after",
+    "model:sspeed.bw_est.Out",
+    "model:sangle.bw_ref_rl.Out"
+   ],
+   "form": [
+    "model:sangle.bw_ref_rl.ret = in:d17_int32",
+    "model:sangle.btheta_ol.in = in:d17_int32",
+    "hand:q31_wide_mul[foc_startup_step@foc_speed.c:57].b = in:d17_int32",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].speed_ref = in:d17_int32",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].ramp_after = in:d17_int32",
+    "model:sspeed.bw_est.Out = in:d17_int32",
+    "model:sangle.bw_ref_rl.Out = in:d17_int32"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "by-construction",
+   "regime": "rows where hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase is present; and in:d07_bool == 0",
+   "rows": 2540,
+   "columns": [
+    "in:d18_int32",
+    "model:sangle.btheta_ol.ret",
+    "hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].angle",
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].ret",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].angle",
+    "model:sangle.btheta_ol.Out"
+   ],
+   "form": [
+    "model:sangle.btheta_ol.ret = in:d18_int32",
+    "hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].angle = in:d18_int32",
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].ret = in:d18_int32",
+    "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].angle = in:d18_int32",
+    "model:sangle.btheta_ol.Out = in:d18_int32"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  },
+  {
+   "category": "by-construction",
+   "regime": "rows where hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase is present; and in:d07_bool == 1",
+   "rows": 2496,
+   "columns": [
+    "in:d08_int64",
+    "model:sangle.btheta_ol.i_old_before",
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase",
+    "hand:q31_phase_add[foc_startup_step@foc_speed.c:57].before"
+   ],
+   "form": [
+    "model:sangle.btheta_ol.i_old_before = in:d08_int64",
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase = in:d08_int64",
+    "hand:q31_phase_add[foc_startup_step@foc_speed.c:57].before = in:d08_int64"
+   ],
+   "kinds": [
+    "equal"
+   ],
+   "conditional": true
+  }
+ ],
+ "linear": [
+  {
+   "regime": "all rows",
+   "rows": 10000,
+   "crossness": "via-shared-group",
+   "columns": [
+    "model:sspeed.bw_est.drive",
+    "model:sspeed.bw_est.decay",
+    "model:sspeed.bw_est.pre_sat"
+   ],
+   "coefficients": [
+    1,
+    -1,
+    -1
+   ],
+   "constant": 0,
+   "relation": "model:sspeed.bw_est.drive - model:sspeed.bw_est.decay - model:sspeed.bw_est.pre_sat = 0",
+   "aliases": {
+    "model:sspeed.bw_est.drive": [
+     "hand:q31_shift_right[foc_speed_est_step@foc_speed.c:77].ret"
+    ],
+    "model:sspeed.bw_est.decay": [
+     "hand:q31_shift_right[foc_speed_est_step@foc_speed.c:78].ret"
+    ],
+    "model:sspeed.bw_est.pre_sat": [
+     "hand:q31_sat[foc_speed_est_step@foc_speed.c:80].x"
+    ]
+   },
+   "conditional": false
+  },
+  {
+   "regime": "all rows; and in:d19_bool == 1",
+   "rows": 5036,
+   "crossness": "via-shared-group",
+   "columns": [
+    "model:sangle.btheta_ol.iterm",
+    "model:sangle.btheta_ol.i_old_after",
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase"
+   ],
+   "coefficients": [
+    1,
+    -1,
+    1
+   ],
+   "constant": 0,
+   "relation": "model:sangle.btheta_ol.iterm - model:sangle.btheta_ol.i_old_after + hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase = 0",
+   "aliases": {
+    "model:sangle.btheta_ol.iterm": [
+     "hand:q31_wide_mul[foc_startup_step@foc_speed.c:57].ret",
+     "hand:q31_phase_add[foc_startup_step@foc_speed.c:57].term"
+    ],
+    "model:sangle.btheta_ol.i_old_after": [
+     "hand:q31_phase_add[foc_startup_step@foc_speed.c:57].after",
+     "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].phase_after",
+     "model:sangle.btheta_ol.i_old"
+    ],
+    "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase": [
+     "hand:q31_phase_add[foc_startup_step@foc_speed.c:57].before"
+    ]
+   },
+   "conditional": true
+  },
+  {
+   "regime": "rows where hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase is present; and in:d07_bool == 0",
+   "rows": 2540,
+   "crossness": "via-shared-group",
+   "columns": [
+    "model:sangle.btheta_ol.iterm",
+    "model:sangle.btheta_ol.i_old_after",
+    "hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].ret"
+   ],
+   "coefficients": [
+    1,
+    -1,
+    1
+   ],
+   "constant": 0,
+   "relation": "model:sangle.btheta_ol.iterm - model:sangle.btheta_ol.i_old_after + hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].ret = 0",
+   "aliases": {
+    "model:sangle.btheta_ol.iterm": [
+     "hand:q31_wide_mul[foc_startup_step@foc_speed.c:57].ret",
+     "hand:q31_phase_add[foc_startup_step@foc_speed.c:57].term"
+    ],
+    "model:sangle.btheta_ol.i_old_after": [
+     "hand:q31_phase_add[foc_startup_step@foc_speed.c:57].after",
+     "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].phase_after",
+     "model:sangle.btheta_ol.i_old"
+    ],
+    "hand:q31_phase_from_angle[foc_startup_step@foc_speed.c:50].ret": [
+     "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase",
+     "hand:q31_phase_add[foc_startup_step@foc_speed.c:57].before"
+    ]
+   },
+   "conditional": true
+  },
+  {
+   "regime": "rows where hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase is present; and in:d07_bool == 1",
+   "rows": 2496,
+   "crossness": "via-shared-group",
+   "columns": [
+    "in:d08_int64",
+    "model:sangle.btheta_ol.iterm",
+    "model:sangle.btheta_ol.i_old_after"
+   ],
+   "coefficients": [
+    1,
+    1,
+    -1
+   ],
+   "constant": 0,
+   "relation": "in:d08_int64 + model:sangle.btheta_ol.iterm - model:sangle.btheta_ol.i_old_after = 0",
+   "aliases": {
+    "in:d08_int64": [
+     "model:sangle.btheta_ol.i_old_before",
+     "hand:q31_angle_from_phase[foc_startup_step@foc_speed.c:56].phase",
+     "hand:q31_phase_add[foc_startup_step@foc_speed.c:57].before"
+    ],
+    "model:sangle.btheta_ol.iterm": [
+     "hand:q31_wide_mul[foc_startup_step@foc_speed.c:57].ret",
+     "hand:q31_phase_add[foc_startup_step@foc_speed.c:57].term"
+    ],
+    "model:sangle.btheta_ol.i_old_after": [
+     "hand:q31_phase_add[foc_startup_step@foc_speed.c:57].after",
+     "hand:foc_startup_step[harness@foc_04_filters_harness.c:111].phase_after",
+     "model:sangle.btheta_ol.i_old"
+    ]
+   },
+   "conditional": true
+  }
+ ],
+ "approximate": [
+  {
+   "regime": "all rows",
+   "rows": 10000,
+   "crossness": "via-shared-group",
+   "columns": [
+    "model:sspeed.bw_est.ret",
+    "model:sspeed.bw_est.pre_sat"
+   ],
+   "coefficients": [
+    1,
+    -1
+   ],
+   "constant": 0,
+   "relation": "model:sspeed.bw_est.ret - model:sspeed.bw_est.pre_sat = 0",
+   "aliases": {
+    "model:sspeed.bw_est.ret": [
+     "hand:q31_sat[foc_speed_est_step@foc_speed.c:80].ret",
+     "hand:foc_speed_est_step[harness@foc_04_filters_harness.c:76].ret",
+     "hand:foc_speed_est_step[harness@foc_04_filters_harness.c:76].speed_after"
+    ],
+    "model:sspeed.bw_est.pre_sat": [
+     "hand:q31_sat[foc_speed_est_step@foc_speed.c:80].x"
+    ]
+   },
+   "residual_hist": {
+    "0": 9992,
+    "1": 8
+   },
+   "conditional": false
+  }
+ ],
+ "xor": [],
+ "planted": {},
+ "seconds": 83.5,
+ "counts": {
+  "cross_equality_classes": {
+   "by-construction": 3,
+   "beyond-asserted": 12,
+   "asserted": 3,
+   "conditional by-construction": 6,
+   "conditional beyond-asserted": 4,
+   "conditional asserted": 3
+  },
+  "linear": {
+   "via-shared-group": 1,
+   "conditional via-shared-group": 3
+  },
+  "approximate": {
+   "via-shared-group": 1
+  },
+  "xor": {}
+ }
+}

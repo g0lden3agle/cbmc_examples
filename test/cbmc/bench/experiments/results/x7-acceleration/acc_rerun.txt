@@ -1,0 +1,10 @@
+nco_631 acc unwind 3: [assertion.1] file /home/scott/cbmc_examples/test/cbmc/bench/theory/x7/nco_first_toggle.c line 15 assertion t <= FIRST_TOGGLE_BOUND: SUCCESS VERIFICATION SUCCESSFUL 
+nco_631 acc unwind 10: [assertion.1] file /home/scott/cbmc_examples/test/cbmc/bench/theory/x7/nco_first_toggle.c line 15 assertion t <= FIRST_TOGGLE_BOUND: SUCCESS VERIFICATION SUCCESSFUL 
+nco_631 plain unwind 10 (no unw. assertions): VERIFICATION SUCCESSFUL
+nco_630 acc unwind 3: [assertion.1] file /home/scott/cbmc_examples/test/cbmc/bench/theory/x7/nco_first_toggle.c line 15 assertion t <= FIRST_TOGGLE_BOUND: SUCCESS VERIFICATION SUCCESSFUL 
+nco_630 acc unwind 10: [assertion.1] file /home/scott/cbmc_examples/test/cbmc/bench/theory/x7/nco_first_toggle.c line 15 assertion t <= FIRST_TOGGLE_BOUND: SUCCESS VERIFICATION SUCCESSFUL 
+nco_630 plain unwind 10 (no unw. assertions): VERIFICATION SUCCESSFUL
+accelerate rc=134
+nowrap_631 acc unwind 3: **** WARNING: Use --unwinding-assertions to obtain sound verification results 0.04s 
+accelerate rc=134
+nowrap_630 acc unwind 3: **** WARNING: Use --unwinding-assertions to obtain sound verification results 0.04s 

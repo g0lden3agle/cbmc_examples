@@ -1,0 +1,8 @@
+/bin/bash: line 1: 445283 Aborted                    (core dumped) /usr/bin/goto-instrument --accelerate d_nowrap_$B.goto d_nowrap_${B}_acc.goto > d_nowrap_${B}_acc.log 2>&1
+6.6.0 accelerate nowrap 631 rc=134
+/bin/bash: line 1: 445317 Aborted                    (core dumped) /usr/bin/goto-instrument --accelerate d_nco_$B.goto d_nco_${B}_acc.goto > d_nco_${B}_acc.log 2>&1
+6.6.0 accelerate nco(wrap) 631 rc=134
+/bin/bash: line 1: 445364 Aborted                    (core dumped) /usr/bin/goto-instrument --accelerate d_nowrap_$B.goto d_nowrap_${B}_acc.goto > d_nowrap_${B}_acc.log 2>&1
+6.6.0 accelerate nowrap 630 rc=134
+/bin/bash: line 1: 445453 Aborted                    (core dumped) /usr/bin/goto-instrument --accelerate d_nco_$B.goto d_nco_${B}_acc.goto > d_nco_${B}_acc.log 2>&1
+6.6.0 accelerate nco(wrap) 630 rc=134

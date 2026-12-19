@@ -1,0 +1,183 @@
+# column	return address	inline chain of the call site (innermost first)
+in:d00_float_bits	-	-
+in:d01_float_bits	-	-
+in:d02_float_bits	-	-
+in:d03_float_bits	-	-
+in:d04_int32	-	-
+in:d05_uint8	-	-
+in:d06_uint8	-	-
+in:d07_int32	-	-
+in:d08_int64	-	-
+in:d09_bool	-	-
+in:d10_int32	-	-
+in:d11_bool	-	-
+in:d12_int32	-	-
+in:d13_int32	-	-
+in:d14_int64	-	-
+in:d15_int64	-	-
+in:d16_int64	-	-
+in:d17_bool	-	-
+in:d18_bool	-	-
+in:d19_int64	-	-
+in:d20_bool	-	-
+in:d21_int64	-	-
+in:d22_bool	-	-
+in:d23_int64	-	-
+in:d24_int32	-	-
+in:d25_int32	-	-
+in:d26_int32	-	-
+in:d27_bool	-	-
+in:d28_int32	-	-
+in:d29_int32	-	-
+hand:q31_neg[hc_vq@foc_wired_hand.h:115].a	0x4020f3	hc_vq@foc_wired_hand.h:115 <- harness@foc_wired_harness.h:522
+hand:q31_neg[hc_vq@foc_wired_hand.h:115].ret	0x4020f3	hc_vq@foc_wired_hand.h:115 <- harness@foc_wired_harness.h:522
+hand:q31_sub[hc_vq@foc_wired_hand.h:116].a	0x40210f	hc_vq@foc_wired_hand.h:116 <- harness@foc_wired_harness.h:522
+hand:q31_sub[hc_vq@foc_wired_hand.h:116].b	0x40210f	hc_vq@foc_wired_hand.h:116 <- harness@foc_wired_harness.h:522
+hand:q31_sub[hc_vq@foc_wired_hand.h:116].wide	0x40210f	hc_vq@foc_wired_hand.h:116 <- harness@foc_wired_harness.h:522
+hand:q31_sub[hc_vq@foc_wired_hand.h:116].ret	0x40210f	hc_vq@foc_wired_hand.h:116 <- harness@foc_wired_harness.h:522
+hand:q31_sub[hc_vq@foc_wired_hand.h:116].satflag	0x40210f	hc_vq@foc_wired_hand.h:116 <- harness@foc_wired_harness.h:522
+hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].a	0x4084ed	foc_pi_step@foc_pi.c:17
+hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].b	0x4084ed	foc_pi_step@foc_pi.c:17
+hand:q31_wide_mul[foc_pi_step@foc_pi.c:17].ret	0x4084ed	foc_pi_step@foc_pi.c:17
+hand:q31_shift_right[foc_pi_step@foc_pi.c:17].x	0x4084f8	foc_pi_step@foc_pi.c:17
+hand:q31_shift_right[foc_pi_step@foc_pi.c:17].n	0x4084f8	foc_pi_step@foc_pi.c:17
+hand:q31_shift_right[foc_pi_step@foc_pi.c:17].ret	0x4084f8	foc_pi_step@foc_pi.c:17
+hand:q31_shift_right[foc_pi_step@foc_pi.c:18].x	0x408508	foc_pi_step@foc_pi.c:18
+hand:q31_shift_right[foc_pi_step@foc_pi.c:18].n	0x408508	foc_pi_step@foc_pi.c:18
+hand:q31_shift_right[foc_pi_step@foc_pi.c:18].ret	0x408508	foc_pi_step@foc_pi.c:18
+hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].err	0x402141	hc_vq@foc_wired_hand.h:116 <- harness@foc_wired_harness.h:522
+hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].lo	0x402141	hc_vq@foc_wired_hand.h:116 <- harness@foc_wired_harness.h:522
+hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].hi	0x402141	hc_vq@foc_wired_hand.h:116 <- harness@foc_wired_harness.h:522
+hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].enable	0x402141	hc_vq@foc_wired_hand.h:116 <- harness@foc_wired_harness.h:522
+hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_before	0x402141	hc_vq@foc_wired_hand.h:116 <- harness@foc_wired_harness.h:522
+hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].integral_after	0x402141	hc_vq@foc_wired_hand.h:116 <- harness@foc_wired_harness.h:522
+hand:foc_pi_step[hc_vq@foc_wired_hand.h:116].ret	0x402141	hc_vq@foc_wired_hand.h:116 <- harness@foc_wired_harness.h:522
+hand:q31_scale[hc_vq@foc_wired_hand.h:117/1].a	0x402156	hc_vq@foc_wired_hand.h:117 <- harness@foc_wired_harness.h:522
+hand:q31_scale[hc_vq@foc_wired_hand.h:117/1].g	0x402156	hc_vq@foc_wired_hand.h:117 <- harness@foc_wired_harness.h:522
+hand:q31_scale[hc_vq@foc_wired_hand.h:117/1].shift	0x402156	hc_vq@foc_wired_hand.h:117 <- harness@foc_wired_harness.h:522
+hand:q31_scale[hc_vq@foc_wired_hand.h:117/1].wide	0x402156	hc_vq@foc_wired_hand.h:117 <- harness@foc_wired_harness.h:522
+hand:q31_scale[hc_vq@foc_wired_hand.h:117/1].shifted	0x402156	hc_vq@foc_wired_hand.h:117 <- harness@foc_wired_harness.h:522
+hand:q31_scale[hc_vq@foc_wired_hand.h:117/1].ret	0x402156	hc_vq@foc_wired_hand.h:117 <- harness@foc_wired_harness.h:522
+hand:q31_scale[hc_vq@foc_wired_hand.h:117/1].satflag	0x402156	hc_vq@foc_wired_hand.h:117 <- harness@foc_wired_harness.h:522
+hand:q31_mul[hc_vq@foc_wired_hand.h:117].a	0x402163	hc_vq@foc_wired_hand.h:117 <- harness@foc_wired_harness.h:522
+hand:q31_mul[hc_vq@foc_wired_hand.h:117].b	0x402163	hc_vq@foc_wired_hand.h:117 <- harness@foc_wired_harness.h:522
+hand:q31_mul[hc_vq@foc_wired_hand.h:117].wide	0x402163	hc_vq@foc_wired_hand.h:117 <- harness@foc_wired_harness.h:522
+hand:q31_mul[hc_vq@foc_wired_hand.h:117].ret	0x402163	hc_vq@foc_wired_hand.h:117 <- harness@foc_wired_harness.h:522
+hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].a	0x402174	hc_vq@foc_wired_hand.h:117 <- harness@foc_wired_harness.h:522
+hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].g	0x402174	hc_vq@foc_wired_hand.h:117 <- harness@foc_wired_harness.h:522
+hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].shift	0x402174	hc_vq@foc_wired_hand.h:117 <- harness@foc_wired_harness.h:522
+hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].wide	0x402174	hc_vq@foc_wired_hand.h:117 <- harness@foc_wired_harness.h:522
+hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].shifted	0x402174	hc_vq@foc_wired_hand.h:117 <- harness@foc_wired_harness.h:522
+hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].ret	0x402174	hc_vq@foc_wired_hand.h:117 <- harness@foc_wired_harness.h:522
+hand:q31_scale[hc_vq@foc_wired_hand.h:117/2].satflag	0x402174	hc_vq@foc_wired_hand.h:117 <- harness@foc_wired_harness.h:522
+hand:q31_add[hc_vq@foc_wired_hand.h:117].a	0x40217f	hc_vq@foc_wired_hand.h:117 <- harness@foc_wired_harness.h:522
+hand:q31_add[hc_vq@foc_wired_hand.h:117].b	0x40217f	hc_vq@foc_wired_hand.h:117 <- harness@foc_wired_harness.h:522
+hand:q31_add[hc_vq@foc_wired_hand.h:117].wide	0x40217f	hc_vq@foc_wired_hand.h:117 <- harness@foc_wired_harness.h:522
+hand:q31_add[hc_vq@foc_wired_hand.h:117].ret	0x40217f	hc_vq@foc_wired_hand.h:117 <- harness@foc_wired_harness.h:522
+hand:q31_add[hc_vq@foc_wired_hand.h:117].satflag	0x40217f	hc_vq@foc_wired_hand.h:117 <- harness@foc_wired_harness.h:522
+hand:q31_add[hc_vq@foc_wired_hand.h:120].a	0x40218a	hc_vq@foc_wired_hand.h:120 <- harness@foc_wired_harness.h:522
+hand:q31_add[hc_vq@foc_wired_hand.h:120].b	0x40218a	hc_vq@foc_wired_hand.h:120 <- harness@foc_wired_harness.h:522
+hand:q31_add[hc_vq@foc_wired_hand.h:120].wide	0x40218a	hc_vq@foc_wired_hand.h:120 <- harness@foc_wired_harness.h:522
+hand:q31_add[hc_vq@foc_wired_hand.h:120].ret	0x40218a	hc_vq@foc_wired_hand.h:120 <- harness@foc_wired_harness.h:522
+hand:q31_add[hc_vq@foc_wired_hand.h:120].satflag	0x40218a	hc_vq@foc_wired_hand.h:120 <- harness@foc_wired_harness.h:522
+model:scurr.bvmin.in	-	-
+model:scurr.bvmin.ret	-	-
+model:scurr.bff_q_psi.in	-	-
+model:scurr.bff_q_psi.wide	-	-
+model:scurr.bff_q_psi.shifted	-	-
+model:scurr.bff_q_psi.ret	-	-
+model:scurr.bff_q_psi.satflag	-	-
+model:scurr.bw_id.in1	-	-
+model:scurr.bw_id.in2	-	-
+model:scurr.bw_id.wide	-	-
+model:scurr.bw_id.ret	-	-
+model:scurr.bff_q_l.in	-	-
+model:scurr.bff_q_l.wide	-	-
+model:scurr.bff_q_l.shifted	-	-
+model:scurr.bff_q_l.ret	-	-
+model:scurr.bff_q_l.satflag	-	-
+model:scurr.bff_q.in1	-	-
+model:scurr.bff_q.in2	-	-
+model:scurr.bff_q.wide	-	-
+model:scurr.bff_q.ret	-	-
+model:scurr.bff_q.satflag	-	-
+model:scurr.berr_q.in1	-	-
+model:scurr.berr_q.in2	-	-
+model:scurr.berr_q.wide	-	-
+model:scurr.berr_q.ret	-	-
+model:scurr.berr_q.satflag	-	-
+model:scurr.bpi_q.in	-	-
+model:scurr.bpi_q.enable	-	-
+model:scurr.bpi_q.enable_old_before	-	-
+model:scurr.bpi_q.i_old_before	-	-
+model:scurr.bpi_q.yp	-	-
+model:scurr.bpi_q.y_pre	-	-
+model:scurr.bpi_q.lo	-	-
+model:scurr.bpi_q.hi	-	-
+model:scurr.bpi_q.iterm	-	-
+model:scurr.bpi_q.i_old_after	-	-
+model:scurr.bpi_q.ret	-	-
+model:scurr.bvq.in1	-	-
+model:scurr.bvq.in2	-	-
+model:scurr.bvq.wide	-	-
+model:scurr.bvq.ret	-	-
+model:scurr.bvq.satflag	-	-
+model:scurr.bvmin.Out	-	-
+model:scurr.bff_q_psi.Out	-	-
+model:scurr.bff_q_psi.V	-	-
+model:scurr.bff_q_psi.sfr	-	-
+model:scurr.bw_id.Out	-	-
+model:scurr.bff_q_l.Out	-	-
+model:scurr.bff_q_l.V	-	-
+model:scurr.bff_q_l.sfr	-	-
+model:scurr.bff_q.Out	-	-
+model:sprot.bnfault.Out	-	-
+model:sprot.bactive.Out	-	-
+model:scurr.berr_q.Out	-	-
+model:scurr.bpi_q.Out	-	-
+model:scurr.bpi_q.b0	-	-
+model:scurr.bpi_q.b1	-	-
+model:scurr.bpi_q.sfrb0	-	-
+model:scurr.bpi_q.sfrb1	-	-
+model:scurr.bpi_q.i_old	-	-
+model:scurr.bpi_q.enable_old	-	-
+model:scurr.bpi_q.initHandling	-	-
+model:scurr.bvq.Out	-	-
+model:spark.bid.Out	-	-
+model:spark.biq.Out	-	-
+model:scurr.sw.bpi.Out	-	-
+model:scurr.sw.bpi.b0	-	-
+model:scurr.sw.bpi.b1	-	-
+model:scurr.sw.bpi.sfrb0	-	-
+model:scurr.sw.bpi.sfrb1	-	-
+model:scurr.sw.bpi.i_old	-	-
+model:scurr.sw.bpi.enable_old	-	-
+model:scurr.sw.bpi.initHandling	-	-
+model:sspeed.bw_est.Out	-	-
+model:sspeed.bw_est.b0	-	-
+model:sspeed.bw_est.b1	-	-
+model:sspeed.bw_est.a0	-	-
+model:sspeed.bw_est.sfrb	-	-
+model:sspeed.bw_est.sfra	-	-
+model:sspeed.bw_est.in_old	-	-
+model:scurr.bvmax.Out	-	-
+model:scurr.bvmax.V	-	-
+model:scurr.bvmax.sfr	-	-
+model:sprot.bfault.Out	-	-
+hand:s_ctrl.startup.ramp	-	-
+hand:s_ctrl.startup.phase	-	-
+hand:s_ctrl.startup.running	-	-
+hand:s_ctrl.speed.theta_prev	-	-
+hand:s_ctrl.speed.primed	-	-
+hand:s_ctrl.speed.raw_prev	-	-
+hand:s_ctrl.speed.speed	-	-
+hand:s_ctrl.speed_pi.integral	-	-
+hand:s_ctrl.d_pi.integral	-	-
+hand:s_ctrl.q_pi.integral	-	-
+hand:s_ctrl.protection.latched	-	-
+hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].a	0x40853f	foc_pi_step@foc_pi.c:38
+hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].b	0x40853f	foc_pi_step@foc_pi.c:38
+hand:q31_wide_mul[foc_pi_step@foc_pi.c:38].ret	0x40853f	foc_pi_step@foc_pi.c:38
+hand:q31_acc_add[foc_pi_step@foc_pi.c:38].before	0x40854a	foc_pi_step@foc_pi.c:38
+hand:q31_acc_add[foc_pi_step@foc_pi.c:38].term	0x40854a	foc_pi_step@foc_pi.c:38
+hand:q31_acc_add[foc_pi_step@foc_pi.c:38].after	0x40854a	foc_pi_step@foc_pi.c:38

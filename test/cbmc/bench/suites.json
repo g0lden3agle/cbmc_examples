@@ -268,5 +268,39 @@
    "foc-hard",
    "foc"
   ]
+ },
+ "theory-smoke": {
+  "description": "Change-of-basis experiments (X0): invariance check. XD must reproduce D's CNF size and dyadic statistics; also an overhead check for each new flag.",
+  "timeout_s": 300,
+  "parts": [
+   {
+    "configs": [
+     "XD"
+    ],
+    "proofs": "uav_02_math_blocks,uav_04_washout_block,uav_10_step_modes"
+   }
+  ],
+  "reference": [
+   "results.json"
+  ]
+ },
+ "theory-foc9": {
+  "description": "Change-of-basis experiments (X1-X3): the 3 hard FOC proofs and the 6 cones that need the hand abstraction at 900 s, all with real arithmetic, 300 s.",
+  "timeout_s": 300,
+  "parts": [
+   {
+    "configs": [
+     "XD"
+    ],
+    "proofs": "foc_10_step_modes,foc_10b_step_idq,foc_11_step_invpark_clarke,foc_04_filters,foc_10d_step_clarke,foc_10f_step_park,foc_11a_step_invpark,foc_12c_step_qloop,foc_14_step_vlim",
+    "flags": [
+     "--foc-real-arith"
+    ]
+   }
+  ],
+  "reference": [
+   "experiments/results/foc-real-sweep/results-real.json",
+   "experiments/results/foc-hard/results-real.json"
+  ]
  }
 }
