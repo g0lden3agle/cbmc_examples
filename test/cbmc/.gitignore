@@ -22,3 +22,7 @@ proofs/.litani_cache_dir
 cbmc-batch.yaml
 
 __pycache__/
+
+# Emitted by bench/reproduce.py: keep results.json and machine.md, not the cbmc logs
+bench/runs/*/logs/
+bench/runs/*/raw/

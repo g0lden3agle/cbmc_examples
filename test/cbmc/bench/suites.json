@@ -1,0 +1,67 @@
+{
+ "smoke": {
+  "description": "Setup check, a few minutes: three proofs that the fork (B) and the lazy-congruence build (D) finish quickly.",
+  "timeout_s": 300,
+  "parts": [
+   {"configs": ["B"], "proofs": "uav_02_math_blocks,uav_04_washout_block"},
+   {"configs": ["D"], "proofs": "uav_10_step_modes"}
+  ],
+  "reference": ["results.json"]
+ },
+ "quick": {
+  "description": "For comparing machines: proofs that the reference machine finished in under 200 s, with eager bit-blasting (A0, Au), the dyadic refinement (B, B-cad, C2-cad) and lazy congruence (D, D-cad), MiniSat and CaDiCaL.",
+  "timeout_s": 900,
+  "parts": [
+   {"configs": ["D", "D-cad"], "proofs": "uav_01_init,uav_10_step_modes,uav_11_step_filters,uav_12_step_rudder,uav_14_step_gps,uav_16_step_longitudinal"},
+   {"configs": ["B", "B-cad", "C2-cad"], "proofs": "uav_02_math_blocks,uav_04_washout_block"},
+   {"configs": ["A0", "Au"], "proofs": "uav_01_init,uav_10_step_modes"}
+  ],
+  "reference": ["results.json"]
+ },
+ "uav": {
+  "description": "The committed UAV table (bench/results.md): 11 configurations x 14 proofs. The reference ran 3 at a time with 2200 MB each.",
+  "timeout_s": 900,
+  "parts": [
+   {"configs": ["A0", "Au", "A-cad", "B", "B-cad", "C", "C-cad", "C1-cad", "C2-cad", "D", "D-cad"], "proofs": "uav_*"}
+  ],
+  "reference": ["results.json"]
+ },
+ "uav-refine": {
+  "description": "Upstream develop + the --refine-congruence prototype and --share-float-ops (experiments refine-congruence, ruc-cadical, share-float-ops) on the 10 hard UAV proofs.",
+  "timeout_s": 900,
+  "parts": [
+   {"configs": ["Ru", "Ruc", "Ruc-cad", "Ap", "Ax", "Ap-cad", "Ax-cad"], "proofs": "uav_0[2-4]_*,uav_1[0-6]_*"}
+  ],
+  "reference": ["experiments/results/refine-congruence/results.json", "experiments/results/ruc-cadical/results.json",
+                "experiments/results/share-float-ops/results.json"]
+ },
+ "uav-smt": {
+  "description": "SMT back ends on the 10 hard UAV proofs (experiment smt-solvers): floats bit-blasted by CBMC (Bzb, Bzbn, Cvb, Z3b) and the SMT-LIB FloatingPoint theory (Bz, Cv, Ms, Msa, Z3).",
+  "timeout_s": 900,
+  "parts": [
+   {"configs": ["Bzb", "Bzbn", "Cvb", "Z3b", "Bz", "Cv", "Ms", "Msa", "Z3"], "proofs": "uav_0[2-4]_*,uav_1[0-6]_*"}
+  ],
+  "reference": ["experiments/results/smt-solvers/results.json"]
+ },
+ "uav-nan-tolerant": {
+  "description": "The NaN-tolerant harness variant (a weaker property, for comparing FloatingPoint-theory solvers; experiment nan-tolerant) on the 10 hard UAV proofs.",
+  "timeout_s": 900,
+  "parts": [
+   {"configs": ["D", "Ruc", "Bzb", "Bz", "Cv", "Ms", "Z3"], "proofs": "uav_0[2-4]_*,uav_1[0-6]_*", "flags": ["--nan-tolerant"]}
+  ],
+  "reference": ["experiments/results/nan-tolerant/results.json"]
+ },
+ "foc-hard": {
+  "description": "The three hard FOC step proofs, with the uninterpreted-function abstraction and with real arithmetic (experiment foc-hard).",
+  "timeout_s": 900,
+  "parts": [
+   {"configs": ["A", "Ap-cad", "Ax-cad", "D", "Ruc"], "proofs": "foc_10_step_modes,foc_10b_step_idq,foc_11_step_invpark_clarke"},
+   {"configs": ["A", "Ap-cad", "Ax-cad", "D", "Ruc"], "proofs": "foc_10_step_modes,foc_10b_step_idq,foc_11_step_invpark_clarke", "flags": ["--foc-real-arith"]}
+  ],
+  "reference": ["experiments/results/foc-hard/results-uf.json", "experiments/results/foc-hard/results-real.json"]
+ },
+ "all": {
+  "description": "Every suite above except smoke and quick (their runs are part of uav).",
+  "includes": ["uav", "uav-refine", "uav-smt", "uav-nan-tolerant", "foc-hard"]
+ }
+}
