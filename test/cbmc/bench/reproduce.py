@@ -244,6 +244,8 @@ def check(s, args, quiet=False):
                 need(sv, "configurations " + cs, ref=REFERENCE.get(sv))
             else:  # an SMT solver is optional: its configurations are skipped and listed in results.json
                 rows.append(("skip", sv, "", f"configurations {cs} will be skipped; install {sv} to include them"))
+    if not any(r[0] == "MISSING" and r[1] in ("goto-cc", "litani", "make", "gcc") for r in rows):
+        rows += proof_build_check(s)
     missing = [r for r in rows if r[0] == "MISSING"]
     if not quiet or missing:
         print(f"Dependency check for suite '{s['name']}': configurations {' '.join(configs)}")
@@ -263,11 +265,31 @@ def check(s, args, quiet=False):
             seen.add((st, n))
             line = f"  [{st:>7}] {n:12s} {v or '':10s} {why}"
             if st in ("MISSING", "optional", "skip"):
-                line += f"\n            install: {HINT.get(n.split()[0], 'see REPRODUCING.md')}"
+                line += f"\n            install: {HINT.get(n.split()[0], 'see RUNBOOK.md (Troubleshooting)')}"
             print(line)
     if missing:
         print(f"{len(missing)} missing: install them and run again (REPRODUCING.md lists everything).")
     return not missing, variants, need_build
+
+
+# One small proof per family the suite uses: `make goto` must work before hours of runs are started.
+PROBE = {"uav": "uav_04_washout_block", "foc": "foc_02b_q31_div", "blinky": "blinky_01_init"}
+
+
+def proof_build_check(s):
+    fams = {p.split("_")[0] for part in s["parts"] for p in expand(part["proofs"])}
+    rows = []
+    for fam in sorted(fams):
+        probe = PROBE.get(fam)
+        if not probe or not (PROOFS / probe).is_dir():
+            continue
+        r = subprocess.run(["make", "-s", "-C", str(PROOFS / probe), "goto"], capture_output=True, text=True)
+        if r.returncode == 0:
+            rows.append(("ok", "proof build", fam, f"`make goto` works (proofs/{probe})"))
+        else:
+            tail = " | ".join((r.stdout + r.stderr).strip().splitlines()[-3:])
+            rows.append(("MISSING", "proof build", fam, f"`make goto` fails in proofs/{probe}: {tail}"))
+    return rows
 
 
 # --- plan ----------------------------------------------------------------------------------------------------------
@@ -473,7 +495,10 @@ def run(args, s, plan):
             log(f"partial results: {out / 'results.json'}; the same command with --tag {out.name} resumes")
             sys.exit(130)
         if rc:
-            log(f"part {i}: run_bench.py exited {rc}")
+            write_results(out, s, plan, args, mi, started, skipped, "failed")
+            log(f"part {i}: run_bench.py exited {rc}; stopping (the error is above). After fixing it, the same "
+                f"command with --tag {out.name} resumes.")
+            sys.exit(1)
         write_results(out, s, plan, args, mi, started, skipped, "partial")
     if not args.dry_run:
         write_results(out, s, plan, args, mi, started, skipped, "complete")

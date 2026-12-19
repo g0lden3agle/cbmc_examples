@@ -207,11 +207,17 @@ STOP = threading.Event()
 def run_one(proof, cfg_name, cfg, timeout, logdir, mem_mb):
     exe, flags, _ = cfg
     proof_dir = PROOFS / proof
-    args = make_var(proof_dir, "print-cbmc-args").split()
-    goto = make_var(proof_dir, "print-harness-goto")
-    cmd = ["/usr/bin/time", "-f", "BENCH_TIME %e %M", exe] + args + flags + ["--verbosity", "8", goto]
     log = logdir / proof / f"{cfg_name}.log"
     log.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        args = make_var(proof_dir, "print-cbmc-args").split()
+        goto = make_var(proof_dir, "print-harness-goto")
+    except subprocess.CalledProcessError as e:  # recorded as ERROR with make's output, not a crash of the whole run
+        log.write_text(f"# make print-cbmc-args / print-harness-goto failed in {proof_dir}\n{e.stdout}{e.stderr}")
+        return {"proof": proof, "config": cfg_name, "binary": cfg[0], "flags": cfg[1], "timeout_s": timeout,
+                "wall_s": 0.0, "rc": None, "mem_limit_mb": mem_mb, "date": time.strftime("%Y-%m-%d %H:%M:%S"),
+                "log": str(log), "verdict": "ERROR", "setup_error": "make print-cbmc-args failed"}
+    cmd = ["/usr/bin/time", "-f", "BENCH_TIME %e %M", exe] + args + flags + ["--verbosity", "8", goto]
     t0 = time.monotonic()
     with open(log, "w") as fh:
         fh.write("# " + " ".join(cmd) + "\n")
@@ -342,8 +348,12 @@ def main():
 
     if not a.no_goto:
         for p in proofs:
-            subprocess.run(["make", "-s", "-C", str(PROOFS / p), "goto"], check=True,
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            r = subprocess.run(["make", "-s", "-C", str(PROOFS / p), "goto"], capture_output=True, text=True)
+            if r.returncode:
+                tail = "\n".join((r.stdout + r.stderr).strip().splitlines()[-15:])
+                print(f"error: `make goto` failed in proofs/{p} (exit {r.returncode}); its last lines:\n{tail}",
+                      file=sys.stderr, flush=True)
+                return 2
 
     jobs = [(p, c) for p in proofs for c in names
             if not (a.skip_existing and f"{p}|{c}" in results)]

@@ -11,7 +11,8 @@ UNWINDSET += $(X2C_FOC_INIT_UNWINDSET)
 # 1: also abstract the float multiplication of the float <-> Q31 conversions (foc_fmul); default 0 so that proofs
 # written before it existed (foc_10_step_modes, the benchmark) keep their exact formulation
 FOC_FLOAT_UF ?= 0
-X2C_ROOT ?= $(HOME)/Documents/X2C
+# X2C library sources: the copy in third_party/x2c (override with X2C_ROOT=<an X2C installation>)
+X2C_ROOT ?= $(abspath $(CURDIR)/../../../../third_party/x2c)
 ifeq ($(FOC_MUL_UF),1)
 # Table capacities of the abstraction (stubs/foc_mul_uf.c); a proof that needs more fails its `uf table capacity`
 # assertion. Smaller tables make a much smaller formula: a proof may set them before including this file.

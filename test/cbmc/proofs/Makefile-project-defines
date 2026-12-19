@@ -3,7 +3,8 @@
 # Note: Use deferred '=' assignments here because Makefile.common includes
 # Makefile-project-defines before Makefile-template-defines sets SRCDIR.
 
-X2C_ROOT ?= $(HOME)/Documents/X2C
+# X2C library sources: the copy in third_party/x2c (override with X2C_ROOT=<an X2C installation>)
+X2C_ROOT ?= $(abspath $(CURDIR)/../../../../third_party/x2c)
 MBD_BLINKY_GEN = $(SRCDIR)/mbd/blinky/generated
 HAND_BLINKY_DIR = $(SRCDIR)/hand-code/blinky
 

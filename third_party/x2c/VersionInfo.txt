@@ -1,0 +1,6 @@
+#X2C Version Information
+#Wed Jul 01 01:46:09 CEST 2026
+Minor=6
+Edition=Free
+Version=4297
+Major=6
