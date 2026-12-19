@@ -9,8 +9,9 @@ git clone https://github.com/meowFlute/cbmc_examples.git && cd cbmc_examples
 test/cbmc/bench/reproduce.py                 # suite 'quick': check, build what is missing, run, compare
 ```
 
-The rest of this page says what that does, what it needs, which suites exist, how memory and parallelism are chosen,
-and where the results can differ from the reference runs.
+**[RUNBOOK.md](RUNBOOK.md) is the step-by-step version for a new machine**: install, check, run the passes,
+bring the results back, compare. The rest of this page says what the commands do, what they need, which suites
+exist, how memory and parallelism are chosen, and where the results can differ from the reference runs.
 
 ## What was measured, and where it is
 
@@ -38,7 +39,7 @@ something is missing; installing it is up to you.
 | configuration A0 | `/usr/bin/cbmc` 6.6.0 (same package), or set `CBMC_SYSTEM` | |
 | building cbmc | cmake, ninja, g++, bison, flex; ccache optional; network access (the first configure downloads MiniSat 2.2.1 and CaDiCaL 3.0.0) | cmake 4.2.3, ninja 1.13.2 |
 | Bitwuzla (Bz, Bzb, Bzbn) | curl, m4, pkg-config, g++, ninja; [solvers/build_bitwuzla.sh](solvers/build_bitwuzla.sh) builds Bitwuzla 0.11.1 with pinned, checksummed GMP and MPFR | |
-| other SMT configurations | `z3` (Z3, Z3b), `cvc5` (Cv, Cvb), `mathsat` (Ms, Msa) on PATH | z3 4.13.3, cvc5 1.3.2, MathSAT 5.6.20 |
+| other SMT configurations (optional: without the solver, its configurations are skipped and listed as skipped) | `z3` (Z3, Z3b), `cvc5` (Cv, Cvb), `mathsat` (Ms, Msa) on PATH | z3 4.13.3, cvc5 1.3.2, MathSAT 5.6.20 |
 
 On Ubuntu or Debian most of it is `sudo apt install git make gcc g++ time python3 cmake ninja-build bison flex
 ccache curl m4 pkg-config cbmc z3 cvc5`. litani comes as a `.deb` from
@@ -94,9 +95,15 @@ the results). On the reference machine itself, `--local-builds` uses the builds 
 | `foc-hard` | 30 | A, Ap-cad, Ax-cad, D, Ruc on the 3 hard FOC proofs, abstracted and real arithmetic | 3.0 |
 | `foc` | 46 | Au on every FOC proof | at most 5.8 (no reference timings) |
 | `all` | 460 | all of the above except `smoke` and `quick` | about 36 |
+| `open` | 39 | the cells no configuration settled in the reference runs (memory limit hit, or timeout everywhere), at 3600 s and up to 8000 MB per run | at most 39 at one run at a time |
 
-`run_bench.py --list-configs` describes every configuration. The suites are defined in [suites.json](suites.json);
-a part is a list of configurations, a proof glob, and optionally a timeout and run_bench.py flags.
+`run_bench.py --list-configs` describes every configuration. The suites are defined in [suites.json](suites.json):
+a suite has a timeout, optionally a memory target (`mem_target_mb`, default 2000) and parts; a part is a list of
+configurations, a proof glob, and optionally its own timeout and run_bench.py flags. `--timeout S` overrides every
+part's timeout.
+
+Ctrl-C stops a run cleanly: the cbmc runs in progress are killed and not recorded, the finished ones are kept, and
+the same command with the same `--tag` resumes.
 
 ## Parallel runs and memory
 
@@ -104,13 +111,15 @@ Each run gets an address-space limit. By default both the number of parallel run
 host:
 
 - usable memory = total RAM minus a reserve (`--reserve-mb`, default 15 % of RAM, at least 1024 MB);
-- `--mem-limit-mb auto` (default): 2000 MB per run, as in the reference runs, or less if that many runs do not fit;
+- `--mem-limit-mb auto` (default): the suite's memory target per run (2000 MB, as in the reference runs; 8000 MB for
+  `open`), or less if the machine does not have that much;
 - `--jobs auto` (default): as many runs as there are **physical** cores, and no more than fit in the usable memory.
 
 So the reference machine gets 2 runs of 2000 MB, as in the reference experiments, and a 16-core 64 GB machine
 gets 16 runs of 2000 MB. `--jobs N` and `--mem-limit-mb N` set either; `--mem-limit-mb max` shares all usable
-memory among the jobs, which shows what more memory buys (with `auto`, the limit never exceeds 2000 MB, so results
-stay comparable with the reference). `plan` prints the choice and its warnings; `results.json` records it.
+memory among the jobs, which shows what more memory buys (with `auto`, the limit never exceeds the suite's target,
+2000 MB except for `open`, so results stay comparable with the reference). `plan --suite <name>` prints the choice
+and its warnings; `results.json` records it.
 
 Two things the limit does not cover: an SMT solver started by cbmc gets its own limit of the same size, so an SMT
 run can use twice the limit; and runs in parallel compete for memory bandwidth and caches, so `-j` changes timings
