@@ -562,6 +562,8 @@ def main():
     for v, name in ((a.jobs, "--jobs"), (a.mem_limit_mb, "--mem-limit-mb")):
         if not (str(v).isdigit() or v == "auto" or (v == "max" and name == "--mem-limit-mb")):
             sys.exit(f"{name}: expected auto{', max' if name == '--mem-limit-mb' else ''} or a number, got {v}")
+        if str(v).isdigit() and int(v) < 1:
+            sys.exit(f"{name}: must be at least 1")
 
     if a.command == "compare":
         compare_files(a.files, suite(a.suite) if a.suite else None, a.csv)

@@ -1,0 +1,54 @@
+Dependency check for suite 'smoke': configurations B D
+  cbmc variants needed: fork, lazy; to build: fork, lazy
+  [     ok] git          2.53.0     clones the cbmc variants
+  [     ok] make         4.4.1      builds the proofs
+  [     ok] gcc          15.2.0     goto-cc preprocesses with it
+  [     ok] time         GNU time   run_bench.py measures every run with /usr/bin/time
+  [     ok] goto-cc      6.6.0      builds the goto programs every configuration analyses
+  [     ok] litani       1.29.0     `make goto` runs through it
+  [     ok] cmake        4.2.3      builds the cbmc variants fork, lazy
+  [     ok] ninja        1.13.2     builds the cbmc variants fork, lazy
+  [     ok] g++          15.2.0     builds the cbmc variants fork, lazy
+  [     ok] bison        3.8.2      builds the cbmc variants fork, lazy
+  [     ok] flex         2.6.4      builds the cbmc variants fork, lazy
+  [     ok] ccache       4.12.3     optional: faster rebuilds
+[reproduce 11:19:46] setup: build_variants.sh fork lazy under /home/scott/cbmc-bench/repro-e2e/root (JOBS=2); this can take hours
+[build_variants 11:19:46] clone https://github.com/meowFlute/cbmc.git
+[build_variants 11:19:59] tree /home/scott/cbmc-bench/repro-e2e/root/cbmc at 9cfe6859de
+[build_variants 11:20:01] tree /home/scott/cbmc-bench/repro-e2e/root/cbmc-lazy-congruence at b9dcf50190
+[build_variants 11:20:01] wrote /home/scott/cbmc-bench/repro-e2e/root/bench-env.sh
+[build_variants 11:20:01] configure /home/scott/cbmc-bench/repro-e2e/root/cbmc/build (sat_impl=minisat2)
+[build_variants 11:20:03] build /home/scott/cbmc-bench/repro-e2e/root/cbmc/build (ninja -j2 cbmc)
+[build_variants 11:39:47] built /home/scott/cbmc-bench/repro-e2e/root/cbmc/build/bin/cbmc: 6.11.0 (9cfe6859de)
+[build_variants 11:39:47] configure /home/scott/cbmc-bench/repro-e2e/root/cbmc-lazy-congruence/build (sat_impl=minisat2)
+[build_variants 11:39:49] build /home/scott/cbmc-bench/repro-e2e/root/cbmc-lazy-congruence/build (ninja -j2 cbmc)
+[build_variants 11:59:24] built /home/scott/cbmc-bench/repro-e2e/root/cbmc-lazy-congruence/build/bin/cbmc: 6.11.0 (b9dcf50190)
+[build_variants 11:59:24] done; next: source /home/scott/cbmc-bench/repro-e2e/root/bench-env.sh && /home/scott/cbmc-bench/repro-e2e/cbmc_examples/test/cbmc/bench/run_bench.py --list-configs
+Machine: 2 physical cores (4 logical CPUs), 7838 MB RAM; reserve 1175 MB, usable 6663 MB
+Plan: 2 parallel run(s) [auto], 2000 MB each [auto]
+  note: an SMT solver started by cbmc gets its own limit of the same size
+[reproduce 11:59:24] suite smoke: 3 runs, roughly 1 min at -j2 on the reference machine's timings
+[reproduce 11:59:24] run: suite smoke -> /home/scott/cbmc-bench/repro-e2e/cbmc_examples/test/cbmc/bench/runs/i5-5250U-2c4t-8g-20261219-1159
+[reproduce 11:59:24] part 1/2: -c B -p uav_02_math_blocks,uav_04_washout_block -t 300 -j 2 -m 2000 --out /home/scott/cbmc-bench/repro-e2e/cbmc_examples/test/cbmc/bench/runs/i5-5250U-2c4t-8g-20261219-1159/raw/part1.json --markdown /home/scott/cbmc-bench/repro-e2e/cbmc_examples/test/cbmc/bench/runs/i5-5250U-2c4t-8g-20261219-1159/raw/part1.md --logdir /home/scott/cbmc-bench/repro-e2e/cbmc_examples/test/cbmc/bench/runs/i5-5250U-2c4t-8g-20261219-1159/logs/part1 --skip-existing
+2 runs: 2 proofs x 1 configs, timeout 300s, -j2
+uav_04_washout_block         B       ✓ 0s (sat 0s)
+uav_02_math_blocks           B       ✓ 6s (sat 6s)
+[reproduce 11:59:49] part 2/2: -c D -p uav_10_step_modes -t 300 -j 2 -m 2000 --out /home/scott/cbmc-bench/repro-e2e/cbmc_examples/test/cbmc/bench/runs/i5-5250U-2c4t-8g-20261219-1159/raw/part2.json --markdown /home/scott/cbmc-bench/repro-e2e/cbmc_examples/test/cbmc/bench/runs/i5-5250U-2c4t-8g-20261219-1159/raw/part2.md --logdir /home/scott/cbmc-bench/repro-e2e/cbmc_examples/test/cbmc/bench/runs/i5-5250U-2c4t-8g-20261219-1159/logs/part2 --skip-existing
+1 runs: 1 proofs x 1 configs, timeout 300s, -j2
+uav_10_step_modes            D       ✓ 57s (sat 0s)
+[reproduce 12:00:58] results: /home/scott/cbmc-bench/repro-e2e/cbmc_examples/test/cbmc/bench/runs/i5-5250U-2c4t-8g-20261219-1159/results.json
+
+Base: reference (smoke)
+
+i5-5250U-2c4t-8g-20261219-1159: 3 runs, 3 in common with the base
+  proved by both 3, only by the base 0, only here 0, by neither 0
+  wall time here / base, proved by both, base >= 1 s: geometric mean 0.56, median 0.57, range 0.49-0.64 (n=2)
+  proof                        config   var               base             here  ratio
+  uav_02_math_blocks           B              SUCCESS    12.8s SUCCESS     6.3s   0.49
+  uav_04_washout_block         B              SUCCESS     0.1s SUCCESS     0.1s       
+  uav_10_step_modes            D              SUCCESS    88.6s SUCCESS    57.0s   0.64
+
+real	41m13.408s
+user	75m23.694s
+sys	5m0.240s
+exit 0

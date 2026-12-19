@@ -43,6 +43,8 @@ Configurations: Au and A-cad are the latest upstream release (`cbmc-6.11.0`) wit
 
 ## Running
 
+**On another machine, or to compare machines: [REPRODUCING.md](REPRODUCING.md).** `reproduce.py` checks the tools, builds every CBMC variant from pinned commits, runs a suite and writes one JSON results file. The commands below are how the results in this folder were produced on the author's machine.
+
 ```bash
 ./run_bench.py -c D,B,A0,C -t 900 -j 3          # the MiniSat pass behind results.md
 ./run_bench.py -c C1,C2 --skip-existing         # add configurations to the same results

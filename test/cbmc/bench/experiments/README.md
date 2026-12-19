@@ -12,9 +12,11 @@ experiment READMEs traces to a file here. It is not maintained; new runs go thro
 | [tools/](tools/) | helper scripts as they were then (the SMT solver wrappers and `build_bitwuzla.sh` now live in [../solvers/](../solvers/)) |
 | `logs.tar.xz` | the 670 cbmc logs the READMEs link to (36 MB unpacked). `tar -xJf logs.tar.xz` in this folder puts them back in place (they are git-ignored once unpacked) |
 
+[docs/](docs/) has the plan and the morning summary of the overnight experiments (E1-E7).
+
 Not copied: `results/smt2-solver-crash/` (an upstream bug report in preparation, not benchmark data), unfiled upstream
-drafts, and the coordination README of the working folder. Links from the experiment READMEs to those, to
-`../../LOG.md` and to `../../docs/` do not resolve here unless the notebook commit (`LOG.md`, `docs/`) is kept.
+drafts, the working folder's log and coordination README, and its other notes. Links from the experiment READMEs to
+those (`../../LOG.md`, `../../docs/` other than the overnight plan and summary) do not resolve here.
 
 ## Paths in the READMEs
 

@@ -1,0 +1,354 @@
+{
+ "schema": "cbmc-examples-bench/1",
+ "suite": "smoke",
+ "suite_description": "Setup check, a few minutes: three proofs that the fork (B) and the lazy-congruence build (D) finish quickly.",
+ "tag": "i5-5250U-2c4t-8g-20261219-1159",
+ "status": "complete",
+ "started": "2026-12-19T11:59:24",
+ "written": "2026-12-19T12:00:58",
+ "cbmc_examples": {
+  "commit": "16d5e515e7f80820842280dcbdbaa3fee9c31d2d",
+  "branch": "bench/reproducibility",
+  "local_changes": false
+ },
+ "settings": {
+  "timeout_s": [
+   300
+  ],
+  "jobs": 2,
+  "jobs_source": "auto",
+  "mem_limit_mb": 2000,
+  "mem_source": "auto",
+  "reserve_mb": 1175,
+  "usable_mb": 6663,
+  "tmpdir": "~/cbmc-bench/repro-e2e/root/tmp",
+  "binaries": "~/cbmc-bench/repro-e2e/root",
+  "binaries_set_by_user": []
+ },
+ "parts": [
+  {
+   "configs": [
+    "B"
+   ],
+   "proofs": "uav_02_math_blocks,uav_04_washout_block",
+   "timeout_s": 300
+  },
+  {
+   "configs": [
+    "D"
+   ],
+   "proofs": "uav_10_step_modes",
+   "timeout_s": 300
+  }
+ ],
+ "skipped": [],
+ "machine": {
+  "collected": "2026-12-19 11:59:24 EST",
+  "cpu": {
+   "logical_cpus": 4,
+   "model": "Intel(R) Core(TM) i5-5250U CPU @ 1.60GHz",
+   "sockets": "1",
+   "threads_per_core": "2",
+   "max_mhz": "2700.0000",
+   "l2_cache": "512 KiB (2 instances)",
+   "l3_cache": "3 MiB (1 instance)",
+   "hypervisor": null,
+   "physical_cores": 2,
+   "governor": "schedutil"
+  },
+  "memory": {
+   "mem_total_mb": 7838,
+   "mem_available_mb": 3350,
+   "swap_total_mb": 511
+  },
+  "os": {
+   "kernel": "Linux 7.0.0-48-generic",
+   "arch": "x86_64",
+   "os": "Ubuntu 26.04.1 LTS",
+   "tmp": "tmpfs 3.8G"
+  },
+  "tools": {
+   "gcc": {
+    "path": "/usr/bin/gcc",
+    "version": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+   },
+   "g++": {
+    "path": "/usr/bin/g++",
+    "version": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+   },
+   "cmake": {
+    "path": "/usr/bin/cmake",
+    "version": "cmake version 4.2.3"
+   },
+   "ninja": {
+    "path": "/usr/bin/ninja",
+    "version": "1.13.2"
+   },
+   "make": {
+    "path": "/usr/bin/make",
+    "version": "GNU Make 4.4.1"
+   },
+   "bison": {
+    "path": "/usr/bin/bison",
+    "version": "bison (GNU Bison) 3.8.2"
+   },
+   "flex": {
+    "path": "/usr/bin/flex",
+    "version": "flex 2.6.4"
+   },
+   "ccache": {
+    "path": "/usr/bin/ccache",
+    "version": "ccache version 4.12.3"
+   },
+   "git": {
+    "path": "/usr/bin/git",
+    "version": "git version 2.53.0"
+   },
+   "python3": {
+    "path": "/usr/bin/python3",
+    "version": "Python 3.14.4"
+   },
+   "time": {
+    "path": "/usr/bin/time",
+    "version": "time (GNU Time) UNKNOWN"
+   },
+   "curl": {
+    "path": "/usr/bin/curl",
+    "version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 ..."
+   },
+   "m4": {
+    "path": "/usr/bin/m4",
+    "version": "m4 (GNU M4) 1.4.21"
+   },
+   "pkg-config": {
+    "path": "/usr/bin/pkg-config",
+    "version": "2.5.1"
+   },
+   "goto-cc": {
+    "path": "/usr/bin/goto-cc",
+    "version": "gcc (goto-cc 6.6.0 (cbmc-6.6.0)) 15.2.0"
+   },
+   "cbmc": {
+    "path": "/usr/bin/cbmc",
+    "version": "6.6.0 (cbmc-6.6.0)"
+   },
+   "litani": {
+    "path": "/usr/bin/litani",
+    "version": "1.29.0"
+   },
+   "cbmc-viewer": {
+    "path": "~/.local/bin/cbmc-viewer",
+    "version": "CBMC viewer 3.12"
+   },
+   "z3": {
+    "path": "/usr/bin/z3",
+    "version": "Z3 version 4.13.3 - 64 bit"
+   },
+   "cvc5": {
+    "path": "/usr/bin/cvc5",
+    "version": "This is cvc5 version 1.3.2"
+   },
+   "mathsat": {
+    "path": "/usr/local/bin/mathsat",
+    "version": "MathSAT5 version 5.6.20 (56d63fcddd13) (Nov 12 2026 14:55:43, gmp 6.2.0, gcc 9.4.0, 64-..."
+   },
+   "bitwuzla": {
+    "path": null,
+    "version": null
+   }
+  },
+  "packages": {
+   "cbmc": "6.6.0-4ubuntu2",
+   "cvc5": "1.3.2-1build1",
+   "z3": "4.13.3-1build1"
+  },
+  "cbmc_binaries": [
+   {
+    "binary": "/usr/bin/cbmc",
+    "present": true,
+    "version": "6.6.0 (cbmc-6.6.0)",
+    "configs": [
+     "A0"
+    ]
+   },
+   {
+    "binary": "~/cbmc-bench/repro-e2e/root/cbmc/build/bin/cbmc",
+    "present": true,
+    "version": "6.11.0 (9cfe6859de)",
+    "commit": "9cfe6859de",
+    "local_changes_sha1": null,
+    "cmake": {
+     "CMAKE_BUILD_TYPE": "Release",
+     "WITH_JBMC": "OFF",
+     "sat_impl": "minisat2"
+    },
+    "configs": [
+     "A",
+     "R",
+     "B",
+     "C1",
+     "C2",
+     "C",
+     "E0"
+    ]
+   },
+   {
+    "binary": "~/cbmc-bench/repro-e2e/root/cbmc-lazy-congruence/build/bin/cbmc",
+    "present": true,
+    "version": "6.11.0 (b9dcf50190)",
+    "commit": "b9dcf50190",
+    "local_changes_sha1": null,
+    "cmake": {
+     "CMAKE_BUILD_TYPE": "Release",
+     "WITH_JBMC": "OFF",
+     "sat_impl": "minisat2"
+    },
+    "configs": [
+     "D",
+     "D0",
+     "E",
+     "P",
+     "Du",
+     "Pu"
+    ]
+   },
+   {
+    "binary": "~/cbmc-bench/repro-e2e/root/cbmc-refine-congruence/bench-cadical/build/bin/cbmc",
+    "present": false,
+    "configs": [
+     "Ru",
+     "Ruc",
+     "Ruc-cad",
+     "Rucn",
+     "Rucs",
+     "Ap",
+     "As",
+     "Ax",
+     "Ap-cad",
+     "Ax-cad",
+     "Bzb",
+     "Bzbn",
+     "Cvb",
+     "Msb",
+     "Z3b"
+    ]
+   },
+   {
+    "binary": "~/cbmc-bench/repro-e2e/root/cbmc-smt2-fpa-struct/build/bin/cbmc",
+    "present": false,
+    "configs": [
+     "Bz",
+     "Cv",
+     "Ms",
+     "Msa",
+     "Z3"
+    ]
+   },
+   {
+    "binary": "~/cbmc-bench/repro-e2e/root/cbmc-upstream/bench-cadical/build/bin/cbmc",
+    "present": false,
+    "configs": [
+     "Au",
+     "A-cad"
+    ]
+   },
+   {
+    "binary": "~/cbmc-bench/repro-e2e/root/cbmc/bench-cadical/build/bin/cbmc",
+    "present": false,
+    "configs": [
+     "Af-cad",
+     "R-cad",
+     "B-cad",
+     "C1-cad",
+     "C2-cad",
+     "C-cad"
+    ]
+   },
+   {
+    "binary": "~/cbmc-bench/repro-e2e/root/cbmc-lazy-congruence/bench-cadical/build/bin/cbmc",
+    "present": false,
+    "configs": [
+     "D-cad"
+    ]
+   }
+  ]
+ },
+ "runs": [
+  {
+   "proof": "uav_02_math_blocks",
+   "config": "B",
+   "verdict": "SUCCESS",
+   "wall_s": 6.28,
+   "runtime": {
+    "convert_ssa": 0.0255745,
+    "decision_procedure": 6.11075,
+    "postprocess_equation": 0.000464468,
+    "solver": 6.08504,
+    "symex": 0.0597353
+   },
+   "max_rss_mb": 59.9,
+   "rc": 0,
+   "timeout_s": 300.0,
+   "mem_limit_mb": 2000,
+   "properties": 400,
+   "failed": 0,
+   "date": "2026-12-19 11:59:49",
+   "flags": [
+    "--refine-dyadic"
+   ],
+   "variant": null,
+   "binary": "~/cbmc-bench/repro-e2e/root/cbmc/build/bin/cbmc",
+   "log": "logs/part1/uav_02_math_blocks/B.log"
+  },
+  {
+   "proof": "uav_04_washout_block",
+   "config": "B",
+   "verdict": "SUCCESS",
+   "wall_s": 0.07,
+   "runtime": {
+    "convert_ssa": 0.0011255,
+    "decision_procedure": 0.00121137,
+    "symex": 0.0114169
+   },
+   "max_rss_mb": 14.8,
+   "rc": 0,
+   "timeout_s": 300.0,
+   "mem_limit_mb": 2000,
+   "properties": 75,
+   "failed": 0,
+   "date": "2026-12-19 11:59:43",
+   "flags": [
+    "--refine-dyadic"
+   ],
+   "variant": null,
+   "binary": "~/cbmc-bench/repro-e2e/root/cbmc/build/bin/cbmc",
+   "log": "logs/part1/uav_04_washout_block/B.log"
+  },
+  {
+   "proof": "uav_10_step_modes",
+   "config": "D",
+   "verdict": "SUCCESS",
+   "wall_s": 56.95,
+   "runtime": {
+    "convert_ssa": 0.170765,
+    "decision_procedure": 0.596547,
+    "postprocess_equation": 0.0109664,
+    "solver": 0.423975,
+    "symex": 55.6151
+   },
+   "max_rss_mb": 105.1,
+   "rc": 0,
+   "timeout_s": 300.0,
+   "mem_limit_mb": 2000,
+   "properties": 1,
+   "failed": 0,
+   "date": "2026-12-19 12:00:58",
+   "flags": [
+    "--refine-dyadic"
+   ],
+   "variant": null,
+   "binary": "~/cbmc-bench/repro-e2e/root/cbmc-lazy-congruence/build/bin/cbmc",
+   "log": "logs/part2/uav_10_step_modes/D.log"
+  }
+ ]
+}

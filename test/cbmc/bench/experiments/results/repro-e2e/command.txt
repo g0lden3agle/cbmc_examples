@@ -1,0 +1,1 @@
+cd /home/scott/cbmc-bench/repro-e2e/cbmc_examples && test/cbmc/bench/reproduce.py --suite smoke --root /home/scott/cbmc-bench/repro-e2e/root --build-jobs 2
