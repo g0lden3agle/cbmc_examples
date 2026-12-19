@@ -1,0 +1,23 @@
+{
+ "uav_02_math_blocks|D": {
+  "binary": "/home/scott/cbmc-lazy-congruence/build/bin/cbmc",
+  "config": "D",
+  "date": "2026-12-19 08:55:33",
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/repeats/j2-missing/logs/uav_02_math_blocks/D.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_02_math_blocks",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0300834,
+   "postprocess_equation": 0.000561425,
+   "symex": 0.0667687
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ }
+}

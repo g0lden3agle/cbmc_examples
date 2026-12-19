@@ -1,0 +1,25 @@
+{
+ "uav_13_step_ekf|D-cad": {
+  "binary": "/home/scott/cbmc-lazy-congruence/bench-cadical/build/bin/cbmc",
+  "config": "D-cad",
+  "date": "2026-12-19 08:55:33",
+  "flags": [
+   "--refine-dyadic",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/repeats/j2-missing/logs/uav_13_step_ekf/D-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_13_step_ekf",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.259799,
+   "postprocess_equation": 0.0134024,
+   "symex": 68.846
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ }
+}

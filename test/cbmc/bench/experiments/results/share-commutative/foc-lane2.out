@@ -1,0 +1,4 @@
+3 runs: 3 proofs x 1 configs, timeout 900s, -j1
+foc_10_step_modes            Ax-cad  TO (900s)
+foc_10b_step_idq             Ax-cad  TO (900s)
+foc_11_step_invpark_clarke   Ax-cad  TO (900s)

@@ -1,0 +1,21 @@
+  ok: b9dcf50190 = 9cfe6859de + dyadic-lazy-congruence.patch (6ec31d5ecd74)
+branch bench/dyadic-lazy-congruence -> b9dcf50190
+  ok: c4fa41a5fd = 231236a902 + refine-congruence-prototype.patch (24222f16253d)
+  ok: 54cba3cc5a = 231236a902 + refine-congruence-prototype-v2.patch (32fab0da49d6)
+  ok: 9d45cf5ea3 = 231236a902 + refine-congruence-prototype-v3.patch (88a2722a4c0a)
+  ok: 83b5d558c2 = 231236a902 + refine-congruence-prototype-v4.patch (94425ac59b6e)
+  ok: 26410a4c15 = 231236a902 + refine-congruence-prototype-v5.patch (d57b6ecf6af6)
+  ok: 17c7683b58 = 231236a902 + refine-congruence-prototype-v6.patch (e0d9566c5c79)
+  ok: 68f283592e = 17c7683b58 + pr1b-regression-tests.patch (a269ac01d5e6)
+branch bench/refine-congruence -> 68f283592e
+  ok: df98409328 = 231236a902 + smt2-fpa-struct.patch (0518a7341bec)
+branch bench/smt2-fpa-struct -> df98409328
+
+c4fa41a5fd refine-congruence prototype v1: --refine-congruence
+54cba3cc5a refine-congruence prototype v2: --refine-no-underapprox (experiment only)
+9d45cf5ea3 refine-congruence prototype v3: --refine-one-shot-simplifier (experiment only)
+83b5d558c2 refine-congruence prototype v4: --share-float-ops (experiment only)
+26410a4c15 refine-congruence prototype v5: --share-float-ops covers typecasts and integer operations
+17c7683b58 refine-congruence prototype v6: commutative operands in the --share-float-ops cache
+68f283592e regression/cbmc: tests for --share-float-ops
+~/cbmc working tree: 0 changes, on feat/dyadic-mra-refinement

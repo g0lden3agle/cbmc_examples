@@ -1,0 +1,262 @@
+diff --git a/src/goto-checker/solver_factory.cpp b/src/goto-checker/solver_factory.cpp
+index 63526fd564..4cd2c2fe03 100644
+--- a/src/goto-checker/solver_factory.cpp
++++ b/src/goto-checker/solver_factory.cpp
+@@ -429,6 +429,7 @@ std::unique_ptr<solver_factoryt::solvert> solver_factoryt::get_bv_refinement()
+ 
+   info.refine_arrays = options.get_bool_option("refine-arrays");
+   info.refine_arithmetic = options.get_bool_option("refine-arithmetic");
++  info.refine_congruence = options.get_bool_option("refine-congruence");
+   info.message_handler = &message_handler;
+ 
+   std::unique_ptr<boolbvt> decision_procedure =
+@@ -795,6 +796,9 @@ void parse_solver_options(const cmdlinet &cmdline, optionst &options)
+     options.set_option("refine-arithmetic", true);
+   }
+ 
++  if(cmdline.isset("refine-congruence"))
++    options.set_option("refine-congruence", true);
++
+   if(cmdline.isset("refine"))
+   {
+     options.set_option("refine", true);
+diff --git a/src/goto-checker/solver_factory.h b/src/goto-checker/solver_factory.h
+index e8abaecdf7..5bfeb995bd 100644
+--- a/src/goto-checker/solver_factory.h
++++ b/src/goto-checker/solver_factory.h
+@@ -117,6 +117,7 @@ void parse_solver_options(const cmdlinet &cmdline, optionst &options);
+   "(max-node-refinement):"                                                     \
+   "(refine-arrays)"                                                            \
+   "(refine-arithmetic)"                                                        \
++  "(refine-congruence)"                                                        \
+   "(outfile):"                                                                 \
+   "(dump-smt-formula):"                                                        \
+   "(write-solver-stats-to):"
+@@ -142,6 +143,8 @@ void parse_solver_options(const cmdlinet &cmdline, optionst &options);
+   " {y--refine} \t use refinement procedure (experimental)\n"                  \
+   " {y--refine-arrays} \t use refinement for arrays only\n"                    \
+   " {y--refine-arithmetic} \t refinement of arithmetic expressions only\n"     \
++  " {y--refine-congruence} \t with refinement: share and lazily equate "      \
++  "approximations of the same operation on equal operands\n"                  \
+   " {y--max-node-refinement} \t "                                              \
+   "maximum refinement iterations for arithmetic expressions\n"                 \
+   " {y--incremental-smt2-solver} {ucmd} \t "                                   \
+diff --git a/src/solvers/refinement/bv_refinement.h b/src/solvers/refinement/bv_refinement.h
+index c26bb556f4..88ba4b0a77 100644
+--- a/src/solvers/refinement/bv_refinement.h
++++ b/src/solvers/refinement/bv_refinement.h
+@@ -14,6 +14,11 @@ Author: Daniel Kroening, kroening@kroening.com
+ 
+ #include <solvers/flattening/bv_pointers.h>
+ 
++#include <map>
++#include <set>
++#include <utility>
++#include <vector>
++
+ #define MAX_STATE 10000
+ 
+ class bv_refinementt:public bv_pointerst
+@@ -28,6 +33,10 @@ class bv_refinementt:public bv_pointerst
+     bool refine_arrays=true;
+     /// Enable arithmetic refinement
+     bool refine_arithmetic=true;
++    /// Enforce functional consistency between approximations of the same
++    /// operator: approximations with identical operand literals share one
++    /// result, and equal operand values imply equal results (added lazily)
++    bool refine_congruence = false;
+   };
+ public:
+   struct infot:public configt
+@@ -101,12 +110,37 @@ class bv_refinementt:public bv_pointerst
+   void check_UNSAT();
+   void arrays_overapproximated();
+   void freeze_lazy_constraints();
++  approximationt &new_approximation(const exprt &expr, bvt &bv);
++  bool add_congruence_lemmas();
+ 
+   // MEMBERS
+ 
+   bool progress;
+   std::list<approximationt> approximations;
+ 
++  /// Structural sharing of approximations: operator, type and the literals of
++  /// the operands (sorted for commutative operators)
++  struct approximation_keyt
++  {
++    irep_idt id;
++    typet type;
++    std::vector<std::vector<unsigned>> operands;
++
++    bool operator<(const approximation_keyt &other) const
++    {
++      if(id != other.id)
++        return id < other.id;
++      if(type != other.type)
++        return type < other.type;
++      return operands < other.operands;
++    }
++  };
++  std::map<approximation_keyt, approximationt *> approximation_cache;
++  /// Pairs of approximations (by id) that already have a congruence lemma
++  std::set<std::pair<std::size_t, std::size_t>> congruence_pairs;
++  std::size_t congruence_sharing_hits = 0;
++  std::size_t congruence_lemmas = 0;
++
+ protected:
+   // use gui format
+   configt config_;
+diff --git a/src/solvers/refinement/bv_refinement_loop.cpp b/src/solvers/refinement/bv_refinement_loop.cpp
+index f55b56097b..3352d764d7 100644
+--- a/src/solvers/refinement/bv_refinement_loop.cpp
++++ b/src/solvers/refinement/bv_refinement_loop.cpp
+@@ -10,6 +10,9 @@ Author: Daniel Kroening, kroening@kroening.com
+ 
+ #include <util/xml.h>
+ 
++#include <algorithm>
++#include <tuple>
++
+ bv_refinementt::bv_refinementt(const infot &info)
+   : bv_pointerst(*info.ns, *info.prop, *info.message_handler),
+     progress(false),
+@@ -55,6 +58,10 @@ decision_proceduret::resultt bv_refinementt::dec_solve(const exprt &assumption)
+         log.status() << "BV-Refinement: got SAT, and it simulates => SAT"
+                      << messaget::eom;
+         log.statistics() << "Total iterations: " << iteration << messaget::eom;
++        if(config_.refine_congruence)
++          log.statistics() << "Congruence: sharing hits "
++                           << congruence_sharing_hits << ", lazy lemmas "
++                           << congruence_lemmas << messaget::eom;
+         return resultt::D_SATISFIABLE;
+       }
+       else
+@@ -70,6 +77,10 @@ decision_proceduret::resultt bv_refinementt::dec_solve(const exprt &assumption)
+           << "BV-Refinement: got UNSAT, and the proof passes => UNSAT"
+           << messaget::eom;
+         log.statistics() << "Total iterations: " << iteration << messaget::eom;
++        if(config_.refine_congruence)
++          log.statistics() << "Congruence: sharing hits "
++                           << congruence_sharing_hits << ", lazy lemmas "
++                           << congruence_lemmas << messaget::eom;
+         return resultt::D_UNSATISFIABLE;
+       }
+       else
+@@ -127,10 +138,63 @@ void bv_refinementt::check_SAT()
+   for(approximationt &approximation : this->approximations)
+     get_values(approximation);
+ 
++  if(config_.refine_congruence && add_congruence_lemmas())
++    progress = true;
++
+   for(approximationt &approximation : this->approximations)
+     check_SAT(approximation);
+ }
+ 
++/// Lazy Ackermann expansion: for every pair of approximations of the same
++/// operator whose operand values coincide in the current model but whose
++/// results differ, add (operands equal) => (results equal). The constraint
++/// holds in every model of the exact formula because the operator is a
++/// function of its operands (including the rounding mode for floating-point
++/// operations). Each pair is constrained at most once.
++/// \return true if a constraint was added
++bool bv_refinementt::add_congruence_lemmas()
++{
++  using value_keyt =
++    std::tuple<irep_idt, typet, mp_integer, mp_integer, mp_integer>;
++  std::map<value_keyt, approximationt *> representative;
++  bool added = false;
++
++  for(approximationt &a : approximations)
++  {
++    value_keyt key{
++      a.expr.id(),
++      a.expr.type(),
++      a.op0_value,
++      a.no_operands >= 2 ? a.op1_value : mp_integer(0),
++      a.no_operands >= 3 ? a.op2_value : mp_integer(0)};
++
++    const auto ins = representative.emplace(std::move(key), &a);
++    if(ins.second)
++      continue;
++
++    approximationt &b = *ins.first->second;
++    if(a.result_value == b.result_value)
++      continue;
++
++    if(!congruence_pairs.insert(std::minmax(a.id_nr, b.id_nr)).second)
++      continue;
++
++    bvt operands_equal;
++    operands_equal.push_back(bv_utils.equal(a.op0_bv, b.op0_bv));
++    if(a.no_operands >= 2)
++      operands_equal.push_back(bv_utils.equal(a.op1_bv, b.op1_bv));
++    if(a.no_operands >= 3)
++      operands_equal.push_back(bv_utils.equal(a.op2_bv, b.op2_bv));
++
++    prop.l_set_to_true(prop.limplies(
++      prop.land(operands_equal), bv_utils.equal(a.result_bv, b.result_bv)));
++    ++congruence_lemmas;
++    added = true;
++  }
++
++  return added;
++}
++
+ void bv_refinementt::check_UNSAT()
+ {
+   progress=false;
+diff --git a/src/solvers/refinement/refine_arithmetic.cpp b/src/solvers/refinement/refine_arithmetic.cpp
+index 9ffb093e26..6c751ae8fc 100644
+--- a/src/solvers/refinement/refine_arithmetic.cpp
++++ b/src/solvers/refinement/refine_arithmetic.cpp
+@@ -480,6 +480,49 @@ void bv_refinementt::initialize(approximationt &a)
+ bv_refinementt::approximationt &
+ bv_refinementt::add_approximation(
+   const exprt &expr, bvt &bv)
++{
++  if(!config_.refine_congruence)
++    return new_approximation(expr, bv);
++
++  // Every approximated operator is a function of its operands (for
++  // floating-point operations the rounding mode is the third operand), so
++  // approximations with the same operand literals can share one result.
++  // Converting the operands here is cached by boolbvt, so new_approximation
++  // gets the same literals.
++  approximation_keyt key;
++  key.id = expr.id();
++  key.type = expr.type();
++  for(const auto &op : expr.operands())
++  {
++    std::vector<unsigned> lits;
++    for(const literalt &l : convert_bv(op))
++      lits.push_back(l.get());
++    key.operands.push_back(std::move(lits));
++  }
++  const bool commutative = expr.id() == ID_mult ||
++                           expr.id() == ID_floatbv_plus ||
++                           expr.id() == ID_floatbv_mult;
++  if(commutative && key.operands.size() >= 2 &&
++     key.operands[1] < key.operands[0])
++  {
++    std::swap(key.operands[0], key.operands[1]);
++  }
++
++  const auto hit = approximation_cache.find(key);
++  if(hit != approximation_cache.end())
++  {
++    ++congruence_sharing_hits;
++    bv = hit->second->result_bv;
++    return *hit->second;
++  }
++
++  approximationt &a = new_approximation(expr, bv);
++  approximation_cache.emplace(std::move(key), &a);
++  return a;
++}
++
++bv_refinementt::approximationt &
++bv_refinementt::new_approximation(const exprt &expr, bvt &bv)
+ {
+   approximations.push_back(approximationt(approximations.size()));
+   approximationt &a=approximations.back();

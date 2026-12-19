@@ -1,0 +1,1374 @@
+CBMC version 6.11.0 (231236a902-dirty) 64-bit x86_64 linux
+Reading GOTO program from file /home/scott/cbmc_examples/test/cbmc/proofs/uav_11_step_filters/gotos/uav_11_step_filters_harness.goto
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to SMT2 ALL (with FPA) using Bitwuzla
+converting SSA
+Running SMT2 ALL (with FPA) using Bitwuzla
+Building error trace
+Running SMT2 ALL (with FPA) using Bitwuzla
+
+** Results:
+/home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness
+[harness.assertion.1] line 101 assertion uav_fp_same(mbd.est_p, hand.est_p): SUCCESS
+[harness.assertion.2] line 102 assertion uav_fp_same(mbd.est_q, hand.est_q): SUCCESS
+[harness.assertion.3] line 103 assertion uav_fp_same(mbd.est_r, hand.est_r): SUCCESS
+[harness.assertion.4] line 104 assertion uav_fp_same(mbd.est_h, hand.est_h): SUCCESS
+[harness.assertion.5] line 105 assertion uav_fp_same(mbd.est_Va, hand.est_Va): SUCCESS
+[harness.assertion.6] line 106 assertion uav_fp_same(mbd.est_Vg, hand.est_Vg): SUCCESS
+[harness.assertion.7] line 107 assertion uav_filters_coupled(&mbd_post, &hand_post): FAILURE
+
+Trace for harness.assertion.7:
+
+State 6 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  return_value_nondet_uav_ctrl_in.gyro_x=1.310723e+5f (01001000 00000000 00000000 00010000)
+
+State 7 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  return_value_nondet_uav_ctrl_in.gyro_y=+NAN (01111111 11000000 00000000 00000000)
+
+State 8 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  return_value_nondet_uav_ctrl_in.gyro_z=-8.507065e+37f (11111110 10000000 00000000 00000110)
+
+State 9 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  return_value_nondet_uav_ctrl_in.static_pres=-1.0f (10111111 10000000 00000000 00000001)
+
+State 10 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  return_value_nondet_uav_ctrl_in.diff_pres=4.132597e-40f (00000000 00000100 10000000 00000000)
+
+State 11 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  return_value_nondet_uav_ctrl_in.gps_Vg=-1.377546e-40f (10000000 00000001 10000000 00000001)
+
+State 12 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  return_value_nondet_uav_ctrl_in.mode_est=+NAN (01111111 11000000 00000000 00000000)
+
+State 13 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  return_value_nondet_uav_ctrl_in.true_h=-0.0f (10000000 00000000 00000000 00000000)
+
+State 14 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  return_value_nondet_uav_ctrl_in.true_Va=-0.0f (10000000 00000000 00000000 00000000)
+
+State 15 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  return_value_nondet_uav_ctrl_in.true_p=-0.0f (10000000 00000000 00000000 00000000)
+
+State 16 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  return_value_nondet_uav_ctrl_in.true_q=9.223372e+18f (01011111 00000000 00000000 00000000)
+
+State 17 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  return_value_nondet_uav_ctrl_in.true_r=-0.0f (10000000 00000000 00000000 00000000)
+
+State 18 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  return_value_nondet_uav_ctrl_in.true_Vg=-0.0f (10000000 00000000 00000000 00000000)
+
+State 19 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  in.gyro_x=1.310723e+5f (01001000 00000000 00000000 00010000)
+
+State 20 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  in.gyro_y=+NAN (01111111 11000000 00000000 00000000)
+
+State 21 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  in.gyro_z=-8.507065e+37f (11111110 10000000 00000000 00000110)
+
+State 22 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  in.static_pres=-1.0f (10111111 10000000 00000000 00000001)
+
+State 23 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  in.diff_pres=4.132597e-40f (00000000 00000100 10000000 00000000)
+
+State 24 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  in.gps_Vg=-1.377546e-40f (10000000 00000001 10000000 00000001)
+
+State 25 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  in.mode_est=+NAN (01111111 11000000 00000000 00000000)
+
+State 26 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  in.true_h=-0.0f (10000000 00000000 00000000 00000000)
+
+State 27 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  in.true_Va=-0.0f (10000000 00000000 00000000 00000000)
+
+State 28 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  in.true_p=-0.0f (10000000 00000000 00000000 00000000)
+
+State 29 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  in.true_q=9.223372e+18f (01011111 00000000 00000000 00000000)
+
+State 30 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  in.true_r=-0.0f (10000000 00000000 00000000 00000000)
+
+State 31 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 66 thread 0
+----------------------------------------------------
+  in.true_Vg=-0.0f (10000000 00000000 00000000 00000000)
+
+State 1470 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_set_nondet_state line 35 thread 0
+----------------------------------------------------
+  return_value_nondet_bool=FALSE (00000000)
+
+State 1471 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_set_nondet_state line 35 thread 0
+----------------------------------------------------
+  s_ctrl.started=FALSE (00000000)
+
+State 1472 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_set_nondet_state line 36 thread 0
+----------------------------------------------------
+  return_value_nondet_bool$0=TRUE (00000001)
+
+State 1473 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_set_nondet_state line 36 thread 0
+----------------------------------------------------
+  s_ctrl.use_truth=TRUE (00000001)
+
+State 1474 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_set_nondet_state line 41 thread 0
+----------------------------------------------------
+  return_value_nondet_float=-4.040762e-39f (10000000 00101100 00000000 00000000)
+
+State 1475 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_set_nondet_state line 41 thread 0
+----------------------------------------------------
+  s_ctrl.est.p=-4.040762e-39f (10000000 00101100 00000000 00000000)
+
+State 1476 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_set_nondet_state line 42 thread 0
+----------------------------------------------------
+  return_value_nondet_float$0=0.0f (00000000 00000000 00000000 00000000)
+
+State 1477 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_set_nondet_state line 42 thread 0
+----------------------------------------------------
+  s_ctrl.est.q=0.0f (00000000 00000000 00000000 00000000)
+
+State 1478 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_set_nondet_state line 43 thread 0
+----------------------------------------------------
+  return_value_nondet_float$1=-1.970325e+15f (11011000 11100000 00000000 00000000)
+
+State 1479 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_set_nondet_state line 43 thread 0
+----------------------------------------------------
+  s_ctrl.est.r=-1.970325e+15f (11011000 11100000 00000000 00000000)
+
+State 1480 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_set_nondet_state line 44 thread 0
+----------------------------------------------------
+  return_value_nondet_float$2=-INFINITY (11111111 10000000 00000000 00000000)
+
+State 1481 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_set_nondet_state line 44 thread 0
+----------------------------------------------------
+  s_ctrl.est.static_pres=-INFINITY (11111111 10000000 00000000 00000000)
+
+State 1482 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_set_nondet_state line 45 thread 0
+----------------------------------------------------
+  return_value_nondet_float$3=-1.390088e-42f (10000000 00000000 00000011 11100000)
+
+State 1483 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_set_nondet_state line 45 thread 0
+----------------------------------------------------
+  s_ctrl.est.diff_pres=-1.390088e-42f (10000000 00000000 00000011 11100000)
+
+State 1484 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_set_nondet_state line 46 thread 0
+----------------------------------------------------
+  return_value_nondet_float$4=-1.063382e+38f (11111110 10100000 00000000 00000000)
+
+State 1485 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_set_nondet_state line 46 thread 0
+----------------------------------------------------
+  s_ctrl.est.vg=-1.063382e+38f (11111110 10100000 00000000 00000000)
+
+State 1491 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_get_state line 77 thread 0
+----------------------------------------------------
+  s.est_p=-4.040762e-39f (10000000 00101100 00000000 00000000)
+
+State 1492 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_get_state line 78 thread 0
+----------------------------------------------------
+  s.est_q=0.0f (00000000 00000000 00000000 00000000)
+
+State 1493 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_get_state line 79 thread 0
+----------------------------------------------------
+  s.est_r=-1.970325e+15f (11011000 11100000 00000000 00000000)
+
+State 1494 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_get_state line 80 thread 0
+----------------------------------------------------
+  s.est_ps=-INFINITY (11111111 10000000 00000000 00000000)
+
+State 1495 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_get_state line 81 thread 0
+----------------------------------------------------
+  s.est_pd=-1.390088e-42f (10000000 00000000 00000011 11100000)
+
+State 1496 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_get_state line 82 thread 0
+----------------------------------------------------
+  s.est_vg=-1.063382e+38f (11111110 10100000 00000000 00000000)
+
+State 1497 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_get_state line 83 thread 0
+----------------------------------------------------
+  s.started=FALSE (00000000)
+
+State 1498 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_get_state line 102 thread 0
+----------------------------------------------------
+  s.use_truth=TRUE (00000001)
+
+State 1502 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_any_fp_same line 45 thread 0
+----------------------------------------------------
+  return_value_nondet_float=+NAN (01111111 11000000 00000000 00000000)
+
+State 1503 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_any_fp_same line 45 thread 0
+----------------------------------------------------
+  n=+NAN (01111111 11000000 00000000 00000000)
+
+Assumption:
+  file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h line 46 function uav_any_fp_same
+  (signed int)isnan(FLOAT_TYPECAST(n, double, __CPROVER_rounding_mode)) != 0
+
+State 1508 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_any_fp_same line 45 thread 0
+----------------------------------------------------
+  return_value_nondet_float=+NAN (01111111 11000000 00000000 00000000)
+
+State 1509 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_any_fp_same line 45 thread 0
+----------------------------------------------------
+  n=+NAN (01111111 11000000 00000000 00000000)
+
+Assumption:
+  file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h line 46 function uav_any_fp_same
+  (signed int)isnan(FLOAT_TYPECAST(n, double, __CPROVER_rounding_mode)) != 0
+
+State 1514 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_any_fp_same line 45 thread 0
+----------------------------------------------------
+  return_value_nondet_float=+NAN (01111111 11000000 00000000 00000000)
+
+State 1515 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_any_fp_same line 45 thread 0
+----------------------------------------------------
+  n=+NAN (01111111 11000000 00000000 00000000)
+
+Assumption:
+  file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h line 46 function uav_any_fp_same
+  (signed int)isnan(FLOAT_TYPECAST(n, double, __CPROVER_rounding_mode)) != 0
+
+State 1520 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_any_fp_same line 45 thread 0
+----------------------------------------------------
+  return_value_nondet_float=+NAN (01111111 11000000 00000000 00000000)
+
+State 1521 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_any_fp_same line 45 thread 0
+----------------------------------------------------
+  n=+NAN (01111111 11000000 00000000 00000000)
+
+Assumption:
+  file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h line 46 function uav_any_fp_same
+  (signed int)isnan(FLOAT_TYPECAST(n, double, __CPROVER_rounding_mode)) != 0
+
+State 1526 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_any_fp_same line 45 thread 0
+----------------------------------------------------
+  return_value_nondet_float=+NAN (01111111 11000000 00000000 00000000)
+
+State 1527 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_any_fp_same line 45 thread 0
+----------------------------------------------------
+  n=+NAN (01111111 11000000 00000000 00000000)
+
+Assumption:
+  file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h line 46 function uav_any_fp_same
+  (signed int)isnan(FLOAT_TYPECAST(n, double, __CPROVER_rounding_mode)) != 0
+
+State 1532 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_set_state line 145 thread 0
+----------------------------------------------------
+  one=0.0f (00000000 00000000 00000000 00000000)
+
+State 1533 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_set_state line 147 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bp.Out=-4.040762e-39f (10000000 00101100 00000000 00000000)
+
+State 1534 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_set_state line 148 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bq.Out=0.0f (00000000 00000000 00000000 00000000)
+
+State 1535 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_set_state line 149 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.br.Out=-1.970325e+15f (11011000 11100000 00000000 00000000)
+
+State 1536 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_set_state line 150 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bps.Out=-INFINITY (11111111 10000000 00000000 00000000)
+
+State 1537 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_set_state line 151 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bpd.Out=-1.390088e-42f (10000000 00000000 00000011 11100000)
+
+State 1538 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_set_state line 152 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bVg.Out=-1.063382e+38f (11111110 10100000 00000000 00000000)
+
+State 1539 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_set_state line 154 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bone.Out=0.0f (00000000 00000000 00000000 00000000)
+
+State 1572 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_set_state line 180 thread 0
+----------------------------------------------------
+  sel_in1=TRUE (00000001)
+
+State 1574 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_set_switch_group line 112 thread 0
+----------------------------------------------------
+  x2cModel.blocks.ssel.bVa.Status=&x2cModel.inports.btrue_Va (00000010 00000000 00000000 00000000 00000000 00000000 00110110 00110100)
+
+State 1577 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_set_switch_group line 112 thread 0
+----------------------------------------------------
+  x2cModel.blocks.ssel.bVg.Status=&x2cModel.inports.btrue_Vg (00000010 00000000 00000000 00000000 00000000 00000000 00110110 00111000)
+
+State 1582 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_set_switch_group line 112 thread 0
+----------------------------------------------------
+  x2cModel.blocks.ssel.bh.Status=&x2cModel.inports.btrue_h (00000010 00000000 00000000 00000000 00000000 00000000 00110110 01000000)
+
+State 1585 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_set_switch_group line 112 thread 0
+----------------------------------------------------
+  x2cModel.blocks.ssel.bp.Status=&x2cModel.inports.btrue_p (00000010 00000000 00000000 00000000 00000000 00000000 00110110 01000100)
+
+State 1594 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_set_switch_group line 112 thread 0
+----------------------------------------------------
+  x2cModel.blocks.ssel.bq.Status=&x2cModel.inports.btrue_q (00000010 00000000 00000000 00000000 00000000 00000000 00110110 01010100)
+
+State 1597 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_set_switch_group line 112 thread 0
+----------------------------------------------------
+  x2cModel.blocks.ssel.br.Status=&x2cModel.inports.btrue_r (00000010 00000000 00000000 00000000 00000000 00000000 00110110 01011000)
+
+State 1635 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_step line 21 thread 0
+----------------------------------------------------
+  x2cModel.inports.bgyro_x=1.310723e+5f (01001000 00000000 00000000 00010000)
+
+State 1636 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_step line 22 thread 0
+----------------------------------------------------
+  x2cModel.inports.bgyro_y=+NAN (01111111 11000000 00000000 00000000)
+
+State 1637 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_step line 23 thread 0
+----------------------------------------------------
+  x2cModel.inports.bgyro_z=-8.507065e+37f (11111110 10000000 00000000 00000110)
+
+State 1638 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_step line 27 thread 0
+----------------------------------------------------
+  x2cModel.inports.bstatic_pres=-1.0f (10111111 10000000 00000000 00000001)
+
+State 1639 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_step line 28 thread 0
+----------------------------------------------------
+  x2cModel.inports.bdiff_pres=4.132597e-40f (00000000 00000100 10000000 00000000)
+
+State 1640 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_step line 32 thread 0
+----------------------------------------------------
+  x2cModel.inports.bgps_Vg=-1.377546e-40f (10000000 00000001 10000000 00000001)
+
+State 1641 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_step line 34 thread 0
+----------------------------------------------------
+  x2cModel.inports.bmode_est=+NAN (01111111 11000000 00000000 00000000)
+
+State 1642 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_step line 54 thread 0
+----------------------------------------------------
+  x2cModel.inports.btrue_h=-0.0f (10000000 00000000 00000000 00000000)
+
+State 1643 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_step line 55 thread 0
+----------------------------------------------------
+  x2cModel.inports.btrue_Va=-0.0f (10000000 00000000 00000000 00000000)
+
+State 1644 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_step line 59 thread 0
+----------------------------------------------------
+  x2cModel.inports.btrue_p=-0.0f (10000000 00000000 00000000 00000000)
+
+State 1645 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_step line 60 thread 0
+----------------------------------------------------
+  x2cModel.inports.btrue_q=9.223372e+18f (01011111 00000000 00000000 00000000)
+
+State 1646 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_step line 61 thread 0
+----------------------------------------------------
+  x2cModel.inports.btrue_r=-0.0f (10000000 00000000 00000000 00000000)
+
+State 1647 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_step line 62 thread 0
+----------------------------------------------------
+  x2cModel.inports.btrue_Vg=-0.0f (10000000 00000000 00000000 00000000)
+
+State 1654 file /home/scott/Documents/X2C/Library/General/Controller/src/LoopBreaker_Float32.c function LoopBreaker_Float32_Update line 62 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bVg_z.Out=-1.063382e+38f (11111110 10100000 00000000 00000000)
+
+State 1697 file /home/scott/Documents/X2C/Library/General/Controller/src/LoopBreaker_Float32.c function LoopBreaker_Float32_Update line 62 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bp_z.Out=-4.040762e-39f (10000000 00101100 00000000 00000000)
+
+State 1701 file /home/scott/Documents/X2C/Library/General/Controller/src/LoopBreaker_Float32.c function LoopBreaker_Float32_Update line 62 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bpd_z.Out=-1.390088e-42f (10000000 00000000 00000011 11100000)
+
+State 1705 file /home/scott/Documents/X2C/Library/General/Controller/src/LoopBreaker_Float32.c function LoopBreaker_Float32_Update line 62 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bps_z.Out=-INFINITY (11111111 10000000 00000000 00000000)
+
+State 1709 file /home/scott/Documents/X2C/Library/General/Controller/src/LoopBreaker_Float32.c function LoopBreaker_Float32_Update line 62 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bq_z.Out=0.0f (00000000 00000000 00000000 00000000)
+
+State 1713 file /home/scott/Documents/X2C/Library/General/Controller/src/LoopBreaker_Float32.c function LoopBreaker_Float32_Update line 62 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.br_z.Out=-1.970325e+15f (11011000 11100000 00000000 00000000)
+
+State 1717 file /home/scott/Documents/X2C/Library/General/Controller/src/LoopBreaker_Float32.c function LoopBreaker_Float32_Update line 62 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bstarted.Out=0.0f (00000000 00000000 00000000 00000000)
+
+State 1730 file /home/scott/Documents/X2C/Library/General/Controller/src/Gain_Float32.c function Gain_Float32_Update line 64 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bp_a.Out=-1.150041e-39f (10000000 00001100 10000101 11011001)
+
+State 1747 file /home/scott/Documents/X2C/Library/General/Controller/src/Gain_Float32.c function Gain_Float32_Update line 64 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bq_a.Out=0.0f (00000000 00000000 00000000 00000000)
+
+State 1751 file /home/scott/Documents/X2C/Library/General/Controller/src/Gain_Float32.c function Gain_Float32_Update line 64 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.br_a.Out=-5.607741e+14f (11010111 11111111 00000010 10110100)
+
+State 1762 file /home/scott/Documents/X2C/Library/General/Controller/src/Gain_Float32.c function Gain_Float32_Update line 64 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bp_b.Out=93767.78125f (01000111 10110111 00100011 11100100)
+
+State 1766 file /home/scott/Documents/X2C/Library/General/Controller/src/Gain_Float32.c function Gain_Float32_Update line 64 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bpd_a.Out=-1.226136e-42f (10000000 00000000 00000011 01101011)
+
+State 1770 file /home/scott/Documents/X2C/Library/Math/Controller/src/Add_Float32.c function Add_Float32_Update line 65 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bp_mix.Out=93767.78125f (01000111 10110111 00100011 11100100)
+
+State 1774 file /home/scott/Documents/X2C/Library/General/Controller/src/Gain_Float32.c function Gain_Float32_Update line 64 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bq_b.Out=+NAN (01111111 11000000 00000000 00000000)
+
+State 1778 file /home/scott/Documents/X2C/Library/General/Controller/src/Gain_Float32.c function Gain_Float32_Update line 64 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.br_b.Out=-6.085870e+37f (11111110 00110111 00100011 11010110)
+
+State 1785 file /home/scott/Documents/X2C/Library/General/Controller/src/Gain_Float32.c function Gain_Float32_Update line 64 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bpd_b.Out=4.880162e-41f (00000000 00000000 10001000 00001010)
+
+State 1789 file /home/scott/Documents/X2C/Library/Math/Controller/src/Add_Float32.c function Add_Float32_Update line 65 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bq_mix.Out=+NAN (01111111 11000000 00000000 00000000)
+
+State 1793 file /home/scott/Documents/X2C/Library/Math/Controller/src/Add_Float32.c function Add_Float32_Update line 65 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.br_mix.Out=-6.085870e+37f (11111110 00110111 00100011 11010110)
+
+State 1817 file /home/scott/Documents/X2C/Library/Math/Controller/src/Add_Float32.c function Add_Float32_Update line 65 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bpd_mix.Out=4.757548e-41f (00000000 00000000 10000100 10011111)
+
+State 1951 file /home/scott/Documents/X2C/Library/Math/Controller/src/Sub_Float32.c function Sub_Float32_Update line 65 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bfirst.Out=1.0f (00111111 10000000 00000000 00000000)
+
+State 1966 file /home/scott/Documents/X2C/Library/General/Controller/src/Gain_Float32.c function Gain_Float32_Update line 64 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bVg_b.Out=-1.377617e-41f (10000000 00000000 00100110 01100111)
+
+State 2000 file /home/scott/cbmc_examples/test/cbmc/stubs/x2c_autoswitch_model.c function AutoSwitch_Float32_Update line 46 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bp.Out=1.310723e+5f (01001000 00000000 00000000 00010000)
+
+State 2006 file /home/scott/cbmc_examples/test/cbmc/stubs/x2c_autoswitch_model.c function AutoSwitch_Float32_Update line 46 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bpd.Out=4.132597e-40f (00000000 00000100 10000000 00000000)
+
+State 2010 file /home/scott/Documents/X2C/Library/General/Controller/src/Gain_Float32.c function Gain_Float32_Update line 64 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bps_b.Out=-0.118089f (10111101 11110001 11011000 10100111)
+
+State 2016 file /home/scott/cbmc_examples/test/cbmc/stubs/x2c_autoswitch_model.c function AutoSwitch_Float32_Update line 46 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bq.Out=+NAN (01111111 11000000 00000000 00000000)
+
+State 2022 file /home/scott/cbmc_examples/test/cbmc/stubs/x2c_autoswitch_model.c function AutoSwitch_Float32_Update line 46 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.br.Out=-8.507065e+37f (11111110 10000000 00000000 00000110)
+
+State 2026 file /home/scott/Documents/X2C/Library/General/Controller/src/Gain_Float32.c function Gain_Float32_Update line 64 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bGain1.Out=6.517271e-40f (00000000 00000111 00011000 11000000)
+
+State 2068 file /home/scott/cbmc_examples/test/cbmc/stubs/x2c_autoswitch_model.c function AutoSwitch_Float32_Update line 46 thread 0
+----------------------------------------------------
+  x2cModel.blocks.ssel.bp.Out=-0.0f (10000000 00000000 00000000 00000000)
+
+State 2074 file /home/scott/cbmc_examples/test/cbmc/stubs/x2c_autoswitch_model.c function AutoSwitch_Float32_Update line 46 thread 0
+----------------------------------------------------
+  x2cModel.blocks.ssel.bq.Out=9.223372e+18f (01011111 00000000 00000000 00000000)
+
+State 2080 file /home/scott/cbmc_examples/test/cbmc/stubs/x2c_autoswitch_model.c function AutoSwitch_Float32_Update line 46 thread 0
+----------------------------------------------------
+  x2cModel.blocks.ssel.br.Out=-0.0f (10000000 00000000 00000000 00000000)
+
+State 2086 file /home/scott/Documents/X2C/Library/Math/Controller/src/Sqrt_Float32.c function Sqrt_Float32_Update line 69 thread 0
+----------------------------------------------------
+  x$link17=6.517271e-40f (00000000 00000111 00011000 11000000)
+
+State 2088 file /home/scott/Documents/X2C/Controller/Common/CommonFcts.h function getAbsValR32 line 503 thread 0
+----------------------------------------------------
+  absValue$link17=6.517271e-40f (00000000 00000111 00011000 11000000)
+
+State 2089 file /home/scott/Documents/X2C/Controller/Common/CommonFcts.h function getAbsValR32 line 505 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_CommonFcts_h_getAbsValR32$link17=6.517271e-40f (00000000 00000111 00011000 11000000)
+
+State 2091 file /home/scott/Documents/X2C/Library/Math/Controller/src/Sqrt_Float32.c function Sqrt_Float32_Update line 69 thread 0
+----------------------------------------------------
+  return_value_getAbsValR32=6.517271e-40f (00000000 00000111 00011000 11000000)
+
+State 2094 file /home/scott/Documents/X2C/Library/Math/Controller/src/Sqrt_Float32.c function Sqrt_Float32_Update line 69 thread 0
+----------------------------------------------------
+  x=6.517271e-40f (00000000 00000111 00011000 11000000)
+
+State 2096 file /home/scott/cbmc_examples/test/cbmc/stubs/libm_uf_stub.c function sqrtf line 49 thread 0
+----------------------------------------------------
+  return_value___CPROVER_uninterpreted_sqrtf=0.0f (00000000 00000000 00000000 00000000)
+
+State 2097 file /home/scott/cbmc_examples/test/cbmc/stubs/libm_uf_stub.c function sqrtf line 49 thread 0
+----------------------------------------------------
+  tmp_if_expr=0.0f (00000000 00000000 00000000 00000000)
+
+State 2098 file /home/scott/cbmc_examples/test/cbmc/stubs/libm_uf_stub.c function sqrtf line 49 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$sqrtf=0.0f (00000000 00000000 00000000 00000000)
+
+State 2100 file /home/scott/Documents/X2C/Library/Math/Controller/src/Sqrt_Float32.c function Sqrt_Float32_Update line 69 thread 0
+----------------------------------------------------
+  return_value_sqrtf=0.0f (00000000 00000000 00000000 00000000)
+
+State 2101 file /home/scott/Documents/X2C/Library/Math/Controller/src/Sqrt_Float32.c function Sqrt_Float32_Update line 69 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bVa.Out=0.0f (00000000 00000000 00000000 00000000)
+
+State 2105 file /home/scott/Documents/X2C/Library/General/Controller/src/Gain_Float32.c function Gain_Float32_Update line 64 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bVg_a.Out=-9.570442e+37f (11111110 10010000 00000000 00000000)
+
+State 2148 file /home/scott/Documents/X2C/Library/General/Controller/src/Gain_Float32.c function Gain_Float32_Update line 64 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bps_a.Out=-INFINITY (11111111 10000000 00000000 00000000)
+
+State 2161 file /home/scott/Documents/X2C/Library/Math/Controller/src/Add_Float32.c function Add_Float32_Update line 65 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bVg_mix.Out=-9.570442e+37f (11111110 10010000 00000000 00000000)
+
+State 2190 file /home/scott/Documents/X2C/Library/Math/Controller/src/Add_Float32.c function Add_Float32_Update line 65 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bps_mix.Out=-INFINITY (11111111 10000000 00000000 00000000)
+
+State 2201 file /home/scott/cbmc_examples/test/cbmc/stubs/x2c_autoswitch_model.c function AutoSwitch_Float32_Update line 46 thread 0
+----------------------------------------------------
+  x2cModel.blocks.ssel.bVa.Out=-0.0f (10000000 00000000 00000000 00000000)
+
+State 2207 file /home/scott/cbmc_examples/test/cbmc/stubs/x2c_autoswitch_model.c function AutoSwitch_Float32_Update line 46 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bVg.Out=-1.377546e-40f (10000000 00000001 10000000 00000001)
+
+State 2243 file /home/scott/cbmc_examples/test/cbmc/stubs/x2c_autoswitch_model.c function AutoSwitch_Float32_Update line 46 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bps.Out=-1.0f (10111111 10000000 00000000 00000001)
+
+State 2292 file /home/scott/Documents/X2C/Library/General/Controller/src/Gain_Float32.c function Gain_Float32_Update line 64 thread 0
+----------------------------------------------------
+  x2cModel.blocks.sest.bh.Out=-0.080379f (10111101 10100100 10011101 11001101)
+
+State 2310 file /home/scott/cbmc_examples/test/cbmc/stubs/x2c_autoswitch_model.c function AutoSwitch_Float32_Update line 46 thread 0
+----------------------------------------------------
+  x2cModel.blocks.ssel.bVg.Out=-0.0f (10000000 00000000 00000000 00000000)
+
+State 2361 file /home/scott/cbmc_examples/test/cbmc/stubs/x2c_autoswitch_model.c function AutoSwitch_Float32_Update line 46 thread 0
+----------------------------------------------------
+  x2cModel.blocks.ssel.bh.Out=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3218 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_step line 72 thread 0
+----------------------------------------------------
+  mbd.est_h=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3219 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_step line 73 thread 0
+----------------------------------------------------
+  mbd.est_Va=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3220 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_step line 77 thread 0
+----------------------------------------------------
+  mbd.est_p=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3221 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_step line 78 thread 0
+----------------------------------------------------
+  mbd.est_q=9.223372e+18f (01011111 00000000 00000000 00000000)
+
+State 3222 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_step line 79 thread 0
+----------------------------------------------------
+  mbd.est_r=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3223 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_step line 80 thread 0
+----------------------------------------------------
+  mbd.est_Vg=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3227 file /home/scott/cbmc_examples/hand-code/uav/uav_ctrl.c function uav_ctrl_step line 128 thread 0
+----------------------------------------------------
+  first=TRUE (00000001)
+
+State 3232 file /home/scott/cbmc_examples/hand-code/uav/uav_ctrl.c function update_modes line 36 thread 0
+----------------------------------------------------
+  command=+NAN (01111111 11000000 00000000 00000000)
+
+State 3250 file /home/scott/cbmc_examples/hand-code/uav/uav_ctrl.c function read_sensors line 44 thread 0
+----------------------------------------------------
+  sensors.gyro_x=1.310723e+5f (01001000 00000000 00000000 00010000)
+
+State 3251 file /home/scott/cbmc_examples/hand-code/uav/uav_ctrl.c function read_sensors line 45 thread 0
+----------------------------------------------------
+  sensors.gyro_y=+NAN (01111111 11000000 00000000 00000000)
+
+State 3252 file /home/scott/cbmc_examples/hand-code/uav/uav_ctrl.c function read_sensors line 46 thread 0
+----------------------------------------------------
+  sensors.gyro_z=-8.507065e+37f (11111110 10000000 00000000 00000110)
+
+State 3253 file /home/scott/cbmc_examples/hand-code/uav/uav_ctrl.c function read_sensors line 50 thread 0
+----------------------------------------------------
+  sensors.static_pres=-1.0f (10111111 10000000 00000000 00000001)
+
+State 3254 file /home/scott/cbmc_examples/hand-code/uav/uav_ctrl.c function read_sensors line 51 thread 0
+----------------------------------------------------
+  sensors.diff_pres=4.132597e-40f (00000000 00000100 10000000 00000000)
+
+State 3255 file /home/scott/cbmc_examples/hand-code/uav/uav_ctrl.c function read_sensors line 54 thread 0
+----------------------------------------------------
+  sensors.gps_vg=-1.377546e-40f (10000000 00000001 10000000 00000001)
+
+State 3259 file /home/scott/cbmc_examples/hand-code/uav/uav_ctrl.c function uav_ctrl_step line 141 thread 0
+----------------------------------------------------
+  first=TRUE (00000001)
+
+State 3262 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 53 thread 0
+----------------------------------------------------
+  sample=1.310723e+5f (01001000 00000000 00000000 00010000)
+
+State 3263 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 53 thread 0
+----------------------------------------------------
+  first=TRUE (00000001)
+
+State 3265 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function low_pass line 35 thread 0
+----------------------------------------------------
+  s_ctrl.est.p=1.310723e+5f (01001000 00000000 00000000 00010000)
+
+State 3267 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function low_pass line 42 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_estimator_c_low_pass=1.310723e+5f (01001000 00000000 00000000 00010000)
+
+State 3269 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 53 thread 0
+----------------------------------------------------
+  return_value_low_pass=1.310723e+5f (01001000 00000000 00000000 00010000)
+
+State 3270 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 53 thread 0
+----------------------------------------------------
+  estimate.p=1.310723e+5f (01001000 00000000 00000000 00010000)
+
+State 3273 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 54 thread 0
+----------------------------------------------------
+  sample=+NAN (01111111 11000000 00000000 00000000)
+
+State 3274 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 54 thread 0
+----------------------------------------------------
+  first=TRUE (00000001)
+
+State 3276 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function low_pass line 35 thread 0
+----------------------------------------------------
+  s_ctrl.est.q=+NAN (01111111 11000000 00000000 00000000)
+
+State 3278 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function low_pass line 42 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_estimator_c_low_pass=+NAN (01111111 11000000 00000000 00000000)
+
+State 3280 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 54 thread 0
+----------------------------------------------------
+  return_value_low_pass$0=+NAN (01111111 11000000 00000000 00000000)
+
+State 3281 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 54 thread 0
+----------------------------------------------------
+  estimate.q=+NAN (01111111 11000000 00000000 00000000)
+
+State 3284 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 55 thread 0
+----------------------------------------------------
+  sample=-8.507065e+37f (11111110 10000000 00000000 00000110)
+
+State 3285 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 55 thread 0
+----------------------------------------------------
+  first=TRUE (00000001)
+
+State 3287 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function low_pass line 35 thread 0
+----------------------------------------------------
+  s_ctrl.est.r=-8.507065e+37f (11111110 10000000 00000000 00000110)
+
+State 3289 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function low_pass line 42 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_estimator_c_low_pass=-8.507065e+37f (11111110 10000000 00000000 00000110)
+
+State 3291 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 55 thread 0
+----------------------------------------------------
+  return_value_low_pass$1=-8.507065e+37f (11111110 10000000 00000000 00000110)
+
+State 3292 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 55 thread 0
+----------------------------------------------------
+  estimate.r=-8.507065e+37f (11111110 10000000 00000000 00000110)
+
+State 3295 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 56 thread 0
+----------------------------------------------------
+  sample=-1.0f (10111111 10000000 00000000 00000001)
+
+State 3296 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 56 thread 0
+----------------------------------------------------
+  first=TRUE (00000001)
+
+State 3298 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function low_pass line 35 thread 0
+----------------------------------------------------
+  s_ctrl.est.static_pres=-1.0f (10111111 10000000 00000000 00000001)
+
+State 3300 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function low_pass line 42 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_estimator_c_low_pass=-1.0f (10111111 10000000 00000000 00000001)
+
+State 3302 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 56 thread 0
+----------------------------------------------------
+  return_value_low_pass$2=-1.0f (10111111 10000000 00000000 00000001)
+
+State 3303 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 56 thread 0
+----------------------------------------------------
+  estimate.h=-0.080379f (10111101 10100100 10011101 11001101)
+
+State 3306 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 57 thread 0
+----------------------------------------------------
+  sample=4.132597e-40f (00000000 00000100 10000000 00000000)
+
+State 3307 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 57 thread 0
+----------------------------------------------------
+  first=TRUE (00000001)
+
+State 3309 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function low_pass line 35 thread 0
+----------------------------------------------------
+  s_ctrl.est.diff_pres=4.132597e-40f (00000000 00000100 10000000 00000000)
+
+State 3311 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function low_pass line 42 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_estimator_c_low_pass=4.132597e-40f (00000000 00000100 10000000 00000000)
+
+State 3313 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 57 thread 0
+----------------------------------------------------
+  return_value_low_pass$3=4.132597e-40f (00000000 00000100 10000000 00000000)
+
+State 3316 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 57 thread 0
+----------------------------------------------------
+  x=6.517271e-40f (00000000 00000111 00011000 11000000)
+
+State 3319 file /home/scott/cbmc_examples/hand-code/uav/uav_math.c function uav_sqrt_abs line 101 thread 0
+----------------------------------------------------
+  x=6.517271e-40f (00000000 00000111 00011000 11000000)
+
+State 3320 file /home/scott/cbmc_examples/hand-code/uav/uav_math.c function uav_abs line 89 thread 0
+----------------------------------------------------
+  magnitude=6.517271e-40f (00000000 00000111 00011000 11000000)
+
+State 3322 file /home/scott/cbmc_examples/hand-code/uav/uav_math.c function uav_abs line 96 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$uav_abs=6.517271e-40f (00000000 00000111 00011000 11000000)
+
+State 3324 file /home/scott/cbmc_examples/hand-code/uav/uav_math.c function uav_sqrt_abs line 101 thread 0
+----------------------------------------------------
+  return_value_uav_abs=6.517271e-40f (00000000 00000111 00011000 11000000)
+
+State 3327 file /home/scott/cbmc_examples/hand-code/uav/uav_math.c function uav_sqrt_abs line 101 thread 0
+----------------------------------------------------
+  x=6.517271e-40f (00000000 00000111 00011000 11000000)
+
+State 3329 file /home/scott/cbmc_examples/test/cbmc/stubs/libm_uf_stub.c function sqrtf line 49 thread 0
+----------------------------------------------------
+  return_value___CPROVER_uninterpreted_sqrtf=0.0f (00000000 00000000 00000000 00000000)
+
+State 3330 file /home/scott/cbmc_examples/test/cbmc/stubs/libm_uf_stub.c function sqrtf line 49 thread 0
+----------------------------------------------------
+  tmp_if_expr=0.0f (00000000 00000000 00000000 00000000)
+
+State 3331 file /home/scott/cbmc_examples/test/cbmc/stubs/libm_uf_stub.c function sqrtf line 49 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$sqrtf=0.0f (00000000 00000000 00000000 00000000)
+
+State 3333 file /home/scott/cbmc_examples/hand-code/uav/uav_math.c function uav_sqrt_abs line 101 thread 0
+----------------------------------------------------
+  return_value_sqrtf=0.0f (00000000 00000000 00000000 00000000)
+
+State 3334 file /home/scott/cbmc_examples/hand-code/uav/uav_math.c function uav_sqrt_abs line 101 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$uav_sqrt_abs=0.0f (00000000 00000000 00000000 00000000)
+
+State 3336 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 57 thread 0
+----------------------------------------------------
+  return_value_uav_sqrt_abs=0.0f (00000000 00000000 00000000 00000000)
+
+State 3337 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 57 thread 0
+----------------------------------------------------
+  estimate.va=0.0f (00000000 00000000 00000000 00000000)
+
+State 3340 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 58 thread 0
+----------------------------------------------------
+  sample=-1.377546e-40f (10000000 00000001 10000000 00000001)
+
+State 3341 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 58 thread 0
+----------------------------------------------------
+  first=TRUE (00000001)
+
+State 3343 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function low_pass line 35 thread 0
+----------------------------------------------------
+  s_ctrl.est.vg=-1.377546e-40f (10000000 00000001 10000000 00000001)
+
+State 3345 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function low_pass line 42 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_estimator_c_low_pass=-1.377546e-40f (10000000 00000001 10000000 00000001)
+
+State 3347 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 58 thread 0
+----------------------------------------------------
+  return_value_low_pass$4=-1.377546e-40f (10000000 00000001 10000000 00000001)
+
+State 3348 file /home/scott/cbmc_examples/hand-code/uav/uav_estimator.c function uav_estimator_step line 58 thread 0
+----------------------------------------------------
+  estimate.vg=-1.377546e-40f (10000000 00000001 10000000 00000001)
+
+State 3538 file /home/scott/cbmc_examples/hand-code/uav/uav_ctrl.c function read_truth line 62 thread 0
+----------------------------------------------------
+  nav.h=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3539 file /home/scott/cbmc_examples/hand-code/uav/uav_ctrl.c function read_truth line 63 thread 0
+----------------------------------------------------
+  nav.va=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3540 file /home/scott/cbmc_examples/hand-code/uav/uav_ctrl.c function read_truth line 67 thread 0
+----------------------------------------------------
+  nav.p=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3541 file /home/scott/cbmc_examples/hand-code/uav/uav_ctrl.c function read_truth line 68 thread 0
+----------------------------------------------------
+  nav.q=9.223372e+18f (01011111 00000000 00000000 00000000)
+
+State 3542 file /home/scott/cbmc_examples/hand-code/uav/uav_ctrl.c function read_truth line 69 thread 0
+----------------------------------------------------
+  nav.r=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3543 file /home/scott/cbmc_examples/hand-code/uav/uav_ctrl.c function read_truth line 70 thread 0
+----------------------------------------------------
+  nav.vg=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3706 file /home/scott/cbmc_examples/hand-code/uav/uav_ctrl.c function write_outputs line 100 thread 0
+----------------------------------------------------
+  hand.est_h=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3707 file /home/scott/cbmc_examples/hand-code/uav/uav_ctrl.c function write_outputs line 101 thread 0
+----------------------------------------------------
+  hand.est_Va=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3708 file /home/scott/cbmc_examples/hand-code/uav/uav_ctrl.c function write_outputs line 105 thread 0
+----------------------------------------------------
+  hand.est_p=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3709 file /home/scott/cbmc_examples/hand-code/uav/uav_ctrl.c function write_outputs line 106 thread 0
+----------------------------------------------------
+  hand.est_q=9.223372e+18f (01011111 00000000 00000000 00000000)
+
+State 3710 file /home/scott/cbmc_examples/hand-code/uav/uav_ctrl.c function write_outputs line 107 thread 0
+----------------------------------------------------
+  hand.est_r=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3711 file /home/scott/cbmc_examples/hand-code/uav/uav_ctrl.c function write_outputs line 108 thread 0
+----------------------------------------------------
+  hand.est_Vg=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3716 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_get_state line 196 thread 0
+----------------------------------------------------
+  mbd_post.est_p=1.310723e+5f (01001000 00000000 00000000 00010000)
+
+State 3717 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_get_state line 197 thread 0
+----------------------------------------------------
+  mbd_post.est_q=+NAN (01111111 11000000 00000000 00000000)
+
+State 3718 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_get_state line 198 thread 0
+----------------------------------------------------
+  mbd_post.est_r=-8.507065e+37f (11111110 10000000 00000000 00000110)
+
+State 3719 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_get_state line 199 thread 0
+----------------------------------------------------
+  mbd_post.est_ps=-1.0f (10111111 10000000 00000000 00000001)
+
+State 3720 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_get_state line 200 thread 0
+----------------------------------------------------
+  mbd_post.est_pd=4.132597e-40f (00000000 00000100 10000000 00000000)
+
+State 3721 file /home/scott/cbmc_examples/test/cbmc/sources/x2c_uav_mbd_helper.c function mbd_uav_get_state line 201 thread 0
+----------------------------------------------------
+  mbd_post.est_vg=-1.377546e-40f (10000000 00000001 10000000 00000001)
+
+State 3808 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_get_state line 77 thread 0
+----------------------------------------------------
+  hand_post.est_p=1.310723e+5f (01001000 00000000 00000000 00010000)
+
+State 3809 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_get_state line 78 thread 0
+----------------------------------------------------
+  hand_post.est_q=+NAN (01111111 11000000 00000000 00000000)
+
+State 3810 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_get_state line 79 thread 0
+----------------------------------------------------
+  hand_post.est_r=-8.507065e+37f (11111110 10000000 00000000 00000110)
+
+State 3811 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_get_state line 80 thread 0
+----------------------------------------------------
+  hand_post.est_ps=-1.0f (10111111 10000000 00000000 00000001)
+
+State 3812 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_get_state line 81 thread 0
+----------------------------------------------------
+  hand_post.est_pd=4.132597e-40f (00000000 00000100 10000000 00000000)
+
+State 3813 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function hand_uav_get_state line 82 thread 0
+----------------------------------------------------
+  hand_post.est_vg=-1.377546e-40f (10000000 00000001 10000000 00000001)
+
+State 3817 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 101 thread 0
+----------------------------------------------------
+  a=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3818 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 101 thread 0
+----------------------------------------------------
+  b=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3822 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  x=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3823 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 26 thread 0
+----------------------------------------------------
+  pun.u=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3824 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 27 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_fp_compare_h_uav_bits=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3826 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  return_value_uav_bits=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3829 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  x=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3830 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 26 thread 0
+----------------------------------------------------
+  pun.u=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3831 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 27 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_fp_compare_h_uav_bits=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3833 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  return_value_uav_bits$0=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3834 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  tmp_if_expr=TRUE (1)
+
+State 3835 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_fp_compare_h_uav_fp_same=TRUE (00000001)
+
+State 3837 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 101 thread 0
+----------------------------------------------------
+  return_value_uav_fp_same=TRUE (00000001)
+
+State 3842 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 102 thread 0
+----------------------------------------------------
+  a=9.223372e+18f (01011111 00000000 00000000 00000000)
+
+State 3843 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 102 thread 0
+----------------------------------------------------
+  b=9.223372e+18f (01011111 00000000 00000000 00000000)
+
+State 3847 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  x=9.223372e+18f (01011111 00000000 00000000 00000000)
+
+State 3848 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 26 thread 0
+----------------------------------------------------
+  pun.u=1593835520u (01011111 00000000 00000000 00000000)
+
+State 3849 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 27 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_fp_compare_h_uav_bits=1593835520u (01011111 00000000 00000000 00000000)
+
+State 3851 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  return_value_uav_bits=1593835520u (01011111 00000000 00000000 00000000)
+
+State 3854 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  x=9.223372e+18f (01011111 00000000 00000000 00000000)
+
+State 3855 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 26 thread 0
+----------------------------------------------------
+  pun.u=1593835520u (01011111 00000000 00000000 00000000)
+
+State 3856 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 27 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_fp_compare_h_uav_bits=1593835520u (01011111 00000000 00000000 00000000)
+
+State 3858 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  return_value_uav_bits$0=1593835520u (01011111 00000000 00000000 00000000)
+
+State 3859 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  tmp_if_expr=TRUE (1)
+
+State 3860 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_fp_compare_h_uav_fp_same=TRUE (00000001)
+
+State 3862 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 102 thread 0
+----------------------------------------------------
+  return_value_uav_fp_same$0=TRUE (00000001)
+
+State 3867 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 103 thread 0
+----------------------------------------------------
+  a=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3868 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 103 thread 0
+----------------------------------------------------
+  b=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3872 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  x=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3873 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 26 thread 0
+----------------------------------------------------
+  pun.u=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3874 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 27 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_fp_compare_h_uav_bits=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3876 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  return_value_uav_bits=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3879 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  x=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3880 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 26 thread 0
+----------------------------------------------------
+  pun.u=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3881 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 27 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_fp_compare_h_uav_bits=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3883 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  return_value_uav_bits$0=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3884 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  tmp_if_expr=TRUE (1)
+
+State 3885 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_fp_compare_h_uav_fp_same=TRUE (00000001)
+
+State 3887 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 103 thread 0
+----------------------------------------------------
+  return_value_uav_fp_same$1=TRUE (00000001)
+
+State 3892 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 104 thread 0
+----------------------------------------------------
+  a=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3893 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 104 thread 0
+----------------------------------------------------
+  b=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3897 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  x=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3898 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 26 thread 0
+----------------------------------------------------
+  pun.u=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3899 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 27 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_fp_compare_h_uav_bits=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3901 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  return_value_uav_bits=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3904 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  x=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3905 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 26 thread 0
+----------------------------------------------------
+  pun.u=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3906 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 27 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_fp_compare_h_uav_bits=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3908 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  return_value_uav_bits$0=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3909 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  tmp_if_expr=TRUE (1)
+
+State 3910 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_fp_compare_h_uav_fp_same=TRUE (00000001)
+
+State 3912 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 104 thread 0
+----------------------------------------------------
+  return_value_uav_fp_same$2=TRUE (00000001)
+
+State 3917 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 105 thread 0
+----------------------------------------------------
+  a=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3918 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 105 thread 0
+----------------------------------------------------
+  b=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3922 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  x=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3923 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 26 thread 0
+----------------------------------------------------
+  pun.u=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3924 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 27 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_fp_compare_h_uav_bits=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3926 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  return_value_uav_bits=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3929 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  x=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3930 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 26 thread 0
+----------------------------------------------------
+  pun.u=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3931 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 27 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_fp_compare_h_uav_bits=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3933 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  return_value_uav_bits$0=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3934 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  tmp_if_expr=TRUE (1)
+
+State 3935 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_fp_compare_h_uav_fp_same=TRUE (00000001)
+
+State 3937 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 105 thread 0
+----------------------------------------------------
+  return_value_uav_fp_same$3=TRUE (00000001)
+
+State 3942 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 106 thread 0
+----------------------------------------------------
+  a=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3943 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 106 thread 0
+----------------------------------------------------
+  b=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3947 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  x=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3948 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 26 thread 0
+----------------------------------------------------
+  pun.u=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3949 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 27 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_fp_compare_h_uav_bits=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3951 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  return_value_uav_bits=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3954 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  x=-0.0f (10000000 00000000 00000000 00000000)
+
+State 3955 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 26 thread 0
+----------------------------------------------------
+  pun.u=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3956 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 27 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_fp_compare_h_uav_bits=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3958 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  return_value_uav_bits$0=2147483648u (10000000 00000000 00000000 00000000)
+
+State 3959 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  tmp_if_expr=TRUE (1)
+
+State 3960 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_fp_same line 39 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_fp_compare_h_uav_fp_same=TRUE (00000001)
+
+State 3962 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 106 thread 0
+----------------------------------------------------
+  return_value_uav_fp_same$4=TRUE (00000001)
+
+State 3969 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function uav_filters_coupled line 149 thread 0
+----------------------------------------------------
+  a=1.310723e+5f (01001000 00000000 00000000 00010000)
+
+State 3970 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function uav_filters_coupled line 149 thread 0
+----------------------------------------------------
+  b=1.310723e+5f (01001000 00000000 00000000 00010000)
+
+State 3973 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits_same line 33 thread 0
+----------------------------------------------------
+  x=1.310723e+5f (01001000 00000000 00000000 00010000)
+
+State 3974 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 26 thread 0
+----------------------------------------------------
+  pun.u=1207959568u (01001000 00000000 00000000 00010000)
+
+State 3975 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 27 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_fp_compare_h_uav_bits=1207959568u (01001000 00000000 00000000 00010000)
+
+State 3977 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits_same line 33 thread 0
+----------------------------------------------------
+  return_value_uav_bits=1207959568u (01001000 00000000 00000000 00010000)
+
+State 3980 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits_same line 33 thread 0
+----------------------------------------------------
+  x=1.310723e+5f (01001000 00000000 00000000 00010000)
+
+State 3981 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 26 thread 0
+----------------------------------------------------
+  pun.u=1207959568u (01001000 00000000 00000000 00010000)
+
+State 3982 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 27 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_fp_compare_h_uav_bits=1207959568u (01001000 00000000 00000000 00010000)
+
+State 3984 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits_same line 33 thread 0
+----------------------------------------------------
+  return_value_uav_bits$0=1207959568u (01001000 00000000 00000000 00010000)
+
+State 3985 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits_same line 33 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_fp_compare_h_uav_bits_same=TRUE (00000001)
+
+State 3987 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function uav_filters_coupled line 149 thread 0
+----------------------------------------------------
+  return_value_uav_bits_same=TRUE (00000001)
+
+State 3991 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function uav_filters_coupled line 149 thread 0
+----------------------------------------------------
+  a=+NAN (01111111 11000000 00000000 00000000)
+
+State 3992 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function uav_filters_coupled line 149 thread 0
+----------------------------------------------------
+  b=+NAN (01111111 11000000 00000000 00000000)
+
+State 3995 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits_same line 33 thread 0
+----------------------------------------------------
+  x=+NAN (01111111 11000000 00000000 00000000)
+
+State 3996 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 26 thread 0
+----------------------------------------------------
+  pun.u=4286578689u (11111111 10000000 00000000 00000001)
+
+State 3997 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 27 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_fp_compare_h_uav_bits=4286578689u (11111111 10000000 00000000 00000001)
+
+State 3999 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits_same line 33 thread 0
+----------------------------------------------------
+  return_value_uav_bits=4286578689u (11111111 10000000 00000000 00000001)
+
+State 4002 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits_same line 33 thread 0
+----------------------------------------------------
+  x=+NAN (01111111 11000000 00000000 00000000)
+
+State 4003 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 26 thread 0
+----------------------------------------------------
+  pun.u=2139095041u (01111111 10000000 00000000 00000001)
+
+State 4004 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits line 27 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_fp_compare_h_uav_bits=2139095041u (01111111 10000000 00000000 00000001)
+
+State 4006 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits_same line 33 thread 0
+----------------------------------------------------
+  return_value_uav_bits$0=2139095041u (01111111 10000000 00000000 00000001)
+
+State 4007 file /home/scott/cbmc_examples/test/cbmc/include/uav_fp_compare.h function uav_bits_same line 33 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_fp_compare_h_uav_bits_same=FALSE (00000000)
+
+State 4009 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function uav_filters_coupled line 149 thread 0
+----------------------------------------------------
+  return_value_uav_bits_same$0=FALSE (00000000)
+
+State 4010 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function uav_filters_coupled line 149 thread 0
+----------------------------------------------------
+  tmp_if_expr=FALSE (0)
+
+State 4016 file /home/scott/cbmc_examples/test/cbmc/include/uav_state_map.h function uav_filters_coupled line 149 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$__CPROVER_file_local_uav_state_map_h_uav_filters_coupled=FALSE (00000000)
+
+State 4018 file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 107 thread 0
+----------------------------------------------------
+  return_value_uav_filters_coupled=FALSE (00000000)
+
+Violated property:
+  file /home/scott/cbmc_examples/test/cbmc/include/uav_step_harness.h function harness line 107 thread 0
+  assertion uav_filters_coupled(&mbd_post, &hand_post)
+  FALSE
+
+
+
+** 1 of 7 failed (2 iterations)
+VERIFICATION FAILED

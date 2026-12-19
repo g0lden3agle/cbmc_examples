@@ -1,0 +1,150 @@
+A start 2026-12-17 23:31
+10 runs: 10 proofs x 1 configs, timeout 900s, -j2
+uav_03_pi_block              Z3b     TO (900s)
+uav_02_math_blocks           Z3b     TO (900s)
+uav_10_step_modes            Z3b     ✓ 171s (sat 53s)
+uav_11_step_filters          Z3b     ERROR 440s (sat 323s)
+uav_04_washout_block         Z3b     TO (900s)
+uav_13_step_ekf              Z3b     ERROR 141s (sat 31s)
+uav_14_step_gps              Z3b     ERROR 240s (sat 156s)
+uav_12_step_rudder           Z3b     ERROR 713s (sat 637s)
+uav_15_step_lateral          Z3b     ERROR 181s (sat 117s)
+uav_16_step_longitudinal     Z3b     ERROR 369s (sat 305s)
+B start 2026-12-18 00:14
+6 runs: 6 proofs x 1 configs, timeout 900s, -j2
+blinky_01_init               A       ✓ 0s
+blinky_02_osc_startup        A       ✓ 1s
+blinky_04_led_inductive      A       ✓ 1s (sat 0s)
+blinky_05_master_inductive   A       ✓ 1s (sat 0s)
+blinky_06_hand_ub_strict     A       ✓ 0s (sat 0s)
+blinky_03_osc_cycle          A       ✓ 20s
+6 runs: 6 proofs x 1 configs, timeout 900s, -j2
+blinky_01_init               Ru      ✓ 0s
+blinky_02_osc_startup        Ru      ✓ 1s
+blinky_04_led_inductive      Ru      ✓ 1s (sat 0s)
+blinky_05_master_inductive   Ru      ✓ 1s (sat 0s)
+blinky_06_hand_ub_strict     Ru      ✓ 0s (sat 0s)
+blinky_03_osc_cycle          Ru      ✓ 20s
+6 runs: 6 proofs x 1 configs, timeout 900s, -j2
+blinky_01_init               Ruc     ✓ 0s
+blinky_02_osc_startup        Ruc     ✓ 1s
+blinky_04_led_inductive      Ruc     ✓ 1s (sat 0s)
+blinky_05_master_inductive   Ruc     ✓ 1s (sat 0s)
+blinky_06_hand_ub_strict     Ruc     ✓ 0s (sat 0s)
+blinky_03_osc_cycle          Ruc     ✓ 20s
+6 runs: 6 proofs x 1 configs, timeout 900s, -j2
+blinky_01_init               D       ✓ 0s
+blinky_02_osc_startup        D       ✓ 1s
+blinky_04_led_inductive      D       ✓ 1s (sat 0s)
+blinky_05_master_inductive   D       ✓ 1s (sat 0s)
+blinky_06_hand_ub_strict     D       ✓ 0s (sat 0s)
+blinky_03_osc_cycle          D       ✓ 20s
+6 runs: 6 proofs x 1 configs, timeout 900s, -j2
+blinky_01_init               P       ✓ 0s
+blinky_02_osc_startup        P       ✓ 1s
+blinky_04_led_inductive      P       ✓ 1s (sat 0s)
+blinky_05_master_inductive   P       ✓ 1s (sat 0s)
+blinky_06_hand_ub_strict     P       ✓ 0s (sat 0s)
+blinky_03_osc_cycle          P       ✓ 21s
+6 runs: 6 proofs x 1 configs, timeout 900s, -j2
+blinky_01_init               Z3b     ✓ 0s
+blinky_02_osc_startup        Z3b     ✓ 1s
+blinky_04_led_inductive      Z3b     ✓ 3s (sat 3s)
+blinky_05_master_inductive   Z3b     ✓ 3s (sat 3s)
+blinky_06_hand_ub_strict     Z3b     ✓ 0s (sat 0s)
+blinky_03_osc_cycle          Z3b     ✓ 21s
+C wait for build 2026-12-18 00:21
+Bz   comm_pass.c      want SUCCESSFUL got SUCCESSFUL
+Bz   distrib_fail.c   want FAILED     got FAILED
+Bz   rounding_fail.c  want FAILED     got FAILED
+SMOKE OK Bz
+Cv   comm_pass.c      want SUCCESSFUL got SUCCESSFUL
+Cv   distrib_fail.c   want FAILED     got FAILED
+Cv   rounding_fail.c  want FAILED     got FAILED
+SMOKE OK Cv
+Ms   comm_pass.c      want SUCCESSFUL got SUCCESSFUL
+Ms   distrib_fail.c   want FAILED     got FAILED
+Ms   rounding_fail.c  want FAILED     got N/A (solver has no roundNearestTiesToAway)
+SMOKE OK Ms
+Msa  comm_pass.c      want SUCCESSFUL got none
+Msa  distrib_fail.c   want FAILED     got FAILED
+Msa  rounding_fail.c  want FAILED     got N/A (solver has no roundNearestTiesToAway)
+SMOKE FAILED Msa
+Z3   comm_pass.c      want SUCCESSFUL got SUCCESSFUL
+Z3   distrib_fail.c   want FAILED     got FAILED
+Z3   rounding_fail.c  want FAILED     got FAILED
+SMOKE OK Z3
+10 runs: 10 proofs x 1 configs, timeout 900s, -j2
+uav_03_pi_block              Bz      FAILED 1s (sat 0s)
+uav_04_washout_block         Bz      FAILED 0s (sat 0s)
+uav_02_math_blocks           Bz      ✓ 1s (sat 1s)
+uav_10_step_modes            Bz      ✓ 63s (sat 0s)
+uav_11_step_filters          Bz      FAILED 70s (sat 7s)
+uav_12_step_rudder           Bz      FAILED 177s (sat 113s)
+uav_13_step_ekf              Bz      TO (900s)
+uav_14_step_gps              Bz      TO (900s)
+uav_15_step_lateral          Bz      TO (900s)
+uav_16_step_longitudinal     Bz      TO (900s)
+10 runs: 10 proofs x 1 configs, timeout 900s, -j2
+uav_02_math_blocks           Cv      ✓ 8s (sat 7s)
+uav_04_washout_block         Cv      FAILED 1s (sat 1s)
+uav_10_step_modes            Cv      ✓ 68s (sat 1s)
+uav_11_step_filters          Cv      FAILED 88s (sat 20s)
+uav_03_pi_block              Cv      TO (900s)
+uav_13_step_ekf              Cv      OOM (2000 MB)
+uav_12_step_rudder           Cv      TO (900s)
+uav_14_step_gps              Cv      TO (900s)
+uav_15_step_lateral          Cv      TO (900s)
+uav_16_step_longitudinal     Cv      TO (900s)
+10 runs: 10 proofs x 1 configs, timeout 900s, -j2
+uav_02_math_blocks           Ms      ✓ 3s (sat 2s)
+uav_04_washout_block         Ms      FAILED 0s (sat 0s)
+uav_03_pi_block              Ms      FAILED 5s (sat 5s)
+uav_10_step_modes            Ms      ✓ 64s (sat 0s)
+uav_11_step_filters          Ms      ERROR 67s (sat 3s)
+uav_12_step_rudder           Ms      TO (900s)
+uav_13_step_ekf              Ms      TO (900s)
+uav_14_step_gps              Ms      ERROR 193s (sat 129s)
+uav_15_step_lateral          Ms      ERROR 236s (sat 172s)
+uav_16_step_longitudinal     Ms      ERROR 110s (sat 46s)
+skip Msa
+10 runs: 10 proofs x 1 configs, timeout 900s, -j2
+uav_03_pi_block              Z3      FAILED 14s (sat 14s)
+uav_04_washout_block         Z3      FAILED 1s (sat 1s)
+uav_02_math_blocks           Z3      ✓ 26s (sat 26s)
+uav_10_step_modes            Z3      ✓ 72s (sat 8s)
+uav_12_step_rudder           Z3      FAILED 168s (sat 97s)
+uav_13_step_ekf              Z3      ERROR 79s (sat 11s)
+uav_11_step_filters          Z3      FAILED 822s (sat 757s)
+uav_14_step_gps              Z3      ERROR 833s (sat 765s)
+uav_15_step_lateral          Z3      TO (900s)
+uav_16_step_longitudinal     Z3      TO (900s)
+6 runs: 6 proofs x 1 configs, timeout 900s, -j2
+blinky_01_init               Bz      ✓ 0s
+blinky_02_osc_startup        Bz      ✓ 1s
+blinky_04_led_inductive      Bz      ✓ 2s (sat 1s)
+blinky_05_master_inductive   Bz      ✓ 2s (sat 1s)
+blinky_06_hand_ub_strict     Bz      ✓ 0s (sat 0s)
+blinky_03_osc_cycle          Bz      ✓ 21s
+6 runs: 6 proofs x 1 configs, timeout 900s, -j2
+blinky_01_init               Cv      ✓ 0s
+blinky_02_osc_startup        Cv      ✓ 1s
+blinky_04_led_inductive      Cv      ✓ 10s (sat 10s)
+blinky_03_osc_cycle          Cv      ✓ 22s
+blinky_06_hand_ub_strict     Cv      ✓ 0s (sat 0s)
+blinky_05_master_inductive   Cv      ✓ 16s (sat 16s)
+6 runs: 6 proofs x 1 configs, timeout 900s, -j2
+blinky_01_init               Ms      ✓ 0s
+blinky_02_osc_startup        Ms      ✓ 1s
+blinky_04_led_inductive      Ms      ✓ 9s (sat 9s)
+blinky_03_osc_cycle          Ms      ✓ 22s
+blinky_06_hand_ub_strict     Ms      ✓ 0s (sat 0s)
+blinky_05_master_inductive   Ms      ✓ 16s (sat 15s)
+6 runs: 6 proofs x 1 configs, timeout 900s, -j2
+blinky_01_init               Z3      ✓ 0s
+blinky_02_osc_startup        Z3      ✓ 1s
+blinky_04_led_inductive      Z3      ✓ 3s (sat 2s)
+blinky_05_master_inductive   Z3      ✓ 3s (sat 3s)
+blinky_06_hand_ub_strict     Z3      ✓ 0s (sat 0s)
+blinky_03_osc_cycle          Z3      ✓ 21s
+end 2026-12-18 02:41

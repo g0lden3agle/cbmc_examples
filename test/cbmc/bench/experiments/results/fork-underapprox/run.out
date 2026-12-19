@@ -1,0 +1,22 @@
+start 22:24
+10 runs: 10 proofs x 1 configs, timeout 900s, -j2
+uav_03_pi_block              Du      ✓ 3s (sat 2s)
+uav_04_washout_block         Du      ✓ 0s (sat 0s)
+uav_10_step_modes            Du      ✓ 97s (sat 1s)
+uav_11_step_filters          Du      ✓ 86s (sat 1s)
+uav_12_step_rudder           Du      ✓ 96s (sat 1s)
+uav_02_math_blocks           Du      ✓ 771s (sat 771s)
+uav_14_step_gps              Du      ✓ 116s (sat 30s)
+uav_15_step_lateral          Du      ✓ 161s (sat 64s)
+uav_13_step_ekf              Du      TO (900s)
+uav_16_step_longitudinal     Du      ✓ 188s (sat 81s)
+8 runs: 8 proofs x 1 configs, timeout 900s, -j2
+uav_03_pi_block              Pu      ✓ 2s (sat 2s)
+uav_11_step_filters          Pu      ✓ 64s (sat 1s)
+uav_12_step_rudder           Pu      ✓ 66s (sat 1s)
+uav_02_math_blocks           Pu      TO (900s)
+uav_14_step_gps              Pu      ✓ 83s (sat 17s)
+uav_13_step_ekf              Pu      TO (900s)
+uav_15_step_lateral          Pu      TO (900s)
+uav_16_step_longitudinal     Pu      TO (900s)
+end 23:17

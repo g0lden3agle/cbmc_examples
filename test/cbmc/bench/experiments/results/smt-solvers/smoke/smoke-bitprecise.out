@@ -1,0 +1,31 @@
+Bzb  comm_pass.c      want SUCCESSFUL got SUCCESSFUL
+Bzb  distrib_fail.c   want FAILED     got ERROR
+     [main.assertion.1] line 7 distributivity: ERROR
+     VERIFICATION ERROR
+Bzb  rounding_fail.c  want FAILED     got ERROR
+     [main.assertion.1] line 9 one rounding mode only: ERROR
+     VERIFICATION ERROR
+SMOKE FAILED Bzb
+Cvb  comm_pass.c      want SUCCESSFUL got none
+Cvb  distrib_fail.c   want FAILED     got none
+Cvb  rounding_fail.c  want FAILED     got ERROR
+     [main.assertion.1] line 9 one rounding mode only: ERROR
+     VERIFICATION ERROR
+SMOKE FAILED Cvb
+Msb  comm_pass.c      want SUCCESSFUL got ERROR
+     SMT2 solver returned error message:
+     	'ERROR: concat takes exactly 2 arguments (3 given) (line: 39)'
+     [main.assertion.1] line 7 x*y == y*x: ERROR
+Msb  distrib_fail.c   want FAILED     got ERROR
+     SMT2 solver returned error message:
+     	'ERROR: concat takes exactly 2 arguments (3 given) (line: 122)'
+     [main.assertion.1] line 7 distributivity: ERROR
+Msb  rounding_fail.c  want FAILED     got ERROR
+     SMT2 solver returned error message:
+     	'ERROR: concat takes exactly 2 arguments (3 given) (line: 32)'
+     [main.assertion.1] line 9 one rounding mode only: ERROR
+SMOKE FAILED Msb
+Z3b  comm_pass.c      want SUCCESSFUL got SUCCESSFUL
+Z3b  distrib_fail.c   want FAILED     got FAILED
+Z3b  rounding_fail.c  want FAILED     got FAILED
+SMOKE OK Z3b

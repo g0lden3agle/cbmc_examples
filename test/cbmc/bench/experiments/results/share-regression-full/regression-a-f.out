@@ -1,0 +1,45 @@
+{
+ "cbmc": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+ "root": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc",
+ "dirs_regex": "^[a-f]",
+ "variants": {
+  "default": [],
+  "share": [
+   "--share-float-ops"
+  ],
+  "share-cad": [
+   "--share-float-ops",
+   "--sat-solver",
+   "cadical"
+  ]
+ },
+ "timeout_s": 60.0,
+ "include_tagged_core": true,
+ "exclude_tags": [
+  "smt-backend"
+ ],
+ "tests": 392,
+ "date": "2026-12-18 22:07:24",
+ "verdict_disagreements": [],
+ "unexpected_vs_desc": [],
+ "per_variant": {
+  "default": {
+   "pass_as_expected": 391,
+   "timeouts": 0,
+   "errors": 17,
+   "total_s": 82.1
+  },
+  "share": {
+   "pass_as_expected": 391,
+   "timeouts": 0,
+   "errors": 17,
+   "total_s": 80.5
+  },
+  "share-cad": {
+   "pass_as_expected": 391,
+   "timeouts": 0,
+   "errors": 17,
+   "total_s": 112.7
+  }
+ }
+}

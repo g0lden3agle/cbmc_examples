@@ -1,0 +1,4 @@
+math-cbmc: p cnf 39431 160628
+math-bzla: p cnf 11873 40393
+math-bzla-raw: p cnf 37709 127282
+math-cbmc-share-float-ops: p cnf 34599 137372

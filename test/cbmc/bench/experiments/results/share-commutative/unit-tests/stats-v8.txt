@@ -1,0 +1,10 @@
+# 2026-12-19 00:07 (overnight agent): the share unit tests again with --verbosity 8, because run.sh's one() did not pass it and the
+# 'operations shared' line is printed at statistics level. Same v6 binary, --no-standard-checks --share-float-ops, 60 s, 2 GB.
+comm       VERIFICATION SUCCESSFUL      operations shared: 1 of 2 (shared/total: * 1/2); found only by commutative normalisation: 1 ( * 1 )
+comm_plus  VERIFICATION SUCCESSFUL      operations shared: 1 of 2 (shared/total: + 1/2); found only by commutative normalisation: 1 ( + 1 )
+comm_fmul  VERIFICATION SUCCESSFUL      operations shared: 1 of 2 (shared/total: floatbv_mult 1/2); found only by commutative normalisation: 1 ( floatbv_mult 1 )
+comm_fadd  VERIFICATION SUCCESSFUL      operations shared: 1 of 2 (shared/total: floatbv_plus 1/2); found only by commutative normalisation: 1 ( floatbv_plus 1 )
+comm_neg   VERIFICATION FAILED          operations shared: 0 of 6 (shared/total:); found only by commutative normalisation: 0 ( )
+int_ops    VERIFICATION SUCCESSFUL      operations shared: 3 of 6 (shared/total: shl 1/2 * 1/2 / 1/2); found only by commutative normalisation: 0 ( )
+div_var    VERIFICATION FAILED          operations shared: 0 of 0 (shared/total:); found only by commutative normalisation: 0 ( )
+cast       VERIFICATION SUCCESSFUL      operations shared: 4 of 8 (shared/total: floatbv_mult 1/2 floatbv_typecast 3/6); found only by commutative normalisation: 0 ( )

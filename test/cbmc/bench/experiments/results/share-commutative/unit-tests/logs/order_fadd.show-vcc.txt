@@ -1,0 +1,52 @@
+CBMC version 6.11.0 (231236a902-dirty) 64-bit x86_64 linux
+Type-checking order_fadd
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+VERIFICATION CONDITIONS:
+
+file /home/scott/cbmc-dyadic-upstream/results/share-commutative/unit-tests/order_fadd.c line 8 function main
+float32 add order-independent, bitwise, all rounding modes
+{-1} __CPROVER_dead_object#1 = NULL
+{-2} __CPROVER_deallocated#1 = NULL
+{-3} __CPROVER_max_malloc_size!0#1 = 36028797018963968
+{-4} __CPROVER_memory_leak#1 = NULL
+{-5} __CPROVER_rounding_mode!0#1 = 0
+{-6} main::1::rm!0@1#1 ≥ 0 ∧ ¬(main::1::rm!0@1#1 ≥ 5)
+{-7} __CPROVER_rounding_mode!0#2 = main::1::rm!0@1#1
+{-8} main::1::p!0@1#2 = byte_extract_little_endian(floatbv_plus(main::1::a!0@1#1, main::1::b!0@1#1, __CPROVER_rounding_mode!0#2), 0, union tag-fu)
+{-9} main::1::p!0@1#2..f = floatbv_plus(main::1::a!0@1#1, main::1::b!0@1#1, __CPROVER_rounding_mode!0#2)
+{-10} main::1::p!0@1#2..u = byte_extract_little_endian(floatbv_plus(main::1::a!0@1#1, main::1::b!0@1#1, __CPROVER_rounding_mode!0#2), 0, unsignedbv[32])
+{-11} main::1::q!0@1#2 = byte_extract_little_endian(floatbv_plus(main::1::b!0@1#1, main::1::a!0@1#1, __CPROVER_rounding_mode!0#2), 0, union tag-fu)
+{-12} main::1::q!0@1#2..f = floatbv_plus(main::1::b!0@1#1, main::1::a!0@1#1, __CPROVER_rounding_mode!0#2)
+{-13} main::1::q!0@1#2..u = byte_extract_little_endian(floatbv_plus(main::1::b!0@1#1, main::1::a!0@1#1, __CPROVER_rounding_mode!0#2), 0, unsignedbv[32])
+├──────────────────────────
+{1} main::1::p!0@1#2..u = main::1::q!0@1#2..u
+
+
+file /home/scott/cbmc-dyadic-upstream/results/share-commutative/unit-tests/order_fadd.c line 10 function main
+float64 add order-independent, bitwise, all rounding modes
+{-1} __CPROVER_dead_object#1 = NULL
+{-2} __CPROVER_deallocated#1 = NULL
+{-3} __CPROVER_max_malloc_size!0#1 = 36028797018963968
+{-4} __CPROVER_memory_leak#1 = NULL
+{-5} __CPROVER_rounding_mode!0#1 = 0
+{-6} main::1::rm!0@1#1 ≥ 0 ∧ ¬(main::1::rm!0@1#1 ≥ 5)
+{-7} __CPROVER_rounding_mode!0#2 = main::1::rm!0@1#1
+{-8} main::1::p!0@1#2 = byte_extract_little_endian(floatbv_plus(main::1::a!0@1#1, main::1::b!0@1#1, __CPROVER_rounding_mode!0#2), 0, union tag-fu)
+{-9} main::1::p!0@1#2..f = floatbv_plus(main::1::a!0@1#1, main::1::b!0@1#1, __CPROVER_rounding_mode!0#2)
+{-10} main::1::p!0@1#2..u = byte_extract_little_endian(floatbv_plus(main::1::a!0@1#1, main::1::b!0@1#1, __CPROVER_rounding_mode!0#2), 0, unsignedbv[32])
+{-11} main::1::q!0@1#2 = byte_extract_little_endian(floatbv_plus(main::1::b!0@1#1, main::1::a!0@1#1, __CPROVER_rounding_mode!0#2), 0, union tag-fu)
+{-12} main::1::q!0@1#2..f = floatbv_plus(main::1::b!0@1#1, main::1::a!0@1#1, __CPROVER_rounding_mode!0#2)
+{-13} main::1::q!0@1#2..u = byte_extract_little_endian(floatbv_plus(main::1::b!0@1#1, main::1::a!0@1#1, __CPROVER_rounding_mode!0#2), 0, unsignedbv[32])
+{-14} main::1::r!0@1#2 = byte_extract_little_endian(floatbv_plus(main::1::c!0@1#1, main::1::d!0@1#1, __CPROVER_rounding_mode!0#2), 0, union tag-du)
+{-15} main::1::r!0@1#2..f = floatbv_plus(main::1::c!0@1#1, main::1::d!0@1#1, __CPROVER_rounding_mode!0#2)
+{-16} main::1::r!0@1#2..u = byte_extract_little_endian(floatbv_plus(main::1::c!0@1#1, main::1::d!0@1#1, __CPROVER_rounding_mode!0#2), 0, unsignedbv[64])
+{-17} main::1::s!0@1#2 = byte_extract_little_endian(floatbv_plus(main::1::d!0@1#1, main::1::c!0@1#1, __CPROVER_rounding_mode!0#2), 0, union tag-du)
+{-18} main::1::s!0@1#2..f = floatbv_plus(main::1::d!0@1#1, main::1::c!0@1#1, __CPROVER_rounding_mode!0#2)
+{-19} main::1::s!0@1#2..u = byte_extract_little_endian(floatbv_plus(main::1::d!0@1#1, main::1::c!0@1#1, __CPROVER_rounding_mode!0#2), 0, unsignedbv[64])
+├──────────────────────────
+{1} main::1::r!0@1#2..u = main::1::s!0@1#2..u
+

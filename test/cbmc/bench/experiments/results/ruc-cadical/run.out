@@ -1,0 +1,16 @@
+start 2026-12-18 20:28 cbmc_examples f0b557d, prototype diff sha1 d57b6ecf6af6
+Passing problem to refinement loop with CaDiCaL 3.0.0
+Running refinement loop with CaDiCaL 3.0.0
+VERIFICATION SUCCESSFUL
+10 runs: 10 proofs x 1 configs, timeout 900s, -j2
+uav_03_pi_block              Ruc-cad ✓ 1s (sat 1s)
+uav_04_washout_block         Ruc-cad ✓ 0s (sat 0s)
+uav_02_math_blocks           Ruc-cad ✓ 1s (sat 1s)
+uav_10_step_modes            Ruc-cad ✓ 64s (sat 0s)
+uav_11_step_filters          Ruc-cad ✓ 66s (sat 1s)
+uav_12_step_rudder           Ruc-cad ✓ 64s (sat 1s)
+uav_13_step_ekf              Ruc-cad TO (900s)
+uav_14_step_gps              Ruc-cad TO (900s)
+uav_15_step_lateral          Ruc-cad ✓ 186s (sat 119s)
+uav_16_step_longitudinal     Ruc-cad TO (900s)
+end 2026-12-18 21:00

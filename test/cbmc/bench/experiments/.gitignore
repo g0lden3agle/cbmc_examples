@@ -1,0 +1,4 @@
+# The snapshot keeps every file it copied: the run.out files and logs/ folders are evidence, not build output.
+!*.out
+!logs/
+*.log

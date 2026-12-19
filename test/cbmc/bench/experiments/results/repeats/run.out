@@ -1,0 +1,98 @@
+start 2026-12-19 02:35 cbmc_examples f0b557d, prototype diff sha1 e0d9566c5c79
+rep 2 D start 2026-12-19 02:35: uav_03_pi_block,uav_04_washout_block,uav_10_step_modes,uav_11_step_filters,uav_12_step_rudder,uav_13_step_ekf,uav_14_step_gps,uav_15_step_lateral,uav_16_step_longitudinal
+9 runs: 9 proofs x 1 configs, timeout 900s, -j2
+uav_04_washout_block         D       ✓ 0s (sat 0s)
+uav_03_pi_block              D       ✓ 0s (sat 0s)
+uav_10_step_modes            D       ✓ 65s (sat 0s)
+uav_11_step_filters          D       ✓ 67s (sat 3s)
+uav_12_step_rudder           D       ✓ 67s (sat 2s)
+uav_13_step_ekf              D       ✓ 134s (sat 68s)
+uav_14_step_gps              D       ✓ 82s (sat 16s)
+uav_16_step_longitudinal     D       ✓ 84s (sat 21s)
+uav_15_step_lateral          D       ✓ 103s (sat 40s)
+rep 2 D-cad start 2026-12-19 02:40: uav_02_math_blocks,uav_03_pi_block,uav_04_washout_block,uav_10_step_modes,uav_11_step_filters,uav_12_step_rudder,uav_14_step_gps,uav_15_step_lateral,uav_16_step_longitudinal
+9 runs: 9 proofs x 1 configs, timeout 900s, -j2
+uav_03_pi_block              D-cad   ✓ 1s (sat 0s)
+uav_04_washout_block         D-cad   ✓ 0s (sat 0s)
+uav_02_math_blocks           D-cad   ✓ 1s (sat 1s)
+uav_10_step_modes            D-cad   ✓ 64s (sat 1s)
+uav_11_step_filters          D-cad   ✓ 66s (sat 3s)
+uav_12_step_rudder           D-cad   ✓ 65s (sat 2s)
+uav_14_step_gps              D-cad   ✓ 87s (sat 24s)
+uav_15_step_lateral          D-cad   ✓ 161s (sat 98s)
+uav_16_step_longitudinal     D-cad   ✓ 145s (sat 80s)
+rep 2 Ruc start 2026-12-19 02:45: uav_02_math_blocks,uav_03_pi_block,uav_04_washout_block,uav_10_step_modes,uav_11_step_filters,uav_12_step_rudder,uav_15_step_lateral
+7 runs: 7 proofs x 1 configs, timeout 900s, -j2
+uav_03_pi_block              Ruc     ✓ 1s (sat 1s)
+uav_04_washout_block         Ruc     ✓ 0s (sat 0s)
+uav_10_step_modes            Ruc     ✓ 65s (sat 0s)
+uav_02_math_blocks           Ruc     ✓ 104s (sat 104s)
+uav_11_step_filters          Ruc     ✓ 64s (sat 1s)
+uav_12_step_rudder           Ruc     ✓ 63s (sat 1s)
+uav_15_step_lateral          Ruc     ✓ 105s (sat 45s)
+rep 2 Ruc-cad start 2026-12-19 02:49: uav_02_math_blocks,uav_03_pi_block,uav_04_washout_block,uav_10_step_modes,uav_11_step_filters,uav_12_step_rudder,uav_15_step_lateral
+7 runs: 7 proofs x 1 configs, timeout 900s, -j2
+uav_03_pi_block              Ruc-cad ✓ 1s (sat 1s)
+uav_04_washout_block         Ruc-cad ✓ 0s (sat 0s)
+uav_02_math_blocks           Ruc-cad ✓ 1s (sat 1s)
+uav_10_step_modes            Ruc-cad ✓ 63s (sat 0s)
+uav_11_step_filters          Ruc-cad ✓ 64s (sat 1s)
+uav_12_step_rudder           Ruc-cad ✓ 63s (sat 1s)
+uav_15_step_lateral          Ruc-cad ✓ 168s (sat 105s)
+rep 2 Bzb start 2026-12-19 02:53: uav_02_math_blocks,uav_03_pi_block,uav_04_washout_block,uav_10_step_modes,uav_11_step_filters,uav_12_step_rudder
+6 runs: 6 proofs x 1 configs, timeout 900s, -j2
+uav_02_math_blocks           Bzb     ✓ 0s (sat 0s)
+uav_04_washout_block         Bzb     ✓ 0s (sat 0s)
+uav_10_step_modes            Bzb     ✓ 66s (sat 0s)
+uav_11_step_filters          Bzb     ✓ 74s (sat 7s)
+uav_12_step_rudder           Bzb     ✓ 158s (sat 91s)
+uav_03_pi_block              Bzb     ✓ 340s (sat 340s)
+rep 3 D start 2026-12-19 02:58: uav_03_pi_block,uav_04_washout_block,uav_10_step_modes,uav_11_step_filters,uav_12_step_rudder,uav_13_step_ekf,uav_14_step_gps,uav_15_step_lateral,uav_16_step_longitudinal
+9 runs: 9 proofs x 1 configs, timeout 900s, -j2
+uav_04_washout_block         D       ✓ 0s (sat 0s)
+uav_03_pi_block              D       ✓ 0s (sat 0s)
+uav_10_step_modes            D       ✓ 63s (sat 0s)
+uav_11_step_filters          D       ✓ 69s (sat 3s)
+uav_12_step_rudder           D       ✓ 64s (sat 2s)
+uav_13_step_ekf              D       ✓ 132s (sat 69s)
+uav_14_step_gps              D       ✓ 83s (sat 17s)
+uav_16_step_longitudinal     D       ✓ 84s (sat 21s)
+uav_15_step_lateral          D       ✓ 101s (sat 39s)
+rep 3 D-cad start 2026-12-19 03:03: uav_02_math_blocks,uav_03_pi_block,uav_04_washout_block,uav_10_step_modes,uav_11_step_filters,uav_12_step_rudder,uav_14_step_gps,uav_15_step_lateral,uav_16_step_longitudinal
+9 runs: 9 proofs x 1 configs, timeout 900s, -j2
+uav_03_pi_block              D-cad   ✓ 1s (sat 0s)
+uav_04_washout_block         D-cad   ✓ 0s (sat 0s)
+uav_02_math_blocks           D-cad   ✓ 1s (sat 1s)
+uav_10_step_modes            D-cad   ✓ 65s (sat 2s)
+uav_11_step_filters          D-cad   ✓ 66s (sat 3s)
+uav_12_step_rudder           D-cad   ✓ 64s (sat 2s)
+uav_14_step_gps              D-cad   ✓ 87s (sat 24s)
+uav_15_step_lateral          D-cad   ✓ 160s (sat 97s)
+uav_16_step_longitudinal     D-cad   ✓ 145s (sat 80s)
+rep 3 Ruc start 2026-12-19 03:09: uav_02_math_blocks,uav_03_pi_block,uav_04_washout_block,uav_10_step_modes,uav_11_step_filters,uav_12_step_rudder,uav_15_step_lateral
+7 runs: 7 proofs x 1 configs, timeout 900s, -j2
+uav_03_pi_block              Ruc     ✓ 1s (sat 1s)
+uav_04_washout_block         Ruc     ✓ 0s (sat 0s)
+uav_10_step_modes            Ruc     ✓ 64s (sat 0s)
+uav_02_math_blocks           Ruc     ✓ 104s (sat 104s)
+uav_11_step_filters          Ruc     ✓ 64s (sat 1s)
+uav_12_step_rudder           Ruc     ✓ 64s (sat 1s)
+uav_15_step_lateral          Ruc     ✓ 105s (sat 44s)
+rep 3 Ruc-cad start 2026-12-19 03:12: uav_02_math_blocks,uav_03_pi_block,uav_04_washout_block,uav_10_step_modes,uav_11_step_filters,uav_12_step_rudder,uav_15_step_lateral
+7 runs: 7 proofs x 1 configs, timeout 900s, -j2
+uav_03_pi_block              Ruc-cad ✓ 1s (sat 1s)
+uav_04_washout_block         Ruc-cad ✓ 0s (sat 0s)
+uav_02_math_blocks           Ruc-cad ✓ 1s (sat 1s)
+uav_10_step_modes            Ruc-cad ✓ 63s (sat 0s)
+uav_11_step_filters          Ruc-cad ✓ 65s (sat 1s)
+uav_12_step_rudder           Ruc-cad ✓ 64s (sat 1s)
+uav_15_step_lateral          Ruc-cad ✓ 167s (sat 105s)
+rep 3 Bzb start 2026-12-19 03:16: uav_02_math_blocks,uav_03_pi_block,uav_04_washout_block,uav_10_step_modes,uav_11_step_filters,uav_12_step_rudder
+6 runs: 6 proofs x 1 configs, timeout 900s, -j2
+uav_02_math_blocks           Bzb     ✓ 0s (sat 0s)
+uav_04_washout_block         Bzb     ✓ 0s (sat 0s)
+uav_10_step_modes            Bzb     ✓ 66s (sat 0s)
+uav_11_step_filters          Bzb     ✓ 74s (sat 7s)
+uav_12_step_rudder           Bzb     ✓ 158s (sat 90s)
+uav_03_pi_block              Bzb     ✓ 341s (sat 340s)
+end 2026-12-19 03:22

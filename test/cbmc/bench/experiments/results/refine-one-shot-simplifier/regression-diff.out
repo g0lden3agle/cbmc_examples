@@ -1,0 +1,52 @@
+{
+ "cbmc": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+ "root": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc",
+ "dirs_regex": "float|ieee|fma|round|nan|math|div|mult|mod|arith|fixedbv|sqrt|isinf|isnan|signbit|saturat",
+ "variants": {
+  "default": [],
+  "Rc": [
+   "--refine-arithmetic",
+   "--refine-congruence"
+  ],
+  "Rs": [
+   "--refine-arithmetic",
+   "--refine-one-shot-simplifier"
+  ],
+  "Rcs": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-one-shot-simplifier"
+  ]
+ },
+ "timeout_s": 60.0,
+ "tests": 51,
+ "date": "2026-12-17 21:50:58",
+ "verdict_disagreements": [],
+ "unexpected_vs_desc": [],
+ "per_variant": {
+  "default": {
+   "pass_as_expected": 51,
+   "timeouts": 0,
+   "errors": 2,
+   "total_s": 2.5
+  },
+  "Rc": {
+   "pass_as_expected": 51,
+   "timeouts": 0,
+   "errors": 2,
+   "total_s": 2.5
+  },
+  "Rs": {
+   "pass_as_expected": 51,
+   "timeouts": 0,
+   "errors": 2,
+   "total_s": 2.4
+  },
+  "Rcs": {
+   "pass_as_expected": 51,
+   "timeouts": 0,
+   "errors": 2,
+   "total_s": 2.4
+  }
+ }
+}

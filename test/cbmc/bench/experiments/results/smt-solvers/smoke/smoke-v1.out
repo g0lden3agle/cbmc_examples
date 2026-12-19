@@ -1,0 +1,30 @@
+Bz   comm_pass.c      want SUCCESSFUL got SUCCESSFUL
+Bz   distrib_fail.c   want FAILED     got FAILED
+Bz   rounding_fail.c  want FAILED     got FAILED
+SMOKE OK Bz
+Cv   comm_pass.c      want SUCCESSFUL got SUCCESSFUL
+Cv   distrib_fail.c   want FAILED     got FAILED
+Cv   rounding_fail.c  want FAILED     got FAILED
+SMOKE OK Cv
+Ms   comm_pass.c      want SUCCESSFUL got SUCCESSFUL
+Ms   distrib_fail.c   want FAILED     got FAILED
+Ms   rounding_fail.c  want FAILED     got ERROR
+     SMT2 solver returned error message:
+     	'unknown symbol: roundNearestTiesToAway (line: 32)'
+     [main.assertion.1] line 9 one rounding mode only: ERROR
+SMOKE FAILED Ms
+Msa  comm_pass.c      want SUCCESSFUL got none
+Msa  distrib_fail.c   want FAILED     got FAILED
+Msa  rounding_fail.c  want FAILED     got ERROR
+     SMT2 solver returned error message:
+     	'unknown symbol: roundNearestTiesToAway (line: 32)'
+     [main.assertion.1] line 9 one rounding mode only: ERROR
+SMOKE FAILED Msa
+Bzb  comm_pass.c      want SUCCESSFUL got none
+Bzb  distrib_fail.c   want FAILED     got none
+Bzb  rounding_fail.c  want FAILED     got none
+SMOKE FAILED Bzb
+Z3   comm_pass.c      want SUCCESSFUL got SUCCESSFUL
+Z3   distrib_fail.c   want FAILED     got FAILED
+Z3   rounding_fail.c  want FAILED     got FAILED
+SMOKE OK Z3

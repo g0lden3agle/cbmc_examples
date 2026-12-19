@@ -1,0 +1,2133 @@
+{
+ "summary": {
+  "cbmc": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "root": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc",
+  "dirs_regex": "float|ieee|fma|round|nan|math|div|mult|mod|arith|fixedbv|sqrt|isinf|isnan|signbit|saturat|shift|shl|shr|overflow|cast|conversion|bitvector|^bv|unsigned|signed|integer|int[0-9_-]|_int|-int",
+  "variants": {
+   "default": [],
+   "share": [
+    "--share-float-ops"
+   ],
+   "share-cad": [
+    "--share-float-ops",
+    "--sat-solver",
+    "cadical"
+   ]
+  },
+  "timeout_s": 60.0,
+  "tests": 87,
+  "date": "2026-12-18 12:45:22",
+  "verdict_disagreements": [],
+  "unexpected_vs_desc": [],
+  "per_variant": {
+   "default": {
+    "pass_as_expected": 87,
+    "timeouts": 0,
+    "errors": 4,
+    "total_s": 4.7
+   },
+   "share": {
+    "pass_as_expected": 87,
+    "timeouts": 0,
+    "errors": 4,
+    "total_s": 4.5
+   },
+   "share-cad": {
+    "pass_as_expected": 87,
+    "timeouts": 0,
+    "errors": 4,
+    "total_s": 4.8
+   }
+  }
+ },
+ "tests": [
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "ASHR1/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/ASHR1",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 10,
+   "name": "BV_Arithmetic1/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/BV_Arithmetic1",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "--unwind 32",
+   "expected_exit": 0,
+   "name": "BV_Arithmetic2/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/BV_Arithmetic2",
+   "results": {
+    "share": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "default": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "--unwind 32 --no-signed-overflow-check --no-undefined-shift-check",
+   "expected_exit": 0,
+   "name": "BV_Arithmetic4/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/BV_Arithmetic4",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.06,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "--unwind 32",
+   "expected_exit": 0,
+   "name": "BV_Arithmetic5/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/BV_Arithmetic5",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "BV_Arithmetic6/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/BV_Arithmetic6",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.09,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "floating_point_division1.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Division/floating_point_division1.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Division",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.1,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.1,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.09,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Division1/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Division1",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Division2/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Division2",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 10,
+   "name": "Division3/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Division3",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.05,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Fixedbv1/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Fixedbv1",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Fixedbv2/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Fixedbv2",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "--unwind 8 --verbosity 8",
+   "expected_exit": 0,
+   "name": "Fixedbv4/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Fixedbv4",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.06,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Fixedbv6/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Fixedbv6",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.06,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Fixedbv8/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Fixedbv8",
+   "results": {
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "default": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "--verbosity 8",
+   "expected_exit": 0,
+   "name": "Float-equality2/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Float-equality2",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.07,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.07,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.07,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "--floatbv --float-overflow-check",
+   "expected_exit": 0,
+   "name": "Float-overflow1/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Float-overflow1",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.07,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.06,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.07,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "--floatbv --float-overflow-check",
+   "expected_exit": 10,
+   "name": "Float-overflow2/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Float-overflow2",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.07,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.06,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.07,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "constant.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Float-round-to-integral/constant.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Float-round-to-integral",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "compile_time_rounding.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Float-rounding/compile_time_rounding.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Float-rounding",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "--floatbv",
+   "expected_exit": 0,
+   "name": "Float1/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Float1",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "--floatbv",
+   "expected_exit": 0,
+   "name": "Float11/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Float11",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "--no-div-by-zero-check",
+   "expected_exit": 0,
+   "name": "Float13/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Float13",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Float14/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Float14",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "--floatbv",
+   "expected_exit": 0,
+   "name": "Float2/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Float2",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "--floatbv",
+   "expected_exit": 0,
+   "name": "Float22/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Float22",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.07,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.06,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.06,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Float7/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Float7",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 10,
+   "name": "Mod1/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Mod1",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Mod2/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Mod2",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Multi_Dimensional_Array1/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Multi_Dimensional_Array1",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Multi_Dimensional_Array4/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Multi_Dimensional_Array4",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Multi_Dimensional_Array5/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Multi_Dimensional_Array5",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "--property main.assertion.1 --property main.assertion.3",
+   "expected_exit": 10,
+   "name": "Multiple_Properties1/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Multiple_Properties1",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.05,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Pointer_Arithmetic10/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Pointer_Arithmetic10",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "--little-endian",
+   "expected_exit": 0,
+   "name": "Pointer_Arithmetic11/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Pointer_Arithmetic11",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.i",
+   "args": "--32 --little-endian",
+   "expected_exit": 0,
+   "name": "Pointer_Arithmetic12/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Pointer_Arithmetic12",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.07,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.06,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.06,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Pointer_Arithmetic14/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Pointer_Arithmetic14",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.09,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.07,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.07,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 10,
+   "name": "Pointer_Arithmetic16/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Pointer_Arithmetic16",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.1,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.1,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.09,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Pointer_Arithmetic17/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Pointer_Arithmetic17",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Pointer_Arithmetic2/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Pointer_Arithmetic2",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Pointer_Arithmetic3/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Pointer_Arithmetic3",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Pointer_Arithmetic4/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Pointer_Arithmetic4",
+   "results": {
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "default": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "--function f",
+   "expected_exit": 10,
+   "name": "Pointer_Arithmetic5/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Pointer_Arithmetic5",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Pointer_Arithmetic6/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Pointer_Arithmetic6",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Pointer_Arithmetic7/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Pointer_Arithmetic7",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 10,
+   "name": "Pointer_Arithmetic8/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Pointer_Arithmetic8",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Pointer_Arithmetic9/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Pointer_Arithmetic9",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Pointer_difference_overflow/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Pointer_difference_overflow",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.06,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.06,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.08,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "Typecast1/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Typecast1",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.i",
+   "args": "--no-propagation --64",
+   "expected_exit": 0,
+   "name": "Typecast2/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Typecast2",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.03,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.03,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.03,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 10,
+   "name": "Typecast3/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Typecast3",
+   "results": {
+    "share": {
+     "rc": 10,
+     "s": 0.09,
+     "tail": ""
+    },
+    "default": {
+     "rc": 10,
+     "s": 0.09,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.1,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 10,
+   "name": "Undefined_Shift1/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/Undefined_Shift1",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.06,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.06,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.06,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "__builtin_bit_cast-01/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/__builtin_bit_cast-01",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "--winx64",
+   "expected_exit": 0,
+   "name": "char_unsigned_windows1/signed.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/char_unsigned_windows1",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "--winx64 --unsigned-char",
+   "expected_exit": 0,
+   "name": "char_unsigned_windows1/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/char_unsigned_windows1",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "--32",
+   "expected_exit": 0,
+   "name": "data_model_macros1/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/data_model_macros1",
+   "results": {
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "default": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "division-by-max-leading-digit/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/division-by-max-leading-digit",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "type-conflict.c",
+   "args": "",
+   "expected_exit": 6,
+   "name": "gcc_builtin_add_overflow/type-conflict-2.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/gcc_builtin_add_overflow",
+   "results": {
+    "share": {
+     "rc": 6,
+     "s": 0.04,
+     "tail": "CBMC version 6.11.0 (231236a902-dirty) 64-bit x86_64 linux\nType-checking type-conflict\nfile type-conflict.c line 14 function main: __builtin_add_overflow takes exactly 3 arguments, but 2 were provided\nCONVERSION ERROR\n"
+    },
+    "default": {
+     "rc": 6,
+     "s": 0.05,
+     "tail": "CBMC version 6.11.0 (231236a902-dirty) 64-bit x86_64 linux\nType-checking type-conflict\nfile type-conflict.c line 14 function main: __builtin_add_overflow takes exactly 3 arguments, but 2 were provided\nCONVERSION ERROR\n"
+    },
+    "share-cad": {
+     "rc": 6,
+     "s": 0.04,
+     "tail": "CBMC version 6.11.0 (231236a902-dirty) 64-bit x86_64 linux\nType-checking type-conflict\nfile type-conflict.c line 14 function main: __builtin_add_overflow takes exactly 3 arguments, but 2 were provided\nCONVERSION ERROR\n"
+    }
+   }
+  },
+  {
+   "file": "type-conflict.c",
+   "args": "-DCONFLICT1",
+   "expected_exit": 6,
+   "name": "gcc_builtin_add_overflow/type-conflict.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/gcc_builtin_add_overflow",
+   "results": {
+    "default": {
+     "rc": 6,
+     "s": 0.04,
+     "tail": "CBMC version 6.11.0 (231236a902-dirty) 64-bit x86_64 linux\nType-checking type-conflict\nfile type-conflict.c line 12 function main: error: __builtin_add_overflow has signature __builtin_add_overflow(integral, integral, integral*), but argument 3 (r) has type `signed int`\nCONVERSION ERROR\n"
+    },
+    "share": {
+     "rc": 6,
+     "s": 0.04,
+     "tail": "CBMC version 6.11.0 (231236a902-dirty) 64-bit x86_64 linux\nType-checking type-conflict\nfile type-conflict.c line 12 function main: error: __builtin_add_overflow has signature __builtin_add_overflow(integral, integral, integral*), but argument 3 (r) has type `signed int`\nCONVERSION ERROR\n"
+    },
+    "share-cad": {
+     "rc": 6,
+     "s": 0.04,
+     "tail": "CBMC version 6.11.0 (231236a902-dirty) 64-bit x86_64 linux\nType-checking type-conflict\nfile type-conflict.c line 12 function main: error: __builtin_add_overflow has signature __builtin_add_overflow(integral, integral, integral*), but argument 3 (r) has type `signed int`\nCONVERSION ERROR\n"
+    }
+   }
+  },
+  {
+   "file": "simplify.c",
+   "args": "--verbosity 8",
+   "expected_exit": 0,
+   "name": "gcc_builtin_sub_overflow/simplify.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/gcc_builtin_sub_overflow",
+   "results": {
+    "share": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "default": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "--trace --no-standard-checks",
+   "expected_exit": 10,
+   "name": "multiple-goto-traces/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/multiple-goto-traces",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "float_conversion.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "overflow/float_conversion.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/overflow",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.06,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.06,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "leftshift_overflow.c",
+   "args": "--c17",
+   "expected_exit": 10,
+   "name": "overflow/leftshift_overflow-c17.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/overflow",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.08,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.08,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.06,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "leftshift_overflow.c",
+   "args": "--c23",
+   "expected_exit": 10,
+   "name": "overflow/leftshift_overflow-c23.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/overflow",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.06,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.06,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.05,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "leftshift_overflow.c",
+   "args": "--c89",
+   "expected_exit": 10,
+   "name": "overflow/leftshift_overflow-c89.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/overflow",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.06,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "leftshift_overflow.c",
+   "args": "--c99 --full-slice",
+   "expected_exit": 10,
+   "name": "overflow/leftshift_overflow-c99-full-slice.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/overflow",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.06,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.06,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.06,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "leftshift_overflow.c",
+   "args": "--c99",
+   "expected_exit": 10,
+   "name": "overflow/leftshift_overflow-c99.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/overflow",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.06,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.05,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "mod_overflow.c",
+   "args": "",
+   "expected_exit": 10,
+   "name": "overflow/mod_overflow.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/overflow",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "signed_addition_overflow1.c",
+   "args": "",
+   "expected_exit": 10,
+   "name": "overflow/signed_addition_overflow1.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/overflow",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "signed_addition_overflow2.c",
+   "args": "",
+   "expected_exit": 10,
+   "name": "overflow/signed_addition_overflow2.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/overflow",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "signed_addition_overflow3.c",
+   "args": "--conversion-check",
+   "expected_exit": 10,
+   "name": "overflow/signed_addition_overflow3.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/overflow",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "signed_addition_overflow4.c",
+   "args": "--conversion-check",
+   "expected_exit": 10,
+   "name": "overflow/signed_addition_overflow4.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/overflow",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "signed_multiplication1.c",
+   "args": "",
+   "expected_exit": 0,
+   "name": "overflow/signed_multiplication1.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/overflow",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.16,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.16,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.4,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "signed_subtraction1.c",
+   "args": "--no-standard-checks",
+   "expected_exit": 0,
+   "name": "overflow/signed_subtraction1.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/overflow",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "unary_minus_overflow.c",
+   "args": "--unsigned-overflow-check",
+   "expected_exit": 10,
+   "name": "overflow/unary_minus_overflow.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/overflow",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "unsigned_unary_minus.c",
+   "args": "--no-standard-checks --unsigned-overflow-check",
+   "expected_exit": 10,
+   "name": "overflow/unsigned_unary_minus.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/overflow",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "--pointer-overflow-check --unsigned-overflow-check",
+   "expected_exit": 10,
+   "name": "pointer-overflow1/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/pointer-overflow1",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.13,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.14,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.12,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "--no-malloc-may-fail --pointer-overflow-check",
+   "expected_exit": 10,
+   "name": "pointer-overflow3/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/pointer-overflow3",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.09,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.11,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.11,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "--pointer-overflow-check",
+   "expected_exit": 10,
+   "name": "pointer-overflow4/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/pointer-overflow4",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 6,
+   "name": "pragma_cprover_enable_disable_multiple/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/pragma_cprover_enable_disable_multiple",
+   "results": {
+    "default": {
+     "rc": 6,
+     "s": 0.05,
+     "tail": "CBMC version 6.11.0 (231236a902-dirty) 64-bit x86_64 linux\nfile main.c line 15 function main: Found enable and disable pragmas for pointer-primitive-check before ' check enable \"pointer-primitive\"'\nfile main.c line 15 function main: syntax error before ' check enable \"pointer-primitive\"'\nPARSING ERROR\n"
+    },
+    "share": {
+     "rc": 6,
+     "s": 0.04,
+     "tail": "CBMC version 6.11.0 (231236a902-dirty) 64-bit x86_64 linux\nfile main.c line 15 function main: Found enable and disable pragmas for pointer-primitive-check before ' check enable \"pointer-primitive\"'\nfile main.c line 15 function main: syntax error before ' check enable \"pointer-primitive\"'\nPARSING ERROR\n"
+    },
+    "share-cad": {
+     "rc": 6,
+     "s": 0.05,
+     "tail": "CBMC version 6.11.0 (231236a902-dirty) 64-bit x86_64 linux\nfile main.c line 15 function main: Found enable and disable pragmas for pointer-primitive-check before ' check enable \"pointer-primitive\"'\nfile main.c line 15 function main: syntax error before ' check enable \"pointer-primitive\"'\nPARSING ERROR\n"
+    }
+   }
+  },
+  {
+   "file": "typeconflict.c",
+   "args": "file typeconflict.c line 3 function main: error: __CPROVER_saturating_minus takes exactly two arguments, but 1 were provided",
+   "expected_exit": 6,
+   "name": "saturating_arithmetric/typeconflict.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/saturating_arithmetric",
+   "results": {
+    "default": {
+     "rc": 6,
+     "s": 0.03,
+     "tail": "CBMC version 6.11.0 (231236a902-dirty) 64-bit x86_64 linux\nFailed to open input file 'file'\n"
+    },
+    "share": {
+     "rc": 6,
+     "s": 0.03,
+     "tail": "CBMC version 6.11.0 (231236a902-dirty) 64-bit x86_64 linux\nFailed to open input file 'file'\n"
+    },
+    "share-cad": {
+     "rc": 6,
+     "s": 0.02,
+     "tail": "CBMC version 6.11.0 (231236a902-dirty) 64-bit x86_64 linux\nFailed to open input file 'file'\n"
+    }
+   }
+  },
+  {
+   "file": "singleton_interval_simp_neg.c",
+   "args": "--trace",
+   "expected_exit": 10,
+   "name": "simplify_singleton_interval_7690/negative_test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/simplify_singleton_interval_7690",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.05,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "singleton_interval_simp.c",
+   "args": "--trace",
+   "expected_exit": 10,
+   "name": "simplify_singleton_interval_7690/positive_test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/simplify_singleton_interval_7690",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "",
+   "expected_exit": 10,
+   "name": "simplify_singleton_interval_7953/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/simplify_singleton_interval_7953",
+   "results": {
+    "default": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 10,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "--32 --no-standard-checks",
+   "expected_exit": 0,
+   "name": "smt2_int_to_pointer_narrowing/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/smt2_int_to_pointer_narrowing",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.05,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "--unsigned-overflow-check --function reduce",
+   "expected_exit": 0,
+   "name": "unsigned___int128/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/unsigned___int128",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.12,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.12,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.21,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "file": "main.c",
+   "args": "--unsigned-char",
+   "expected_exit": 0,
+   "name": "unsigned_char1/test.desc",
+   "dir": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc/unsigned_char1",
+   "results": {
+    "default": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    },
+    "share-cad": {
+     "rc": 0,
+     "s": 0.04,
+     "tail": ""
+    }
+   }
+  }
+ ]
+}

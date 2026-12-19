@@ -1,0 +1,1774 @@
+{
+ "uav_02_math_blocks|Bz": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Bz",
+  "date": "2026-12-18 07:37:28",
+  "failed": 0,
+  "flags": [
+   "--bitwuzla",
+   "--fpa",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-bench/bitwuzla/build/src/main/bitwuzla"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_02_math_blocks/Bz.log",
+  "max_rss_mb": 41.5,
+  "mem_limit_mb": 2000,
+  "proof": "uav_02_math_blocks",
+  "properties": 400,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.00888975,
+   "decision_procedure": 0.818374,
+   "postprocess_equation": 0.000484757,
+   "solver": 0.809257,
+   "symex": 0.0635844
+  },
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.97
+ },
+ "uav_02_math_blocks|Bzb": {
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-18 11:07:56",
+  "failed": 0,
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_02_math_blocks/Bzb.log",
+  "max_rss_mb": 18.5,
+  "mem_limit_mb": 2000,
+  "proof": "uav_02_math_blocks",
+  "properties": 400,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.0163973,
+   "decision_procedure": 0.0684118,
+   "postprocess_equation": 0.000558878,
+   "solver": 0.0517691,
+   "symex": 0.0813902
+  },
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.32
+ },
+ "uav_02_math_blocks|Cv": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Cv",
+  "date": "2026-12-18 10:20:06",
+  "failed": 0,
+  "flags": [
+   "--cvc5"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_02_math_blocks/Cv.log",
+  "max_rss_mb": 137.6,
+  "mem_limit_mb": 2000,
+  "proof": "uav_02_math_blocks",
+  "properties": 400,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.00851822,
+   "decision_procedure": 7.65979,
+   "postprocess_equation": 0.000550188,
+   "solver": 7.65103,
+   "symex": 0.0645349
+  },
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 7.84
+ },
+ "uav_02_math_blocks|D": {
+  "binary": "/home/scott/cbmc-lazy-congruence/build/bin/cbmc",
+  "config": "D",
+  "date": "2026-12-18 12:13:21",
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_02_math_blocks/D.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_02_math_blocks",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0281901,
+   "postprocess_equation": 0.000514732,
+   "symex": 0.0834418
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_02_math_blocks|Ms": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Ms",
+  "date": "2026-12-18 08:31:05",
+  "failed": 0,
+  "flags": [
+   "--mathsat",
+   "--fpa"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_02_math_blocks/Ms.log",
+  "max_rss_mb": 55.7,
+  "mem_limit_mb": 2000,
+  "proof": "uav_02_math_blocks",
+  "properties": 400,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.00808101,
+   "decision_procedure": 2.46979,
+   "postprocess_equation": 0.000590277,
+   "solver": 2.46147,
+   "symex": 0.0675373
+  },
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 2.67
+ },
+ "uav_02_math_blocks|Ruc": {
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc",
+  "date": "2026-12-18 12:19:32",
+  "failed": 0,
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_02_math_blocks/Ruc.log",
+  "max_rss_mb": 63.9,
+  "mem_limit_mb": 2000,
+  "proof": "uav_02_math_blocks",
+  "properties": 400,
+  "rc": 0,
+  "refinement_iterations": 10,
+  "runtime": {
+   "convert_ssa": 0.026839,
+   "decision_procedure": 103.26,
+   "postprocess_equation": 0.000511172,
+   "solver": 103.233,
+   "symex": 0.0676252
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 103.44
+ },
+ "uav_02_math_blocks|Z3": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Z3",
+  "date": "2026-12-18 09:32:34",
+  "failed": 0,
+  "flags": [
+   "--z3",
+   "--fpa"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_02_math_blocks/Z3.log",
+  "max_rss_mb": 147.4,
+  "mem_limit_mb": 2000,
+  "proof": "uav_02_math_blocks",
+  "properties": 400,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.00865967,
+   "decision_procedure": 26.8378,
+   "postprocess_equation": 0.000540688,
+   "solver": 26.8289,
+   "symex": 0.0628956
+  },
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 26.98
+ },
+ "uav_03_pi_block|Bz": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Bz",
+  "date": "2026-12-18 07:44:02",
+  "failed": 0,
+  "flags": [
+   "--bitwuzla",
+   "--fpa",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-bench/bitwuzla/build/src/main/bitwuzla"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_03_pi_block/Bz.log",
+  "max_rss_mb": 62.9,
+  "mem_limit_mb": 2000,
+  "proof": "uav_03_pi_block",
+  "properties": 333,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.0023115,
+   "decision_procedure": 394.511,
+   "postprocess_equation": 0.000170778,
+   "solver": 394.508,
+   "symex": 0.0396961
+  },
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 394.63
+ },
+ "uav_03_pi_block|Bzb": {
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-18 11:13:21",
+  "failed": 0,
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_03_pi_block/Bzb.log",
+  "max_rss_mb": 68.9,
+  "mem_limit_mb": 2000,
+  "proof": "uav_03_pi_block",
+  "properties": 333,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.0182365,
+   "decision_procedure": 325.163,
+   "postprocess_equation": 0.000368055,
+   "solver": 325.142,
+   "symex": 0.0514624
+  },
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 325.4
+ },
+ "uav_03_pi_block|Cv": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Cv",
+  "date": "2026-12-18 10:34:58",
+  "flags": [
+   "--cvc5"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_03_pi_block/Cv.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_03_pi_block",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.00242315,
+   "postprocess_equation": 0.000183143,
+   "symex": 0.0390491
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.01
+ },
+ "uav_03_pi_block|D": {
+  "binary": "/home/scott/cbmc-lazy-congruence/build/bin/cbmc",
+  "config": "D",
+  "date": "2026-12-18 11:58:22",
+  "dyadic_stats": "Dyadic MRA ops: int=0, float=9, math=0, total_cells=144, max_depth=32, pure_dyadic=6, circuit_fallback=3, congruence_hits=2, lazy_congruence_lemmas=4",
+  "failed": 0,
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_03_pi_block/D.log",
+  "max_rss_mb": 26.1,
+  "mem_limit_mb": 2000,
+  "proof": "uav_03_pi_block",
+  "properties": 333,
+  "rc": 0,
+  "refinement_iterations": 69,
+  "runtime": {
+   "convert_ssa": 0.0135125,
+   "decision_procedure": 0.729122,
+   "postprocess_equation": 0.000443135,
+   "solver": 0.713564,
+   "symex": 0.0550472
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.92
+ },
+ "uav_03_pi_block|Ms": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Ms",
+  "date": "2026-12-18 08:46:03",
+  "flags": [
+   "--mathsat",
+   "--fpa"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_03_pi_block/Ms.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_03_pi_block",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.00233065,
+   "postprocess_equation": 0.000178614,
+   "symex": 0.0388469
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_03_pi_block|Ruc": {
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc",
+  "date": "2026-12-18 12:17:49",
+  "failed": 0,
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_03_pi_block/Ruc.log",
+  "max_rss_mb": 32.3,
+  "mem_limit_mb": 2000,
+  "proof": "uav_03_pi_block",
+  "properties": 333,
+  "rc": 0,
+  "refinement_iterations": 11,
+  "runtime": {
+   "convert_ssa": 0.010345,
+   "decision_procedure": 0.674422,
+   "postprocess_equation": 0.000179161,
+   "solver": 0.663975,
+   "symex": 0.0440639
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.82
+ },
+ "uav_03_pi_block|Z3": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Z3",
+  "date": "2026-12-18 09:32:27",
+  "failed": 0,
+  "flags": [
+   "--z3",
+   "--fpa"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_03_pi_block/Z3.log",
+  "max_rss_mb": 83.5,
+  "mem_limit_mb": 2000,
+  "proof": "uav_03_pi_block",
+  "properties": 333,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.00252938,
+   "decision_procedure": 19.5628,
+   "postprocess_equation": 0.000175355,
+   "solver": 19.5602,
+   "symex": 0.0386465
+  },
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 19.71
+ },
+ "uav_04_washout_block|Bz": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Bz",
+  "date": "2026-12-18 07:45:12",
+  "failed": 0,
+  "flags": [
+   "--bitwuzla",
+   "--fpa",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-bench/bitwuzla/build/src/main/bitwuzla"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_04_washout_block/Bz.log",
+  "max_rss_mb": 64.4,
+  "mem_limit_mb": 2000,
+  "proof": "uav_04_washout_block",
+  "properties": 75,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.00173173,
+   "decision_procedure": 463.693,
+   "postprocess_equation": 0.000141079,
+   "solver": 463.689,
+   "symex": 0.0142067
+  },
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 463.78
+ },
+ "uav_04_washout_block|Bzb": {
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-18 11:10:21",
+  "failed": 0,
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_04_washout_block/Bzb.log",
+  "max_rss_mb": 48.0,
+  "mem_limit_mb": 2000,
+  "proof": "uav_04_washout_block",
+  "properties": 75,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.00615806,
+   "decision_procedure": 145.243,
+   "postprocess_equation": 0.000100443,
+   "solver": 145.236,
+   "symex": 0.0137041
+  },
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 145.3
+ },
+ "uav_04_washout_block|Cv": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Cv",
+  "date": "2026-12-18 10:35:06",
+  "flags": [
+   "--cvc5"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_04_washout_block/Cv.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_04_washout_block",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.00176924,
+   "postprocess_equation": 0.000110046,
+   "symex": 0.0138259
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.01
+ },
+ "uav_04_washout_block|D": {
+  "binary": "/home/scott/cbmc-lazy-congruence/build/bin/cbmc",
+  "config": "D",
+  "date": "2026-12-18 11:58:22",
+  "dyadic_stats": "Dyadic MRA ops: int=0, float=9, math=0, total_cells=18, max_depth=32, pure_dyadic=9, circuit_fallback=0, congruence_hits=1, lazy_congruence_lemmas=4",
+  "failed": 0,
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_04_washout_block/D.log",
+  "max_rss_mb": 15.8,
+  "mem_limit_mb": 2000,
+  "proof": "uav_04_washout_block",
+  "properties": 75,
+  "rc": 0,
+  "refinement_iterations": 5,
+  "runtime": {
+   "convert_ssa": 0.00638822,
+   "decision_procedure": 0.0459702,
+   "solver": 0.0395059,
+   "symex": 0.0134474
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.12
+ },
+ "uav_04_washout_block|Ms": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Ms",
+  "date": "2026-12-18 08:46:05",
+  "flags": [
+   "--mathsat",
+   "--fpa"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_04_washout_block/Ms.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_04_washout_block",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.00169209,
+   "postprocess_equation": 0.000124681,
+   "symex": 0.0138392
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.01
+ },
+ "uav_04_washout_block|Ruc": {
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc",
+  "date": "2026-12-18 12:17:49",
+  "failed": 0,
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_04_washout_block/Ruc.log",
+  "max_rss_mb": 24.5,
+  "mem_limit_mb": 2000,
+  "proof": "uav_04_washout_block",
+  "properties": 75,
+  "rc": 0,
+  "refinement_iterations": 21,
+  "runtime": {
+   "convert_ssa": 0.006582,
+   "decision_procedure": 0.198516,
+   "solver": 0.191836,
+   "symex": 0.0134473
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.27
+ },
+ "uav_04_washout_block|Z3": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Z3",
+  "date": "2026-12-18 09:47:27",
+  "flags": [
+   "--z3",
+   "--fpa"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_04_washout_block/Z3.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_04_washout_block",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.00179401,
+   "postprocess_equation": 0.000106269,
+   "symex": 0.0141416
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_10_step_modes|Bz": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Bz",
+  "date": "2026-12-18 07:46:02",
+  "failed": 0,
+  "flags": [
+   "--bitwuzla",
+   "--fpa",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-bench/bitwuzla/build/src/main/bitwuzla"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_10_step_modes/Bz.log",
+  "max_rss_mb": 73.3,
+  "mem_limit_mb": 2000,
+  "proof": "uav_10_step_modes",
+  "properties": 1,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 1.33196,
+   "decision_procedure": 1.43287,
+   "postprocess_equation": 0.0151957,
+   "solver": 0.0985424,
+   "symex": 117.824
+  },
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 120.21
+ },
+ "uav_10_step_modes|Bzb": {
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-18 11:11:29",
+  "failed": 0,
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_10_step_modes/Bzb.log",
+  "max_rss_mb": 73.7,
+  "mem_limit_mb": 2000,
+  "proof": "uav_10_step_modes",
+  "properties": 1,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.567546,
+   "decision_procedure": 0.653291,
+   "postprocess_equation": 0.0135881,
+   "solver": 0.0834776,
+   "symex": 65.7048
+  },
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 67.27
+ },
+ "uav_10_step_modes|Cv": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Cv",
+  "date": "2026-12-18 10:36:04",
+  "failed": 0,
+  "flags": [
+   "--cvc5"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_10_step_modes/Cv.log",
+  "max_rss_mb": 76.5,
+  "mem_limit_mb": 2000,
+  "proof": "uav_10_step_modes",
+  "properties": 1,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.881142,
+   "decision_procedure": 1.68451,
+   "postprocess_equation": 0.0121969,
+   "solver": 0.801366,
+   "symex": 62.714
+  },
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 65.31
+ },
+ "uav_10_step_modes|D": {
+  "binary": "/home/scott/cbmc-lazy-congruence/build/bin/cbmc",
+  "config": "D",
+  "date": "2026-12-18 11:59:26",
+  "dyadic_stats": "Dyadic MRA ops: int=0, float=42, math=0, total_cells=0, max_depth=0, pure_dyadic=42, circuit_fallback=0, congruence_hits=0, lazy_congruence_lemmas=0",
+  "failed": 0,
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_10_step_modes/D.log",
+  "max_rss_mb": 107.0,
+  "mem_limit_mb": 2000,
+  "proof": "uav_10_step_modes",
+  "properties": 1,
+  "rc": 0,
+  "refinement_iterations": 1,
+  "runtime": {
+   "convert_ssa": 0.197711,
+   "decision_procedure": 0.722912,
+   "postprocess_equation": 0.0122817,
+   "solver": 0.523148,
+   "symex": 62.2335
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 63.75
+ },
+ "uav_10_step_modes|Ms": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Ms",
+  "date": "2026-12-18 08:47:07",
+  "failed": 0,
+  "flags": [
+   "--mathsat",
+   "--fpa"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_10_step_modes/Ms.log",
+  "max_rss_mb": 73.5,
+  "mem_limit_mb": 2000,
+  "proof": "uav_10_step_modes",
+  "properties": 1,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.519777,
+   "decision_procedure": 0.804991,
+   "postprocess_equation": 0.0121544,
+   "solver": 0.283121,
+   "symex": 62.5136
+  },
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 64.25
+ },
+ "uav_10_step_modes|Ruc": {
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc",
+  "date": "2026-12-18 12:18:54",
+  "failed": 0,
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_10_step_modes/Ruc.log",
+  "max_rss_mb": 108.9,
+  "mem_limit_mb": 2000,
+  "proof": "uav_10_step_modes",
+  "properties": 1,
+  "rc": 0,
+  "refinement_iterations": 3,
+  "runtime": {
+   "convert_ssa": 0.19857,
+   "decision_procedure": 0.710087,
+   "postprocess_equation": 0.0120294,
+   "solver": 0.509579,
+   "symex": 63.3806
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 64.95
+ },
+ "uav_10_step_modes|Z3": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Z3",
+  "date": "2026-12-18 09:34:22",
+  "failed": 0,
+  "flags": [
+   "--z3",
+   "--fpa"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_10_step_modes/Z3.log",
+  "max_rss_mb": 152.4,
+  "mem_limit_mb": 2000,
+  "proof": "uav_10_step_modes",
+  "properties": 1,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.882407,
+   "decision_procedure": 40.9986,
+   "postprocess_equation": 0.0130727,
+   "solver": 40.114,
+   "symex": 66.1183
+  },
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 108.02
+ },
+ "uav_11_step_filters|Bz": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Bz",
+  "date": "2026-12-18 08:00:12",
+  "flags": [
+   "--bitwuzla",
+   "--fpa",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-bench/bitwuzla/build/src/main/bitwuzla"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_11_step_filters/Bz.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_11_step_filters",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.51549,
+   "postprocess_equation": 0.013541,
+   "symex": 124.464
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.01
+ },
+ "uav_11_step_filters|Bzb": {
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-18 11:26:29",
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_11_step_filters/Bzb.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_11_step_filters",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.506548,
+   "postprocess_equation": 0.0125235,
+   "symex": 65.2548
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_11_step_filters|Cv": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Cv",
+  "date": "2026-12-18 10:36:25",
+  "failed": 0,
+  "flags": [
+   "--cvc5"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_11_step_filters/Cv.log",
+  "max_rss_mb": 315.2,
+  "mem_limit_mb": 2000,
+  "proof": "uav_11_step_filters",
+  "properties": 7,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.803232,
+   "decision_procedure": 14.4561,
+   "postprocess_equation": 0.0145784,
+   "solver": 13.6507,
+   "symex": 63.3552
+  },
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 78.68
+ },
+ "uav_11_step_filters|D": {
+  "binary": "/home/scott/cbmc-lazy-congruence/build/bin/cbmc",
+  "config": "D",
+  "date": "2026-12-18 12:00:34",
+  "dyadic_stats": "Dyadic MRA ops: int=0, float=76, math=0, total_cells=482, max_depth=32, pure_dyadic=74, circuit_fallback=2, congruence_hits=6, lazy_congruence_lemmas=67",
+  "failed": 0,
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_11_step_filters/D.log",
+  "max_rss_mb": 119.9,
+  "mem_limit_mb": 2000,
+  "proof": "uav_11_step_filters",
+  "properties": 7,
+  "rc": 0,
+  "refinement_iterations": 32,
+  "runtime": {
+   "convert_ssa": 0.224647,
+   "decision_procedure": 3.85535,
+   "postprocess_equation": 0.0122516,
+   "solver": 3.6286,
+   "symex": 62.6009
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 67.31
+ },
+ "uav_11_step_filters|Ms": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Ms",
+  "date": "2026-12-18 08:47:21",
+  "failed": 0,
+  "flags": [
+   "--mathsat",
+   "--fpa"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_11_step_filters/Ms.log",
+  "max_rss_mb": 156.9,
+  "mem_limit_mb": 2000,
+  "proof": "uav_11_step_filters",
+  "properties": 7,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.47631,
+   "decision_procedure": 12.4083,
+   "postprocess_equation": 0.012015,
+   "solver": 11.9302,
+   "symex": 62.8886
+  },
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 76.13
+ },
+ "uav_11_step_filters|Ruc": {
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc",
+  "date": "2026-12-18 12:20:01",
+  "failed": 0,
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_11_step_filters/Ruc.log",
+  "max_rss_mb": 146.6,
+  "mem_limit_mb": 2000,
+  "proof": "uav_11_step_filters",
+  "properties": 7,
+  "rc": 0,
+  "refinement_iterations": 28,
+  "runtime": {
+   "convert_ssa": 0.213925,
+   "decision_procedure": 2.56953,
+   "postprocess_equation": 0.012529,
+   "solver": 2.3535,
+   "symex": 62.5833
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 66.06
+ },
+ "uav_11_step_filters|Z3": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Z3",
+  "date": "2026-12-18 09:49:22",
+  "flags": [
+   "--z3",
+   "--fpa"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_11_step_filters/Z3.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_11_step_filters",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.833363,
+   "postprocess_equation": 0.0128511,
+   "symex": 69.0077
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_12_step_rudder|Bz": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Bz",
+  "date": "2026-12-18 08:01:02",
+  "flags": [
+   "--bitwuzla",
+   "--fpa",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-bench/bitwuzla/build/src/main/bitwuzla"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_12_step_rudder/Bz.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_12_step_rudder",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 1.05043,
+   "postprocess_equation": 0.0172845,
+   "symex": 123.808
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.01
+ },
+ "uav_12_step_rudder|Bzb": {
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-18 11:28:21",
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_12_step_rudder/Bzb.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_12_step_rudder",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.483607,
+   "postprocess_equation": 0.0127788,
+   "symex": 65.5592
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_12_step_rudder|Cv": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Cv",
+  "date": "2026-12-18 10:51:04",
+  "flags": [
+   "--cvc5"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_12_step_rudder/Cv.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_12_step_rudder",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.775489,
+   "postprocess_equation": 0.0118482,
+   "symex": 63.13
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.01
+ },
+ "uav_12_step_rudder|D": {
+  "binary": "/home/scott/cbmc-lazy-congruence/build/bin/cbmc",
+  "config": "D",
+  "date": "2026-12-18 12:01:42",
+  "dyadic_stats": "Dyadic MRA ops: int=0, float=58, math=0, total_cells=490, max_depth=32, pure_dyadic=53, circuit_fallback=5, congruence_hits=1, lazy_congruence_lemmas=29",
+  "failed": 0,
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_12_step_rudder/D.log",
+  "max_rss_mb": 118.7,
+  "mem_limit_mb": 2000,
+  "proof": "uav_12_step_rudder",
+  "properties": 2,
+  "rc": 0,
+  "refinement_iterations": 52,
+  "runtime": {
+   "convert_ssa": 0.212015,
+   "decision_procedure": 2.35958,
+   "postprocess_equation": 0.0116436,
+   "solver": 2.14561,
+   "symex": 65.0391
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 68.26
+ },
+ "uav_12_step_rudder|Ms": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Ms",
+  "date": "2026-12-18 09:02:07",
+  "flags": [
+   "--mathsat",
+   "--fpa"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_12_step_rudder/Ms.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_12_step_rudder",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.455422,
+   "postprocess_equation": 0.0107903,
+   "symex": 62.6514
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.01
+ },
+ "uav_12_step_rudder|Ruc": {
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc",
+  "date": "2026-12-18 12:20:36",
+  "failed": 0,
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_12_step_rudder/Ruc.log",
+  "max_rss_mb": 117.2,
+  "mem_limit_mb": 2000,
+  "proof": "uav_12_step_rudder",
+  "properties": 2,
+  "rc": 0,
+  "refinement_iterations": 32,
+  "runtime": {
+   "convert_ssa": 0.197339,
+   "decision_procedure": 1.3581,
+   "postprocess_equation": 0.0122136,
+   "solver": 1.15869,
+   "symex": 61.9906
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 64.2
+ },
+ "uav_12_step_rudder|Z3": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Z3",
+  "date": "2026-12-18 09:49:58",
+  "failed": 0,
+  "flags": [
+   "--z3",
+   "--fpa"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_12_step_rudder/Z3.log",
+  "max_rss_mb": 257.2,
+  "mem_limit_mb": 2000,
+  "proof": "uav_12_step_rudder",
+  "properties": 2,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.80222,
+   "decision_procedure": 84.6465,
+   "postprocess_equation": 0.0127398,
+   "solver": 83.8419,
+   "symex": 65.101
+  },
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 150.61
+ },
+ "uav_13_step_ekf|Bz": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Bz",
+  "date": "2026-12-18 08:15:12",
+  "flags": [
+   "--bitwuzla",
+   "--fpa",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-bench/bitwuzla/build/src/main/bitwuzla"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_13_step_ekf/Bz.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_13_step_ekf",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.503961,
+   "postprocess_equation": 0.0126701,
+   "symex": 65.062
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_13_step_ekf|Bzb": {
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-18 11:41:29",
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_13_step_ekf/Bzb.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_13_step_ekf",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.552156,
+   "postprocess_equation": 0.015022,
+   "symex": 67.6666
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_13_step_ekf|Cv": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Cv",
+  "date": "2026-12-18 10:37:55",
+  "failed": 0,
+  "flags": [
+   "--cvc5"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_13_step_ekf/Cv.log",
+  "max_rss_mb": 1916.3,
+  "mem_limit_mb": 2000,
+  "proof": "uav_13_step_ekf",
+  "properties": 3,
+  "rc": 6,
+  "runtime": {
+   "convert_ssa": 0.915836,
+   "decision_procedure": 25.5072,
+   "postprocess_equation": 0.0151652,
+   "solver": 24.5891,
+   "symex": 63.7046
+  },
+  "timeout_s": 900.0,
+  "verdict": "OOM",
+  "wall_s": 90.12
+ },
+ "uav_13_step_ekf|D": {
+  "binary": "/home/scott/cbmc-lazy-congruence/build/bin/cbmc",
+  "config": "D",
+  "date": "2026-12-18 12:16:42",
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_13_step_ekf/D.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_13_step_ekf",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.24295,
+   "postprocess_equation": 0.0132391,
+   "symex": 62.5376
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_13_step_ekf|Ms": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Ms",
+  "date": "2026-12-18 09:02:21",
+  "flags": [
+   "--mathsat",
+   "--fpa"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_13_step_ekf/Ms.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_13_step_ekf",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.540997,
+   "postprocess_equation": 0.0146096,
+   "symex": 63.9834
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_13_step_ekf|Ruc": {
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc",
+  "date": "2026-12-18 12:35:01",
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_13_step_ekf/Ruc.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_13_step_ekf",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.234004,
+   "postprocess_equation": 0.0130923,
+   "symex": 62.0628
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_13_step_ekf|Z3": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Z3",
+  "date": "2026-12-18 09:50:38",
+  "failed": 0,
+  "flags": [
+   "--z3",
+   "--fpa"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_13_step_ekf/Z3.log",
+  "max_rss_mb": 1882.4,
+  "mem_limit_mb": 2000,
+  "proof": "uav_13_step_ekf",
+  "properties": 3,
+  "rc": 6,
+  "runtime": {
+   "convert_ssa": 0.843622,
+   "decision_procedure": 11.2039,
+   "postprocess_equation": 0.012838,
+   "solver": 10.358,
+   "symex": 63.103
+  },
+  "timeout_s": 900.0,
+  "verdict": "ERROR",
+  "wall_s": 75.19
+ },
+ "uav_14_step_gps|Bz": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Bz",
+  "date": "2026-12-18 08:16:02",
+  "flags": [
+   "--bitwuzla",
+   "--fpa",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-bench/bitwuzla/build/src/main/bitwuzla"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_14_step_gps/Bz.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_14_step_gps",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.48491,
+   "postprocess_equation": 0.011789,
+   "symex": 66.316
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_14_step_gps|Bzb": {
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-18 11:43:21",
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_14_step_gps/Bzb.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_14_step_gps",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.546053,
+   "postprocess_equation": 0.0138049,
+   "symex": 66.3601
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_14_step_gps|Cv": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Cv",
+  "date": "2026-12-18 10:52:55",
+  "flags": [
+   "--cvc5"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_14_step_gps/Cv.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_14_step_gps",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.909882,
+   "postprocess_equation": 0.0141699,
+   "symex": 67.8136
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.01
+ },
+ "uav_14_step_gps|D": {
+  "binary": "/home/scott/cbmc-lazy-congruence/build/bin/cbmc",
+  "config": "D",
+  "date": "2026-12-18 12:14:52",
+  "dyadic_stats": "Dyadic MRA ops: int=0, float=96, math=0, total_cells=1279, max_depth=32, pure_dyadic=80, circuit_fallback=16, congruence_hits=2, lazy_congruence_lemmas=112",
+  "failed": 0,
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_14_step_gps/D.log",
+  "max_rss_mb": 159.3,
+  "mem_limit_mb": 2000,
+  "proof": "uav_14_step_gps",
+  "properties": 4,
+  "rc": 0,
+  "refinement_iterations": 188,
+  "runtime": {
+   "convert_ssa": 0.231208,
+   "decision_procedure": 23.7791,
+   "postprocess_equation": 0.0138761,
+   "solver": 23.5455,
+   "symex": 65.7627
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 90.48
+ },
+ "uav_14_step_gps|Ms": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Ms",
+  "date": "2026-12-18 09:17:07",
+  "flags": [
+   "--mathsat",
+   "--fpa"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_14_step_gps/Ms.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_14_step_gps",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.481879,
+   "postprocess_equation": 0.0119552,
+   "symex": 63.1797
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.01
+ },
+ "uav_14_step_gps|Ruc": {
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc",
+  "date": "2026-12-18 12:27:30",
+  "failed": 0,
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_14_step_gps/Ruc.log",
+  "max_rss_mb": 530.3,
+  "mem_limit_mb": 2000,
+  "proof": "uav_14_step_gps",
+  "properties": 4,
+  "rc": 0,
+  "refinement_iterations": 57,
+  "runtime": {
+   "convert_ssa": 0.206285,
+   "decision_procedure": 348.388,
+   "postprocess_equation": 0.0131088,
+   "solver": 348.18,
+   "symex": 64.7961
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 414.14
+ },
+ "uav_14_step_gps|Z3": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Z3",
+  "date": "2026-12-18 10:04:58",
+  "flags": [
+   "--z3",
+   "--fpa"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_14_step_gps/Z3.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_14_step_gps",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.826742,
+   "postprocess_equation": 0.0122918,
+   "symex": 62.3428
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.02
+ },
+ "uav_15_step_lateral|Bz": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Bz",
+  "date": "2026-12-18 08:30:12",
+  "flags": [
+   "--bitwuzla",
+   "--fpa",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-bench/bitwuzla/build/src/main/bitwuzla"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_15_step_lateral/Bz.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_15_step_lateral",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.469786,
+   "postprocess_equation": 0.0112472,
+   "symex": 64.847
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_15_step_lateral|Bzb": {
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-18 11:56:29",
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_15_step_lateral/Bzb.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_15_step_lateral",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.527407,
+   "postprocess_equation": 0.0131638,
+   "symex": 68.1055
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_15_step_lateral|Cv": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Cv",
+  "date": "2026-12-18 11:06:04",
+  "flags": [
+   "--cvc5"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_15_step_lateral/Cv.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_15_step_lateral",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.851396,
+   "postprocess_equation": 0.0126444,
+   "symex": 65.9853
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.01
+ },
+ "uav_15_step_lateral|D": {
+  "binary": "/home/scott/cbmc-lazy-congruence/build/bin/cbmc",
+  "config": "D",
+  "date": "2026-12-18 12:16:22",
+  "dyadic_stats": "Dyadic MRA ops: int=0, float=106, math=0, total_cells=1477, max_depth=32, pure_dyadic=90, circuit_fallback=16, congruence_hits=1, lazy_congruence_lemmas=138",
+  "failed": 0,
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_15_step_lateral/D.log",
+  "max_rss_mb": 153.5,
+  "mem_limit_mb": 2000,
+  "proof": "uav_15_step_lateral",
+  "properties": 4,
+  "rc": 0,
+  "refinement_iterations": 197,
+  "runtime": {
+   "convert_ssa": 0.205433,
+   "decision_procedure": 24.1676,
+   "postprocess_equation": 0.0138302,
+   "solver": 23.96,
+   "symex": 65.4677
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 90.52
+ },
+ "uav_15_step_lateral|Ms": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Ms",
+  "date": "2026-12-18 09:17:22",
+  "flags": [
+   "--mathsat",
+   "--fpa"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_15_step_lateral/Ms.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_15_step_lateral",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.493981,
+   "postprocess_equation": 0.0128318,
+   "symex": 62.5891
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.01
+ },
+ "uav_15_step_lateral|Ruc": {
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc",
+  "date": "2026-12-18 12:29:29",
+  "failed": 0,
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_15_step_lateral/Ruc.log",
+  "max_rss_mb": 276.9,
+  "mem_limit_mb": 2000,
+  "proof": "uav_15_step_lateral",
+  "properties": 4,
+  "rc": 0,
+  "refinement_iterations": 50,
+  "runtime": {
+   "convert_ssa": 0.189175,
+   "decision_procedure": 52.0398,
+   "postprocess_equation": 0.0134572,
+   "solver": 51.8484,
+   "symex": 66.0143
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 119.04
+ },
+ "uav_15_step_lateral|Z3": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Z3",
+  "date": "2026-12-18 10:05:38",
+  "flags": [
+   "--z3",
+   "--fpa"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_15_step_lateral/Z3.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_15_step_lateral",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.834272,
+   "postprocess_equation": 0.012264,
+   "symex": 63.7769
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_16_step_longitudinal|Bz": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Bz",
+  "date": "2026-12-18 08:31:02",
+  "flags": [
+   "--bitwuzla",
+   "--fpa",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-bench/bitwuzla/build/src/main/bitwuzla"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_16_step_longitudinal/Bz.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_16_step_longitudinal",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.505102,
+   "postprocess_equation": 0.0139727,
+   "symex": 66.4145
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_16_step_longitudinal|Bzb": {
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-18 11:58:21",
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_16_step_longitudinal/Bzb.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_16_step_longitudinal",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.512362,
+   "postprocess_equation": 0.0120755,
+   "symex": 66.5567
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_16_step_longitudinal|Cv": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Cv",
+  "date": "2026-12-18 11:07:55",
+  "flags": [
+   "--cvc5"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_16_step_longitudinal/Cv.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_16_step_longitudinal",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.872087,
+   "postprocess_equation": 0.0140778,
+   "symex": 66.978
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_16_step_longitudinal|D": {
+  "binary": "/home/scott/cbmc-lazy-congruence/build/bin/cbmc",
+  "config": "D",
+  "date": "2026-12-18 12:17:48",
+  "dyadic_stats": "Dyadic MRA ops: int=0, float=114, math=0, total_cells=2369, max_depth=32, pure_dyadic=87, circuit_fallback=27, congruence_hits=4, lazy_congruence_lemmas=186",
+  "failed": 0,
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_16_step_longitudinal/D.log",
+  "max_rss_mb": 200.6,
+  "mem_limit_mb": 2000,
+  "proof": "uav_16_step_longitudinal",
+  "properties": 5,
+  "rc": 0,
+  "refinement_iterations": 347,
+  "runtime": {
+   "convert_ssa": 0.179929,
+   "decision_procedure": 26.9535,
+   "postprocess_equation": 0.0108923,
+   "solver": 26.7726,
+   "symex": 57.7114
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 85.57
+ },
+ "uav_16_step_longitudinal|Ms": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Ms",
+  "date": "2026-12-18 09:32:07",
+  "flags": [
+   "--mathsat",
+   "--fpa"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_16_step_longitudinal/Ms.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_16_step_longitudinal",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.436286,
+   "postprocess_equation": 0.010334,
+   "symex": 57.6654
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_16_step_longitudinal|Ruc": {
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc",
+  "date": "2026-12-18 12:44:29",
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_16_step_longitudinal/Ruc.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_16_step_longitudinal",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.198512,
+   "postprocess_equation": 0.0134227,
+   "symex": 65.5413
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_16_step_longitudinal|Z3": {
+  "binary": "/home/scott/cbmc-bench/smt2-fpa-struct/build/bin/cbmc",
+  "config": "Z3",
+  "date": "2026-12-18 10:19:58",
+  "flags": [
+   "--z3",
+   "--fpa"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant/logs/uav_16_step_longitudinal/Z3.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_16_step_longitudinal",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.751286,
+   "postprocess_equation": 0.0138876,
+   "symex": 61.4627
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.01
+ }
+}

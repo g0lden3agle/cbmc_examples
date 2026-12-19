@@ -1,0 +1,48 @@
+{
+ "foc_02l_mul_commutes|Ap-cad": {
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ap-cad",
+  "date": "2026-12-18 23:37:02",
+  "flags": [
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/share-commutative/logs-uf/foc_02l_mul_commutes/Ap-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_02l_mul_commutes",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0297623,
+   "symex": 0.000691299
+  },
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "foc_02l_mul_commutes|Ax-cad": {
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ax-cad",
+  "date": "2026-12-18 23:22:02",
+  "failed": 0,
+  "flags": [
+   "--share-float-ops",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/share-commutative/logs-uf/foc_02l_mul_commutes/Ax-cad.log",
+  "max_rss_mb": 18.2,
+  "mem_limit_mb": 2000,
+  "proof": "foc_02l_mul_commutes",
+  "properties": 1,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.0283139,
+   "decision_procedure": 0.0285182,
+   "solver": 0.000116264,
+   "symex": 0.00112005
+  },
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.12
+ }
+}

@@ -1,0 +1,88 @@
+0 start 2026-12-18 07:37
+VERIFICATION FAILED
+[harness.assertion.1] line 30 assertion UAV_REG_SAME(y, blk.Out): FAILURE
+Bz start 2026-12-18 07:37
+10 runs: 10 proofs x 1 configs, timeout 900s, -j2
+uav_02_math_blocks           Bz      ✓ 1s (sat 1s)
+uav_03_pi_block              Bz      ✓ 395s (sat 395s)
+uav_04_washout_block         Bz      ✓ 464s (sat 464s)
+uav_10_step_modes            Bz      ✓ 120s (sat 0s)
+uav_11_step_filters          Bz      TO (900s)
+uav_12_step_rudder           Bz      TO (900s)
+uav_13_step_ekf              Bz      TO (900s)
+uav_14_step_gps              Bz      TO (900s)
+uav_15_step_lateral          Bz      TO (900s)
+uav_16_step_longitudinal     Bz      TO (900s)
+Ms start 2026-12-18 08:31
+10 runs: 10 proofs x 1 configs, timeout 900s, -j2
+uav_02_math_blocks           Ms      ✓ 3s (sat 2s)
+uav_03_pi_block              Ms      TO (900s)
+uav_04_washout_block         Ms      TO (900s)
+uav_10_step_modes            Ms      ✓ 64s (sat 0s)
+uav_11_step_filters          Ms      ✓ 76s (sat 12s)
+uav_12_step_rudder           Ms      TO (900s)
+uav_13_step_ekf              Ms      TO (900s)
+uav_14_step_gps              Ms      TO (900s)
+uav_15_step_lateral          Ms      TO (900s)
+uav_16_step_longitudinal     Ms      TO (900s)
+Z3 start 2026-12-18 09:32
+10 runs: 10 proofs x 1 configs, timeout 900s, -j2
+uav_03_pi_block              Z3      ✓ 20s (sat 20s)
+uav_02_math_blocks           Z3      ✓ 27s (sat 27s)
+uav_10_step_modes            Z3      ✓ 108s (sat 40s)
+uav_04_washout_block         Z3      TO (900s)
+uav_11_step_filters          Z3      TO (900s)
+uav_12_step_rudder           Z3      ✓ 151s (sat 84s)
+uav_13_step_ekf              Z3      ERROR 75s (sat 10s)
+uav_14_step_gps              Z3      TO (900s)
+uav_15_step_lateral          Z3      TO (900s)
+uav_16_step_longitudinal     Z3      TO (900s)
+Cv start 2026-12-18 10:19
+10 runs: 10 proofs x 1 configs, timeout 900s, -j2
+uav_02_math_blocks           Cv      ✓ 8s (sat 8s)
+uav_03_pi_block              Cv      TO (900s)
+uav_04_washout_block         Cv      TO (900s)
+uav_10_step_modes            Cv      ✓ 65s (sat 1s)
+uav_11_step_filters          Cv      ✓ 79s (sat 14s)
+uav_13_step_ekf              Cv      OOM (2000 MB)
+uav_12_step_rudder           Cv      TO (900s)
+uav_14_step_gps              Cv      TO (900s)
+uav_15_step_lateral          Cv      TO (900s)
+uav_16_step_longitudinal     Cv      TO (900s)
+Bzb start 2026-12-18 11:07
+10 runs: 10 proofs x 1 configs, timeout 900s, -j2
+uav_02_math_blocks           Bzb     ✓ 0s (sat 0s)
+uav_04_washout_block         Bzb     ✓ 145s (sat 145s)
+uav_10_step_modes            Bzb     ✓ 67s (sat 0s)
+uav_03_pi_block              Bzb     ✓ 325s (sat 325s)
+uav_11_step_filters          Bzb     TO (900s)
+uav_12_step_rudder           Bzb     TO (900s)
+uav_13_step_ekf              Bzb     TO (900s)
+uav_14_step_gps              Bzb     TO (900s)
+uav_15_step_lateral          Bzb     TO (900s)
+uav_16_step_longitudinal     Bzb     TO (900s)
+D start 2026-12-18 11:58
+10 runs: 10 proofs x 1 configs, timeout 900s, -j2
+uav_03_pi_block              D       ✓ 1s (sat 1s)
+uav_04_washout_block         D       ✓ 0s (sat 0s)
+uav_10_step_modes            D       ✓ 64s (sat 1s)
+uav_11_step_filters          D       ✓ 67s (sat 4s)
+uav_12_step_rudder           D       ✓ 68s (sat 2s)
+uav_02_math_blocks           D       TO (900s)
+uav_14_step_gps              D       ✓ 90s (sat 24s)
+uav_15_step_lateral          D       ✓ 91s (sat 24s)
+uav_13_step_ekf              D       TO (900s)
+uav_16_step_longitudinal     D       ✓ 86s (sat 27s)
+Ruc start 2026-12-18 12:17
+10 runs: 10 proofs x 1 configs, timeout 900s, -j2
+uav_03_pi_block              Ruc     ✓ 1s (sat 1s)
+uav_04_washout_block         Ruc     ✓ 0s (sat 0s)
+uav_10_step_modes            Ruc     ✓ 65s (sat 1s)
+uav_02_math_blocks           Ruc     ✓ 103s (sat 103s)
+uav_11_step_filters          Ruc     ✓ 66s (sat 2s)
+uav_12_step_rudder           Ruc     ✓ 64s (sat 1s)
+uav_14_step_gps              Ruc     ✓ 414s (sat 348s)
+uav_15_step_lateral          Ruc     ✓ 119s (sat 52s)
+uav_13_step_ekf              Ruc     TO (900s)
+uav_16_step_longitudinal     Ruc     TO (900s)
+end 2026-12-18 12:44

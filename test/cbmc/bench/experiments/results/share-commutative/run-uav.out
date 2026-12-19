@@ -1,0 +1,15 @@
+start 2026-12-19 03:22 cbmc_examples f0b557d, prototype diff sha1 e0d9566c5c79, binary 2026-12-18 22:19:04
+uav start 2026-12-19 03:22
+10 runs: 10 proofs x 1 configs, timeout 900s, -j2
+uav_02_math_blocks           Ax-cad  ✓ 13s (sat 13s)
+uav_04_washout_block         Ax-cad  ✓ 0s (sat 0s)
+uav_10_step_modes            Ax-cad  ✓ 71s (sat 4s)
+uav_03_pi_block              Ax-cad  ✓ 244s (sat 244s)
+uav_11_step_filters          Ax-cad  ✓ 355s (sat 286s)
+uav_12_step_rudder           Ax-cad  ✓ 466s (sat 399s)
+uav_13_step_ekf              Ax-cad  TO (900s)
+uav_14_step_gps              Ax-cad  TO (900s)
+uav_15_step_lateral          Ax-cad  TO (900s)
+uav_16_step_longitudinal     Ax-cad  TO (900s)
+uav end 2026-12-19 04:04
+end 2026-12-19 04:04

@@ -1,0 +1,20 @@
+start 2026-12-18 22:05 cbmc_examples f0b557d, prototype diff sha1 d57b6ecf6af6
+chunk a-f start 2026-12-18 22:05
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys;d=json.load(open(sys.argv[1]));print('tests',d['tests'],'disagreements',len(d['verdict_disagreements']),'unexpected',len(d['unexpected_vs_desc']),{k:(v['pass_as_expected'],v['timeouts']) for k,v in d['per_variant'].items()})
+                                                                                                ~^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'verdict_disagreements'
+chunk g-o start 2026-12-18 22:07
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys;d=json.load(open(sys.argv[1]));print('tests',d['tests'],'disagreements',len(d['verdict_disagreements']),'unexpected',len(d['unexpected_vs_desc']),{k:(v['pass_as_expected'],v['timeouts']) for k,v in d['per_variant'].items()})
+                                                                                                ~^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'verdict_disagreements'
+chunk rest start 2026-12-18 22:07
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys;d=json.load(open(sys.argv[1]));print('tests',d['tests'],'disagreements',len(d['verdict_disagreements']),'unexpected',len(d['unexpected_vs_desc']),{k:(v['pass_as_expected'],v['timeouts']) for k,v in d['per_variant'].items()})
+                                                                                                ~^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'verdict_disagreements'
+end 2026-12-18 22:09

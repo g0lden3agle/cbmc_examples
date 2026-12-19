@@ -1,0 +1,11 @@
+10 runs: 10 proofs x 1 configs, timeout 900s, -j2
+uav_03_pi_block              Rucs    ✓ 1s (sat 1s)
+uav_04_washout_block         Rucs    ✓ 0s (sat 0s)
+uav_10_step_modes            Rucs    ✓ 65s (sat 0s)
+uav_11_step_filters          Rucs    ✓ 65s (sat 1s)
+uav_02_math_blocks           Rucs    ✓ 178s (sat 178s)
+uav_12_step_rudder           Rucs    ✓ 64s (sat 1s)
+uav_13_step_ekf              Rucs    TO (900s)
+uav_14_step_gps              Rucs    TO (900s)
+uav_15_step_lateral          Rucs    ✓ 475s (sat 410s)
+uav_16_step_longitudinal     Rucs    TO (900s)

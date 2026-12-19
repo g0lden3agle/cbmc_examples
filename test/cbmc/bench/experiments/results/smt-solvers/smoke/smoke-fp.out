@@ -1,0 +1,20 @@
+Bz   comm_pass.c      want SUCCESSFUL got SUCCESSFUL
+Bz   distrib_fail.c   want FAILED     got FAILED
+Bz   rounding_fail.c  want FAILED     got FAILED
+SMOKE OK Bz
+Cv   comm_pass.c      want SUCCESSFUL got SUCCESSFUL
+Cv   distrib_fail.c   want FAILED     got FAILED
+Cv   rounding_fail.c  want FAILED     got FAILED
+SMOKE OK Cv
+Ms   comm_pass.c      want SUCCESSFUL got SUCCESSFUL
+Ms   distrib_fail.c   want FAILED     got FAILED
+Ms   rounding_fail.c  want FAILED     got N/A (solver has no roundNearestTiesToAway)
+SMOKE OK Ms
+Msa  comm_pass.c      want SUCCESSFUL got none
+Msa  distrib_fail.c   want FAILED     got FAILED
+Msa  rounding_fail.c  want FAILED     got N/A (solver has no roundNearestTiesToAway)
+SMOKE FAILED Msa
+Z3   comm_pass.c      want SUCCESSFUL got SUCCESSFUL
+Z3   distrib_fail.c   want FAILED     got FAILED
+Z3   rounding_fail.c  want FAILED     got FAILED
+SMOKE OK Z3

@@ -1,0 +1,326 @@
+diff --git a/regression/cbmc/share-float-ops-different-ops/main.c b/regression/cbmc/share-float-ops-different-ops/main.c
+new file mode 100644
+index 0000000000..73b247101d
+--- /dev/null
++++ b/regression/cbmc/share-float-ops-different-ops/main.c
+@@ -0,0 +1,27 @@
++#include <assert.h>
++
++union fu
++{
++  float f;
++  unsigned u;
++};
++
++int main()
++{
++  unsigned a, b;
++  unsigned x = a, y = b;
++  // operands swapped in a non-commutative operation
++  assert(a - b == y - x);
++  // same operands, different operations
++  assert(a * b == x + y);
++
++  float c, d;
++  float u = c, v = d;
++  union fu p, q;
++  // operands swapped in a non-commutative float operation
++  p.f = c / d;
++  q.f = v / u;
++  assert(p.u == q.u);
++
++  return 0;
++}
+diff --git a/regression/cbmc/share-float-ops-different-ops/test.desc b/regression/cbmc/share-float-ops-different-ops/test.desc
+new file mode 100644
+index 0000000000..888b42eb94
+--- /dev/null
++++ b/regression/cbmc/share-float-ops-different-ops/test.desc
+@@ -0,0 +1,18 @@
++CORE broken-z3-smt-backend broken-cprover-smt-backend no-new-smt
++main.c
++--share-float-ops --no-standard-checks --verbosity 8
++^EXIT=10$
++^SIGNAL=0$
++^\[main\.assertion\.1\] line \d+ assertion a - b == y - x: FAILURE$
++^\[main\.assertion\.2\] line \d+ assertion a \* b == x \+ y: FAILURE$
++^\[main\.assertion\.3\] line \d+ assertion p\.u == q\.u: FAILURE$
++^VERIFICATION FAILED$
++^operations shared: 0 of 8 \(
++--
++^warning: ignoring
++--
++Soundness control: operations that differ in the operation or in the order of
++the operands of a non-commutative operation must not share a circuit. All three
++assertions must fail, and nothing is shared. (The simplifier turns a - b and
++y - x into a + -b and y + -x, so the eight candidates are three additions, two
++negations, a multiplication and the two float divisions.)
+diff --git a/regression/cbmc/share-float-ops-division/main.c b/regression/cbmc/share-float-ops-division/main.c
+new file mode 100644
+index 0000000000..a4468c25b1
+--- /dev/null
++++ b/regression/cbmc/share-float-ops-division/main.c
+@@ -0,0 +1,17 @@
++#include <assert.h>
++
++int main()
++{
++  unsigned a, c;
++  unsigned x = a, y = c;
++
++  // CBMC leaves the result of a division by zero unconstrained, so for c == 0
++  // the two quotients (and the two remainders) may differ.
++  unsigned q1 = a / c, q2 = x / y;
++  assert(q1 == q2 || c != 0);
++
++  unsigned r1 = a % c, r2 = x % y;
++  assert(r1 == r2 || c != 0);
++
++  return 0;
++}
+diff --git a/regression/cbmc/share-float-ops-division/test.desc b/regression/cbmc/share-float-ops-division/test.desc
+new file mode 100644
+index 0000000000..5fb3c775ed
+--- /dev/null
++++ b/regression/cbmc/share-float-ops-division/test.desc
+@@ -0,0 +1,16 @@
++CORE broken-z3-smt-backend broken-cprover-smt-backend no-new-smt
++main.c
++--share-float-ops --no-standard-checks --verbosity 8
++^EXIT=10$
++^SIGNAL=0$
++^\[main\.assertion\.1\] line \d+ assertion q1 == q2 \|\| c != 0: FAILURE$
++^\[main\.assertion\.2\] line \d+ assertion r1 == r2 \|\| c != 0: FAILURE$
++^VERIFICATION FAILED$
++^operations shared: 0 of 0 \(
++--
++^warning: ignoring
++--
++Integer division and remainder are reused only when the divisor has a bit that
++is constant true, i.e. it is provably non-zero. Here the divisor may be zero, so
++the operations are not candidates for sharing and both assertions must fail. If
++they shared a circuit, both assertions would wrongly succeed.
+diff --git a/regression/cbmc/share-float-ops-float-arith/main.c b/regression/cbmc/share-float-ops-float-arith/main.c
+new file mode 100644
+index 0000000000..16e2450559
+--- /dev/null
++++ b/regression/cbmc/share-float-ops-float-arith/main.c
+@@ -0,0 +1,33 @@
++#include <assert.h>
++
++union fu
++{
++  float f;
++  unsigned u;
++};
++
++int main()
++{
++  float a, b;
++  // x and y are copies of a and b: the same literals in the formula
++  float x = a, y = b;
++  union fu p, q;
++
++  p.f = a + b;
++  q.f = x + y;
++  assert(p.u == q.u);
++
++  p.f = a - b;
++  q.f = x - y;
++  assert(p.u == q.u);
++
++  p.f = a * b;
++  q.f = x * y;
++  assert(p.u == q.u);
++
++  p.f = a / b;
++  q.f = x / y;
++  assert(p.u == q.u);
++
++  return 0;
++}
+diff --git a/regression/cbmc/share-float-ops-float-arith/test.desc b/regression/cbmc/share-float-ops-float-arith/test.desc
+new file mode 100644
+index 0000000000..c8409a7462
+--- /dev/null
++++ b/regression/cbmc/share-float-ops-float-arith/test.desc
+@@ -0,0 +1,20 @@
++CORE broken-z3-smt-backend broken-cprover-smt-backend no-new-smt
++main.c
++--share-float-ops --no-standard-checks --verbosity 8
++^EXIT=0$
++^SIGNAL=0$
++^VERIFICATION SUCCESSFUL$
++^operations shared: 4 of 8 \(
++ floatbv_plus 1/2[ )]
++ floatbv_minus 1/2[ )]
++ floatbv_mult 1/2[ )]
++ floatbv_div 1/2[ )]
++--
++^warning: ignoring
++--
++With --share-float-ops, a float operation whose operands are the same literals
++as those of an operation already converted (here x and y are copies of a and b)
++reuses that operation's circuit. Each comparison then holds bit for bit by
++construction. Without sharing, the solver has to prove two separate float
++circuits equal, which for the divider takes far longer than a regression test
++should.
+diff --git a/regression/cbmc/share-float-ops-integer/main.c b/regression/cbmc/share-float-ops-integer/main.c
+new file mode 100644
+index 0000000000..d5f2ac9cb5
+--- /dev/null
++++ b/regression/cbmc/share-float-ops-integer/main.c
+@@ -0,0 +1,19 @@
++#include <assert.h>
++
++int main()
++{
++  unsigned a, b;
++  // x and y are copies of a and b: the same literals in the formula
++  unsigned x = a, y = b;
++
++  assert(a + b == x + y);
++  assert(a - b == x - y);
++  assert(a * b == x * y);
++  assert(-a == -x);
++  assert(a << (b & 7) == x << (y & 7));
++  assert(a >> (b & 7) == x >> (y & 7));
++  assert(a / 7 == x / 7);
++  assert(a % 7 == x % 7);
++
++  return 0;
++}
+diff --git a/regression/cbmc/share-float-ops-integer/test.desc b/regression/cbmc/share-float-ops-integer/test.desc
+new file mode 100644
+index 0000000000..e6733dc980
+--- /dev/null
++++ b/regression/cbmc/share-float-ops-integer/test.desc
+@@ -0,0 +1,23 @@
++CORE broken-z3-smt-backend broken-cprover-smt-backend no-new-smt
++main.c
++--share-float-ops --no-standard-checks --verbosity 8
++^EXIT=0$
++^SIGNAL=0$
++^VERIFICATION SUCCESSFUL$
++^operations shared: 9 of 18 \(
++ \+ 2/4[ )]
++ \* 1/2[ )]
++ unary- 2/4[ )]
++ shl 1/2[ )]
++ lshr 1/2[ )]
++ / 1/2[ )]
++ mod 1/2[ )]
++--
++^warning: ignoring
++--
++--share-float-ops also reuses integer arithmetic and shift circuits whose
++operands are the same literals. Division and remainder by the constant 7 are
++shared because the divisor is provably non-zero (see
++share-float-ops-division for a divisor that may be zero). The simplifier turns
++a - b into a + -b before the formula is built, so the subtractions count as two
++additions and two negations: + 2/4 and unary- 2/4 together with -a and -x.
+diff --git a/regression/cbmc/share-float-ops-rounding-mode/main.c b/regression/cbmc/share-float-ops-rounding-mode/main.c
+new file mode 100644
+index 0000000000..115d4d0833
+--- /dev/null
++++ b/regression/cbmc/share-float-ops-rounding-mode/main.c
+@@ -0,0 +1,32 @@
++#include <assert.h>
++
++union fu
++{
++  float f;
++  unsigned u;
++};
++
++int nondet_int(void);
++
++int main()
++{
++  float a, b;
++  float x = a, y = b;
++  union fu p, q;
++
++  // A rounding mode that is not a constant: for a value outside 0..4 the
++  // float circuits return unconstrained bits, so the two sums may differ.
++  __CPROVER_rounding_mode = nondet_int();
++  p.f = a + b;
++  q.f = x + y;
++  assert(p.u == q.u);
++
++  // Two different constant rounding modes (0: to nearest, 3: toward zero).
++  __CPROVER_rounding_mode = 0;
++  p.f = a * b;
++  __CPROVER_rounding_mode = 3;
++  q.f = x * y;
++  assert(p.u == q.u);
++
++  return 0;
++}
+diff --git a/regression/cbmc/share-float-ops-rounding-mode/test.desc b/regression/cbmc/share-float-ops-rounding-mode/test.desc
+new file mode 100644
+index 0000000000..f2e30385d4
+--- /dev/null
++++ b/regression/cbmc/share-float-ops-rounding-mode/test.desc
+@@ -0,0 +1,18 @@
++CORE broken-z3-smt-backend broken-cprover-smt-backend no-new-smt
++main.c
++--share-float-ops --no-standard-checks --verbosity 8
++^EXIT=10$
++^SIGNAL=0$
++^\[main\.assertion\.1\] line \d+ assertion p\.u == q\.u: FAILURE$
++^\[main\.assertion\.2\] line \d+ assertion p\.u == q\.u: FAILURE$
++^VERIFICATION FAILED$
++^operations shared: 0 of 2 \(
++--
++^warning: ignoring
++--
++A float operation is reused only when its rounding mode is a valid constant and
++equal to the rounding mode of the circuit it would reuse. The two additions use
++a nondeterministic rounding mode: they are not candidates for sharing (hence
++2 operations in total, the two multiplications), and both assertions must fail.
++If they shared a circuit, the first assertion would wrongly succeed; the same
++holds for the multiplications if the rounding mode were left out of the key.
+diff --git a/regression/cbmc/share-float-ops-typecast/main.c b/regression/cbmc/share-float-ops-typecast/main.c
+new file mode 100644
+index 0000000000..423db8c490
+--- /dev/null
++++ b/regression/cbmc/share-float-ops-typecast/main.c
+@@ -0,0 +1,15 @@
++#include <assert.h>
++
++int main()
++{
++  float f;
++  int i;
++  float g = f;
++  int j = i;
++
++  assert((double)f == (double)g || f != f);
++  assert((float)i == (float)j);
++  assert((int)(f * 0.5f) == (int)(g * 0.5f) || f != f || f > 1e9f || f < -1e9f);
++
++  return 0;
++}
+diff --git a/regression/cbmc/share-float-ops-typecast/test.desc b/regression/cbmc/share-float-ops-typecast/test.desc
+new file mode 100644
+index 0000000000..b7880735ae
+--- /dev/null
++++ b/regression/cbmc/share-float-ops-typecast/test.desc
+@@ -0,0 +1,16 @@
++CORE broken-z3-smt-backend broken-cprover-smt-backend no-new-smt
++main.c
++--share-float-ops --no-standard-checks --verbosity 8
++^EXIT=0$
++^SIGNAL=0$
++^VERIFICATION SUCCESSFUL$
++^operations shared: 4 of 8 \(
++ floatbv_typecast 3/6[ )]
++ floatbv_mult 1/2[ )]
++--
++^warning: ignoring
++--
++Float-to-double, int-to-float and float-to-int conversions of copies reuse one
++circuit, as does the multiplication by the constant 0.5f. NaN (f != f) and
++values outside the range of int are excluded where the comparison would not
++hold or the conversion is undefined.

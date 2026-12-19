@@ -1,0 +1,39 @@
+start 2026-12-17 23:17
+Bz   comm_pass.c      want SUCCESSFUL got SUCCESSFUL
+Bz   distrib_fail.c   want FAILED     got FAILED
+Bz   rounding_fail.c  want FAILED     got FAILED
+SMOKE OK Bz
+Cv   comm_pass.c      want SUCCESSFUL got SUCCESSFUL
+Cv   distrib_fail.c   want FAILED     got FAILED
+Cv   rounding_fail.c  want FAILED     got FAILED
+SMOKE OK Cv
+Ms   comm_pass.c      want SUCCESSFUL got SUCCESSFUL
+Ms   distrib_fail.c   want FAILED     got FAILED
+Ms   rounding_fail.c  want FAILED     got ERROR
+     SMT2 solver returned error message:
+     	'unknown symbol: roundNearestTiesToAway (line: 32)'
+     [main.assertion.1] line 9 one rounding mode only: ERROR
+SMOKE FAILED Ms
+Msa  comm_pass.c      want SUCCESSFUL got none
+Msa  distrib_fail.c   want FAILED     got FAILED
+Msa  rounding_fail.c  want FAILED     got ERROR
+     SMT2 solver returned error message:
+     	'unknown symbol: roundNearestTiesToAway (line: 32)'
+     [main.assertion.1] line 9 one rounding mode only: ERROR
+SMOKE FAILED Msa
+Bzb  comm_pass.c      want SUCCESSFUL got none
+Bzb  distrib_fail.c   want FAILED     got none
+Bzb  rounding_fail.c  want FAILED     got none
+SMOKE FAILED Bzb
+Z3   comm_pass.c      want SUCCESSFUL got SUCCESSFUL
+Z3   distrib_fail.c   want FAILED     got FAILED
+Z3   rounding_fail.c  want FAILED     got FAILED
+SMOKE OK Z3
+10 runs: 10 proofs x 1 configs, timeout 900s, -j2
+uav_03_pi_block              Bz      ERROR 0s (sat 0s)
+uav_02_math_blocks           Bz      ERROR 0s (sat 0s)
+uav_04_washout_block         Bz      FAILED 0s (sat 0s)
+uav_10_step_modes            Bz      ERROR 65s (sat 0s)
+uav_11_step_filters          Bz      ERROR 65s (sat 0s)
+uav_13_step_ekf              Bz      ERROR 70s (sat 0s)
+uav_12_step_rudder           Bz      ERROR 73s (sat 0s)

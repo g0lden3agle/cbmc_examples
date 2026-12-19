@@ -1,0 +1,43 @@
+{
+ "cbmc": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+ "root": "/home/scott/cbmc-bench/refine-congruence/regression/cbmc",
+ "dirs_regex": "float|ieee|fma|round|nan|math|div|mult|mod|arith|fixedbv|sqrt|isinf|isnan|signbit|saturat|shift|shl|shr|overflow|cast|conversion|bitvector|^bv|unsigned|signed|integer|int[0-9_-]|_int|-int",
+ "variants": {
+  "default": [],
+  "share": [
+   "--share-float-ops"
+  ],
+  "share-cad": [
+   "--share-float-ops",
+   "--sat-solver",
+   "cadical"
+  ]
+ },
+ "timeout_s": 60.0,
+ "include_tagged_core": false,
+ "exclude_tags": [],
+ "tests": 87,
+ "date": "2026-12-18 23:21:53",
+ "verdict_disagreements": [],
+ "unexpected_vs_desc": [],
+ "per_variant": {
+  "default": {
+   "pass_as_expected": 87,
+   "timeouts": 0,
+   "errors": 4,
+   "total_s": 4.4
+  },
+  "share": {
+   "pass_as_expected": 87,
+   "timeouts": 0,
+   "errors": 4,
+   "total_s": 4.4
+  },
+  "share-cad": {
+   "pass_as_expected": 87,
+   "timeouts": 0,
+   "errors": 4,
+   "total_s": 4.8
+  }
+ }
+}

@@ -1,0 +1,36 @@
+start 2026-12-18 15:38 cbmc_examples f0b557d
+uf start 2026-12-18 15:38
+15 runs: 3 proofs x 5 configs, timeout 900s, -j2
+foc_10_step_modes            Ap-cad  OOM (2000 MB)
+foc_10_step_modes            A       OOM (2000 MB)
+foc_10_step_modes            Ax-cad  OOM (2000 MB)
+foc_10_step_modes            D       OOM (2000 MB)
+foc_10_step_modes            Ruc     OOM (2000 MB)
+foc_10b_step_idq             A       TO (900s)
+foc_10b_step_idq             Ap-cad  TO (900s)
+foc_10b_step_idq             Ax-cad  TO (900s)
+foc_10b_step_idq             D       TO (900s)
+foc_10b_step_idq             Ruc     TO (900s)
+foc_11_step_invpark_clarke   A       TO (900s)
+foc_11_step_invpark_clarke   Ap-cad  ✓ 265s (sat 262s)
+foc_11_step_invpark_clarke   Ax-cad  ✓ 269s (sat 267s)
+foc_11_step_invpark_clarke   D       TO (900s)
+foc_11_step_invpark_clarke   Ruc     TO (900s)
+real start 2026-12-18 16:44
+15 runs: 3 proofs x 5 configs, timeout 900s, -j2
+foc_10_step_modes            A       TO (900s)
+foc_10_step_modes            Ap-cad  TO (900s)
+foc_10_step_modes            D       TO (900s)
+foc_10_step_modes            Ax-cad  TO (900s)
+foc_10_step_modes            Ruc     TO (900s)
+foc_10b_step_idq             A       TO (900s)
+foc_10b_step_idq             Ap-cad  TO (900s)
+foc_10b_step_idq             Ax-cad  TO (900s)
+foc_10b_step_idq             D       TO (900s)
+foc_10b_step_idq             Ruc     TO (900s)
+foc_11_step_invpark_clarke   A       TO (900s)
+foc_11_step_invpark_clarke   Ap-cad  TO (900s)
+foc_11_step_invpark_clarke   Ax-cad  TO (900s)
+foc_11_step_invpark_clarke   D       TO (900s)
+foc_11_step_invpark_clarke   Ruc     TO (900s)
+end 2026-12-18 18:44

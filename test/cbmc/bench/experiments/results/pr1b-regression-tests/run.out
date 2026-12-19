@@ -1,0 +1,11 @@
+start 2026-12-19 09:00:44; prototype diff sha1 e0d9566c5c79
+source at v5 (d57b6ecf6af6)
+build v5 start 09:00:44
+build v5 end 09:00:48 rc 0, 0 warnings
+tests v5: rc 0; 12 OK, 0 FAILED lines (log tests-v5.log)
+source back at v6 (e0d9566c5c79)
+build v6 start 09:00:49
+build v6 end 09:00:52 rc 0, 0 warnings
+tests v6: rc 0; 12 OK, 0 FAILED lines (log tests-v6.log)
+--help lines mentioning share-float-ops: 1
+end 2026-12-19 09:00:53; prototype diff sha1 e0d9566c5c79

@@ -1,0 +1,52 @@
+start 2026-12-18 21:00 cbmc_examples f0b557d, prototype diff sha1 d57b6ecf6af6
+uf start 2026-12-18 21:00
+8 runs: 4 proofs x 2 configs, timeout 900s, -j2
+foc_02l_mul_commutes         Bzb     ✓ 0s (sat 0s)
+foc_02l_mul_commutes         Bzbn    ✓ 0s (sat 0s)
+foc_10_step_modes            Bzbn    ERROR 57s (sat 39s)
+foc_10_step_modes            Bzb     ERROR 57s (sat 39s)
+foc_11_step_invpark_clarke   Bzb     ✓ 138s (sat 135s)
+foc_11_step_invpark_clarke   Bzbn    ✓ 134s (sat 132s)
+foc_10b_step_idq             Bzb     TO (900s)
+Traceback (most recent call last):
+  File "/home/scott/cbmc_examples/test/cbmc/bench/./run_bench.py", line 359, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/scott/cbmc_examples/test/cbmc/bench/./run_bench.py", line 354, in main
+    list(ex.map(task, jobs))
+    ~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 639, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 311, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 443, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 395, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/home/scott/cbmc_examples/test/cbmc/bench/./run_bench.py", line 342, in task
+    rec = run_one(p, c, table[c], a.timeout, Path(a.logdir), a.mem_limit_mb)
+  File "/home/scott/cbmc_examples/test/cbmc/bench/./run_bench.py", line 202, in run_one
+    args = make_var(proof_dir, "print-cbmc-args").split()
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/scott/cbmc_examples/test/cbmc/bench/./run_bench.py", line 160, in make_var
+    out = subprocess.run(["make", "-s", "-C", str(proof_dir), target], capture_output=True, text=True, check=True)
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['make', '-s', '-C', '/home/scott/cbmc_examples/test/cbmc/proofs/foc_10b_step_idq', 'print-cbmc-args']' returned non-zero exit status 2.
+real start 2026-12-18 21:17
+6 runs: 3 proofs x 2 configs, timeout 900s, -j2
+foc_10_step_modes            Bzb     TO (900s)
+foc_10_step_modes            Bzbn    TO (900s)
+foc_10b_step_idq             Bzb     TO (900s)
+foc_10b_step_idq             Bzbn    TO (900s)
+foc_11_step_invpark_clarke   Bzb     TO (900s)
+foc_11_step_invpark_clarke   Bzbn    TO (900s)
+end 2026-12-18 22:02

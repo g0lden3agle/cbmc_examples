@@ -1,0 +1,50 @@
+0 start 2026-12-18 02:46
+Bzb start 2026-12-18 02:47
+10 runs: 10 proofs x 1 configs, timeout 900s, -j2
+uav_02_math_blocks           Bzb     ✓ 0s (sat 0s)
+uav_04_washout_block         Bzb     ✓ 0s (sat 0s)
+uav_10_step_modes            Bzb     ✓ 70s (sat 0s)
+uav_11_step_filters          Bzb     ✓ 74s (sat 7s)
+uav_12_step_rudder           Bzb     ✓ 158s (sat 91s)
+uav_03_pi_block              Bzb     ✓ 348s (sat 348s)
+uav_13_step_ekf              Bzb     TO (900s)
+uav_14_step_gps              Bzb     TO (900s)
+uav_15_step_lateral          Bzb     TO (900s)
+uav_16_step_longitudinal     Bzb     TO (900s)
+Bzbn start 2026-12-18 03:23
+10 runs: 10 proofs x 1 configs, timeout 900s, -j2
+uav_02_math_blocks           Bzbn    ✓ 0s (sat 0s)
+uav_04_washout_block         Bzbn    ✓ 0s (sat 0s)
+uav_10_step_modes            Bzbn    ✓ 67s (sat 0s)
+uav_11_step_filters          Bzbn    ✓ 67s (sat 1s)
+uav_03_pi_block              Bzbn    ✓ 292s (sat 292s)
+uav_12_step_rudder           Bzbn    ✓ 276s (sat 209s)
+uav_13_step_ekf              Bzbn    TO (900s)
+uav_14_step_gps              Bzbn    TO (900s)
+uav_15_step_lateral          Bzbn    TO (900s)
+uav_16_step_longitudinal     Bzbn    TO (900s)
+Msa start 2026-12-18 03:59
+10 runs: 10 proofs x 1 configs, timeout 900s, -j2
+uav_02_math_blocks           Msa     ERROR 0s (sat 0s)
+uav_04_washout_block         Msa     ERROR 0s (sat 0s)
+uav_10_step_modes            Msa     ERROR 64s (sat 0s)
+uav_11_step_filters          Msa     ERROR 64s (sat 0s)
+uav_12_step_rudder           Msa     ERROR 64s (sat 0s)
+uav_13_step_ekf              Msa     ERROR 65s (sat 0s)
+uav_14_step_gps              Msa     ERROR 65s (sat 0s)
+uav_15_step_lateral          Msa     ERROR 64s (sat 0s)
+uav_16_step_longitudinal     Msa     ERROR 64s (sat 0s)
+uav_03_pi_block              Msa     TO (900s)
+Cvb start 2026-12-18 04:14
+10 runs: 10 proofs x 1 configs, timeout 900s, -j2
+uav_02_math_blocks           Cvb     ✓ 1s (sat 1s)
+uav_04_washout_block         Cvb     ✓ 0s (sat 0s)
+uav_10_step_modes            Cvb     ✓ 67s (sat 1s)
+uav_03_pi_block              Cvb     TO (900s)
+uav_11_step_filters          Cvb     TO (900s)
+uav_13_step_ekf              Cvb     OOM (2000 MB)
+uav_12_step_rudder           Cvb     TO (900s)
+uav_14_step_gps              Cvb     TO (900s)
+uav_15_step_lateral          Cvb     TO (900s)
+uav_16_step_longitudinal     Cvb     TO (900s)
+end 2026-12-18 05:02

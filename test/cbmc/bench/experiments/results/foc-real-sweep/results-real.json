@@ -1,0 +1,2012 @@
+{
+ "foc_02g_q31_mul|Ap-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ap-cad",
+  "date": "2026-12-19 00:18:41",
+  "failed": 0,
+  "flags": [
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_02g_q31_mul/Ap-cad.log",
+  "max_rss_mb": 37.7,
+  "mem_limit_mb": 2000,
+  "proof": "foc_02g_q31_mul",
+  "properties": 1,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.0300135,
+   "decision_procedure": 14.8857,
+   "solver": 14.8556,
+   "symex": 0.0035998
+  },
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 14.95
+ },
+ "foc_02g_q31_mul|Ax-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ax-cad",
+  "date": "2026-12-19 00:18:41",
+  "failed": 0,
+  "flags": [
+   "--share-float-ops",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_02g_q31_mul/Ax-cad.log",
+  "max_rss_mb": 37.8,
+  "mem_limit_mb": 2000,
+  "proof": "foc_02g_q31_mul",
+  "properties": 1,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.0306028,
+   "decision_procedure": 14.9204,
+   "solver": 14.8897,
+   "symex": 0.0037036
+  },
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 15.0
+ },
+ "foc_02g_q31_mul|Bzb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-19 00:18:41",
+  "failed": 0,
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_02g_q31_mul/Bzb.log",
+  "max_rss_mb": 15.5,
+  "mem_limit_mb": 2000,
+  "proof": "foc_02g_q31_mul",
+  "properties": 1,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.000430647,
+   "decision_procedure": 0.0104374,
+   "solver": 0.00991791,
+   "symex": 0.00392679
+  },
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.12
+ },
+ "foc_02g_q31_mul|Ruc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc-cad",
+  "date": "2026-12-19 00:18:42",
+  "failed": 0,
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_02g_q31_mul/Ruc-cad.log",
+  "max_rss_mb": 31.7,
+  "mem_limit_mb": 2000,
+  "proof": "foc_02g_q31_mul",
+  "properties": 1,
+  "rc": 0,
+  "refinement_iterations": 99,
+  "runtime": {
+   "convert_ssa": 0.00178514,
+   "decision_procedure": 0.786983,
+   "solver": 0.785135,
+   "symex": 0.00376916
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.87
+ },
+ "foc_02h_q31_gain|Ap-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ap-cad",
+  "date": "2026-12-19 00:19:05",
+  "failed": 0,
+  "flags": [
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_02h_q31_gain/Ap-cad.log",
+  "max_rss_mb": 44.8,
+  "mem_limit_mb": 2000,
+  "proof": "foc_02h_q31_gain",
+  "properties": 2,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.0364916,
+   "decision_procedure": 23.9444,
+   "solver": 23.9078,
+   "symex": 0.00520467
+  },
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 24.02
+ },
+ "foc_02h_q31_gain|Ax-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ax-cad",
+  "date": "2026-12-19 00:18:42",
+  "failed": 0,
+  "flags": [
+   "--share-float-ops",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_02h_q31_gain/Ax-cad.log",
+  "max_rss_mb": 31.2,
+  "mem_limit_mb": 2000,
+  "proof": "foc_02h_q31_gain",
+  "properties": 2,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.0213391,
+   "decision_procedure": 0.231288,
+   "solver": 0.20986,
+   "symex": 0.00520341
+  },
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.32
+ },
+ "foc_02h_q31_gain|Bzb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-19 00:18:42",
+  "failed": 0,
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_02h_q31_gain/Bzb.log",
+  "max_rss_mb": 19.4,
+  "mem_limit_mb": 2000,
+  "proof": "foc_02h_q31_gain",
+  "properties": 2,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.000660221,
+   "decision_procedure": 0.0323213,
+   "postprocess_equation": 0.000115787,
+   "solver": 0.0315796,
+   "symex": 0.00555463
+  },
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.12
+ },
+ "foc_02h_q31_gain|Ruc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc-cad",
+  "date": "2026-12-19 00:18:42",
+  "failed": 0,
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_02h_q31_gain/Ruc-cad.log",
+  "max_rss_mb": 23.0,
+  "mem_limit_mb": 2000,
+  "proof": "foc_02h_q31_gain",
+  "properties": 2,
+  "rc": 0,
+  "refinement_iterations": 65,
+  "runtime": {
+   "convert_ssa": 0.00854568,
+   "decision_procedure": 0.093619,
+   "postprocess_equation": 0.000142874,
+   "solver": 0.0849924,
+   "symex": 0.00584447
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.17
+ },
+ "foc_03_pi_block|Ap-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ap-cad",
+  "date": "2026-12-19 00:23:42",
+  "flags": [
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_03_pi_block/Ap-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_03_pi_block",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0673157,
+   "postprocess_equation": 0.000184575,
+   "symex": 0.0133845
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_03_pi_block|Ax-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ax-cad",
+  "date": "2026-12-19 00:19:06",
+  "failed": 0,
+  "flags": [
+   "--share-float-ops",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_03_pi_block/Ax-cad.log",
+  "max_rss_mb": 45.3,
+  "mem_limit_mb": 2000,
+  "proof": "foc_03_pi_block",
+  "properties": 3,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.0419721,
+   "decision_procedure": 0.848721,
+   "postprocess_equation": 0.000269561,
+   "solver": 0.806649,
+   "symex": 0.0136274
+  },
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.97
+ },
+ "foc_03_pi_block|Bzb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-19 00:19:07",
+  "failed": 0,
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_03_pi_block/Bzb.log",
+  "max_rss_mb": 19.2,
+  "mem_limit_mb": 2000,
+  "proof": "foc_03_pi_block",
+  "properties": 3,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.00154044,
+   "decision_procedure": 0.320318,
+   "postprocess_equation": 0.000200928,
+   "solver": 0.318635,
+   "symex": 0.0129765
+  },
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.42
+ },
+ "foc_03_pi_block|Ruc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc-cad",
+  "date": "2026-12-19 00:19:06",
+  "failed": 0,
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_03_pi_block/Ruc-cad.log",
+  "max_rss_mb": 25.1,
+  "mem_limit_mb": 2000,
+  "proof": "foc_03_pi_block",
+  "properties": 3,
+  "rc": 0,
+  "refinement_iterations": 65,
+  "runtime": {
+   "convert_ssa": 0.0110983,
+   "decision_procedure": 0.279224,
+   "postprocess_equation": 0.000210867,
+   "solver": 0.268021,
+   "symex": 0.0129555
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.37
+ },
+ "foc_04_filters|Ap-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ap-cad",
+  "date": "2026-12-19 00:24:07",
+  "flags": [
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_04_filters/Ap-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_04_filters",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.140642,
+   "postprocess_equation": 0.00359791,
+   "symex": 2.43248
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_04_filters|Ax-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ax-cad",
+  "date": "2026-12-19 00:28:42",
+  "flags": [
+   "--share-float-ops",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_04_filters/Ax-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_04_filters",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.124065,
+   "postprocess_equation": 0.00333776,
+   "symex": 2.43679
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_04_filters|Bzb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-19 00:33:43",
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_04_filters/Bzb.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_04_filters",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 1.89614,
+   "postprocess_equation": 0.00285849,
+   "symex": 2.46808
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_04_filters|Ruc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc-cad",
+  "date": "2026-12-19 00:29:07",
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_04_filters/Ruc-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_04_filters",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.129447,
+   "postprocess_equation": 0.00320058,
+   "symex": 2.41929
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10a_step_startup|Ap-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ap-cad",
+  "date": "2026-12-19 00:34:07",
+  "flags": [
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_10a_step_startup/Ap-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10a_step_startup",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.113117,
+   "postprocess_equation": 0.00237362,
+   "symex": 1.65513
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10a_step_startup|Ax-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ax-cad",
+  "date": "2026-12-19 00:38:43",
+  "flags": [
+   "--share-float-ops",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_10a_step_startup/Ax-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10a_step_startup",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0855159,
+   "postprocess_equation": 0.00195389,
+   "symex": 1.72417
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10a_step_startup|Bzb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-19 00:43:43",
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_10a_step_startup/Bzb.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10a_step_startup",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0572933,
+   "postprocess_equation": 0.00212119,
+   "symex": 1.72403
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10a_step_startup|Ruc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc-cad",
+  "date": "2026-12-19 00:39:07",
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_10a_step_startup/Ruc-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10a_step_startup",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0574963,
+   "postprocess_equation": 0.00176545,
+   "symex": 1.63766
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10c_step_fault|Ap-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ap-cad",
+  "date": "2026-12-19 00:44:07",
+  "flags": [
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_10c_step_fault/Ap-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10c_step_fault",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.220988,
+   "postprocess_equation": 0.00241923,
+   "symex": 1.36512
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10c_step_fault|Ax-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ax-cad",
+  "date": "2026-12-19 00:43:47",
+  "failed": 0,
+  "flags": [
+   "--share-float-ops",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_10c_step_fault/Ax-cad.log",
+  "max_rss_mb": 113.6,
+  "mem_limit_mb": 2000,
+  "proof": "foc_10c_step_fault",
+  "properties": 2,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.170216,
+   "decision_procedure": 2.71634,
+   "postprocess_equation": 0.00211686,
+   "solver": 2.54588,
+   "symex": 1.41276
+  },
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 4.78
+ },
+ "foc_10c_step_fault|Bzb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-19 00:44:22",
+  "failed": 0,
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_10c_step_fault/Bzb.log",
+  "max_rss_mb": 83.5,
+  "mem_limit_mb": 2000,
+  "proof": "foc_10c_step_fault",
+  "properties": 2,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 1.82294,
+   "decision_procedure": 26.2577,
+   "postprocess_equation": 0.00208412,
+   "solver": 24.4345,
+   "symex": 1.42347
+  },
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 28.28
+ },
+ "foc_10c_step_fault|Ruc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc-cad",
+  "date": "2026-12-19 00:43:54",
+  "failed": 0,
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_10c_step_fault/Ruc-cad.log",
+  "max_rss_mb": 85.7,
+  "mem_limit_mb": 2000,
+  "proof": "foc_10c_step_fault",
+  "properties": 2,
+  "rc": 0,
+  "refinement_iterations": 118,
+  "runtime": {
+   "convert_ssa": 0.10604,
+   "decision_procedure": 4.29513,
+   "postprocess_equation": 0.00204986,
+   "solver": 4.18886,
+   "symex": 1.41866
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 6.33
+ },
+ "foc_10d_step_clarke|Ap-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ap-cad",
+  "date": "2026-12-19 00:49:07",
+  "flags": [
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_10d_step_clarke/Ap-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10d_step_clarke",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.11918,
+   "postprocess_equation": 0.00169178,
+   "symex": 1.34447
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10d_step_clarke|Ax-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ax-cad",
+  "date": "2026-12-19 00:49:22",
+  "flags": [
+   "--share-float-ops",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_10d_step_clarke/Ax-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10d_step_clarke",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0748943,
+   "postprocess_equation": 0.00167802,
+   "symex": 1.36026
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.01
+ },
+ "foc_10d_step_clarke|Bzb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-19 00:54:22",
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_10d_step_clarke/Bzb.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10d_step_clarke",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.051177,
+   "postprocess_equation": 0.00168271,
+   "symex": 1.34641
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.01
+ },
+ "foc_10d_step_clarke|Ruc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc-cad",
+  "date": "2026-12-19 00:54:07",
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_10d_step_clarke/Ruc-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10d_step_clarke",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0513816,
+   "postprocess_equation": 0.00179057,
+   "symex": 1.36673
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10e_step_trig|Ap-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ap-cad",
+  "date": "2026-12-19 00:59:07",
+  "flags": [
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_10e_step_trig/Ap-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10e_step_trig",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.30811,
+   "postprocess_equation": 0.00343258,
+   "symex": 1.78435
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10e_step_trig|Ax-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ax-cad",
+  "date": "2026-12-19 00:59:22",
+  "flags": [
+   "--share-float-ops",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_10e_step_trig/Ax-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10e_step_trig",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.277037,
+   "postprocess_equation": 0.00232746,
+   "symex": 1.69393
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10e_step_trig|Bzb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-19 01:04:22",
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_10e_step_trig/Bzb.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10e_step_trig",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 3.62057,
+   "postprocess_equation": 0.00332505,
+   "symex": 1.77249
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10e_step_trig|Ruc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc-cad",
+  "date": "2026-12-19 00:59:42",
+  "failed": 0,
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_10e_step_trig/Ruc-cad.log",
+  "max_rss_mb": 143.6,
+  "mem_limit_mb": 2000,
+  "proof": "foc_10e_step_trig",
+  "properties": 3,
+  "rc": 0,
+  "refinement_iterations": 93,
+  "runtime": {
+   "convert_ssa": 0.218179,
+   "decision_procedure": 32.3004,
+   "postprocess_equation": 0.00321602,
+   "solver": 32.0818,
+   "symex": 1.75756
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 34.65
+ },
+ "foc_10f_step_park|Ap-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ap-cad",
+  "date": "2026-12-19 01:04:42",
+  "flags": [
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_10f_step_park/Ap-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10f_step_park",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.215383,
+   "postprocess_equation": 0.00233141,
+   "symex": 1.50266
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10f_step_park|Ax-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ax-cad",
+  "date": "2026-12-19 01:09:22",
+  "flags": [
+   "--share-float-ops",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_10f_step_park/Ax-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10f_step_park",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.180941,
+   "postprocess_equation": 0.00203494,
+   "symex": 1.49738
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10f_step_park|Bzb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-19 01:14:23",
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_10f_step_park/Bzb.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10f_step_park",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0549272,
+   "postprocess_equation": 0.00178596,
+   "symex": 1.49261
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10f_step_park|Ruc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc-cad",
+  "date": "2026-12-19 01:09:42",
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_10f_step_park/Ruc-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10f_step_park",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0365876,
+   "postprocess_equation": 0.00232172,
+   "symex": 1.43087
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10g_step_speed|Ap-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ap-cad",
+  "date": "2026-12-19 01:14:42",
+  "flags": [
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_10g_step_speed/Ap-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10g_step_speed",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.173666,
+   "postprocess_equation": 0.00214564,
+   "symex": 1.42886
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10g_step_speed|Ax-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ax-cad",
+  "date": "2026-12-19 01:19:23",
+  "flags": [
+   "--share-float-ops",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_10g_step_speed/Ax-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10g_step_speed",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.136649,
+   "postprocess_equation": 0.00205273,
+   "symex": 1.4477
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10g_step_speed|Bzb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-19 01:23:09",
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_10g_step_speed/Bzb.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10g_step_speed",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 1.88045,
+   "postprocess_equation": 0.00213267,
+   "symex": 1.48188
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10g_step_speed|Ruc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc-cad",
+  "date": "2026-12-19 01:18:09",
+  "failed": 0,
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_10g_step_speed/Ruc-cad.log",
+  "max_rss_mb": 84.7,
+  "mem_limit_mb": 2000,
+  "proof": "foc_10g_step_speed",
+  "properties": 3,
+  "rc": 0,
+  "refinement_iterations": 66,
+  "runtime": {
+   "convert_ssa": 0.119934,
+   "decision_procedure": 205.082,
+   "postprocess_equation": 0.0024983,
+   "solver": 204.961,
+   "symex": 1.45108
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 207.11
+ },
+ "foc_11a_step_invpark|Ap-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ap-cad",
+  "date": "2026-12-19 01:24:23",
+  "flags": [
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_11a_step_invpark/Ap-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_11a_step_invpark",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.188119,
+   "postprocess_equation": 0.00219517,
+   "symex": 1.44163
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_11a_step_invpark|Ax-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ax-cad",
+  "date": "2026-12-19 01:28:09",
+  "flags": [
+   "--share-float-ops",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_11a_step_invpark/Ax-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_11a_step_invpark",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.172968,
+   "postprocess_equation": 0.00182487,
+   "symex": 1.42344
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_11a_step_invpark|Bzb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-19 01:33:10",
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_11a_step_invpark/Bzb.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_11a_step_invpark",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0584922,
+   "postprocess_equation": 0.00231374,
+   "symex": 1.46922
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_11a_step_invpark|Ruc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc-cad",
+  "date": "2026-12-19 01:29:23",
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_11a_step_invpark/Ruc-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_11a_step_invpark",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0310062,
+   "postprocess_equation": 0.00182211,
+   "symex": 1.47768
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_11b_step_invclarke|Ap-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ap-cad",
+  "date": "2026-12-19 01:34:23",
+  "flags": [
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_11b_step_invclarke/Ap-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_11b_step_invclarke",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0845023,
+   "postprocess_equation": 0.00190424,
+   "symex": 1.29635
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.01
+ },
+ "foc_11b_step_invclarke|Ax-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ax-cad",
+  "date": "2026-12-19 01:33:14",
+  "failed": 0,
+  "flags": [
+   "--share-float-ops",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_11b_step_invclarke/Ax-cad.log",
+  "max_rss_mb": 63.7,
+  "mem_limit_mb": 2000,
+  "proof": "foc_11b_step_invclarke",
+  "properties": 3,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.0592591,
+   "decision_procedure": 2.91448,
+   "postprocess_equation": 0.00173963,
+   "solver": 2.85474,
+   "symex": 1.26666
+  },
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 4.78
+ },
+ "foc_11b_step_invclarke|Bzb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-19 01:34:26",
+  "failed": 0,
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_11b_step_invclarke/Bzb.log",
+  "max_rss_mb": 37.8,
+  "mem_limit_mb": 2000,
+  "proof": "foc_11b_step_invclarke",
+  "properties": 3,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.0506796,
+   "decision_procedure": 1.7346,
+   "postprocess_equation": 0.00211161,
+   "solver": 1.68347,
+   "symex": 1.26116
+  },
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 3.57
+ },
+ "foc_11b_step_invclarke|Ruc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc-cad",
+  "date": "2026-12-19 01:35:24",
+  "failed": 0,
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_11b_step_invclarke/Ruc-cad.log",
+  "max_rss_mb": 52.2,
+  "mem_limit_mb": 2000,
+  "proof": "foc_11b_step_invclarke",
+  "properties": 3,
+  "rc": 0,
+  "refinement_iterations": 65,
+  "runtime": {
+   "convert_ssa": 0.0361701,
+   "decision_procedure": 128.074,
+   "postprocess_equation": 0.00184399,
+   "solver": 128.038,
+   "symex": 1.26781
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 129.92
+ },
+ "foc_12a_step_radius|Ap-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ap-cad",
+  "date": "2026-12-19 01:39:26",
+  "flags": [
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_12a_step_radius/Ap-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_12a_step_radius",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0820706,
+   "postprocess_equation": 0.00364469,
+   "symex": 1.23776
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.01
+ },
+ "foc_12a_step_radius|Ax-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ax-cad",
+  "date": "2026-12-19 01:40:24",
+  "flags": [
+   "--share-float-ops",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_12a_step_radius/Ax-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_12a_step_radius",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0558591,
+   "postprocess_equation": 0.00209151,
+   "symex": 1.34911
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_12a_step_radius|Bzb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-19 01:45:24",
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_12a_step_radius/Bzb.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_12a_step_radius",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0536455,
+   "postprocess_equation": 0.00218892,
+   "symex": 1.32294
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_12a_step_radius|Ruc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc-cad",
+  "date": "2026-12-19 01:44:26",
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_12a_step_radius/Ruc-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_12a_step_radius",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0335233,
+   "postprocess_equation": 0.00174274,
+   "symex": 1.28769
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_12b_step_dloop|Ap-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ap-cad",
+  "date": "2026-12-19 01:49:27",
+  "flags": [
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_12b_step_dloop/Ap-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_12b_step_dloop",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.119638,
+   "postprocess_equation": 0.00237979,
+   "symex": 1.52677
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_12b_step_dloop|Ax-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ax-cad",
+  "date": "2026-12-19 01:50:24",
+  "flags": [
+   "--share-float-ops",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_12b_step_dloop/Ax-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_12b_step_dloop",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.091227,
+   "postprocess_equation": 0.00182536,
+   "symex": 1.48438
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_12b_step_dloop|Bzb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-19 01:55:25",
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_12b_step_dloop/Bzb.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_12b_step_dloop",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0503719,
+   "postprocess_equation": 0.00194083,
+   "symex": 1.46233
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_12b_step_dloop|Ruc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc-cad",
+  "date": "2026-12-19 01:52:02",
+  "failed": 0,
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_12b_step_dloop/Ruc-cad.log",
+  "max_rss_mb": 73.7,
+  "mem_limit_mb": 2000,
+  "proof": "foc_12b_step_dloop",
+  "properties": 2,
+  "rc": 0,
+  "refinement_iterations": 132,
+  "runtime": {
+   "convert_ssa": 0.0426134,
+   "decision_procedure": 153.323,
+   "postprocess_equation": 0.00240482,
+   "solver": 153.28,
+   "symex": 1.49
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 155.43
+ },
+ "foc_12c_step_qloop|Ap-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ap-cad",
+  "date": "2026-12-19 01:57:02",
+  "flags": [
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_12c_step_qloop/Ap-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_12c_step_qloop",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.126772,
+   "postprocess_equation": 0.00158934,
+   "symex": 1.58211
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_12c_step_qloop|Ax-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ax-cad",
+  "date": "2026-12-19 02:00:25",
+  "flags": [
+   "--share-float-ops",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_12c_step_qloop/Ax-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_12c_step_qloop",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.110587,
+   "postprocess_equation": 0.00266016,
+   "symex": 1.52573
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_12c_step_qloop|Bzb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-19 02:05:25",
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_12c_step_qloop/Bzb.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_12c_step_qloop",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0625363,
+   "postprocess_equation": 0.00279117,
+   "symex": 1.68022
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_12c_step_qloop|Ruc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc-cad",
+  "date": "2026-12-19 02:02:02",
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_12c_step_qloop/Ruc-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_12c_step_qloop",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0579064,
+   "postprocess_equation": 0.00200247,
+   "symex": 1.50226
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_13_step_speedpi|Ap-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ap-cad",
+  "date": "2026-12-19 02:07:02",
+  "flags": [
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_13_step_speedpi/Ap-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_13_step_speedpi",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0882498,
+   "postprocess_equation": 0.00248993,
+   "symex": 1.46071
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_13_step_speedpi|Ax-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ax-cad",
+  "date": "2026-12-19 02:10:25",
+  "flags": [
+   "--share-float-ops",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_13_step_speedpi/Ax-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_13_step_speedpi",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0573937,
+   "postprocess_equation": 0.00157096,
+   "symex": 1.35912
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_13_step_speedpi|Bzb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-19 02:14:03",
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_13_step_speedpi/Bzb.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_13_step_speedpi",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0520749,
+   "postprocess_equation": 0.00223238,
+   "symex": 1.37714
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_13_step_speedpi|Ruc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc-cad",
+  "date": "2026-12-19 02:09:03",
+  "failed": 0,
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_13_step_speedpi/Ruc-cad.log",
+  "max_rss_mb": 49.6,
+  "mem_limit_mb": 2000,
+  "proof": "foc_13_step_speedpi",
+  "properties": 4,
+  "rc": 0,
+  "refinement_iterations": 1,
+  "runtime": {
+   "convert_ssa": 0.0438256,
+   "decision_procedure": 118.166,
+   "postprocess_equation": 0.00529753,
+   "solver": 118.122,
+   "symex": 1.49335
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 120.3
+ },
+ "foc_14_step_vlim|Ap-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ap-cad",
+  "date": "2026-12-19 02:15:25",
+  "flags": [
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_14_step_vlim/Ap-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_14_step_vlim",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.266996,
+   "postprocess_equation": 0.00241407,
+   "symex": 1.37603
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_14_step_vlim|Ax-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ax-cad",
+  "date": "2026-12-19 02:19:03",
+  "flags": [
+   "--share-float-ops",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_14_step_vlim/Ax-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_14_step_vlim",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.2154,
+   "postprocess_equation": 0.002395,
+   "symex": 1.34545
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_14_step_vlim|Bzb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-19 02:24:03",
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_14_step_vlim/Bzb.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_14_step_vlim",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0547705,
+   "postprocess_equation": 0.00236295,
+   "symex": 1.36183
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.01
+ },
+ "foc_14_step_vlim|Ruc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc-cad",
+  "date": "2026-12-19 02:20:25",
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_14_step_vlim/Ruc-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_14_step_vlim",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.053879,
+   "postprocess_equation": 0.0023389,
+   "symex": 1.37449
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_15a_step_buscomp|Ap-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ap-cad",
+  "date": "2026-12-19 02:25:25",
+  "flags": [
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_15a_step_buscomp/Ap-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_15a_step_buscomp",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.147135,
+   "postprocess_equation": 0.00164006,
+   "symex": 1.20091
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_15a_step_buscomp|Ax-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ax-cad",
+  "date": "2026-12-19 02:29:03",
+  "flags": [
+   "--share-float-ops",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_15a_step_buscomp/Ax-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_15a_step_buscomp",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.119512,
+   "postprocess_equation": 0.00213798,
+   "symex": 1.20198
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_15a_step_buscomp|Bzb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-19 02:29:06",
+  "failed": 0,
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_15a_step_buscomp/Bzb.log",
+  "max_rss_mb": 39.3,
+  "mem_limit_mb": 2000,
+  "proof": "foc_15a_step_buscomp",
+  "properties": 2,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.0490753,
+   "decision_procedure": 0.858697,
+   "postprocess_equation": 0.00172095,
+   "solver": 0.80936,
+   "symex": 1.2536
+  },
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 2.72
+ },
+ "foc_15a_step_buscomp|Ruc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc-cad",
+  "date": "2026-12-19 02:30:25",
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_15a_step_buscomp/Ruc-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_15a_step_buscomp",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0264965,
+   "postprocess_equation": 0.00169133,
+   "symex": 1.25982
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_15b_step_minmax|Ap-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ap-cad",
+  "date": "2026-12-19 02:29:14",
+  "failed": 0,
+  "flags": [
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_15b_step_minmax/Ap-cad.log",
+  "max_rss_mb": 76.2,
+  "mem_limit_mb": 2000,
+  "proof": "foc_15b_step_minmax",
+  "properties": 3,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.075005,
+   "decision_procedure": 5.89745,
+   "postprocess_equation": 0.00225653,
+   "solver": 5.82192,
+   "symex": 1.48559
+  },
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 7.94
+ },
+ "foc_15b_step_minmax|Ax-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ax-cad",
+  "date": "2026-12-19 02:29:21",
+  "failed": 0,
+  "flags": [
+   "--share-float-ops",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_15b_step_minmax/Ax-cad.log",
+  "max_rss_mb": 62.9,
+  "mem_limit_mb": 2000,
+  "proof": "foc_15b_step_minmax",
+  "properties": 3,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.0514795,
+   "decision_procedure": 5.5294,
+   "postprocess_equation": 0.00169253,
+   "solver": 5.47751,
+   "symex": 1.47201
+  },
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 7.58
+ },
+ "foc_15b_step_minmax|Bzb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-19 02:29:32",
+  "failed": 0,
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_15b_step_minmax/Bzb.log",
+  "max_rss_mb": 38.4,
+  "mem_limit_mb": 2000,
+  "proof": "foc_15b_step_minmax",
+  "properties": 3,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.0500547,
+   "decision_procedure": 1.67228,
+   "postprocess_equation": 0.0015881,
+   "solver": 1.62192,
+   "symex": 1.45322
+  },
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 3.67
+ },
+ "foc_15b_step_minmax|Ruc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc-cad",
+  "date": "2026-12-19 02:29:28",
+  "failed": 0,
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_15b_step_minmax/Ruc-cad.log",
+  "max_rss_mb": 44.2,
+  "mem_limit_mb": 2000,
+  "proof": "foc_15b_step_minmax",
+  "properties": 3,
+  "rc": 0,
+  "refinement_iterations": 1,
+  "runtime": {
+   "convert_ssa": 0.0293338,
+   "decision_procedure": 4.78923,
+   "postprocess_equation": 0.00154788,
+   "solver": 4.75958,
+   "symex": 1.44042
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 6.83
+ },
+ "foc_15c_step_duty|Ap-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ap-cad",
+  "date": "2026-12-19 02:34:32",
+  "flags": [
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_15c_step_duty/Ap-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_15c_step_duty",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.300293,
+   "postprocess_equation": 0.00240502,
+   "symex": 1.8158
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_15c_step_duty|Ax-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ax-cad",
+  "date": "2026-12-19 02:30:32",
+  "failed": 0,
+  "flags": [
+   "--share-float-ops",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_15c_step_duty/Ax-cad.log",
+  "max_rss_mb": 176.0,
+  "mem_limit_mb": 2000,
+  "proof": "foc_15c_step_duty",
+  "properties": 6,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 0.265694,
+   "decision_procedure": 4.88327,
+   "postprocess_equation": 0.00261134,
+   "solver": 4.61731,
+   "symex": 1.78324
+  },
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 7.28
+ },
+ "foc_15c_step_duty|Bzb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Bzb",
+  "date": "2026-12-19 02:34:44",
+  "failed": 0,
+  "flags": [
+   "--boolector",
+   "--external-smt2-solver",
+   "/home/scott/cbmc-dyadic-upstream/tools/smt2-bv-bitwuzla.sh"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_15c_step_duty/Bzb.log",
+  "max_rss_mb": 93.8,
+  "mem_limit_mb": 2000,
+  "proof": "foc_15c_step_duty",
+  "properties": 6,
+  "rc": 0,
+  "runtime": {
+   "convert_ssa": 5.4259,
+   "decision_procedure": 9.50338,
+   "postprocess_equation": 0.00246565,
+   "solver": 4.07693,
+   "symex": 1.76106
+  },
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 11.84
+ },
+ "foc_15c_step_duty|Ruc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+  "config": "Ruc-cad",
+  "date": "2026-12-19 02:35:18",
+  "failed": 0,
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "/home/scott/cbmc-dyadic-upstream/results/foc-real-sweep/logs-real/foc_15c_step_duty/Ruc-cad.log",
+  "max_rss_mb": 160.8,
+  "mem_limit_mb": 2000,
+  "proof": "foc_15c_step_duty",
+  "properties": 6,
+  "rc": 0,
+  "refinement_iterations": 76,
+  "runtime": {
+   "convert_ssa": 0.238554,
+   "decision_procedure": 283.222,
+   "postprocess_equation": 0.00389785,
+   "solver": 282.983,
+   "symex": 1.80589
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 285.63
+ }
+}

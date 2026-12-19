@@ -1,0 +1,43 @@
+regression start 2026-12-18 12:45
+   "errors": 4,
+   "total_s": 4.8
+  }
+ }
+}
+Ax-cad start 2026-12-18 12:45
+10 runs: 10 proofs x 1 configs, timeout 900s, -j2
+uav_02_math_blocks           Ax-cad  ✓ 14s (sat 13s)
+uav_04_washout_block         Ax-cad  ✓ 0s (sat 0s)
+uav_10_step_modes            Ax-cad  ✓ 71s (sat 4s)
+uav_03_pi_block              Ax-cad  ✓ 243s (sat 243s)
+uav_11_step_filters          Ax-cad  ✓ 352s (sat 285s)
+uav_12_step_rudder           Ax-cad  ✓ 472s (sat 404s)
+uav_13_step_ekf              Ax-cad  TO (900s)
+uav_14_step_gps              Ax-cad  TO (900s)
+uav_15_step_lateral          Ax-cad  TO (900s)
+uav_16_step_longitudinal     Ax-cad  TO (900s)
+Ap-cad start 2026-12-18 13:27
+10 runs: 10 proofs x 1 configs, timeout 900s, -j2
+uav_03_pi_block              Ap-cad  TO (900s)
+uav_02_math_blocks           Ap-cad  TO (900s)
+uav_10_step_modes            Ap-cad  ✓ 73s (sat 4s)
+uav_04_washout_block         Ap-cad  ✓ 456s (sat 456s)
+uav_11_step_filters          Ap-cad  TO (900s)
+uav_12_step_rudder           Ap-cad  TO (900s)
+uav_13_step_ekf              Ap-cad  TO (900s)
+uav_14_step_gps              Ap-cad  TO (900s)
+uav_15_step_lateral          Ap-cad  TO (900s)
+uav_16_step_longitudinal     Ap-cad  TO (900s)
+Ax start 2026-12-18 14:34
+10 runs: 10 proofs x 1 configs, timeout 900s, -j2
+uav_03_pi_block              Ax      TO (900s)
+uav_02_math_blocks           Ax      TO (900s)
+uav_04_washout_block         Ax      ✓ 0s (sat 0s)
+uav_10_step_modes            Ax      ✓ 66s (sat 1s)
+uav_11_step_filters          Ax      TO (900s)
+uav_12_step_rudder           Ax      TO (900s)
+uav_13_step_ekf              Ax      TO (900s)
+uav_14_step_gps              Ax      TO (900s)
+uav_15_step_lateral          Ax      TO (900s)
+uav_16_step_longitudinal     Ax      TO (900s)
+end 2026-12-18 15:36

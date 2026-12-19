@@ -1,0 +1,8 @@
+start 2026-12-19 05:04 prototype diff sha1 e0d9566c5c79, binary 2026-12-18 22:19:04
+order_fmul16.none.cad        TO         900.0 s
+order_fmul16_rm0.none.cad    TO         170.0 s
+order_fmul16_rm1.none.cad    TO         170.0 s
+order_fmul16_rm2.none.cad    TO         170.0 s
+order_fmul16_rm3.none.cad    TO         170.0 s
+order_fmul16_rm4.none.cad    TO         170.0 s
+end 2026-12-19 05:19

@@ -1,0 +1,11 @@
+start 2026-12-19 04:04 cbmc_examples f0b557d, prototype diff sha1 e0d9566c5c79
+8 runs: 8 proofs x 1 configs, timeout 900s, -j2
+foc_10a_step_startup         Ruc-cad ✓ 788s (sat 786s)
+foc_04_filters               Ruc-cad TO (900s)
+foc_10d_step_clarke          Ruc-cad TO (900s)
+foc_10f_step_park            Ruc-cad TO (900s)
+foc_12a_step_radius          Ruc-cad ✓ 472s (sat 470s)
+foc_11a_step_invpark         Ruc-cad TO (900s)
+foc_12c_step_qloop           Ruc-cad TO (900s)
+foc_14_step_vlim             Ruc-cad TO (900s)
+end 2026-12-19 05:04

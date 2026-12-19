@@ -1,0 +1,4 @@
+.desc files by level: {'CORE': 1248, 'KNOWNBUG': 40, 'FUTURE': 9, 'THOROUGH': 3}
+eligible: untagged CORE 923 + tagged CORE without smt-backend 293 = 1216
+skipped: arguments pick another solver/mode 202 ; test file missing 7 ; selected 1007
+skip reasons: {'--show-': 113, '--refine': 23, '--paths': 12, '--program-only': 11, '--json-ui': 9, '--smt2': 9, '--xml-ui': 8, '--dimacs': 4, '--validate-': 3, '--z3': 3, '--cover': 2, '--graphml': 2, '--external-sat-solver': 1, '--external-smt2-solver': 1, '--incremental-smt2-solver': 1}

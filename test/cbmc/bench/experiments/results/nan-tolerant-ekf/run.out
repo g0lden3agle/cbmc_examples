@@ -1,0 +1,5 @@
+start 2026-12-18 22:12 cbmc_examples f0b557d, prototype diff sha1 d57b6ecf6af6
+2 runs: 1 proofs x 2 configs, timeout 3600s, -j2
+uav_13_step_ekf              D-cad   ✓ 1956s (sat 1873s)
+uav_13_step_ekf              D       TO (3600s)
+end 2026-12-18 23:12

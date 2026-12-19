@@ -1,0 +1,55 @@
+{
+ "uav_13_step_ekf|D": {
+  "binary": "/home/scott/cbmc-lazy-congruence/build/bin/cbmc",
+  "config": "D",
+  "date": "2026-12-18 23:12:50",
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant-ekf/logs/uav_13_step_ekf/D.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_13_step_ekf",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.408578,
+   "postprocess_equation": 0.0174491,
+   "symex": 77.6672
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 3600.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 3600.0
+ },
+ "uav_13_step_ekf|D-cad": {
+  "binary": "/home/scott/cbmc-lazy-congruence/bench-cadical/build/bin/cbmc",
+  "config": "D-cad",
+  "date": "2026-12-18 22:45:26",
+  "dyadic_stats": "Dyadic MRA ops: int=0, float=362, math=0, total_cells=2820, max_depth=32, pure_dyadic=207, circuit_fallback=155, congruence_hits=11, lazy_congruence_lemmas=3071",
+  "failed": 0,
+  "flags": [
+   "--refine-dyadic",
+   "--sat-solver",
+   "cadical"
+  ],
+  "harness": "nan-tolerant",
+  "log": "/home/scott/cbmc-dyadic-upstream/results/nan-tolerant-ekf/logs/uav_13_step_ekf/D-cad.log",
+  "max_rss_mb": 1149.2,
+  "mem_limit_mb": 2000,
+  "proof": "uav_13_step_ekf",
+  "properties": 3,
+  "rc": 0,
+  "refinement_iterations": 440,
+  "runtime": {
+   "convert_ssa": 0.445217,
+   "decision_procedure": 1873.81,
+   "postprocess_equation": 0.0178103,
+   "solver": 1873.36,
+   "symex": 80.9783
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 3600.0,
+  "verdict": "SUCCESS",
+  "wall_s": 1955.98
+ }
+}

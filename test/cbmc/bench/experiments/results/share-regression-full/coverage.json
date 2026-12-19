@@ -1,0 +1,9431 @@
+{
+ "cbmc": "/home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc",
+ "tests": [
+  {
+   "name": "ACSL/operators.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "ACSL/quantifier-precedence.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "ASHR1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Address_of1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Address_of2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Anonymous_Struct1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Anonymous_Struct2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Anonymous_Struct3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Array_Access1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Array_Access2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Array_Access3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Array_Initialization1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Array_Initialization2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Array_Initialization3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Array_Pointer1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Array_Pointer2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Array_Pointer3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 7,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Array_Pointer4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Array_Pointer5/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Array_Pointer6/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Array_Pointer7/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Array_Propagation1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Array_UF21/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Array_operations1/full-slice.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 3,
+     "total": 8,
+     "detail": "typecast 3/8"
+    }
+   ]
+  },
+  {
+   "name": "Array_operations1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 3,
+     "total": 8,
+     "detail": "typecast 3/8"
+    }
+   ]
+  },
+  {
+   "name": "Array_operations2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 27,
+     "detail": "+ 1/2"
+    }
+   ]
+  },
+  {
+   "name": "Array_operations3/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 4,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Array_operations4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 8,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Associativity1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Assumption1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "BV_Arithmetic1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "BV_Arithmetic2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "BV_Arithmetic3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "BV_Arithmetic4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "BV_Arithmetic5/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "BV_Arithmetic6/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 6,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Bitfields1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Bitfields2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Bitfields3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Bitfields4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Bitfields5/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Bool/bool1.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Bool/bool2.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Bool/bool4.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Bool/bool5-full-slice.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Bool/bool5.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Bool/bool6.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Boolean_Guards1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 4,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Computed-Goto1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Division/floating_point_division1.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Division/floating_point_division2.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Division1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Division2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Division3/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Ellipsis1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Ellipsis2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 4,
+     "detail": "typecast 1/4"
+    }
+   ]
+  },
+  {
+   "name": "Empty_struct1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Empty_struct2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "End_thread1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Endianness1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Endianness2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Endianness3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Endianness4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Endianness5/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Endianness6/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Endianness7/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 8,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Endianness8/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Endianness9/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Error_Label1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Error_Label2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Error_Label3/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Eval_Order1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Exceptions1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Failed_Symbols1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Failing_Assert1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Fixedbv1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Fixedbv2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Fixedbv3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Fixedbv4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Fixedbv5/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Fixedbv6/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Fixedbv8/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Fixedbv9/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-classify-type-generic/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-div-exponent-range/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 6,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-div-subnormal/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 9,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-div2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-div3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-equality1/test_no_equality.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-equality2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Float-flags-no-simp1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 40,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-flags-simp1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 5,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-fma-precision1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-fma-zero-product/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 4,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-from-integer-widths/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 56,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-library-nan-check/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 7,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-no-simp1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 5,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-no-simp2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 36,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-no-simp3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-no-simp4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-no-simp5/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-no-simp6/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-no-simp7/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-no-simp9/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 26,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-overflow1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Float-overflow2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-round-overflow-double/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-round-to-away/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-round-to-integral/constant.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Float-round-to-integral/symbolic-double.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 8,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-round-to-integral/symbolic-small.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 16,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-round-to-integral/symbolic.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 6,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-round-to-integral/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 42,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-rounding/compile_time_rounding.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Float-rounding2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-to-double2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-to-int-wide/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 15,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-to-int1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-to-int2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-to-int3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-widen-narrow-exponent/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 7,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float-zero-sum1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Float11/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Float12/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float13/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Float14/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Float2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Float20/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 5,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float21/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float22/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Float23/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 8,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float5/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float6/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Float7/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Float8/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Free1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Free2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Free3/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Free4/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Function-KnR1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Function1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 2,
+     "detail": "+ 1/2"
+    }
+   ]
+  },
+  {
+   "name": "Function10/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Function11/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Function12/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Function13/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Function14/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Function2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Function3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Function4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Function5/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Function6/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Function7/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Function8/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Function9/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Function_Eval_Order2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Function_Pointer1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Function_Pointer10/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Function_Pointer11/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Function_Pointer12/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Function_Pointer13/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Function_Pointer14/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Function_Pointer15/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Function_Pointer16/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Function_Pointer17/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Function_Pointer18/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Function_Pointer19/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Function_Pointer2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Function_Pointer3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Function_Pointer4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Function_Pointer5/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Function_Pointer6/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Function_Pointer7/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Function_Pointer8/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Function_Pointer9/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Function_Pointer_Init_No_Candidate/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Function_Pointer_Init_One_Candidate/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Function_Pointer_Init_Two_Candidates/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "address_of_struct_member/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "address_of_struct_member_rec/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "address_space_size_limit1/test.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "address_space_size_limit3/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 8,
+     "total": 248,
+     "detail": "+ 8/135"
+    }
+   ]
+  },
+  {
+   "name": "aligned_identifier/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "always_inline1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "always_inline2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "always_inline3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "apply_condition1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "argc-and-argv/argc1.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 6,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "argc-and-argv/argv1.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 11,
+     "detail": "typecast 1/7"
+    }
+   ]
+  },
+  {
+   "name": "argument_evaluation_order1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "argument_evaluation_order2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "argv2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "array-bug-6230/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "array-cell-sensitivity1/test_execution.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 3,
+     "detail": "typecast 1/3"
+    }
+   ]
+  },
+  {
+   "name": "array-cell-sensitivity10/test_execution.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 4,
+     "detail": "typecast 1/3"
+    }
+   ]
+  },
+  {
+   "name": "array-cell-sensitivity11/test_execution.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 6,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "array-cell-sensitivity12/test_execution.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 7,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "array-cell-sensitivity13/test_execution.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 11,
+     "total": 37,
+     "detail": "typecast 5/20 + 6/11"
+    }
+   ]
+  },
+  {
+   "name": "array-cell-sensitivity14/test_execution.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 11,
+     "total": 37,
+     "detail": "typecast 5/20 + 6/11"
+    }
+   ]
+  },
+  {
+   "name": "array-cell-sensitivity2/test_execution.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 6,
+     "detail": "typecast 1/5"
+    }
+   ]
+  },
+  {
+   "name": "array-cell-sensitivity3/test_execution.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 4,
+     "detail": "typecast 1/3"
+    }
+   ]
+  },
+  {
+   "name": "array-cell-sensitivity4/test_execution.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 3,
+     "detail": "typecast 1/3"
+    }
+   ]
+  },
+  {
+   "name": "array-cell-sensitivity5/test_execution.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 3,
+     "detail": "typecast 1/3"
+    }
+   ]
+  },
+  {
+   "name": "array-cell-sensitivity6/test_execution.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 5,
+     "detail": "typecast 1/4"
+    }
+   ]
+  },
+  {
+   "name": "array-cell-sensitivity7/test_execution.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 9,
+     "detail": "typecast 1/8"
+    }
+   ]
+  },
+  {
+   "name": "array-cell-sensitivity8/test_execution.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 8,
+     "detail": "typecast 1/5"
+    }
+   ]
+  },
+  {
+   "name": "array-cell-sensitivity9/test_execution.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 3,
+     "detail": "typecast 1/3"
+    }
+   ]
+  },
+  {
+   "name": "array-function-parameters/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "array-tests/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 168,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "array-tests/uf-always.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "array-tests/zero-sized.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "array_constraints1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 17,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "assert_func_four/test.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "assert_lhs/test.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "assert_one/test.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "assert_rtn_four/test.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "assigning_nullpointers_should_not_crash_symex/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "atomic_X_fetch-1/pointer.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "atomic_X_fetch-1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 3,
+     "total": 7,
+     "detail": "+ 3/6"
+    }
+   ]
+  },
+  {
+   "name": "atomic_X_fetch-1/two.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "atomic_fetch_X-1/pointer.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "atomic_fetch_X-1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 2,
+     "detail": "+ 1/2"
+    }
+   ]
+  },
+  {
+   "name": "atomic_fetch_X-1/two.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "atomic_load_store-1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "atomic_section_seq1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "aws-byte-buf-regression/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 5,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "bad_option/test.desc",
+   "rc": 64,
+   "expected_rc": 64,
+   "reports": []
+  },
+  {
+   "name": "big-endian-array1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "bounds_check1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 4,
+     "total": 62,
+     "detail": "+ 4/19"
+    }
+   ]
+  },
+  {
+   "name": "bounds_check2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "builtin_inf/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "byte_extract1/extractbits-bitfield.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "byte_extract1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "byte_extract2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 6,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "byte_update1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "byte_update10/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "byte_update11/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 17,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "byte_update12/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 2,
+     "total": 29,
+     "detail": "typecast 2/27"
+    }
+   ]
+  },
+  {
+   "name": "byte_update13/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 11,
+     "detail": "typecast 1/9"
+    }
+   ]
+  },
+  {
+   "name": "byte_update14/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 9,
+     "detail": "typecast 1/8"
+    }
+   ]
+  },
+  {
+   "name": "byte_update15/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 3,
+     "total": 155,
+     "detail": "typecast 2/104 * 1/11"
+    }
+   ]
+  },
+  {
+   "name": "byte_update16/big-endian.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 15,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "byte_update16/little-endian.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 15,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "byte_update17/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 2,
+     "total": 24,
+     "detail": "typecast 2/23"
+    }
+   ]
+  },
+  {
+   "name": "byte_update18/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 17,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "byte_update2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "byte_update20/test-big-endian.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 2,
+     "total": 83,
+     "detail": "typecast 2/59"
+    }
+   ]
+  },
+  {
+   "name": "byte_update20/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 2,
+     "total": 83,
+     "detail": "typecast 2/59"
+    }
+   ]
+  },
+  {
+   "name": "byte_update21/test-big-endian.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 2,
+     "total": 90,
+     "detail": "typecast 2/59"
+    }
+   ]
+  },
+  {
+   "name": "byte_update21/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 2,
+     "total": 90,
+     "detail": "typecast 2/59"
+    }
+   ]
+  },
+  {
+   "name": "byte_update22/test-big-endian.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 45,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "byte_update22/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 45,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "byte_update23/test-big-endian.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 3,
+     "total": 155,
+     "detail": "typecast 2/79 unary- 1/8"
+    }
+   ]
+  },
+  {
+   "name": "byte_update23/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 3,
+     "total": 155,
+     "detail": "typecast 2/79 unary- 1/8"
+    }
+   ]
+  },
+  {
+   "name": "byte_update24/test-big-endian.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 2,
+     "total": 73,
+     "detail": "typecast 2/31"
+    }
+   ]
+  },
+  {
+   "name": "byte_update24/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 2,
+     "total": 73,
+     "detail": "typecast 2/31"
+    }
+   ]
+  },
+  {
+   "name": "byte_update25/test-big-endian.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 6,
+     "total": 124,
+     "detail": "typecast 6/80"
+    }
+   ]
+  },
+  {
+   "name": "byte_update25/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 6,
+     "total": 124,
+     "detail": "typecast 6/80"
+    }
+   ]
+  },
+  {
+   "name": "byte_update26/test-big-endian.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 14,
+     "total": 237,
+     "detail": "typecast 8/117 + 5/76 unary- 1/22"
+    }
+   ]
+  },
+  {
+   "name": "byte_update26/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 14,
+     "total": 237,
+     "detail": "typecast 8/117 + 5/76 unary- 1/22"
+    }
+   ]
+  },
+  {
+   "name": "byte_update27/test-big-endian.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 11,
+     "total": 169,
+     "detail": "typecast 6/113 + 4/42 unary- 1/7"
+    }
+   ]
+  },
+  {
+   "name": "byte_update27/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 11,
+     "total": 169,
+     "detail": "typecast 6/113 + 4/42 unary- 1/7"
+    }
+   ]
+  },
+  {
+   "name": "byte_update3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "byte_update4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "byte_update5/full-slice.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "byte_update5/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "byte_update6/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "byte_update7/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "byte_update8/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "byte_update9/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "byte_update_flexible_array_bitfield/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "c99_Bool/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "char1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "char_unsigned_windows1/signed.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "char_unsigned_windows1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "character_handling1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "clang_builtins/bitreverse-typeconflict.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "clang_builtins/bitreverse.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "clang_builtins/rotate.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 120,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "comma1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "compact-trace/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "complex/complex_initialization1.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "complex1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "complex2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 16,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "compound-assignment/compound_promotion.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "compound_literal1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "compound_literal_static_init/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "condition-propagation-1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "condition-propagation-2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "condition-propagation-3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "condition-propagation-4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "const_ptr1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "constant_folding1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "constant_folding2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "constant_folding3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "constants/predefined-constants1.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "constructor1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "constructor2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "coverage_report1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "coverage_report2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "cprover_assert_two/test.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "cprover_bool1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "cprover_fence_one/test.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "cprover_havoc_object_one/test.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "cprover_id1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "cprover_postcondition/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "cprover_precondition/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "data_model_macros1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "declaration-goto/issue7997.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "declaration-goto/multiple_goto_single_label.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "declaration-goto/re-enter_scope.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "destructor1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "divide-by-one-simplify/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "division-by-max-leading-digit/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "drop-unused-functions-error-label/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "drop-unused-functions-pointer-check/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "dynamic_size1/stack_object.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 4,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "dynamic_size1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 4,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "dynamic_sizeof1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "empty_compound_type1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "empty_compound_type2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "empty_compound_type3/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 5,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "empty_compound_type4/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "enum1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "enum2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "enum3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "enum4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "enum5/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "enum6/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "enum7/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "enum8/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "enum9/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "enum_is_in_range/enum_lhs.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "enum_is_in_range/enum_test3.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "enum_is_in_range/enum_test4.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "enum_is_in_range/enum_test5.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "enum_is_in_range/enum_test7.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "enum_is_in_range/enum_test8.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "enum_is_in_range/no_duplicate.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "enum_signed_widen/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "enum_underlying_type1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "enum_underlying_type_01/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "enum_underlying_type_02/test.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "enum_underlying_type_03/test.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "equality_through_array1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 6,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "equality_through_array2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 6,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "equality_through_array3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 7,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "equality_through_array4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "equality_through_array5/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "equality_through_array6/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 10,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "equality_through_array_of_struct1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "equality_through_array_of_struct2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "equality_through_array_of_struct3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "equality_through_array_of_struct4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "equality_through_struct1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "equality_through_struct2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "equality_through_struct3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "equality_through_struct4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "equality_through_struct_containing_arrays1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "equality_through_struct_containing_arrays2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "equality_through_union1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "equality_through_union2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "equality_through_union3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "exit1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "export-symex-ready-goto/test-bad-usage.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "export-symex-ready-goto/test-correct.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "extern1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "extern2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "extern3/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "extern4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "extern5/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "extern6/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 39,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "extern_initialization1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "extern_initialization2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "fault_localization-stop_on_fail1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "field-sensitivity-trace-wrong-counterexample-1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "field-sensitivity14/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "field-sensitivity15/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "field-sensitivity16/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 5,
+     "detail": "typecast 1/3"
+    }
+   ]
+  },
+  {
+   "name": "field-sensitivity17/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "float-nan-check/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 18,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "fmod1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 4,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "for-break1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "for1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "for2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "for3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "full_slice1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "full_slice2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "full_slice3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "function_option1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Global_Initialization1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Global_Initialization2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Initialization1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Initialization2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Initialization3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Initialization5/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Initialization6/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Initialization7/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "KnR1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Linked_List1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Linking1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Linking2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Linking3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Linking4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Linking5/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Linking6/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Linking7/member-name-mismatch.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Linking7/return_type.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Linking7/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Linking8/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Linking9/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Local_out_of_scope1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Local_out_of_scope2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Local_out_of_scope3/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Local_out_of_scope4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Malloc1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 11,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Malloc10/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Malloc11/slice-formula.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 5,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Malloc11/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 5,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Malloc13/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 4,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Malloc14/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Malloc15/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Malloc16/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Malloc17/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 4,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Malloc18/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Malloc19/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Malloc2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Malloc21/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Malloc23/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Malloc24/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Malloc25/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Malloc3/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 5,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Malloc4/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Malloc5/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Malloc6/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Malloc7/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Malloc8/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 21,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Malloc9/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Memory_leak1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 5,
+     "detail": "typecast 1/5"
+    }
+   ]
+  },
+  {
+   "name": "Memory_leak2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 5,
+     "detail": "typecast 1/5"
+    }
+   ]
+  },
+  {
+   "name": "Memory_leak_abort/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Minisat_Simp1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Mod1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Mod2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Multi_Dimensional_Array1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Multi_Dimensional_Array2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Multi_Dimensional_Array3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Multi_Dimensional_Array4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Multi_Dimensional_Array5/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Multi_Dimensional_Array6/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 4,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Multiple_Properties1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 4,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Negation1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Negation2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Nondet1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "gcc_attribute_alias1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "gcc_bswap1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "gcc_builtin_add_overflow/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "gcc_builtin_add_overflow/type-conflict-2.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "gcc_builtin_add_overflow/type-conflict.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "gcc_builtin_has_attribute/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "gcc_builtin_mul_overflow/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "gcc_builtin_sub_overflow/simplify.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "gcc_builtin_sub_overflow/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "gcc_builtin_va_arg_one/test.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "gcc_c99-bool-1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "gcc_conditional_expr1/constant.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "gcc_conditional_expr1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "gcc_local_label1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "gcc_named_address_space/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "gcc_popcount1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 65,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "gcc_statement_expression1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "gcc_statement_expression2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "gcc_statement_expression3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "gcc_statement_expression4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "gcc_statement_expression5/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "gcc_switch_case_range1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "gcc_switch_case_range2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "gcc_vector1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 24,
+     "total": 51,
+     "detail": "shl 12/19 + 8/20 unary- 4/12"
+    }
+   ]
+  },
+  {
+   "name": "gcc_vector2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "gcc_vector3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "gh_issue_8617_structhack/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "goto1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "goto2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "goto3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "goto4/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "goto5/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "guard1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "havoc_choice/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 4,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "havoc_object1/full-slice.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "havoc_object1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "havoc_object_string_literal/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "havoc_slice/functional.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 12,
+     "detail": "* 1/3"
+    }
+   ]
+  },
+  {
+   "name": "havoc_slice/test_array_slice_1.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "havoc_slice/test_array_slice_2.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "havoc_slice/test_array_symbolic_size.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 31,
+     "detail": "typecast 1/22"
+    }
+   ]
+  },
+  {
+   "name": "havoc_slice/test_nondet_conditional.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "havoc_slice/test_struct_a.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "havoc_slice/test_struct_b.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "havoc_slice/test_struct_b_slice.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "havoc_slice/test_struct_c.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "havoc_slice/test_struct_d.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "havoc_slice/test_struct_raw_bytes.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "havoc_slice/test_struct_union_a.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "havoc_slice/test_struct_union_b.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "havoc_slice/test_struct_union_b_slice.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "havoc_slice/test_struct_union_c.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "havoc_slice/test_struct_union_d.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "havoc_slice/test_whole_array.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "havoc_slice/test_whole_array_with_offset.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "havoc_slice_checks/full-slice.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "havoc_slice_checks/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "hex_string1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "hex_trace/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "if1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "if2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "if3/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "if4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "include_file_option/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "incomplete-array-cross-tu/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "incomplete-sizeof/array.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "incomplete-sizeof/enum.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "incomplete-sizeof/struct.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "incomplete-sizeof/union.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "incomplete-structs/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "inequality-with-constant-normalisation/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "inequality-with-constant-normalisation1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "inline1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "lhs-pointer-aliases-constant/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "link_json_symtabs/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "little-endian-array1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "locations1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "malloc-may-fail/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "malloc-may-fail/test_without_option.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "malloc-too-large/largest_representable.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "malloc-too-large/max_size.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "malloc-too-large/one_byte_too_large.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "member1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 4,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "memory_allocation1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "memset1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "memset2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "memset3/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 5,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "memset_null/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 4,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "mm_io1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "multiple-goto-traces/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 6,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "nested_label1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "no-propagation/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "no_nondet_static/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "nondet-pointer/nondet-pointer1.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "nondet-pointer/nondet-pointer2.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "nondet-pointer/nondet-pointer3.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 7,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "nondet-pointer/nondet-pointer4.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 7,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "nondet-pointer/nondet-pointer5.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 9,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "noop1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "noop2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "null1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "null2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "null3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "null4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "null5/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "null6/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "null7/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 5,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "null8/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "object-bits-parsing/non_numeric.desc",
+   "rc": 1,
+   "expected_rc": 1,
+   "reports": []
+  },
+  {
+   "name": "object-bits-parsing/too_large.desc",
+   "rc": 1,
+   "expected_rc": 1,
+   "reports": []
+  },
+  {
+   "name": "object-bits-parsing/valid.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "object-bits-parsing/zero.desc",
+   "rc": 1,
+   "expected_rc": 1,
+   "reports": []
+  },
+  {
+   "name": "offsetof1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "overflow/float_conversion.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "overflow/leftshift_overflow-c17.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 4,
+     "total": 25,
+     "detail": "typecast 4/13"
+    }
+   ]
+  },
+  {
+   "name": "overflow/leftshift_overflow-c23.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 4,
+     "total": 25,
+     "detail": "typecast 4/13"
+    }
+   ]
+  },
+  {
+   "name": "overflow/leftshift_overflow-c89.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 4,
+     "total": 25,
+     "detail": "typecast 4/13"
+    }
+   ]
+  },
+  {
+   "name": "overflow/leftshift_overflow-c99-full-slice.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 4,
+     "total": 16,
+     "detail": "typecast 4/10"
+    }
+   ]
+  },
+  {
+   "name": "overflow/leftshift_overflow-c99.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 4,
+     "total": 25,
+     "detail": "typecast 4/13"
+    }
+   ]
+  },
+  {
+   "name": "overflow/mod_overflow.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "overflow/signed_addition_overflow1.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "overflow/signed_addition_overflow2.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "overflow/signed_addition_overflow3.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "overflow/signed_addition_overflow4.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "overflow/signed_multiplication1.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 4,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "overflow/signed_subtraction1.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "overflow/unary_minus_overflow.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "overflow/unsigned_unary_minus.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "overflow-result-flattening/no-missed-overflow.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "overflow-result-flattening/no-spurious-failure.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer10/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer11/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer12/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer14/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 9,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer15/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer17/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer18/full-slice.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer18/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 5,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer20/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer21/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer23/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer24/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer25/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer26/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer27/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 8,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer29/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer3/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 4,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer30/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer31/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer6/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer7/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer8/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer9/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer_Arithmetic1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer_Arithmetic10/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer_Arithmetic11/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 6,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer_Arithmetic12/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 20,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer_Arithmetic14/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer_Arithmetic15/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 10,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer_Arithmetic16/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer_Arithmetic17/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer_Arithmetic2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer_Arithmetic3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer_Arithmetic4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer_Arithmetic5/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer_Arithmetic6/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer_Arithmetic7/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer_Arithmetic8/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer_Arithmetic9/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer_Assume1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer_Object_Type1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer_array1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer_array2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer_array3/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer_array4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 7,
+     "detail": "typecast 1/4"
+    }
+   ]
+  },
+  {
+   "name": "Pointer_array5/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer_array6/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 6,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer_array7/big-endian.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer_array7/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer_array8/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 7,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer_byte_extract1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer_byte_extract2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer_byte_extract3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer_byte_extract4/program-only.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 16,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer_byte_extract4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 16,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer_byte_extract5/no-simplify.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 19,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer_byte_extract5/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer_byte_extract6/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer_byte_extract7/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer_byte_extract8/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer_byte_extract9/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 11,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer_comparison2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer_comparison3/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer_comparison4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer_comparison5/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer_difference1/no-simplify.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 6,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer_difference1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Pointer_difference2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Pointer_difference_overflow/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 15,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Promotion1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Promotion2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Promotion3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Promotion4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Quantifiers-assertion/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 130,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Quantifiers-assignment/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 24,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Quantifiers-copy/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 6,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Quantifiers-expr-cleaning/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 13,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Quantifiers-if/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 30,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Quantifiers-initialisation/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Quantifiers-initialisation2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 29,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Quantifiers-not/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 30,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Quantifiers-not-exists/fixed.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 72,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Quantifiers-simplify/rewrite_exists.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Quantifiers-simplify/rewrite_forall.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Quantifiers-statement-expression/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 4,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Quantifiers-statement-expression1/test.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "Quantifiers-statement-expression2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 12,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Quantifiers-statement-expression2/unsigned-char.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 12,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Quantifiers-statement-expression3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Quantifiers-two-dimension-array/fixed.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 22,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Quantifiers-two-dimension-array/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 22,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Quantifiers-type2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 12,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Quantifiers-type2/unsigned-char.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 6,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Quantifiers1/quantifier-with-function-call.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "Quantifiers1/quantifier-with-side-effect.desc",
+   "rc": -6,
+   "expected_rc": -6,
+   "reports": []
+  },
+  {
+   "name": "Quantifiers1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 12,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Recursion1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Recursion2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 11,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Recursion3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Recursion4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Recursion5/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Recursion6/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "SIMD1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 29,
+     "total": 51,
+     "detail": "typecast 29/51"
+    }
+   ]
+  },
+  {
+   "name": "Same_Basename1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Sideeffects1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Sideeffects2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Sideeffects3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Sideeffects4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Sideeffects5/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Sideeffects6/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Sideeffects7/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Sideeffects8/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Sizeof1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Static2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Static_Functions1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "String1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "String2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 5,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "String4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "String5/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "String7/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "String8/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "String_Abstraction1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "String_Abstraction11/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "String_Abstraction12/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "String_Abstraction13/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "String_Abstraction14/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 10,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "String_Abstraction15/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "String_Abstraction16/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "String_Abstraction18/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 9,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "String_Abstraction19/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "String_Abstraction2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "String_Abstraction20/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "String_Abstraction21/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 2,
+     "total": 11,
+     "detail": "typecast 2/10"
+    }
+   ]
+  },
+  {
+   "name": "String_Abstraction22/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "String_Abstraction23/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "String_Abstraction24/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 13,
+     "detail": "+ 1/4"
+    }
+   ]
+  },
+  {
+   "name": "String_Abstraction3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "String_Abstraction4/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 5,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "String_Abstraction5/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 6,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "String_Abstraction7/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 6,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "String_Abstraction8/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "String_Abstraction9/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "String_Literal1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Struct_Array1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Struct_Bytewise1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Struct_Bytewise2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Struct_Initialization1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Struct_Initialization10/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Struct_Initialization2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Struct_Initialization3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Struct_Initialization4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Struct_Initialization5/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Struct_Initialization6/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Struct_Initialization7/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Struct_Initialization8/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Struct_Initialization9/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Struct_Padding1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Struct_Pointer1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Struct_Pointer2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Struct_Pointer3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Struct_Pointer_Array1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Struct_Propagation1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Type_Error1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Typecast1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Typecast2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Typecast3/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Unbounded_Array1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 8,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Unbounded_Array2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Unbounded_Array3/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Unbounded_Array4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Unbounded_Array5/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 5,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Unbounded_Array6/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Undefined_Function1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Undefined_Function2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Undefined_Shift1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 14,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Union_Initialization1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Union_Initialization2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Union_Initialization5/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Unwinding_Locality1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "Variadic1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Visual_Studio_Types1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Visual_Studio_Types2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "Zero_Initialization1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "_BitInt/_BitInt1.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "__builtin_bit_cast-01/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "__builtin_clz-01/big-endian.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 39,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "__builtin_clz-01/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 39,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "__builtin_ctz-01/big-endian.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 26,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "__builtin_ctz-01/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 26,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "__builtin_ffs-01/big-endian.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 43,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "__builtin_ffs-01/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 43,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "__func__1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "pointer-check-01/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "pointer-check-02/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "pointer-extra-checks/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "pointer-function-parameters/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "pointer-function-parameters-struct-mutual-recursion/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "pointer-function-parameters-struct-non-recursive/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "pointer-function-parameters-struct-simple-recursion/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "pointer-function-parameters-struct-simple-recursion-2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "pointer-offset-01/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 14,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "pointer-offset-02/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "pointer-overflow1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 30,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "pointer-overflow3/no-simplify.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 4,
+     "total": 19,
+     "detail": "typecast 2/13 + 2/4"
+    }
+   ]
+  },
+  {
+   "name": "pointer-overflow3/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "pointer-overflow4/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "pointer-predicates/at_bounds1.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 10,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "pointer-predicates/in_range1.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "pointer-primitive-check-01/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 8,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "pointer-primitive-check-02/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "pointer-primitive-check-04/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "pointer-to-struct-with-flexible-array-member-as-parameter-to-entry-point/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "pragma_cprover1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "pragma_cprover2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 6,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "pragma_cprover3/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 5,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "pragma_cprover_enable1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "pragma_cprover_enable2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 6,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "pragma_cprover_enable3/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "pragma_cprover_enable_all/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 16,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "pragma_cprover_enable_disable_global_off/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 14,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "pragma_cprover_enable_disable_global_on/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 17,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "pragma_cprover_enable_disable_multiple/test.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "printf1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "printf2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "printf3/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "ptr_arithmetic_on_null/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 5,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "ptr_arithmetic_on_null/type_conflict.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "r_w_ok1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 5,
+     "detail": "typecast 1/4"
+    }
+   ]
+  },
+  {
+   "name": "r_w_ok10/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 5,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "r_w_ok2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "r_w_ok4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "r_w_ok5/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 4,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "r_w_ok6/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 6,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "r_w_ok7/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 4,
+     "detail": "typecast 1/4"
+    }
+   ]
+  },
+  {
+   "name": "r_w_ok8/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 2,
+     "total": 7,
+     "detail": "typecast 1/5 + 1/2"
+    }
+   ]
+  },
+  {
+   "name": "r_w_ok9/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "realloc-should-not-free-on-failure-to-allocate/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 2,
+     "total": 7,
+     "detail": "typecast 2/7"
+    }
+   ]
+  },
+  {
+   "name": "residual-guards-1/test_execution.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "residual-guards-2/test_execution.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "residual-guards-3/test_execution.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 495,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "residual-guards-4/test_execution.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "return1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "return2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "return3/full-slice.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "return3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "return4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "return5/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "return6/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "return7/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "return8/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "return9/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "runtime-profiling/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 2,
+     "detail": "+ 1/2"
+    }
+   ]
+  },
+  {
+   "name": "sat-solver/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "sat-solver-error/test.desc",
+   "rc": 1,
+   "expected_rc": 1,
+   "reports": []
+  },
+  {
+   "name": "sat-solver-warning/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 2,
+     "detail": "/ 1/2"
+    }
+   ]
+  },
+  {
+   "name": "saturating_arithmetric/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "saturating_arithmetric/typeconflict.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "scanf1/big-endian.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "scanf1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "self_loops_to_assumptions1/default.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "self_loops_to_assumptions1/no-assume.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "set-property-inline1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "short_circuit_implies/false_implies_failure_side_effect.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "short_circuit_implies/short-circuit-memory-checks.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "short_circuit_implies/true_implies_failure_side_effect.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "simplify-array-size/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 12,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "simplify-full-test/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "simplify-function-call-array-element-pointer/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "simplify-function-call-array-pointer/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "simplify-function-call-pointer-access/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "simplify-global-array-access/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "simplify-local-array-access/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "simplify-pointer-access/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "simplify-union/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "simplify_singleton_interval_7690/negative_test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "simplify_singleton_interval_7690/positive_test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "simplify_singleton_interval_7953/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "smt2-fixedbv-cast/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "smt2-unflatten-array/float.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "smt2-unflatten-array/int.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 5,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "smt2_int_to_pointer_narrowing/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "stack-trace/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "static_assert/static_assert1.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "string_assignment1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "struct1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "struct10/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "struct11/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "struct12/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "struct13/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "struct14/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "struct16/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "struct17/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "struct3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "struct4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "struct6/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "struct7/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 10,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "struct8/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "struct9/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "switch1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "switch2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "switch3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "switch4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "switch5/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "switch6/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "switch7/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "switch8/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "switch9/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "symex_should_exclude_null_pointers/nondet.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "sync_X_and_fetch-1/pointer.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "sync_X_and_fetch-1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 2,
+     "detail": "+ 1/2"
+    }
+   ]
+  },
+  {
+   "name": "sync_X_and_fetch-1/two.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "sync_bool_compare-1/pointer.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "sync_bool_compare-1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "sync_bool_compare-1/three.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "sync_fetch_and_X-1/pointer.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "sync_fetch_and_X-1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 2,
+     "detail": "+ 1/2"
+    }
+   ]
+  },
+  {
+   "name": "sync_fetch_and_X-1/two.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "sync_lock_release-1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "sync_val_compare-1/pointer.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "sync_val_compare-1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "sync_val_compare-1/three.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "trace-strings/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "trace-values/trace-values.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 4,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "trace-values/unbounded_array.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 12,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "trace_address_arithmetic1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "trace_show_code/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 7,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "ts18661_typedefs/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "typeof/typeof2.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "uncaught_exceptions_analysis1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "uniform_array1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "uninterpreted_function/uf1.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "uninterpreted_function/uf2.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "union/union_initialization.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "union/union_large_array.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "union/union_member.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "union/union_update.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "union-bits-double-fpa/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "union-double-bits-fpa/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "union-float-bits-fpa/macos-signbit.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 4,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "union-float-bits-fpa/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 4,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "union-float-bits-fpa/union-literal.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "union-unequal-element-size1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "union1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "union10/union_list2.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "union11/union_list.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "union13/no-arch.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "union13/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "union14/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "union15/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "union16/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "union17/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 30,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "union18/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "union2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "union3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "union4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "union5/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "union6/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "union7/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "union8/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "union9/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 4,
+     "total": 19,
+     "detail": "typecast 2/9 + 1/6 * 1/4"
+    }
+   ]
+  },
+  {
+   "name": "union_performance1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "unnamed_bitfield_alignment/arm64-linux.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "unnamed_bitfield_alignment/arm64-macos.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "unnamed_bitfield_alignment/armhf-linux.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "unnamed_bitfield_alignment/i386-linux.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "unnamed_bitfield_alignment/oob.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "unnamed_bitfield_alignment/riscv64-linux.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "unnamed_bitfield_alignment/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "unnamed_bitfield_alignment/winx64.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "unreachable-goto1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "unreachable-goto2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "unreachable-goto3/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "unreachable-goto4/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "unreachable-goto5/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "unreachable-goto6/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "unsigned___int128/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 40,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "unsigned_char1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "unwind_counters1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "unwind_counters2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "unwind_counters3/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "unwind_counters4/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "unwind_forward_goto_loop_entry/insufficient-unwind.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "unwind_forward_goto_loop_entry/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "unwinding_assertions1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "unwindset1/label.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 7,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "unwindset1/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 7,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "unwindset2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "va_list1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "va_list2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "va_list3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "va_list3/windows-preprocessed.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "va_list4/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "variable-access-to-constant-array/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 2,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "verifier_assume_one/test.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "verifier_error_lhs/test.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "verifier_error_zero/test.desc",
+   "rc": 6,
+   "expected_rc": 6,
+   "reports": []
+  },
+  {
+   "name": "vla1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 24,
+     "detail": "typecast 1/14"
+    }
+   ]
+  },
+  {
+   "name": "void_ifthenelse/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "void_pointer1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "void_pointer2/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 1,
+     "total": 14,
+     "detail": "typecast 1/8"
+    }
+   ]
+  },
+  {
+   "name": "void_pointer3/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 4,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "void_pointer4/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "void_pointer5/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 6,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "void_pointer6/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 3,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "void_pointer7/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "void_pointer_arithmetic_type/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 1,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "wchar_t_arm1/arm.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "wchar_t_arm1/arm64.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "wchar_t_arm1/freebsd.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "wchar_t_arm1/macos-arm32.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "wchar_t_arm1/macos.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "wchar_t_arm1/netbsd.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "wchar_t_arm1/openbsd.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "wchar_t_arm1/windows.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "wchar_t_literal1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": []
+  },
+  {
+   "name": "while1/test.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 9,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "while2/requires-transform.desc",
+   "rc": 0,
+   "expected_rc": 0,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "name": "while2/test.desc",
+   "rc": 10,
+   "expected_rc": 10,
+   "reports": [
+    {
+     "hits": 0,
+     "total": 0,
+     "detail": ""
+    }
+   ]
+  }
+ ]
+}

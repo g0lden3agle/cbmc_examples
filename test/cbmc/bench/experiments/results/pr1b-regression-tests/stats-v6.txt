@@ -1,0 +1,6 @@
+  operations shared: 0 of 8 (shared/total:); found only by commutative normalisation: 0 ( )
+  operations shared: 0 of 0 (shared/total:); found only by commutative normalisation: 0 ( )
+  operations shared: 4 of 8 (shared/total: floatbv_plus 1/2 floatbv_minus 1/2 floatbv_mult 1/2 floatbv_div 1/2); found only by commutative normalisation: 0 ( )
+  operations shared: 9 of 18 (shared/total: mod 1/2 lshr 1/2 shl 1/2 + 2/4 unary- 2/4 * 1/2 / 1/2); found only by commutative normalisation: 0 ( )
+  operations shared: 0 of 2 (shared/total:); found only by commutative normalisation: 0 ( )
+  operations shared: 4 of 8 (shared/total: floatbv_mult 1/2 floatbv_typecast 3/6); found only by commutative normalisation: 0 ( )

@@ -1,0 +1,3 @@
+2 runs: 1 proofs x 2 configs, timeout 900s, -j1
+foc_02l_mul_commutes         Ax-cad  ✓ 0s (sat 0s)
+foc_02l_mul_commutes         Ap-cad  TO (900s)

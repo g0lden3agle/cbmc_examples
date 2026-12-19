@@ -1,0 +1,4 @@
+terminate called after throwing an instance of 'std::bad_alloc'
+  what():  std::bad_alloc
+Command terminated by signal 6
+BENCH_TIME 24.24 1786932
