@@ -21,13 +21,13 @@ void harness(void)
     blk.a0 = YAW_DAMPER_A0;
     blk.in_old = nondet_float();
     blk.Out = nondet_float();
-    ap.yaw_r_old = blk.in_old;
-    ap.yaw_out_old = blk.Out;
+    ap.yaw_r_old = UAV_REG_COUPLE(blk.in_old);
+    ap.yaw_out_old = UAV_REG_COUPLE(blk.Out);
 
     const float y = washout(&ap, r);
     TF1_Float32_Update(&blk);
 
-    assert(uav_bits_same(y, blk.Out));
-    assert(uav_bits_same(ap.yaw_r_old, blk.in_old));
-    assert(uav_bits_same(ap.yaw_out_old, blk.Out));
+    assert(UAV_REG_SAME(y, blk.Out));
+    assert(UAV_REG_SAME(ap.yaw_r_old, blk.in_old));
+    assert(UAV_REG_SAME(ap.yaw_out_old, blk.Out));
 }

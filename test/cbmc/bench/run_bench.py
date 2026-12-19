@@ -20,6 +20,11 @@ Usage (from anywhere):
   test/cbmc/bench/run_bench.py --list-configs
   test/cbmc/bench/run_bench.py -c A0,B,C,D -t 900 -j 2
   test/cbmc/bench/run_bench.py -c B-cad,C-cad,D-cad -p 'uav_1*' --skip-existing
+
+--nan-tolerant builds and runs the NaN-tolerant harness variant
+(`make UAV_NAN_TOLERANT=1`, gotos in gotos-nan-tolerant/; see
+test/cbmc/include/uav_fp_compare.h). It proves a weaker property, so its
+results must go to their own --out file.
 """
 
 import argparse
@@ -280,8 +285,15 @@ def main():
     ap.add_argument("--logdir", default=str(HERE / "logs"))
     ap.add_argument("--skip-existing", action="store_true", help="skip (proof, config) pairs already in --out")
     ap.add_argument("--no-goto", action="store_true", help="do not run `make goto` first")
+    ap.add_argument("--nan-tolerant", action="store_true",
+                    help="use the NaN-tolerant harness variant (make UAV_NAN_TOLERANT=1); needs its own --out")
     ap.add_argument("--list-configs", action="store_true")
     a = ap.parse_args()
+
+    if a.nan_tolerant:
+        if Path(a.out).resolve() == (HERE / "results.json").resolve():
+            sys.exit("--nan-tolerant proves a weaker property: give it its own --out (and --markdown, --logdir)")
+        os.environ["UAV_NAN_TOLERANT"] = "1"  # seen by every `make` below
 
     table = configs()
     if a.list_configs:
@@ -317,6 +329,8 @@ def main():
     def task(pc):
         p, c = pc
         rec = run_one(p, c, table[c], a.timeout, Path(a.logdir), a.mem_limit_mb)
+        if a.nan_tolerant:
+            rec["harness"] = "nan-tolerant"
         with lock:
             results[f"{p}|{c}"] = rec
             out.write_text(json.dumps(results, indent=1, sort_keys=True))

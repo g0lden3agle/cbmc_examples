@@ -1,6 +1,7 @@
 # Emitted when running CBMC proofs
 proofs/**/logs
 proofs/**/uf_gen
+proofs/**/logs-nan-tolerant
 proofs/**/gotos
 proofs/**/report
 proofs/**/html

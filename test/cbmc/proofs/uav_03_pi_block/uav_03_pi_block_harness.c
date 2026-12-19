@@ -43,13 +43,13 @@ void harness(void)
     __CPROVER_assume(blk.initHandling == 0u || fabsf(blk.b0) > FLT_EPSILON);
 
     const pi_config_t cfg = {blk.b1, blk.b0, {min, max}, init, blk.initHandling == 1u};
-    float integ = blk.i_old;
+    float integ = UAV_REG_COUPLE(blk.i_old);
     const bool first = !blk.enable_old;
 
     const float y = pi_step(&integ, &cfg, in, first);
     PILimit_Float32_Update(&blk);
 
-    assert(uav_bits_same(y, blk.Out));
-    assert(uav_bits_same(integ, blk.i_old));
+    assert(UAV_REG_SAME(y, blk.Out));
+    assert(UAV_REG_SAME(integ, blk.i_old));
     assert(blk.enable_old);
 }

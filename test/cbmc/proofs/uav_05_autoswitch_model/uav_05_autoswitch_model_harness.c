@@ -35,11 +35,14 @@ void harness(void)
     lib.Out = nondet_float();
     lib.Status = was_in1 ? &in1 : &in3;
     model = lib;
+#ifdef UAV_NAN_TOLERANT
+    model.Out = uav_any_fp_same(lib.Out);
+#endif
 
     AutoSwitch_Float32_Update_x2c(&lib);
     AutoSwitch_Float32_Update(&model);
 
-    assert(uav_bits_same(model.Out, lib.Out));
+    assert(UAV_REG_SAME(model.Out, lib.Out));
     assert(model.Status == lib.Status);
     assert(lib.Status == lib.In1 || lib.Status == lib.In3);
 }

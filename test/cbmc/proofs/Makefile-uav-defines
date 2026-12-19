@@ -55,3 +55,15 @@ ifneq ($(UAV_CBMC),cbmc)
 UAV_SOLVER_FLAGS ?= --refine-dyadic
 endif
 CBMC = $(UAV_CBMC) $(UAV_SOLVER_FLAGS)
+
+# NaN-tolerant variant, for comparing solvers that use the SMT-LIB
+# FloatingPoint theory (a single NaN, no payloads), which cannot decide the
+# bit-exact couplings: `make UAV_NAN_TOLERANT=1 <target>` builds with
+# -DUAV_NAN_TOLERANT (test/cbmc/include/uav_fp_compare.h) into
+# gotos-nan-tolerant/ and logs-nan-tolerant/, so the default build is left
+# alone. A weaker property than the default proofs; not a substitute for them.
+ifeq ($(UAV_NAN_TOLERANT),1)
+DEFINES += -DUAV_NAN_TOLERANT
+GOTODIR = $(PROOFDIR)/gotos-nan-tolerant
+LOGDIR = $(PROOFDIR)/logs-nan-tolerant
+endif

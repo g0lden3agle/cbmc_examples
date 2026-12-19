@@ -47,4 +47,33 @@ static inline float uav_any_fp_same(float x)
     return isnan(x) ? n : x;
 }
 
+/*
+ * Coupling of the values the hand code reproduces bit for bit: state
+ * registers and block outputs, except the NaN-tolerant ones listed in
+ * uav_state_map.h.
+ *
+ *   UAV_REG_SAME(a, b)  the post-state / output comparison
+ *   UAV_REG_COUPLE(x)   a pre-state copy of x for the other side
+ *
+ * Default: bit-identical, and the copy is x itself. This is the property the
+ * proofs establish, and the macros expand to exactly the code the proofs
+ * always had.
+ *
+ * -DUAV_NAN_TOLERANT (`make UAV_NAN_TOLERANT=1`, which builds into
+ * gotos-nan-tolerant/): a weaker variant for comparing solvers. Every such
+ * value is compared with uav_fp_same, and every pre-state copy may be any NaN
+ * where x is NaN (also for the registers that are only set up in
+ * mbd_uav_set_coupled_state()). Solvers that use the SMT-LIB FloatingPoint
+ * theory need it: that theory has a single NaN, so CBMC leaves the bits of a
+ * NaN unconstrained when it converts a float to bits, and the bit-exact
+ * comparisons fail spuriously. Not a substitute for the default proofs.
+ */
+#ifdef UAV_NAN_TOLERANT
+#define UAV_REG_SAME(a, b) uav_fp_same((a), (b))
+#define UAV_REG_COUPLE(x) uav_any_fp_same(x)
+#else
+#define UAV_REG_SAME(a, b) uav_bits_same((a), (b))
+#define UAV_REG_COUPLE(x) (x)
+#endif
+
 #endif /* UAV_FP_COMPARE_H */

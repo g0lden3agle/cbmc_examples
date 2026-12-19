@@ -51,6 +51,8 @@ make uav-bench BENCH_ARGS='-c B,D -p uav_1*'  # solver benchmark, see bench/run_
 
 Registers are coupled bit-exactly, except four where the hand code leaves out an identity operation the model performs (`gps * 1.0f`, `x - 0.0f`). Those are equal up to NaN payload.
 
+**NaN-tolerant variant (solver comparisons only).** `make UAV_NAN_TOLERANT=1 <target>` builds every UAV proof with `-DUAV_NAN_TOLERANT` into `gotos-nan-tolerant/` (and `logs-nan-tolerant/`), next to the default build; `bench/run_bench.py --nan-tolerant` benchmarks it. Every register and block output is then coupled up to NaN payload (`uav_fp_same`), in the pre-state as well as the post-state ([include/uav_fp_compare.h](include/uav_fp_compare.h): `UAV_REG_SAME`, `UAV_REG_COUPLE`). This is a weaker property than the default one. It exists because solvers that use the SMT-LIB FloatingPoint theory (`cbmc --bitwuzla`, `--cvc5`, `--fpa`) have a single NaN, so CBMC leaves a NaN's bits unconstrained when it converts a float to bits, and the bit-exact couplings fail spuriously. The default build is unchanged: its goto programs are identical to the ones built before the variant was added, apart from source locations and assertion texts.
+
 | Proof | What it proves |
 |---|---|
 | `uav_01_init` | Base case: the power-on states are coupled. |
