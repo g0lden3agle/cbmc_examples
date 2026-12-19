@@ -14,11 +14,20 @@
 #
 # Output: <outdir>/q31.c, <outdir>/<Block>.c (X2C library blocks with products) and
 # <outdir>/include/CommonFcts.h (X2C's header, whose lookupTableInt32 multiplies).
+#
+# Safe to run concurrently on one <outdir>: every `make` in a proof directory runs this script, and
+# bench/run_bench.py -j2 can run two configs of one proof at once. The copies are built in a private
+# staging directory ($OUT below) and each finished file is then renamed into <outdir>. A rename within one
+# file system is atomic, so another run or the compiler sees either the old copy or the new one (they are
+# identical), never a half-edited file. Editing in place made concurrent runs fail their match counts.
 set -euo pipefail
-OUT=$1
+DEST=$1
 X2C=$2
 HAND=$3
 FLOAT=${4:-0} # 1: the float multiplications of the input and output conversions are abstracted too (foc_fmul)
+mkdir -p "$DEST/include"
+OUT=$(mktemp -d "$DEST/.foc_uf_gen.XXXXXX") # staging directory, inside DEST so that the final mv is a rename
+trap 'rm -rf "$OUT"' EXIT
 mkdir -p "$OUT/include"
 
 # subst <src> <dst> <expected count> <sed -E expression> [more expressions...]
@@ -80,3 +89,10 @@ fi
 subst "$X2C/Controller/Common/CommonFcts.h" "$OUT/include/CommonFcts.h" 2 \
     's/\(int64\)\(int32\)\(tbl - value\) \* \(int64\)\(int32\)\(uint32\)\(\(uint32\)index & 0x00FFFFFFu\)/foc_mul64((int64)(int32)(tbl - value), (int64)(int32)(uint32)((uint32)index \& 0x00FFFFFFu))/' \
     's/#include "Target.h"/#include "Target.h"\n#include "foc_mul_uf.h"/'
+
+# --- install -------------------------------------------------------------------
+# One rename per file (see the top of the script). Every file is replaced, as before, so its time stamp still
+# changes on every run.
+(cd "$OUT" && find . -type f) | while IFS= read -r f; do
+    mv -f "$OUT/$f" "$DEST/$f"
+done
