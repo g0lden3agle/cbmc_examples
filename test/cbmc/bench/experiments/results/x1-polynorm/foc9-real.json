@@ -1,0 +1,520 @@
+{
+ "foc_04_filters|XD": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x1/cbmc",
+  "config": "XD",
+  "date": "2026-12-19 15:41:33",
+  "first_cnf": [
+   42497,
+   253592
+  ],
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "log": "experiments/results/x1-polynorm/foc9-logs/foc_04_filters/XD.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_04_filters",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.11548,
+   "postprocess_equation": 0.00280585,
+   "symex": 2.32712
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.01
+ },
+ "foc_04_filters|XD-poly": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x1/cbmc",
+  "config": "XD-poly",
+  "date": "2026-12-19 15:41:33",
+  "exp_stats": [
+   "polynorm: terms 3947, cache hits 6 (structurally distinct 4), atoms 69, capped 0, defs 130"
+  ],
+  "first_cnf": [
+   38168,
+   227950
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm"
+  ],
+  "log": "experiments/results/x1-polynorm/foc9-logs/foc_04_filters/XD-poly.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_04_filters",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.11742,
+   "postprocess_equation": 0.00252104,
+   "symex": 2.36373
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10_step_modes|XD": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x1/cbmc",
+  "config": "XD",
+  "date": "2026-12-19 15:46:33",
+  "first_cnf": [
+   149749,
+   868891
+  ],
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "log": "experiments/results/x1-polynorm/foc9-logs/foc_10_step_modes/XD.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10_step_modes",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.389074,
+   "postprocess_equation": 0.00501415,
+   "symex": 4.35977
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10_step_modes|XD-poly": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x1/cbmc",
+  "config": "XD-poly",
+  "date": "2026-12-19 15:46:33",
+  "exp_stats": [
+   "polynorm: terms 4964, cache hits 18 (structurally distinct 12), atoms 460, capped 0, defs 534"
+  ],
+  "first_cnf": [
+   145548,
+   844138
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm"
+  ],
+  "log": "experiments/results/x1-polynorm/foc9-logs/foc_10_step_modes/XD-poly.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10_step_modes",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.389964,
+   "postprocess_equation": 0.0048007,
+   "symex": 4.34043
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.01
+ },
+ "foc_10b_step_idq|XD": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x1/cbmc",
+  "config": "XD",
+  "date": "2026-12-19 15:51:33",
+  "first_cnf": [
+   77597,
+   526288
+  ],
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "log": "experiments/results/x1-polynorm/foc9-logs/foc_10b_step_idq/XD.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10b_step_idq",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.283402,
+   "postprocess_equation": 0.00287847,
+   "symex": 2.1014
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10b_step_idq|XD-poly": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x1/cbmc",
+  "config": "XD-poly",
+  "date": "2026-12-19 15:51:33",
+  "exp_stats": [
+   "polynorm: terms 4587, cache hits 10 (structurally distinct 7), atoms 259, capped 0, defs 375"
+  ],
+  "first_cnf": [
+   77597,
+   526288
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm"
+  ],
+  "log": "experiments/results/x1-polynorm/foc9-logs/foc_10b_step_idq/XD-poly.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10b_step_idq",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.284968,
+   "postprocess_equation": 0.00354963,
+   "symex": 2.13164
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.01
+ },
+ "foc_10d_step_clarke|XD": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x1/cbmc",
+  "config": "XD",
+  "date": "2026-12-19 15:56:33",
+  "first_cnf": [
+   27544,
+   90779
+  ],
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "log": "experiments/results/x1-polynorm/foc9-logs/foc_10d_step_clarke/XD.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10d_step_clarke",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0484481,
+   "postprocess_equation": 0.00155721,
+   "symex": 1.27858
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10d_step_clarke|XD-poly": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x1/cbmc",
+  "config": "XD-poly",
+  "date": "2026-12-19 15:56:33",
+  "exp_stats": [
+   "polynorm: terms 225, cache hits 2 (structurally distinct 0), atoms 78, capped 0, defs 102"
+  ],
+  "first_cnf": [
+   27544,
+   90779
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm"
+  ],
+  "log": "experiments/results/x1-polynorm/foc9-logs/foc_10d_step_clarke/XD-poly.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10d_step_clarke",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0490473,
+   "postprocess_equation": 0.00162472,
+   "symex": 1.28607
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10f_step_park|XD": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x1/cbmc",
+  "config": "XD",
+  "date": "2026-12-19 15:56:36",
+  "dyadic_stats": "Dyadic MRA ops: int=8, float=9, math=0, total_cells=22, max_depth=63, pure_dyadic=17, circuit_fallback=0, congruence_hits=0, lazy_congruence_lemmas=7",
+  "failed": 0,
+  "first_cnf": [
+   22316,
+   55634
+  ],
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "log": "experiments/results/x1-polynorm/foc9-logs/foc_10f_step_park/XD.log",
+  "max_rss_mb": 37.4,
+  "mem_limit_mb": 2000,
+  "proof": "foc_10f_step_park",
+  "properties": 4,
+  "rc": 0,
+  "refinement_iterations": 5,
+  "runtime": {
+   "convert_ssa": 0.0369362,
+   "decision_procedure": 0.558701,
+   "postprocess_equation": 0.00160312,
+   "solver": 0.52132,
+   "symex": 1.44923
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 2.53
+ },
+ "foc_10f_step_park|XD-poly": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x1/cbmc",
+  "config": "XD-poly",
+  "date": "2026-12-19 15:56:36",
+  "dyadic_stats": "Dyadic MRA ops: int=8, float=9, math=0, total_cells=22, max_depth=63, pure_dyadic=17, circuit_fallback=0, congruence_hits=0, lazy_congruence_lemmas=7",
+  "exp_stats": [
+   "polynorm: terms 254, cache hits 0 (structurally distinct 0), atoms 108, capped 0, defs 110"
+  ],
+  "failed": 0,
+  "first_cnf": [
+   22316,
+   55634
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm"
+  ],
+  "log": "experiments/results/x1-polynorm/foc9-logs/foc_10f_step_park/XD-poly.log",
+  "max_rss_mb": 37.7,
+  "mem_limit_mb": 2000,
+  "proof": "foc_10f_step_park",
+  "properties": 4,
+  "rc": 0,
+  "refinement_iterations": 5,
+  "runtime": {
+   "convert_ssa": 0.0360672,
+   "decision_procedure": 0.548777,
+   "postprocess_equation": 0.0015289,
+   "solver": 0.512465,
+   "symex": 1.38697
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 2.47
+ },
+ "foc_11_step_invpark_clarke|XD": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x1/cbmc",
+  "config": "XD",
+  "date": "2026-12-19 16:01:36",
+  "first_cnf": [
+   27614,
+   84518
+  ],
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "log": "experiments/results/x1-polynorm/foc9-logs/foc_11_step_invpark_clarke/XD.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_11_step_invpark_clarke",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0463185,
+   "postprocess_equation": 0.00160205,
+   "symex": 1.40474
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_11_step_invpark_clarke|XD-poly": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x1/cbmc",
+  "config": "XD-poly",
+  "date": "2026-12-19 16:01:36",
+  "exp_stats": [
+   "polynorm: terms 293, cache hits 2 (structurally distinct 0), atoms 121, capped 0, defs 182"
+  ],
+  "first_cnf": [
+   27614,
+   84518
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm"
+  ],
+  "log": "experiments/results/x1-polynorm/foc9-logs/foc_11_step_invpark_clarke/XD-poly.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_11_step_invpark_clarke",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0508059,
+   "postprocess_equation": 0.00177021,
+   "symex": 1.41761
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.01
+ },
+ "foc_11a_step_invpark|XD": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x1/cbmc",
+  "config": "XD",
+  "date": "2026-12-19 16:06:36",
+  "first_cnf": [
+   19141,
+   44882
+  ],
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "log": "experiments/results/x1-polynorm/foc9-logs/foc_11a_step_invpark/XD.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_11a_step_invpark",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0339775,
+   "postprocess_equation": 0.00193981,
+   "symex": 1.34932
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.01
+ },
+ "foc_11a_step_invpark|XD-poly": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x1/cbmc",
+  "config": "XD-poly",
+  "date": "2026-12-19 16:06:36",
+  "exp_stats": [
+   "polynorm: terms 240, cache hits 0 (structurally distinct 0), atoms 94, capped 0, defs 112"
+  ],
+  "first_cnf": [
+   19141,
+   44882
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm"
+  ],
+  "log": "experiments/results/x1-polynorm/foc9-logs/foc_11a_step_invpark/XD-poly.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_11a_step_invpark",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0334793,
+   "postprocess_equation": 0.00146565,
+   "symex": 1.3571
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_12c_step_qloop|XD": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x1/cbmc",
+  "config": "XD",
+  "date": "2026-12-19 16:11:36",
+  "first_cnf": [
+   30449,
+   101872
+  ],
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "log": "experiments/results/x1-polynorm/foc9-logs/foc_12c_step_qloop/XD.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_12c_step_qloop",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0542655,
+   "postprocess_equation": 0.00169757,
+   "symex": 1.41902
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_12c_step_qloop|XD-poly": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x1/cbmc",
+  "config": "XD-poly",
+  "date": "2026-12-19 16:11:36",
+  "exp_stats": [
+   "polynorm: terms 293, cache hits 4 (structurally distinct 2), atoms 119, capped 0, defs 177"
+  ],
+  "first_cnf": [
+   28373,
+   89396
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm"
+  ],
+  "log": "experiments/results/x1-polynorm/foc9-logs/foc_12c_step_qloop/XD-poly.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_12c_step_qloop",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.050874,
+   "postprocess_equation": 0.00177087,
+   "symex": 1.41786
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_14_step_vlim|XD": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x1/cbmc",
+  "config": "XD",
+  "date": "2026-12-19 16:16:36",
+  "first_cnf": [
+   22274,
+   76623
+  ],
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "log": "experiments/results/x1-polynorm/foc9-logs/foc_14_step_vlim/XD.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_14_step_vlim",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0516617,
+   "postprocess_equation": 0.00162364,
+   "symex": 1.27488
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_14_step_vlim|XD-poly": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x1/cbmc",
+  "config": "XD-poly",
+  "date": "2026-12-19 16:16:36",
+  "exp_stats": [
+   "polynorm: terms 644, cache hits 6 (structurally distinct 5), atoms 103, capped 0, defs 123"
+  ],
+  "first_cnf": [
+   22212,
+   76406
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm"
+  ],
+  "log": "experiments/results/x1-polynorm/foc9-logs/foc_14_step_vlim/XD-poly.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_14_step_vlim",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0509358,
+   "postprocess_equation": 0.00173633,
+   "symex": 1.287
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ }
+}

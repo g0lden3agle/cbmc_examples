@@ -1,0 +1,28 @@
+27 runs, timeout 120s, -j1
+assoc_u32                    XA       TO 120s
+assoc_u32                    XD       TO 120s
+assoc_u32                    Bzb      ✓ 0.2s
+binomial_u16                 XA       TO 120s
+binomial_u16                 XD       TO 120s
+binomial_u16                 Bzb      ✓ 0.1s
+distrib_mutant               XA       ✗ 0.1s (4946/26200)
+distrib_mutant               XD       ✗ 0.1s (715/2776)
+distrib_mutant               Bzb      ERROR 0.1s
+distrib_u32                  XA       TO 120s
+distrib_u32                  XD       TO 120s
+distrib_u32                  Bzb      ✓ 0.1s
+float_assoc_mutant           XA       ✗ 0.1s (5182/20585)
+float_assoc_mutant           XD       ✗ 0.3s (325/161)
+float_assoc_mutant           Bzb      ERROR 0.1s
+float_mul_comm               XA       TO 120s
+float_mul_comm               XD       ✓ 0.1s (161/0)
+float_mul_comm               Bzb      ✓ 0.1s
+mul_comm_64                  XA       TO 120s
+mul_comm_64                  XD       ✓ 0.1s (398/855)
+mul_comm_64                  Bzb      ✓ 0.1s
+mul_comm_mutant              XA       ✗ 0.1s (13747/72882)
+mul_comm_mutant              XD       ✗ 0.1s (592/1657)
+mul_comm_mutant              Bzb      ERROR 0.1s
+trunc_hom                    XA       TO 120s
+trunc_hom                    XD       TO 120s
+trunc_hom                    Bzb      ✓ 0.1s

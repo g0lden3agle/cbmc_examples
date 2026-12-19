@@ -1,0 +1,35 @@
+2 runs: 2 proofs x 1 configs, timeout 300s, -j1
+uav_04_washout_block         XD      ✓ 0s (sat 0s)
+uav_10_step_modes            XD      ✓ 60s (sat 0s)
+1 runs: 1 proofs x 1 configs, timeout 120s, -j1
+uav_02_math_blocks           XD      TO (120s)
+22 runs, timeout 120s, -j1
+assoc_u32                    XA-poly  ✓ 0.1s (3201/16622)
+assoc_u32                    XD-poly  ✓ 0.1s (380/1006)
+binomial_u16                 XA-poly  ✓ 0.1s (465/2176)
+binomial_u16                 XD-poly  ✓ 0.1s (158/480)
+distrib_mutant               XA-poly  ✗ 0.1s (4946/26200)
+distrib_mutant               XD-poly  ✗ 0.1s (715/2776)
+distrib_u32                  XA-poly  ✓ 0.1s (1745/8752)
+distrib_u32                  XD-poly  ✓ 0.1s (334/944)
+float_assoc_mutant           XA-poly  ✗ 0.1s (5182/20585)
+float_assoc_mutant           XD-poly  ✗ 0.3s (325/161)
+float_mul_comm               XA-poly  ✓ 0.1s (3089/14497)
+float_mul_comm               XD-poly  ✓ 0.1s (161/0)
+mul_comm_64                  XA-poly  ✓ 0.1s (6873/36040)
+mul_comm_64                  XD-poly  ✓ 0.1s (398/855)
+mul_comm_mutant              XA-poly  ✗ 0.1s (7067/36842)
+mul_comm_mutant              XD-poly  ✗ 0.1s (592/1657)
+ssa_binomial                 XA-poly  ✓ 0.1s (548/2277)
+ssa_binomial                 XD-poly  ✓ 0.1s (241/581)
+ssa_binomial_mutant          XA-poly  ✗ 4.7s (1742/8621)
+ssa_binomial_mutant          XD-poly  ✗ 15.9s (554/2067)
+trunc_hom                    XA-poly  ✓ 0.1s (537/2200)
+trunc_hom                    XD-poly  ✓ 0.1s (222/480)
+6 runs, timeout 120s, -j1
+ssa_binomial                 XA       TO 120s
+ssa_binomial                 XD       TO 120s
+ssa_binomial                 Bzb      TO 120s
+ssa_binomial_mutant          XA       ✗ 56.5s (2134/10773)
+ssa_binomial_mutant          XD       ✗ 44.8s (677/2753)
+ssa_binomial_mutant          Bzb      ERROR 0.1s

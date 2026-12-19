@@ -1,0 +1,91 @@
+{
+ "uav_02_math_blocks|XD": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/x1/cbmc",
+  "config": "XD",
+  "date": "2026-12-19 15:26:22",
+  "first_cnf": [
+   18027,
+   62116
+  ],
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "log": "experiments/results/x1-polynorm/invariance-logs/uav_02_math_blocks/XD.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_02_math_blocks",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0255664,
+   "postprocess_equation": 0.000546359,
+   "symex": 0.0585337
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 120.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 120.0
+ },
+ "uav_04_washout_block|XD": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/x1/cbmc",
+  "config": "XD",
+  "date": "2026-12-19 15:23:22",
+  "dyadic_stats": "Dyadic MRA ops: int=0, float=5, math=0, total_cells=0, max_depth=0, pure_dyadic=5, circuit_fallback=0, congruence_hits=5, lazy_congruence_lemmas=0",
+  "failed": 0,
+  "first_cnf": [
+   810,
+   962
+  ],
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "log": "experiments/results/x1-polynorm/invariance-logs/uav_04_washout_block/XD.log",
+  "max_rss_mb": 16.1,
+  "mem_limit_mb": 2000,
+  "proof": "uav_04_washout_block",
+  "properties": 75,
+  "rc": 0,
+  "refinement_iterations": 1,
+  "runtime": {
+   "convert_ssa": 0.00109527,
+   "decision_procedure": 0.00131711,
+   "postprocess_equation": 0.000101025,
+   "solver": 0.000149727,
+   "symex": 0.0115902
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.07
+ },
+ "uav_10_step_modes|XD": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/x1/cbmc",
+  "config": "XD",
+  "date": "2026-12-19 15:24:22",
+  "dyadic_stats": "Dyadic MRA ops: int=0, float=42, math=0, total_cells=0, max_depth=0, pure_dyadic=42, circuit_fallback=0, congruence_hits=0, lazy_congruence_lemmas=0",
+  "failed": 0,
+  "first_cnf": [
+   133304,
+   267798
+  ],
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "log": "experiments/results/x1-polynorm/invariance-logs/uav_10_step_modes/XD.log",
+  "max_rss_mb": 105.9,
+  "mem_limit_mb": 2000,
+  "proof": "uav_10_step_modes",
+  "properties": 1,
+  "rc": 0,
+  "refinement_iterations": 1,
+  "runtime": {
+   "convert_ssa": 0.178375,
+   "decision_procedure": 0.628802,
+   "postprocess_equation": 0.0123632,
+   "solver": 0.448591,
+   "symex": 58.361
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 59.8
+ }
+}
