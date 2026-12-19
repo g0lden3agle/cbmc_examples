@@ -49,6 +49,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PROOFS = HERE.parent / "proofs"
 HOME = Path.home()
+SOLVERS = HERE / "solvers"  # SMT solver wrappers and solvers/build_bitwuzla.sh
 
 
 def binary(env, default):
@@ -64,8 +65,8 @@ def configs():
     fork_cad = binary("CBMC_FORK_CADICAL", HOME / "cbmc/bench-cadical/build/bin/cbmc")
     patched_cad = binary("CBMC_PATCHED_CADICAL", HOME / "cbmc-lazy-congruence/bench-cadical/build/bin/cbmc")
     dy = ["--refine-dyadic"]
-    bitwuzla = str(HOME / "cbmc-bench/bitwuzla/build/src/main/bitwuzla")  # built by cbmc-dyadic-upstream/tools/build_bitwuzla.sh
-    UP = HOME / "cbmc-dyadic-upstream"
+    # built by solvers/build_bitwuzla.sh; the solvers/smt2-bv-bitwuzla*.sh wrappers read $BITWUZLA too
+    bitwuzla = binary("BITWUZLA", HOME / "cbmc-bench/bitwuzla/build/src/main/bitwuzla")
     # upstream develop (231236a902) + fix for float members of flattened structs in SMT2 FPA mode
     smt2fix = binary("CBMC_SMT2FIX", HOME / "cbmc-bench/smt2-fpa-struct/build/bin/cbmc")
     cad = ["--sat-solver", "cadical"]
@@ -105,7 +106,7 @@ def configs():
         "Rucs": (refcong, ["--refine-arithmetic", "--refine-congruence", "--refine-one-shot-simplifier"],
                  "Ruc with the MiniSat preprocessor run only once (fork default)"),
         # Eager bit-blasting with float-operation sharing on operand literals
-        # (cbmc-dyadic-upstream/results/share-float-ops).
+        # (experiments/results/share-float-ops).
         "Ap": (refcong, [], "upstream develop, eager (prototype build, flags off)"),
         # As was run with prototype patch v4 (float arithmetic only). The flag
         # now also shares typecasts and integer ops (patch v5): new runs are Ax.
@@ -115,13 +116,13 @@ def configs():
                "upstream develop, eager + reuse float, typecast and integer circuits with identical operand literals"),
         "Ap-cad": (refcong, ["--sat-solver", "cadical"], "Ap with CaDiCaL"),
         "Ax-cad": (refcong, ["--share-float-ops", "--sat-solver", "cadical"], "Ax with CaDiCaL"),
-        # SMT back ends (cbmc-dyadic-upstream/results/smt-solvers). Bit-precise:
+        # SMT back ends (experiments/results/smt-solvers). Bit-precise:
         # CBMC bit-blasts floats, the solver sees QF_AUFBV, same question as CBMC.
-        "Bzb": (refcong, ["--boolector", "--external-smt2-solver", str(UP / "tools/smt2-bv-bitwuzla.sh")],
+        "Bzb": (refcong, ["--boolector", "--external-smt2-solver", str(SOLVERS / "smt2-bv-bitwuzla.sh")],
                 "Bitwuzla 0.11.1, floats bit-blasted by CBMC (Boolector mode, QF_AUFBV)"),
-        "Bzbn": (refcong, ["--boolector", "--external-smt2-solver", str(UP / "tools/smt2-bv-bitwuzla-noabs.sh")],
+        "Bzbn": (refcong, ["--boolector", "--external-smt2-solver", str(SOLVERS / "smt2-bv-bitwuzla-noabs.sh")],
                  "Bzb with Bitwuzla's abstraction module off (--no-abstraction)"),
-        "Cvb": (refcong, ["--boolector", "--external-smt2-solver", str(UP / "tools/smt2-bv-cvc5.sh")],
+        "Cvb": (refcong, ["--boolector", "--external-smt2-solver", str(SOLVERS / "smt2-bv-cvc5.sh")],
                 "cvc5 1.3.2, floats bit-blasted by CBMC (Boolector mode, QF_AUFBV)"),
         "Msb": (refcong, ["--mathsat"], "MathSAT 5.6.20, floats bit-blasted by CBMC (MathSAT mode without --fpa)"),
         "Z3b": (refcong, ["--z3"], "z3 4.13.3, floats bit-blasted by CBMC (z3 mode without --fpa)"),
@@ -133,7 +134,7 @@ def configs():
         "Cv": (smt2fix, ["--cvc5"], "cvc5 1.3.2, SMT-LIB FP theory, CBMC's cvc5 options"),
         "Ms": (smt2fix, ["--mathsat", "--fpa"],
                "MathSAT 5.6.20, SMT-LIB FP theory, CBMC's options (FP by eager bit-blasting)"),
-        "Msa": (smt2fix, ["--mathsat", "--fpa", "--external-smt2-solver", str(UP / "tools/mathsat-acdcl.sh")],
+        "Msa": (smt2fix, ["--mathsat", "--fpa", "--external-smt2-solver", str(SOLVERS / "mathsat-acdcl.sh")],
                 "MathSAT 5.6.20, SMT-LIB FP theory, ACDCL with interval domain (-theory.fp.mode=2)"),
         "Z3": (smt2fix, ["--z3", "--fpa"], "z3 4.13.3, SMT-LIB FP theory"),
         "E0": (fork, dy + ["--max-dyadic-splits", "0"],
