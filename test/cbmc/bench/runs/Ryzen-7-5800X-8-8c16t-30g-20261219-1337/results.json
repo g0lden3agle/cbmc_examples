@@ -1,0 +1,313 @@
+{
+ "schema": "cbmc-examples-bench/1",
+ "suite": "quick",
+ "suite_description": "For comparing machines: proofs that the reference machine finished in under 200 s, with eager bit-blasting (A0, Au), the dyadic refinement (B, B-cad, C2-cad) and lazy congruence (D, D-cad), MiniSat and CaDiCaL.",
+ "tag": "Ryzen-7-5800X-8-8c16t-30g-20261219-1337",
+ "status": "complete",
+ "started": "2026-12-19T13:37:45",
+ "written": "2026-12-19T13:37:50",
+ "cbmc_examples": {
+  "commit": "f3b8b4eed518a6c7264616e66a437287d7c0d41d",
+  "branch": "main",
+  "local_changes": false
+ },
+ "settings": {
+  "timeout_s": [
+   900
+  ],
+  "jobs": 8,
+  "jobs_source": "auto",
+  "mem_limit_mb": 2000,
+  "mem_source": "auto",
+  "mem_target_mb": 2000,
+  "reserve_mb": 4646,
+  "usable_mb": 26333,
+  "tmpdir": "~/cbmc-repro/tmp",
+  "binaries": "~/cbmc-repro",
+  "binaries_set_by_user": []
+ },
+ "parts": [
+  {
+   "configs": [
+    "D",
+    "D-cad"
+   ],
+   "proofs": "uav_01_init,uav_10_step_modes,uav_11_step_filters,uav_12_step_rudder,uav_14_step_gps,uav_16_step_longitudinal",
+   "timeout_s": 900
+  },
+  {
+   "configs": [
+    "B",
+    "B-cad",
+    "C2-cad"
+   ],
+   "proofs": "uav_02_math_blocks,uav_04_washout_block",
+   "timeout_s": 900
+  },
+  {
+   "configs": [
+    "A0",
+    "Au"
+   ],
+   "proofs": "uav_01_init,uav_10_step_modes",
+   "timeout_s": 900
+  }
+ ],
+ "skipped": [],
+ "machine": {
+  "collected": "2026-12-19 13:37:45 EST",
+  "cpu": {
+   "logical_cpus": 16,
+   "model": "AMD Ryzen 7 5800X 8-Core Processor",
+   "sockets": "1",
+   "threads_per_core": "2",
+   "max_mhz": "5363.0771",
+   "l2_cache": "4 MiB (8 instances)",
+   "l3_cache": "32 MiB (1 instance)",
+   "hypervisor": null,
+   "physical_cores": 8,
+   "governor": "powersave"
+  },
+  "memory": {
+   "mem_total_mb": 30979,
+   "mem_available_mb": 27855,
+   "swap_total_mb": 8191
+  },
+  "os": {
+   "kernel": "Linux 7.0.0-48-generic",
+   "arch": "x86_64",
+   "os": "Ubuntu 26.04.1 LTS",
+   "tmp": "tmpfs 15.1G"
+  },
+  "tools": {
+   "gcc": {
+    "path": "/usr/bin/gcc",
+    "version": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+   },
+   "g++": {
+    "path": "/usr/bin/g++",
+    "version": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+   },
+   "cmake": {
+    "path": "/usr/bin/cmake",
+    "version": "cmake version 4.2.3"
+   },
+   "ninja": {
+    "path": "/usr/bin/ninja",
+    "version": "1.13.2"
+   },
+   "make": {
+    "path": "/usr/bin/make",
+    "version": "GNU Make 4.4.1"
+   },
+   "bison": {
+    "path": "/usr/bin/bison",
+    "version": "bison (GNU Bison) 3.8.2"
+   },
+   "flex": {
+    "path": "/usr/bin/flex",
+    "version": "flex 2.6.4"
+   },
+   "ccache": {
+    "path": "/usr/bin/ccache",
+    "version": "ccache version 4.12.3"
+   },
+   "git": {
+    "path": "/usr/bin/git",
+    "version": "git version 2.53.0"
+   },
+   "python3": {
+    "path": "/usr/bin/python3",
+    "version": "Python 3.14.4"
+   },
+   "time": {
+    "path": "/usr/bin/time",
+    "version": "time (GNU Time) UNKNOWN"
+   },
+   "curl": {
+    "path": "/usr/bin/curl",
+    "version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 ..."
+   },
+   "m4": {
+    "path": "/usr/bin/m4",
+    "version": "m4 (GNU M4) 1.4.21"
+   },
+   "pkg-config": {
+    "path": "/usr/bin/pkg-config",
+    "version": "2.5.1"
+   },
+   "goto-cc": {
+    "path": "/usr/bin/goto-cc",
+    "version": "gcc (goto-cc 6.6.0 (cbmc-6.6.0)) 15.2.0"
+   },
+   "cbmc": {
+    "path": "/usr/bin/cbmc",
+    "version": "6.6.0 (cbmc-6.6.0)"
+   },
+   "litani": {
+    "path": "/usr/bin/litani",
+    "version": "1.29.0"
+   },
+   "cbmc-viewer": {
+    "path": null,
+    "version": null
+   },
+   "z3": {
+    "path": "/usr/bin/z3",
+    "version": "Z3 version 4.13.3 - 64 bit"
+   },
+   "cvc5": {
+    "path": "/usr/bin/cvc5",
+    "version": "This is cvc5 version 1.3.2"
+   },
+   "mathsat": {
+    "path": "/usr/local/bin/mathsat",
+    "version": "MathSAT5 version 5.6.20 (56d63fcddd13) (Nov 12 2026 14:55:43, gmp 6.2.0, gcc 9.4.0, 64-..."
+   },
+   "bitwuzla": {
+    "path": null,
+    "version": null
+   }
+  },
+  "packages": {
+   "cbmc": "6.6.0-4ubuntu2",
+   "cvc5": "1.3.2-1build1",
+   "z3": "4.13.3-1build1"
+  },
+  "cbmc_binaries": [
+   {
+    "binary": "/usr/bin/cbmc",
+    "present": true,
+    "version": "6.6.0 (cbmc-6.6.0)",
+    "configs": [
+     "A0"
+    ]
+   },
+   {
+    "binary": "~/cbmc-repro/cbmc/build/bin/cbmc",
+    "present": true,
+    "version": "6.11.0 (cbmc-6.11.0-367-g9cfe6859de)",
+    "commit": "9cfe6859de",
+    "local_changes_sha1": null,
+    "cmake": {
+     "CMAKE_BUILD_TYPE": "Release",
+     "WITH_JBMC": "OFF",
+     "sat_impl": "minisat2"
+    },
+    "configs": [
+     "A",
+     "R",
+     "B",
+     "C1",
+     "C2",
+     "C",
+     "E0"
+    ]
+   },
+   {
+    "binary": "~/cbmc-repro/cbmc-lazy-congruence/build/bin/cbmc",
+    "present": true,
+    "version": "6.11.0 (cbmc-6.11.0-368-gb9dcf50190)",
+    "commit": "b9dcf50190",
+    "local_changes_sha1": null,
+    "cmake": {
+     "CMAKE_BUILD_TYPE": "Release",
+     "WITH_JBMC": "OFF",
+     "sat_impl": "minisat2"
+    },
+    "configs": [
+     "D",
+     "D0",
+     "E",
+     "P",
+     "Du",
+     "Pu"
+    ]
+   },
+   {
+    "binary": "~/cbmc-repro/cbmc-refine-congruence/bench-cadical/build/bin/cbmc",
+    "present": false,
+    "configs": [
+     "Ru",
+     "Ruc",
+     "Ruc-cad",
+     "Rucn",
+     "Rucs",
+     "Ap",
+     "As",
+     "Ax",
+     "Ap-cad",
+     "Ax-cad",
+     "Bzb",
+     "Bzbn",
+     "Cvb",
+     "Msb",
+     "Z3b"
+    ]
+   },
+   {
+    "binary": "~/cbmc-repro/cbmc-smt2-fpa-struct/build/bin/cbmc",
+    "present": false,
+    "configs": [
+     "Bz",
+     "Cv",
+     "Ms",
+     "Msa",
+     "Z3"
+    ]
+   },
+   {
+    "binary": "~/cbmc-repro/cbmc-upstream/bench-cadical/build/bin/cbmc",
+    "present": true,
+    "version": "6.11.0 (cbmc-6.11.0)",
+    "commit": "820ff0f555",
+    "local_changes_sha1": null,
+    "cmake": {
+     "CMAKE_BUILD_TYPE": "Release",
+     "WITH_JBMC": "OFF",
+     "sat_impl": "minisat2;cadical"
+    },
+    "configs": [
+     "Au",
+     "A-cad"
+    ]
+   },
+   {
+    "binary": "~/cbmc-repro/cbmc/bench-cadical/build/bin/cbmc",
+    "present": true,
+    "version": "6.11.0 (cbmc-6.11.0-367-g9cfe6859de)",
+    "commit": "9cfe6859de",
+    "local_changes_sha1": null,
+    "cmake": {
+     "CMAKE_BUILD_TYPE": "Release",
+     "WITH_JBMC": "OFF",
+     "sat_impl": "minisat2;cadical"
+    },
+    "configs": [
+     "Af-cad",
+     "R-cad",
+     "B-cad",
+     "C1-cad",
+     "C2-cad",
+     "C-cad"
+    ]
+   },
+   {
+    "binary": "~/cbmc-repro/cbmc-lazy-congruence/bench-cadical/build/bin/cbmc",
+    "present": true,
+    "version": "6.11.0 (cbmc-6.11.0-368-gb9dcf50190)",
+    "commit": "b9dcf50190",
+    "local_changes_sha1": null,
+    "cmake": {
+     "CMAKE_BUILD_TYPE": "Release",
+     "WITH_JBMC": "OFF",
+     "sat_impl": "minisat2;cadical"
+    },
+    "configs": [
+     "D-cad"
+    ]
+   }
+  ]
+ },
+ "runs": []
+}
