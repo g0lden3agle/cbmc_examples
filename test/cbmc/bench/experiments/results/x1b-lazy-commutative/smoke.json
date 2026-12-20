@@ -1,0 +1,67 @@
+{
+ "uav_04_washout_block|XD-comm": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/x1b/cbmc",
+  "config": "XD-comm",
+  "date": "2026-12-20 14:25:25",
+  "dyadic_stats": "Dyadic MRA ops: int=0, float=5, math=0, total_cells=0, max_depth=0, pure_dyadic=5, circuit_fallback=0, congruence_hits=5, lazy_congruence_lemmas=0, lazy_commutative_lemmas=0",
+  "failed": 0,
+  "first_cnf": [
+   810,
+   962
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--dyadic-lazy-commutative"
+  ],
+  "log": "experiments/results/x1b-lazy-commutative/smoke-logs/uav_04_washout_block/XD-comm.log",
+  "max_rss_mb": 15.7,
+  "mem_limit_mb": 2000,
+  "proof": "uav_04_washout_block",
+  "properties": 75,
+  "rc": 0,
+  "refinement_iterations": 1,
+  "runtime": {
+   "convert_ssa": 0.00115229,
+   "decision_procedure": 0.00130834,
+   "postprocess_equation": 0.000131721,
+   "symex": 0.0122111
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.07
+ },
+ "uav_10_step_modes|XD-comm": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/x1b/cbmc",
+  "config": "XD-comm",
+  "date": "2026-12-20 14:26:57",
+  "dyadic_stats": "Dyadic MRA ops: int=0, float=42, math=0, total_cells=0, max_depth=0, pure_dyadic=42, circuit_fallback=0, congruence_hits=0, lazy_congruence_lemmas=0, lazy_commutative_lemmas=0",
+  "failed": 0,
+  "first_cnf": [
+   133304,
+   267798
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--dyadic-lazy-commutative"
+  ],
+  "log": "experiments/results/x1b-lazy-commutative/smoke-logs/uav_10_step_modes/XD-comm.log",
+  "max_rss_mb": 105.3,
+  "mem_limit_mb": 2000,
+  "proof": "uav_10_step_modes",
+  "properties": 1,
+  "rc": 0,
+  "refinement_iterations": 1,
+  "runtime": {
+   "convert_ssa": 0.177396,
+   "decision_procedure": 0.63554,
+   "postprocess_equation": 0.0110656,
+   "solver": 0.456283,
+   "symex": 90.3399
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 92.19
+ }
+}

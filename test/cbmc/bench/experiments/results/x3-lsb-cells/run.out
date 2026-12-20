@@ -1,0 +1,39 @@
+== invariance 16:27:21
+2 runs: 2 proofs x 1 configs, timeout 300s, -j1
+uav_04_washout_block         XD      ✓ 0s (sat 0s)
+uav_10_step_modes            XD      ✓ 65s (sat 0s)
+1 runs: 1 proofs x 1 configs, timeout 120s, -j1
+uav_02_math_blocks           XD      TO (120s)
+== micro 16:30:48
+12 runs, timeout 120s, -j1
+int_q15_mult_lsb             XD       ✓ 0.1s (7055/36910)
+int_q15_mult_lsb             XD-lsb   ✓ 0.1s (7055/36910)
+int_q15_mult_lsb             Bzb      ✓ 3.9s
+lsb_identity                 XD       ✓ 0.3s (309/759)
+lsb_identity                 XD-lsb   ✓ 0.2s (309/759)
+lsb_identity                 Bzb      ✓ 0.1s
+lsb_mutant                   XD       ✗ 0.1s (309/760)
+lsb_mutant                   XD-lsb   ✗ 0.1s (309/760)
+lsb_mutant                   Bzb      ERROR 0.1s
+parity_product               XD       ✓ 0.1s (177/512)
+parity_product               XD-lsb   ✓ 0.1s (177/512)
+parity_product               Bzb      ✓ 0.1s
+== blinky 16:30:53
+4 runs: 2 proofs x 2 configs, timeout 300s, -j1
+blinky_04_led_inductive      XD      ✓ 0s (sat 0s)
+blinky_04_led_inductive      XD-lsb  ✓ 1s (sat 0s)
+blinky_05_master_inductive   XD      ✓ 1s (sat 0s)
+blinky_05_master_inductive   XD-lsb  ✓ 1s (sat 0s)
+== wait for X6 16:31:12
+== foc9 17:03:14
+9 runs: 9 proofs x 1 configs, timeout 300s, -j2
+foc_04_filters               XD-lsb  TO (300s)
+foc_10_step_modes            XD-lsb  TO (300s)
+foc_10b_step_idq             XD-lsb  TO (300s)
+foc_10d_step_clarke          XD-lsb  TO (300s)
+foc_10f_step_park            XD-lsb  ✓ 37s (sat 35s)
+foc_11_step_invpark_clarke   XD-lsb  TO (300s)
+foc_11a_step_invpark         XD-lsb  TO (300s)
+foc_12c_step_qloop           XD-lsb  TO (300s)
+foc_14_step_vlim             XD-lsb  TO (300s)
+== done 17:25:41

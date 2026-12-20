@@ -1,0 +1,273 @@
+{
+ "foc_04_filters|XD-lsb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x3/cbmc",
+  "config": "XD-lsb",
+  "date": "2026-12-19 17:10:04",
+  "first_cnf": [
+   42497,
+   253592
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--dyadic-lsb-cells"
+  ],
+  "log": "experiments/results/x3-lsb-cells/foc9-logs/foc_04_filters/XD-lsb.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_04_filters",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.112643,
+   "postprocess_equation": 0.00312327,
+   "symex": 2.31777
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10_step_modes|XD-lsb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x3/cbmc",
+  "config": "XD-lsb",
+  "date": "2026-12-19 17:10:04",
+  "exp_stats": [
+   "Found spurious '17/*' (dyadic LSB slice k=32, lsb lemmas 4)"
+  ],
+  "first_cnf": [
+   149749,
+   868891
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--dyadic-lsb-cells"
+  ],
+  "log": "experiments/results/x3-lsb-cells/foc9-logs/foc_10_step_modes/XD-lsb.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10_step_modes",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.387224,
+   "postprocess_equation": 0.00487519,
+   "symex": 4.43151
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.01
+ },
+ "foc_10b_step_idq|XD-lsb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x3/cbmc",
+  "config": "XD-lsb",
+  "date": "2026-12-19 17:15:04",
+  "exp_stats": [
+   "Found spurious '19/*' (dyadic LSB slice k=16, lsb lemmas 2)"
+  ],
+  "first_cnf": [
+   77597,
+   526288
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--dyadic-lsb-cells"
+  ],
+  "log": "experiments/results/x3-lsb-cells/foc9-logs/foc_10b_step_idq/XD-lsb.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10b_step_idq",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.233233,
+   "postprocess_equation": 0.00294666,
+   "symex": 2.20976
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10d_step_clarke|XD-lsb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x3/cbmc",
+  "config": "XD-lsb",
+  "date": "2026-12-19 17:15:04",
+  "first_cnf": [
+   27544,
+   90779
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--dyadic-lsb-cells"
+  ],
+  "log": "experiments/results/x3-lsb-cells/foc9-logs/foc_10d_step_clarke/XD-lsb.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10d_step_clarke",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0474937,
+   "postprocess_equation": 0.00208576,
+   "symex": 1.29634
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10f_step_park|XD-lsb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x3/cbmc",
+  "config": "XD-lsb",
+  "date": "2026-12-19 17:15:41",
+  "dyadic_stats": "Dyadic MRA ops: int=8, float=9, math=0, total_cells=8, max_depth=32, pure_dyadic=9, circuit_fallback=8, congruence_hits=0, lazy_congruence_lemmas=7",
+  "exp_stats": [
+   "Dyadic LSB cells: lsb lemmas 24, max k 64, exact 8"
+  ],
+  "failed": 0,
+  "first_cnf": [
+   22316,
+   55634
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--dyadic-lsb-cells"
+  ],
+  "log": "experiments/results/x3-lsb-cells/foc9-logs/foc_10f_step_park/XD-lsb.log",
+  "max_rss_mb": 107.6,
+  "mem_limit_mb": 2000,
+  "proof": "foc_10f_step_park",
+  "properties": 4,
+  "rc": 0,
+  "refinement_iterations": 6,
+  "runtime": {
+   "convert_ssa": 0.0371113,
+   "decision_procedure": 35.0561,
+   "postprocess_equation": 0.00208711,
+   "solver": 35.0185,
+   "symex": 1.37548
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 36.96
+ },
+ "foc_11_step_invpark_clarke|XD-lsb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x3/cbmc",
+  "config": "XD-lsb",
+  "date": "2026-12-19 17:20:04",
+  "exp_stats": [
+   "Found spurious '8/*' (dyadic LSB slice k=32, lsb lemmas 4)"
+  ],
+  "first_cnf": [
+   27614,
+   84518
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--dyadic-lsb-cells"
+  ],
+  "log": "experiments/results/x3-lsb-cells/foc9-logs/foc_11_step_invpark_clarke/XD-lsb.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_11_step_invpark_clarke",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0469871,
+   "postprocess_equation": 0.00154849,
+   "symex": 1.42036
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_11a_step_invpark|XD-lsb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x3/cbmc",
+  "config": "XD-lsb",
+  "date": "2026-12-19 17:20:41",
+  "exp_stats": [
+   "Found spurious '8/*' (dyadic LSB slice k=32, lsb lemmas 4)"
+  ],
+  "first_cnf": [
+   19141,
+   44882
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--dyadic-lsb-cells"
+  ],
+  "log": "experiments/results/x3-lsb-cells/foc9-logs/foc_11a_step_invpark/XD-lsb.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_11a_step_invpark",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0333733,
+   "postprocess_equation": 0.00184491,
+   "symex": 1.41551
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_12c_step_qloop|XD-lsb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x3/cbmc",
+  "config": "XD-lsb",
+  "date": "2026-12-19 17:25:04",
+  "exp_stats": [
+   "Found spurious '8/*' (dyadic LSB slice k=32, lsb lemmas 4)"
+  ],
+  "first_cnf": [
+   30449,
+   101872
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--dyadic-lsb-cells"
+  ],
+  "log": "experiments/results/x3-lsb-cells/foc9-logs/foc_12c_step_qloop/XD-lsb.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_12c_step_qloop",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0555675,
+   "postprocess_equation": 0.00207965,
+   "symex": 1.52584
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_14_step_vlim|XD-lsb": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x3/cbmc",
+  "config": "XD-lsb",
+  "date": "2026-12-19 17:25:41",
+  "exp_stats": [
+   "Found spurious '4/*' (dyadic LSB slice k=8, lsb lemmas 2)"
+  ],
+  "first_cnf": [
+   22274,
+   76623
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--dyadic-lsb-cells"
+  ],
+  "log": "experiments/results/x3-lsb-cells/foc9-logs/foc_14_step_vlim/XD-lsb.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_14_step_vlim",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0504502,
+   "postprocess_equation": 0.0018667,
+   "symex": 1.36033
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ }
+}

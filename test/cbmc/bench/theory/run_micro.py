@@ -33,7 +33,7 @@ import run_bench  # noqa: E402  (config table and log parser)
 
 # flags a .desc may pin that belong to the configuration, not to the test
 CONFIG_FLAGS = {"--polynorm", "--polynorm-shifts", "--dyadic-lsb-cells", "--dyadic-class-lemmas", "--refine-dyadic",
-                "--refine-arithmetic", "--share-float-ops", "--refine-congruence"}
+                "--refine-arithmetic", "--share-float-ops", "--refine-congruence", "--dyadic-lazy-commutative", "--polynorm-debug"}
 CONFIG_FLAGS_WITH_ARG = {"--dyadic-dump-witnesses", "--sat-solver"}
 
 

@@ -1,0 +1,37 @@
+== invariance 14:06:43
+2 runs: 2 proofs x 1 configs, timeout 300s, -j1
+uav_04_washout_block         XD      ✓ 0s (sat 0s)
+uav_10_step_modes            XD      ✓ 60s (sat 0s)
+== micro 14:08:04
+15 runs, timeout 120s, -j2
+lazy_comm_float              XD-comm  ✓ 0.1s (485/611)
+lazy_comm_float              XD       ✓ 0.1s (485/611)
+lazy_comm_float              Bzb      ERROR 0.0s
+lazy_comm_float_mutant       XD       ✗ 0.2s (581/929)
+lazy_comm_float_mutant       Bzb      ERROR 0.0s
+lazy_comm_float_mutant       XD-comm  ✗ 0.2s (581/929)
+lazy_comm_int                XD-comm  ✓ 0.1s (799/2481)
+lazy_comm_int                Bzb      ERROR 0.0s
+lazy_comm_int                XD       ✓ 0.1s (799/2481)
+lazy_comm_int_mutant         XD       ✗ 0.4s (895/2799)
+lazy_comm_int_mutant         Bzb      ERROR 0.0s
+lazy_comm_int_mutant         XD-comm  ✗ 0.4s (895/2799)
+lazy_comm_q31                XD       ✓ 0.1s (831/2577)
+lazy_comm_q31                Bzb      ERROR 0.0s
+lazy_comm_q31                XD-comm  ✓ 0.1s (831/2577)
+== foc9 14:08:05
+9 runs: 9 proofs x 1 configs, timeout 300s, -j2
+foc_04_filters               XD-comm TO (300s)
+foc_10_step_modes            XD-comm TO (300s)
+foc_10b_step_idq             XD-comm TO (300s)
+foc_10d_step_clarke          XD-comm TO (300s)
+foc_10f_step_park            XD-comm ✓ 2s (sat 0s)
+foc_11a_step_invpark         XD-comm ✓ 2s (sat 0s)
+foc_11_step_invpark_clarke   XD-comm TO (300s)
+foc_14_step_vlim             XD-comm ✓ 4s (sat 2s)
+foc_12c_step_qloop           XD-comm TO (300s)
+== smoke 14:25:02
+2 runs: 2 proofs x 1 configs, timeout 300s, -j1
+uav_04_washout_block         XD-comm ✓ 0s (sat 0s)
+uav_10_step_modes            XD-comm ✓ 92s (sat 0s)
+== done 14:26:57

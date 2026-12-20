@@ -165,6 +165,7 @@ def configs():
         "XD-shift": (exp, dy + ["--polynorm", "--polynorm-shifts"], "XD-poly + shift quotient/remainder rule (X2)"),
         "XD-lsb": (exp, dy + ["--dyadic-lsb-cells"], "XD + LSB-exact cells for integer * (X3)"),
         "XD-class": (exp, dy + ["--dyadic-class-lemmas"], "XD + IEEE class lemmas up front (X4)"),
+        "XD-comm": (exp, dy + ["--dyadic-lazy-commutative"], "XD + lazy congruence across commuted operands (X1b)"),
     })
     return table
 

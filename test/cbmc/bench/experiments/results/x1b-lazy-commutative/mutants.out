@@ -1,0 +1,42 @@
+== invpark_beta_cos_to_sin (foc_11a_step_invpark, --refine-dyadic --dyadic-lazy-commutative) 14:30:07
+foc_11a_step_invpark | FAIL | 5.2 | 1.6201 | 2.07736 | 101194 | 350670
+[harness.assertion.2] line 615 assertion M.smod.bm_beta.Out == ab.beta: FAILURE
+restored foc_transforms.c
+== invpark_beta_d_to_q (foc_11a_step_invpark, --refine-dyadic --dyadic-lazy-commutative) 14:30:27
+foc_11a_step_invpark | FAIL | 4.5 | 2.75916 | 0.160935 | 89114 | 286163
+[harness.assertion.2] line 615 assertion M.smod.bm_beta.Out == ab.beta: FAILURE
+restored foc_transforms.c
+== invpark_commuted_ok (foc_11a_step_invpark, --refine-dyadic --dyadic-lazy-commutative) 14:30:45
+ }
+foc_11a_step_invpark | PASS | 3.8 | 2.63033 | 0.209593 | 23843 | 38062
+restored foc_transforms.c
+== vlim_q_to_d (foc_14_step_vlim, --refine-dyadic --dyadic-lazy-commutative) 14:31:03
+foc_14_step_vlim | FAIL | 17.2 | 1.90383 | 11.7188 | 145849 | 507807
+[harness.assertion.2] line 562 assertion M.svlim.bvq_l.Out == lim.q: FAILURE
+restored foc_modulation.c
+== vlim_hypot_dd (foc_14_step_vlim, --refine-dyadic --dyadic-lazy-commutative) 14:31:38
+[harness.assertion.1] line 561 assertion M.svlim.bvd_l.Out == lim.d: FAILURE
+[harness.assertion.2] line 562 assertion M.svlim.bvq_l.Out == lim.q: FAILURE
+restored foc_modulation.c
+== vlim_commuted_ok (foc_14_step_vlim, --refine-dyadic --dyadic-lazy-commutative) 14:32:13
+ 
+foc_14_step_vlim | PASS | 4.1 | 1.33415 | 2.18339 | 73556 | 225667
+restored foc_modulation.c
+== micro 14:32:30
+15 runs, timeout 120s, -j2
+lazy_comm_float              XD-comm  ✓ 0.1s (485/611)
+lazy_comm_float              Bzb      ✓ 0.2s
+lazy_comm_float_mutant       XD       ✗ 0.2s (581/929)
+lazy_comm_float_mutant       XD-comm  ✗ 0.2s (581/929)
+lazy_comm_float_mutant       Bzb      ERROR 0.3s
+lazy_comm_float              XD       TO 120s
+lazy_comm_int                XD-comm  ✓ 0.1s (799/2481)
+lazy_comm_int                Bzb      ✓ 0.1s
+lazy_comm_int_mutant         XD       ✗ 0.2s (895/2799)
+lazy_comm_int                XD       TO 120s
+lazy_comm_int_mutant         Bzb      ERROR 0.1s
+lazy_comm_int_mutant         XD-comm  ✗ 0.7s (895/2799)
+lazy_comm_q31                XD-comm  ✓ 0.2s (831/2577)
+lazy_comm_q31                Bzb      ✓ 0.1s
+lazy_comm_q31                XD       TO 120s
+== done 14:36:32

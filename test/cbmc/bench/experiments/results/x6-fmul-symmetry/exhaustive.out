@@ -1,0 +1,45 @@
+== RM=0 16:23:09
+Filters: [exhaustive]
+rm 0: mul(x,y) 924 vars 4133 clauses; second circuit 924 vars 4133 clauses; 4 unused fresh vars; UP schedule 9660 steps (228 repeated); 20 clauses not covered by it; swap-isomorphic 1
+  pairs 2155872256, mismatches 0, non-functional lanes 0, fallback blocks 0
+  exhaustive check: 2155872256 pairs in 479.904 s
+===============================================================================
+All tests passed (13 assertions in 1 test case)
+
+BENCH_TIME 480.41 s 12280 kB
+== RM=1 16:31:09
+Filters: [exhaustive]
+rm 1: mul(x,y) 942 vars 4187 clauses; second circuit 942 vars 4187 clauses; 4 unused fresh vars; UP schedule 10440 steps (340 repeated); 20 clauses not covered by it; swap-isomorphic 1
+  pairs 2155872256, mismatches 0, non-functional lanes 0, fallback blocks 0
+  exhaustive check: 2155872256 pairs in 525.539 s
+===============================================================================
+All tests passed (13 assertions in 1 test case)
+
+BENCH_TIME 526.00 s 12496 kB
+== RM=2 16:39:55
+Filters: [exhaustive]
+rm 2: mul(x,y) 942 vars 4187 clauses; second circuit 942 vars 4187 clauses; 4 unused fresh vars; UP schedule 10440 steps (340 repeated); 20 clauses not covered by it; swap-isomorphic 1
+  pairs 2155872256, mismatches 0, non-functional lanes 0, fallback blocks 0
+  exhaustive check: 2155872256 pairs in 500.497 s
+===============================================================================
+All tests passed (13 assertions in 1 test case)
+
+BENCH_TIME 500.97 s 12376 kB
+== RM=3 16:48:16
+Filters: [exhaustive]
+rm 3: mul(x,y) 917 vars 4099 clauses; second circuit 917 vars 4099 clauses; 4 unused fresh vars; UP schedule 9988 steps (294 repeated); 20 clauses not covered by it; swap-isomorphic 1
+  pairs 2155872256, mismatches 0, non-functional lanes 0, fallback blocks 0
+  exhaustive check: 2155872256 pairs in 463.834 s
+===============================================================================
+All tests passed (13 assertions in 1 test case)
+
+BENCH_TIME 464.27 s 12544 kB
+== RM=4 16:56:01
+Filters: [exhaustive]
+rm 4: mul(x,y) 939 vars 4178 clauses; second circuit 939 vars 4178 clauses; 4 unused fresh vars; UP schedule 10146 steps (294 repeated); 20 clauses not covered by it; swap-isomorphic 1
+  pairs 2155872256, mismatches 0, non-functional lanes 0, fallback blocks 0
+  exhaustive check: 2155872256 pairs in 406.475 s
+===============================================================================
+All tests passed (13 assertions in 1 test case)
+
+BENCH_TIME 406.88 s 12496 kB
