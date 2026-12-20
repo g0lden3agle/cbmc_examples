@@ -1,0 +1,288 @@
+{
+ "foc_04_filters|XD-shift": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-shift",
+  "date": "2026-12-20 15:14:26",
+  "exp_stats": [
+   "polynorm: terms 3946, cache hits 9 (structurally distinct 7), atoms 83, capped 0, defs 130, shifts 12 (floor-const 0, floor-bit 0, atoms split 0, kept-range 0, kept-remainder 12)"
+  ],
+  "first_cnf": [
+   37914,
+   226620
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm",
+   "--polynorm-shifts"
+  ],
+  "log": "experiments/results/x2-shiftnorm/foc9-logs/foc_04_filters/XD-shift.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_04_filters",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.124991,
+   "postprocess_equation": 0.00307862,
+   "symex": 2.3936
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.01
+ },
+ "foc_10_step_modes|XD-shift": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-shift",
+  "date": "2026-12-20 15:14:26",
+  "exp_stats": [
+   "polynorm: terms 4963, cache hits 21 (structurally distinct 15), atoms 502, capped 0, defs 534, shifts 49 (floor-const 0, floor-bit 0, atoms split 0, kept-range 6, kept-remainder 43)"
+  ],
+  "first_cnf": [
+   145294,
+   842808
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm",
+   "--polynorm-shifts"
+  ],
+  "log": "experiments/results/x2-shiftnorm/foc9-logs/foc_10_step_modes/XD-shift.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10_step_modes",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.401911,
+   "postprocess_equation": 0.00628487,
+   "symex": 4.51821
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10b_step_idq|XD-shift": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-shift",
+  "date": "2026-12-20 15:19:28",
+  "exp_stats": [
+   "polynorm: terms 4587, cache hits 10 (structurally distinct 7), atoms 287, capped 0, defs 375, shifts 32 (floor-const 0, floor-bit 0, atoms split 0, kept-range 4, kept-remainder 28)"
+  ],
+  "first_cnf": [
+   77597,
+   526288
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm",
+   "--polynorm-shifts"
+  ],
+  "log": "experiments/results/x2-shiftnorm/foc9-logs/foc_10b_step_idq/XD-shift.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10b_step_idq",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.253498,
+   "postprocess_equation": 0.00367862,
+   "symex": 2.11048
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10d_step_clarke|XD-shift": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-shift",
+  "date": "2026-12-20 15:19:28",
+  "exp_stats": [
+   "polynorm: terms 225, cache hits 2 (structurally distinct 0), atoms 94, capped 0, defs 102, shifts 8 (floor-const 0, floor-bit 0, atoms split 0, kept-range 0, kept-remainder 8)"
+  ],
+  "first_cnf": [
+   27544,
+   90779
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm",
+   "--polynorm-shifts"
+  ],
+  "log": "experiments/results/x2-shiftnorm/foc9-logs/foc_10d_step_clarke/XD-shift.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10d_step_clarke",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0500152,
+   "postprocess_equation": 0.00156303,
+   "symex": 1.36124
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10f_step_park|XD-shift": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-shift",
+  "date": "2026-12-20 15:19:31",
+  "dyadic_stats": "Dyadic MRA ops: int=8, float=9, math=0, total_cells=22, max_depth=63, pure_dyadic=17, circuit_fallback=0, congruence_hits=0, lazy_congruence_lemmas=7",
+  "exp_stats": [
+   "polynorm: terms 254, cache hits 0 (structurally distinct 0), atoms 108, capped 0, defs 110, shifts 8 (floor-const 0, floor-bit 0, atoms split 0, kept-range 0, kept-remainder 8)"
+  ],
+  "failed": 0,
+  "first_cnf": [
+   22316,
+   55634
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm",
+   "--polynorm-shifts"
+  ],
+  "log": "experiments/results/x2-shiftnorm/foc9-logs/foc_10f_step_park/XD-shift.log",
+  "max_rss_mb": 38.0,
+  "mem_limit_mb": 2000,
+  "proof": "foc_10f_step_park",
+  "properties": 4,
+  "rc": 0,
+  "refinement_iterations": 5,
+  "runtime": {
+   "convert_ssa": 0.0381237,
+   "decision_procedure": 0.551735,
+   "postprocess_equation": 0.00145097,
+   "solver": 0.513215,
+   "symex": 1.42726
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 2.52
+ },
+ "foc_11_step_invpark_clarke|XD-shift": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-shift",
+  "date": "2026-12-20 15:24:28",
+  "exp_stats": [
+   "polynorm: terms 293, cache hits 2 (structurally distinct 0), atoms 135, capped 0, defs 182, shifts 16 (floor-const 0, floor-bit 2, atoms split 2, kept-range 0, kept-remainder 14)"
+  ],
+  "first_cnf": [
+   27614,
+   84518
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm",
+   "--polynorm-shifts"
+  ],
+  "log": "experiments/results/x2-shiftnorm/foc9-logs/foc_11_step_invpark_clarke/XD-shift.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_11_step_invpark_clarke",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0487746,
+   "postprocess_equation": 0.00156832,
+   "symex": 1.46487
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_11a_step_invpark|XD-shift": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-shift",
+  "date": "2026-12-20 15:24:31",
+  "exp_stats": [
+   "polynorm: terms 240, cache hits 0 (structurally distinct 0), atoms 94, capped 0, defs 112, shifts 8 (floor-const 0, floor-bit 0, atoms split 0, kept-range 0, kept-remainder 8)"
+  ],
+  "first_cnf": [
+   19141,
+   44882
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm",
+   "--polynorm-shifts"
+  ],
+  "log": "experiments/results/x2-shiftnorm/foc9-logs/foc_11a_step_invpark/XD-shift.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_11a_step_invpark",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0342708,
+   "postprocess_equation": 0.00184882,
+   "symex": 1.4314
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_12c_step_qloop|XD-shift": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-shift",
+  "date": "2026-12-20 15:29:28",
+  "exp_stats": [
+   "polynorm: terms 292, cache hits 4 (structurally distinct 2), atoms 138, capped 0, defs 177, shifts 15 (floor-const 0, floor-bit 0, atoms split 0, kept-range 0, kept-remainder 15)"
+  ],
+  "first_cnf": [
+   28373,
+   89396
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm",
+   "--polynorm-shifts"
+  ],
+  "log": "experiments/results/x2-shiftnorm/foc9-logs/foc_12c_step_qloop/XD-shift.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_12c_step_qloop",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0591273,
+   "postprocess_equation": 0.00275463,
+   "symex": 1.64384
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_14_step_vlim|XD-shift": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-shift",
+  "date": "2026-12-20 15:29:31",
+  "exp_stats": [
+   "polynorm: terms 644, cache hits 6 (structurally distinct 5), atoms 103, capped 0, defs 123, shifts 9 (floor-const 0, floor-bit 0, atoms split 0, kept-range 2, kept-remainder 7)"
+  ],
+  "first_cnf": [
+   22212,
+   76406
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm",
+   "--polynorm-shifts"
+  ],
+  "log": "experiments/results/x2-shiftnorm/foc9-logs/foc_14_step_vlim/XD-shift.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_14_step_vlim",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0523388,
+   "postprocess_equation": 0.00160597,
+   "symex": 1.351
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ }
+}

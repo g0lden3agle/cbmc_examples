@@ -1,0 +1,130 @@
+{
+ "foc_04_filters|XD-all": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-all",
+  "date": "2026-12-20 15:35:18",
+  "exp_stats": [
+   "polynorm: terms 3946, cache hits 9 (structurally distinct 7), atoms 83, capped 0, defs 130, shifts 12 (floor-const 0, floor-bit 0, atoms split 0, kept-range 0, kept-remainder 12)"
+  ],
+  "first_cnf": [
+   37914,
+   226620
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm",
+   "--polynorm-shifts",
+   "--dyadic-lazy-commutative"
+  ],
+  "log": "experiments/results/x2-shiftnorm/all-logs/foc_04_filters/XD-all.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_04_filters",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.116738,
+   "postprocess_equation": 0.00335019,
+   "symex": 2.34768
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10d_step_clarke|XD-all": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-all",
+  "date": "2026-12-20 15:35:18",
+  "exp_stats": [
+   "polynorm: terms 225, cache hits 2 (structurally distinct 0), atoms 94, capped 0, defs 102, shifts 8 (floor-const 0, floor-bit 0, atoms split 0, kept-range 0, kept-remainder 8)"
+  ],
+  "first_cnf": [
+   27544,
+   90779
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm",
+   "--polynorm-shifts",
+   "--dyadic-lazy-commutative"
+  ],
+  "log": "experiments/results/x2-shiftnorm/all-logs/foc_10d_step_clarke/XD-all.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10d_step_clarke",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0485115,
+   "postprocess_equation": 0.00154163,
+   "symex": 1.29731
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_11_step_invpark_clarke|XD-all": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-all",
+  "date": "2026-12-20 15:40:19",
+  "exp_stats": [
+   "polynorm: terms 293, cache hits 2 (structurally distinct 0), atoms 135, capped 0, defs 182, shifts 16 (floor-const 0, floor-bit 2, atoms split 2, kept-range 0, kept-remainder 14)"
+  ],
+  "first_cnf": [
+   27614,
+   84518
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm",
+   "--polynorm-shifts",
+   "--dyadic-lazy-commutative"
+  ],
+  "log": "experiments/results/x2-shiftnorm/all-logs/foc_11_step_invpark_clarke/XD-all.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_11_step_invpark_clarke",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0508238,
+   "postprocess_equation": 0.0015872,
+   "symex": 1.47335
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_12c_step_qloop|XD-all": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-all",
+  "date": "2026-12-20 15:40:19",
+  "exp_stats": [
+   "polynorm: terms 292, cache hits 4 (structurally distinct 2), atoms 138, capped 0, defs 177, shifts 15 (floor-const 0, floor-bit 0, atoms split 0, kept-range 0, kept-remainder 15)"
+  ],
+  "first_cnf": [
+   28373,
+   89396
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm",
+   "--polynorm-shifts",
+   "--dyadic-lazy-commutative"
+  ],
+  "log": "experiments/results/x2-shiftnorm/all-logs/foc_12c_step_qloop/XD-all.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_12c_step_qloop",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0514988,
+   "postprocess_equation": 0.00172222,
+   "symex": 1.45843
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ }
+}

@@ -1,0 +1,11 @@
+--- /home/scott/cbmc_examples/hand-code/uav/uav_attitude_ekf.c	2026-12-17 07:43:52.517411919 -0500
++++ /home/scott/cbmc-bench/tmp-exp/uav-mutant-uav_13_step_ekf.3DNJfH/hand/uav_attitude_ekf.c	2026-12-20 14:51:13.442153275 -0500
+@@ -179,7 +179,7 @@
+                               bool *accept)
+ {
+     ekf_innovation_t inno;
+-    const float pred = m->h + (m->c_theta * (b->theta - lin->theta));
++    const float pred = m->h;
+ 
+     inno.res = meas - pred;
+     inno.m1 = b->p12 * m->c_theta;

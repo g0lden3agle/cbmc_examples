@@ -1,0 +1,89 @@
+== invariance 14:49:53
+2 runs: 2 proofs x 1 configs, timeout 300s, -j1
+uav_04_washout_block         XD      ✓ 0s (sat 0s)
+uav_10_step_modes            XD      ✓ 58s (sat 0s)
+== micro X4 14:51:11
+9 runs, timeout 120s, -j2
+inf_mutant                   XD-class ✗ 0.1s (218/775)
+inf_mutant                   Bzb      ERROR 0.1s
+inf_mutant                   XD       ✗ 0.2s (98/33)
+nan_rule                     XD-class ✓ 0.1s (209/778)
+nan_rule                     XD       ✓ 0.2s (172/413)
+nan_rule                     Bzb      ✓ 0.1s
+signed_zero_mutant           XD       ✗ 0.1s (318/803)
+signed_zero_mutant           XD-class ✗ 0.1s (494/1626)
+signed_zero_mutant           Bzb      ERROR 0.1s
+== micro X2 14:51:12
+18 runs, timeout 120s, -j2
+q15_rescale_regroup          XD-poly  ✓ 0.1s (332/880)
+q15_rescale_regroup          XD-shift ✓ 0.1s (332/880)
+q15_rescale_regroup          Bzb      ✓ 0.1s
+q31_neg_half                 XD-poly  ✓ 0.1s (543/1842)
+q31_neg_half                 XD-shift ✓ 0.1s (384/1023)
+q31_neg_half                 Bzb      ✓ 0.1s
+q31_neg_half_mutant          XD-poly  ✗ 0.1s (479/1401)
+q31_neg_half_mutant          XD-shift ✗ 0.1s (479/1401)
+q31_neg_half_mutant          Bzb      ERROR 0.1s
+shift_floor                  XD-poly  ✓ 0.1s (706/2347)
+shift_floor                  XD-shift ✓ 0.1s (562/1676)
+shift_floor                  Bzb      ✓ 0.1s
+shift_floor_mutant           XD-poly  ✗ 0.1s (322/988)
+shift_floor_mutant           XD-shift ✗ 0.1s (322/988)
+shift_floor_mutant           Bzb      ERROR 0.1s
+shift_overflow_mutant        XD-poly  ✗ 0.1s (279/826)
+shift_overflow_mutant        XD-shift ✗ 0.1s (279/826)
+shift_overflow_mutant        Bzb      ERROR 0.1s
+== EKF mutant XD-class 900 s (background) 14:51:13
+== smoke XD-class (-j1 beside EKF) 14:51:13
+3 runs: 3 proofs x 1 configs, timeout 300s, -j1
+uav_02_math_blocks           XD-class TO (300s)
+uav_04_washout_block         XD-class ✓ 0s (sat 0s)
+uav_10_step_modes            XD-class ✓ 72s (sat 1s)
+== K-hit listing (60 s each, -j1) 14:57:57
+5 runs: 5 proofs x 1 configs, timeout 60s, -j1
+foc_04_filters               XD-dbg  TO (60s)
+foc_10_step_modes            XD-dbg  TO (60s)
+foc_10b_step_idq             XD-dbg  TO (60s)
+foc_12c_step_qloop           XD-dbg  TO (60s)
+foc_14_step_vlim             XD-dbg  TO (60s)
+== EKF done 15:06:15
+     ekf_innovation_t inno;
+-    const float pred = m->h + (m->c_theta * (b->theta - lin->theta));
++    const float pred = m->h;
+ 
+     inno.res = meas - pred;
+     inno.m1 = b->p12 * m->c_theta;
+running: /home/scott/cbmc-bench/exp-bins/x2/cbmc --refine-dyadic --dyadic-class-lemmas <proof args> --trace
+rc 124
+== X2 unit cones 15:06:15
+12 runs: 4 proofs x 3 configs, timeout 300s, -j2
+foc_02g_q31_mul              XD-shift ✓ 0s (sat 0s)
+foc_02g_q31_mul              XD      ✓ 0s (sat 0s)
+foc_02g_q31_mul              XD-comm ✓ 0s (sat 0s)
+foc_02h_q31_gain             XD      ✓ 0s (sat 0s)
+foc_02h_q31_gain             XD-shift ✓ 0s (sat 0s)
+foc_02j_q31_phase            XD      ✓ 0s (sat 0s)
+foc_02h_q31_gain             XD-comm ✓ 0s (sat 0s)
+foc_02j_q31_phase            XD-shift ✓ 0s (sat 0s)
+foc_02j_q31_phase            XD-comm ✓ 0s (sat 0s)
+foc_03_pi_block              XD      ✓ 20s (sat 20s)
+foc_03_pi_block              XD-shift ✓ 20s (sat 20s)
+foc_03_pi_block              XD-comm ✓ 18s (sat 18s)
+== X2 foc9 15:07:35
+9 runs: 9 proofs x 1 configs, timeout 300s, -j2
+foc_10_step_modes            XD-shift TO (300s)
+foc_04_filters               XD-shift TO (300s)
+foc_10b_step_idq             XD-shift TO (300s)
+foc_10d_step_clarke          XD-shift TO (300s)
+foc_10f_step_park            XD-shift ✓ 3s (sat 1s)
+foc_11_step_invpark_clarke   XD-shift TO (300s)
+foc_11a_step_invpark         XD-shift TO (300s)
+foc_12c_step_qloop           XD-shift TO (300s)
+foc_14_step_vlim             XD-shift TO (300s)
+== XD-all on unproved cones 15:29:31
+4 runs: 4 proofs x 1 configs, timeout 300s, -j2
+foc_04_filters               XD-all  TO (300s)
+foc_10d_step_clarke          XD-all  TO (300s)
+foc_12c_step_qloop           XD-all  TO (300s)
+foc_11_step_invpark_clarke   XD-all  TO (300s)
+== done 15:40:19

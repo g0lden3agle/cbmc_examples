@@ -166,6 +166,8 @@ def configs():
         "XD-lsb": (exp, dy + ["--dyadic-lsb-cells"], "XD + LSB-exact cells for integer * (X3)"),
         "XD-class": (exp, dy + ["--dyadic-class-lemmas"], "XD + IEEE class lemmas up front (X4)"),
         "XD-comm": (exp, dy + ["--dyadic-lazy-commutative"], "XD + lazy congruence across commuted operands (X1b)"),
+        "XD-all": (exp, dy + ["--polynorm", "--polynorm-shifts", "--dyadic-lazy-commutative"], "XD + polynorm + shifts + lazy commutative (X2 follow-up)"),
+        "XD-dbg": (exp, dy + ["--polynorm", "--polynorm-shifts", "--polynorm-debug"], "XD-shift with the K-hit listing (X2)"),
     })
     return table
 

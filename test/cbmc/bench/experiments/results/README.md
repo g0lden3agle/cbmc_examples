@@ -31,5 +31,14 @@ One folder per experiment. Each has a `README.md` (question, exact command, bina
 | [smt2-solver-crash/signal-case](smt2-solver-crash/signal-case/README.md) | Is the signal case (run() returns 0) real, and does #8378 miss it? | done (2026-12-19): yes. With #8378 a SIGKILLed solver is still silent and SIGABRT shows "exit code 0". A preprocessor killed by a signal is not reported: in a constructed example with --no-standard-checks, VERIFICATION SUCCESSFUL for a failing assertion. A two-line run() fix (128 + signal) reports all cases. Draft rewritten as v2 |
 | [smt2-solver-crash/develop-tip](smt2-solver-crash/develop-tip/README.md) | signal-case rerun on current develop | done (2026-12-19): develop a48c7a531c (378 commits after 6.11.0) gives the same results as 231236a902 in every case, including VERIFICATION SUCCESSFUL for the killed preprocessor with --no-standard-checks; the draft's commands verbatim: FAILED/exit 10, then SUCCESSFUL/exit 0 |
 | [repro-e2e](repro-e2e/README.md) | Does cbmc_examples' `reproduce.py` work from a fresh clone, building cbmc from GitHub? | done (2026-12-19): yes for the smoke suite: 41 min (two 20-min builds at -j2), 3/3 same verdicts as the reference; other variants' builds not tested |
+| [x0-invariance](x0-invariance/README.md) | Change-of-basis X0: experiment build with flags off equals D | done (2026-12-19): identical CNF/statistics |
+| [x5-relation-mining](x5-relation-mining/README.md) | X5 (H18): linear relations between hand and model intermediates in the 6 hard FOC cones | done: none beyond equalities; 4 commuted products |
+| [x7-acceleration](x7-acceleration/README.md) | X7 (H9): `goto-instrument --accelerate` on blinky | stopped: crashes / no accelerator |
+| [x1-polynorm](x1-polynorm/README.md) | X1: word-level polynomial normal form `--polynorm` | done: micro identities 0.1 s, no FOC flip; D proves foc_10f Park |
+| [x6-fmul-symmetry](x6-fmul-symmetry/README.md) | X6: exhaustive binary16 `mul` CNF symmetry | done: 0 mismatches, 5 rounding modes; ROUND_TO_AWAY overflow bug |
+| [x3-lsb-cells](x3-lsb-cells/README.md) | X3 (H16): LSB-exact cells `--dyadic-lsb-cells` | done, negative: Park 3 → 37 s |
+| [x1b-lazy-commutative](x1b-lazy-commutative/README.md) | X1b: lazy congruence across commuted operands | done: **foc_11a invpark ✓ 2 s, foc_14 vlim ✓ 4 s** with real arithmetic |
+| [x4-class-lemmas](x4-class-lemmas/README.md) | X4 (H17): IEEE class lemmas | done, negative: EKF mutant no verdict at 900 s |
+| [x2-shiftnorm](x2-shiftnorm/README.md) | X2 (H15): shift quotient/remainder rule + K-hit listing | done, neutral: no cone flips |
 
 Machine for all runs so far: 4 cores, 7.8 GB RAM, Linux 7.0, MiniSat 2.2.1 / CaDiCaL 3.0.0 as built by CBMC's CMake.

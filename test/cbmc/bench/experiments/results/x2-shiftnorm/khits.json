@@ -1,0 +1,162 @@
+{
+ "foc_04_filters|XD-dbg": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-dbg",
+  "date": "2026-12-20 15:00:02",
+  "exp_stats": [
+   "polynorm: terms 3946, cache hits 9 (structurally distinct 7), atoms 83, capped 0, defs 130, shifts 12 (floor-const 0, floor-bit 0, atoms split 0, kept-range 0, kept-remainder 12)"
+  ],
+  "first_cnf": [
+   37914,
+   226620
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm",
+   "--polynorm-shifts",
+   "--polynorm-debug"
+  ],
+  "log": "experiments/results/x2-shiftnorm/khits-logs/foc_04_filters/XD-dbg.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_04_filters",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.121268,
+   "postprocess_equation": 0.00514097,
+   "symex": 2.50429
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 60.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 60.0
+ },
+ "foc_10_step_modes|XD-dbg": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-dbg",
+  "date": "2026-12-20 15:01:02",
+  "exp_stats": [
+   "polynorm: terms 4963, cache hits 21 (structurally distinct 15), atoms 502, capped 0, defs 534, shifts 49 (floor-const 0, floor-bit 0, atoms split 0, kept-range 6, kept-remainder 43)"
+  ],
+  "first_cnf": [
+   145294,
+   842808
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm",
+   "--polynorm-shifts",
+   "--polynorm-debug"
+  ],
+  "log": "experiments/results/x2-shiftnorm/khits-logs/foc_10_step_modes/XD-dbg.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10_step_modes",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.418365,
+   "postprocess_equation": 0.0065633,
+   "symex": 4.72047
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 60.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 60.0
+ },
+ "foc_10b_step_idq|XD-dbg": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-dbg",
+  "date": "2026-12-20 15:02:02",
+  "exp_stats": [
+   "polynorm: terms 4587, cache hits 10 (structurally distinct 7), atoms 287, capped 0, defs 375, shifts 32 (floor-const 0, floor-bit 0, atoms split 0, kept-range 4, kept-remainder 28)"
+  ],
+  "first_cnf": [
+   77597,
+   526288
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm",
+   "--polynorm-shifts",
+   "--polynorm-debug"
+  ],
+  "log": "experiments/results/x2-shiftnorm/khits-logs/foc_10b_step_idq/XD-dbg.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10b_step_idq",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.263645,
+   "postprocess_equation": 0.0035074,
+   "symex": 2.21824
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 60.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 60.0
+ },
+ "foc_12c_step_qloop|XD-dbg": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-dbg",
+  "date": "2026-12-20 15:03:02",
+  "exp_stats": [
+   "polynorm: terms 292, cache hits 4 (structurally distinct 2), atoms 138, capped 0, defs 177, shifts 15 (floor-const 0, floor-bit 0, atoms split 0, kept-range 0, kept-remainder 15)"
+  ],
+  "first_cnf": [
+   28373,
+   89396
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm",
+   "--polynorm-shifts",
+   "--polynorm-debug"
+  ],
+  "log": "experiments/results/x2-shiftnorm/khits-logs/foc_12c_step_qloop/XD-dbg.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_12c_step_qloop",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0563979,
+   "postprocess_equation": 0.00234685,
+   "symex": 1.59011
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 60.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 60.0
+ },
+ "foc_14_step_vlim|XD-dbg": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-dbg",
+  "date": "2026-12-20 15:04:05",
+  "exp_stats": [
+   "polynorm: terms 644, cache hits 6 (structurally distinct 5), atoms 103, capped 0, defs 123, shifts 9 (floor-const 0, floor-bit 0, atoms split 0, kept-range 2, kept-remainder 7)"
+  ],
+  "first_cnf": [
+   22212,
+   76406
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm",
+   "--polynorm-shifts",
+   "--polynorm-debug"
+  ],
+  "log": "experiments/results/x2-shiftnorm/khits-logs/foc_14_step_vlim/XD-dbg.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_14_step_vlim",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0548314,
+   "postprocess_equation": 0.00277826,
+   "symex": 1.36305
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 60.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 60.0
+ }
+}

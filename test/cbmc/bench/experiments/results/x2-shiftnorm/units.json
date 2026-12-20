@@ -1,0 +1,419 @@
+{
+ "foc_02g_q31_mul|XD": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD",
+  "date": "2026-12-20 15:06:56",
+  "dyadic_stats": "Dyadic MRA ops: int=2, float=0, math=0, total_cells=2, max_depth=48, pure_dyadic=2, circuit_fallback=0, congruence_hits=0, lazy_congruence_lemmas=1",
+  "failed": 0,
+  "first_cnf": [
+   969,
+   3041
+  ],
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "log": "experiments/results/x2-shiftnorm/units-logs/foc_02g_q31_mul/XD.log",
+  "max_rss_mb": 17.3,
+  "mem_limit_mb": 2000,
+  "proof": "foc_02g_q31_mul",
+  "properties": 1,
+  "rc": 0,
+  "refinement_iterations": 2,
+  "runtime": {
+   "convert_ssa": 0.00163394,
+   "decision_procedure": 0.00698366,
+   "solver": 0.00526767,
+   "symex": 0.0037956
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.07
+ },
+ "foc_02g_q31_mul|XD-comm": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-comm",
+  "date": "2026-12-20 15:06:56",
+  "dyadic_stats": "Dyadic MRA ops: int=2, float=0, math=0, total_cells=2, max_depth=48, pure_dyadic=2, circuit_fallback=0, congruence_hits=0, lazy_congruence_lemmas=1, lazy_commutative_lemmas=0",
+  "failed": 0,
+  "first_cnf": [
+   969,
+   3041
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--dyadic-lazy-commutative"
+  ],
+  "log": "experiments/results/x2-shiftnorm/units-logs/foc_02g_q31_mul/XD-comm.log",
+  "max_rss_mb": 17.4,
+  "mem_limit_mb": 2000,
+  "proof": "foc_02g_q31_mul",
+  "properties": 1,
+  "rc": 0,
+  "refinement_iterations": 2,
+  "runtime": {
+   "convert_ssa": 0.00160329,
+   "decision_procedure": 0.00658644,
+   "solver": 0.00487631,
+   "symex": 0.00352465
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.07
+ },
+ "foc_02g_q31_mul|XD-shift": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-shift",
+  "date": "2026-12-20 15:06:56",
+  "dyadic_stats": "Dyadic MRA ops: int=2, float=0, math=0, total_cells=2, max_depth=48, pure_dyadic=2, circuit_fallback=0, congruence_hits=0, lazy_congruence_lemmas=1",
+  "exp_stats": [
+   "polynorm: terms 18, cache hits 0 (structurally distinct 0), atoms 12, capped 0, defs 21, shifts 2 (floor-const 0, floor-bit 0, atoms split 0, kept-range 0, kept-remainder 2)"
+  ],
+  "failed": 0,
+  "first_cnf": [
+   969,
+   3041
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm",
+   "--polynorm-shifts"
+  ],
+  "log": "experiments/results/x2-shiftnorm/units-logs/foc_02g_q31_mul/XD-shift.log",
+  "max_rss_mb": 17.3,
+  "mem_limit_mb": 2000,
+  "proof": "foc_02g_q31_mul",
+  "properties": 1,
+  "rc": 0,
+  "refinement_iterations": 2,
+  "runtime": {
+   "convert_ssa": 0.00177628,
+   "decision_procedure": 0.00675994,
+   "solver": 0.00491368,
+   "symex": 0.00399375
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.07
+ },
+ "foc_02h_q31_gain|XD": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD",
+  "date": "2026-12-20 15:06:56",
+  "dyadic_stats": "Dyadic MRA ops: int=1, float=0, math=0, total_cells=0, max_depth=0, pure_dyadic=1, circuit_fallback=0, congruence_hits=1, lazy_congruence_lemmas=0",
+  "failed": 0,
+  "first_cnf": [
+   4730,
+   15986
+  ],
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "log": "experiments/results/x2-shiftnorm/units-logs/foc_02h_q31_gain/XD.log",
+  "max_rss_mb": 20.1,
+  "mem_limit_mb": 2000,
+  "proof": "foc_02h_q31_gain",
+  "properties": 2,
+  "rc": 0,
+  "refinement_iterations": 1,
+  "runtime": {
+   "convert_ssa": 0.00614746,
+   "decision_procedure": 0.198899,
+   "postprocess_equation": 0.000138898,
+   "solver": 0.192668,
+   "symex": 0.00505888
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.27
+ },
+ "foc_02h_q31_gain|XD-comm": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-comm",
+  "date": "2026-12-20 15:06:56",
+  "dyadic_stats": "Dyadic MRA ops: int=1, float=0, math=0, total_cells=0, max_depth=0, pure_dyadic=1, circuit_fallback=0, congruence_hits=1, lazy_congruence_lemmas=0, lazy_commutative_lemmas=0",
+  "failed": 0,
+  "first_cnf": [
+   4730,
+   15986
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--dyadic-lazy-commutative"
+  ],
+  "log": "experiments/results/x2-shiftnorm/units-logs/foc_02h_q31_gain/XD-comm.log",
+  "max_rss_mb": 19.9,
+  "mem_limit_mb": 2000,
+  "proof": "foc_02h_q31_gain",
+  "properties": 2,
+  "rc": 0,
+  "refinement_iterations": 1,
+  "runtime": {
+   "convert_ssa": 0.00605642,
+   "decision_procedure": 0.201257,
+   "postprocess_equation": 0.000114094,
+   "solver": 0.195108,
+   "symex": 0.00511266
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.27
+ },
+ "foc_02h_q31_gain|XD-shift": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-shift",
+  "date": "2026-12-20 15:06:56",
+  "dyadic_stats": "Dyadic MRA ops: int=1, float=0, math=0, total_cells=0, max_depth=0, pure_dyadic=1, circuit_fallback=0, congruence_hits=0, lazy_congruence_lemmas=0",
+  "exp_stats": [
+   "polynorm: terms 35, cache hits 2 (structurally distinct 1), atoms 18, capped 0, defs 29, shifts 3 (floor-const 0, floor-bit 2, atoms split 2, kept-range 0, kept-remainder 1)"
+  ],
+  "failed": 0,
+  "first_cnf": [
+   4730,
+   15986
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm",
+   "--polynorm-shifts"
+  ],
+  "log": "experiments/results/x2-shiftnorm/units-logs/foc_02h_q31_gain/XD-shift.log",
+  "max_rss_mb": 19.9,
+  "mem_limit_mb": 2000,
+  "proof": "foc_02h_q31_gain",
+  "properties": 2,
+  "rc": 0,
+  "refinement_iterations": 1,
+  "runtime": {
+   "convert_ssa": 0.00649745,
+   "decision_procedure": 0.198837,
+   "postprocess_equation": 0.000111538,
+   "solver": 0.192245,
+   "symex": 0.00524197
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.27
+ },
+ "foc_02j_q31_phase|XD": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD",
+  "date": "2026-12-20 15:06:56",
+  "dyadic_stats": "Dyadic MRA ops: int=1, float=0, math=0, total_cells=0, max_depth=0, pure_dyadic=1, circuit_fallback=0, congruence_hits=1, lazy_congruence_lemmas=0",
+  "failed": 0,
+  "first_cnf": [
+   2169,
+   7296
+  ],
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "log": "experiments/results/x2-shiftnorm/units-logs/foc_02j_q31_phase/XD.log",
+  "max_rss_mb": 18.0,
+  "mem_limit_mb": 2000,
+  "proof": "foc_02j_q31_phase",
+  "properties": 4,
+  "rc": 0,
+  "refinement_iterations": 1,
+  "runtime": {
+   "convert_ssa": 0.00369298,
+   "decision_procedure": 0.057158,
+   "postprocess_equation": 0.000163765,
+   "solver": 0.053383,
+   "symex": 0.007711
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.17
+ },
+ "foc_02j_q31_phase|XD-comm": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-comm",
+  "date": "2026-12-20 15:06:56",
+  "dyadic_stats": "Dyadic MRA ops: int=1, float=0, math=0, total_cells=0, max_depth=0, pure_dyadic=1, circuit_fallback=0, congruence_hits=1, lazy_congruence_lemmas=0, lazy_commutative_lemmas=0",
+  "failed": 0,
+  "first_cnf": [
+   2169,
+   7296
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--dyadic-lazy-commutative"
+  ],
+  "log": "experiments/results/x2-shiftnorm/units-logs/foc_02j_q31_phase/XD-comm.log",
+  "max_rss_mb": 18.2,
+  "mem_limit_mb": 2000,
+  "proof": "foc_02j_q31_phase",
+  "properties": 4,
+  "rc": 0,
+  "refinement_iterations": 1,
+  "runtime": {
+   "convert_ssa": 0.00485245,
+   "decision_procedure": 0.0578202,
+   "postprocess_equation": 0.000167501,
+   "solver": 0.0528646,
+   "symex": 0.00904459
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.17
+ },
+ "foc_02j_q31_phase|XD-shift": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-shift",
+  "date": "2026-12-20 15:06:56",
+  "dyadic_stats": "Dyadic MRA ops: int=1, float=0, math=0, total_cells=0, max_depth=0, pure_dyadic=1, circuit_fallback=0, congruence_hits=0, lazy_congruence_lemmas=0",
+  "exp_stats": [
+   "polynorm: terms 43, cache hits 2 (structurally distinct 2), atoms 17, capped 0, defs 40, shifts 2 (floor-const 0, floor-bit 0, atoms split 0, kept-range 0, kept-remainder 2)"
+  ],
+  "failed": 0,
+  "first_cnf": [
+   2169,
+   7296
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm",
+   "--polynorm-shifts"
+  ],
+  "log": "experiments/results/x2-shiftnorm/units-logs/foc_02j_q31_phase/XD-shift.log",
+  "max_rss_mb": 17.9,
+  "mem_limit_mb": 2000,
+  "proof": "foc_02j_q31_phase",
+  "properties": 4,
+  "rc": 0,
+  "refinement_iterations": 1,
+  "runtime": {
+   "convert_ssa": 0.00435397,
+   "decision_procedure": 0.0450458,
+   "postprocess_equation": 0.000159716,
+   "solver": 0.0405778,
+   "symex": 0.00817717
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.12
+ },
+ "foc_03_pi_block|XD": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD",
+  "date": "2026-12-20 15:07:17",
+  "dyadic_stats": "Dyadic MRA ops: int=2, float=0, math=0, total_cells=0, max_depth=0, pure_dyadic=2, circuit_fallback=0, congruence_hits=2, lazy_congruence_lemmas=0",
+  "failed": 0,
+  "first_cnf": [
+   5811,
+   21391
+  ],
+  "flags": [
+   "--refine-dyadic"
+  ],
+  "log": "experiments/results/x2-shiftnorm/units-logs/foc_03_pi_block/XD.log",
+  "max_rss_mb": 38.2,
+  "mem_limit_mb": 2000,
+  "proof": "foc_03_pi_block",
+  "properties": 3,
+  "rc": 0,
+  "refinement_iterations": 1,
+  "runtime": {
+   "convert_ssa": 0.00938555,
+   "decision_procedure": 20.3284,
+   "postprocess_equation": 0.000232305,
+   "solver": 20.3189,
+   "symex": 0.0140808
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 20.42
+ },
+ "foc_03_pi_block|XD-comm": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-comm",
+  "date": "2026-12-20 15:07:35",
+  "dyadic_stats": "Dyadic MRA ops: int=2, float=0, math=0, total_cells=0, max_depth=0, pure_dyadic=2, circuit_fallback=0, congruence_hits=2, lazy_congruence_lemmas=0, lazy_commutative_lemmas=0",
+  "failed": 0,
+  "first_cnf": [
+   5811,
+   21391
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--dyadic-lazy-commutative"
+  ],
+  "log": "experiments/results/x2-shiftnorm/units-logs/foc_03_pi_block/XD-comm.log",
+  "max_rss_mb": 38.2,
+  "mem_limit_mb": 2000,
+  "proof": "foc_03_pi_block",
+  "properties": 3,
+  "rc": 0,
+  "refinement_iterations": 1,
+  "runtime": {
+   "convert_ssa": 0.00914593,
+   "decision_procedure": 18.2479,
+   "postprocess_equation": 0.000209287,
+   "solver": 18.2386,
+   "symex": 0.011196
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 18.36
+ },
+ "foc_03_pi_block|XD-shift": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-shift",
+  "date": "2026-12-20 15:07:17",
+  "dyadic_stats": "Dyadic MRA ops: int=2, float=0, math=0, total_cells=0, max_depth=0, pure_dyadic=2, circuit_fallback=0, congruence_hits=0, lazy_congruence_lemmas=0",
+  "exp_stats": [
+   "polynorm: terms 57, cache hits 5 (structurally distinct 2), atoms 32, capped 0, defs 64, shifts 2 (floor-const 0, floor-bit 0, atoms split 0, kept-range 0, kept-remainder 2)"
+  ],
+  "failed": 0,
+  "first_cnf": [
+   5811,
+   21391
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--polynorm",
+   "--polynorm-shifts"
+  ],
+  "log": "experiments/results/x2-shiftnorm/units-logs/foc_03_pi_block/XD-shift.log",
+  "max_rss_mb": 37.7,
+  "mem_limit_mb": 2000,
+  "proof": "foc_03_pi_block",
+  "properties": 3,
+  "rc": 0,
+  "refinement_iterations": 1,
+  "runtime": {
+   "convert_ssa": 0.00990109,
+   "decision_procedure": 20.2411,
+   "postprocess_equation": 0.00022331,
+   "solver": 20.2311,
+   "symex": 0.0122588
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 20.36
+ }
+}

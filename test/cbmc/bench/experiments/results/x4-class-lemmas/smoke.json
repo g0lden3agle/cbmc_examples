@@ -1,0 +1,99 @@
+{
+ "uav_02_math_blocks|XD-class": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-class",
+  "date": "2026-12-20 14:56:45",
+  "first_cnf": [
+   19600,
+   69957
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--dyadic-class-lemmas"
+  ],
+  "log": "experiments/results/x4-class-lemmas/smoke-logs/uav_02_math_blocks/XD-class.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_02_math_blocks",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0320055,
+   "postprocess_equation": 0.000649418,
+   "symex": 0.0649447
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "uav_04_washout_block|XD-class": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-class",
+  "date": "2026-12-20 14:56:45",
+  "dyadic_stats": "Dyadic MRA ops: int=0, float=5, math=0, total_cells=0, max_depth=0, pure_dyadic=5, circuit_fallback=0, congruence_hits=5, lazy_congruence_lemmas=0",
+  "exp_stats": [
+   "Dyadic class lemmas: ops 5, clauses 3099"
+  ],
+  "failed": 0,
+  "first_cnf": [
+   1322,
+   4027
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--dyadic-class-lemmas"
+  ],
+  "log": "experiments/results/x4-class-lemmas/smoke-logs/uav_04_washout_block/XD-class.log",
+  "max_rss_mb": 16.2,
+  "mem_limit_mb": 2000,
+  "proof": "uav_04_washout_block",
+  "properties": 75,
+  "rc": 0,
+  "refinement_iterations": 1,
+  "runtime": {
+   "convert_ssa": 0.00241578,
+   "decision_procedure": 0.00256694,
+   "postprocess_equation": 0.000124839,
+   "symex": 0.012065
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.07
+ },
+ "uav_10_step_modes|XD-class": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/x2/cbmc",
+  "config": "XD-class",
+  "date": "2026-12-20 14:57:57",
+  "dyadic_stats": "Dyadic MRA ops: int=0, float=42, math=0, total_cells=0, max_depth=0, pure_dyadic=42, circuit_fallback=0, congruence_hits=0, lazy_congruence_lemmas=0",
+  "exp_stats": [
+   "Dyadic class lemmas: ops 42, clauses 32228"
+  ],
+  "failed": 0,
+  "first_cnf": [
+   138745,
+   299704
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--dyadic-class-lemmas"
+  ],
+  "log": "experiments/results/x4-class-lemmas/smoke-logs/uav_10_step_modes/XD-class.log",
+  "max_rss_mb": 110.5,
+  "mem_limit_mb": 2000,
+  "proof": "uav_10_step_modes",
+  "properties": 1,
+  "rc": 0,
+  "refinement_iterations": 1,
+  "runtime": {
+   "convert_ssa": 0.221704,
+   "decision_procedure": 0.774634,
+   "postprocess_equation": 0.0135479,
+   "solver": 0.550587,
+   "symex": 70.2864
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 71.94
+ }
+}
