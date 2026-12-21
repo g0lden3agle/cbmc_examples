@@ -1,0 +1,44 @@
+Base: reference (open)
+
+Ryzen-7-5800X-8-8c16t-30g-20261219-1411: 39 runs, 39 in common with the base
+  proved by both 0, only by the base 0, only here 7, by neither 32
+  proof                        config   var               base             here  ratio
+  foc_04_filters               Ax-cad   real  TIMEOUT   900.0s SUCCESS  1157.8s       
+  foc_04_filters               Bzb      real  TIMEOUT   900.0s SUCCESS  1837.8s       
+  foc_04_filters               Ruc-cad  real  TIMEOUT   900.0s TIMEOUT  3600.0s       
+  foc_10_step_modes            A                  OOM    20.8s TIMEOUT  3600.0s       
+  foc_10_step_modes            Ap-cad             OOM    18.3s     OOM    21.6s       
+  foc_10_step_modes            Ax-cad             OOM    17.9s     OOM    21.5s       
+  foc_10_step_modes            Bzb              ERROR    56.8s   ERROR  1970.3s       
+  foc_10_step_modes            D                  OOM    20.5s TIMEOUT  3600.0s       
+  foc_10_step_modes            Ruc                OOM    19.2s TIMEOUT  3600.0s       
+  foc_10b_step_idq             A              TIMEOUT   900.0s TIMEOUT  3600.0s       
+  foc_10b_step_idq             Ap-cad         TIMEOUT   900.0s TIMEOUT  3600.0s       
+  foc_10b_step_idq             Ax-cad         TIMEOUT   900.0s TIMEOUT  3600.0s       
+  foc_10b_step_idq             D              TIMEOUT   900.0s TIMEOUT  3600.0s       
+  foc_10b_step_idq             Ruc            TIMEOUT   900.0s TIMEOUT  3600.0s       
+  foc_10d_step_clarke          Ax-cad   real  TIMEOUT   900.0s SUCCESS  2545.2s       
+  foc_10d_step_clarke          Bzb      real  TIMEOUT   900.0s SUCCESS   789.5s       
+  foc_10d_step_clarke          Ruc-cad  real  TIMEOUT   900.0s SUCCESS  1886.6s       
+  foc_10f_step_park            Ax-cad   real  TIMEOUT   900.0s SUCCESS  2482.4s       
+  foc_10f_step_park            Bzb      real  TIMEOUT   900.0s TIMEOUT  3600.0s       
+  foc_10f_step_park            Ruc-cad  real  TIMEOUT   900.0s TIMEOUT  3600.0s       
+  foc_11a_step_invpark         Ax-cad   real  TIMEOUT   900.0s TIMEOUT  3600.0s       
+  foc_11a_step_invpark         Bzb      real  TIMEOUT   900.0s TIMEOUT  3600.0s       
+  foc_11a_step_invpark         Ruc-cad  real  TIMEOUT   900.0s TIMEOUT  3600.0s       
+  foc_12c_step_qloop           Ax-cad   real  TIMEOUT   900.0s TIMEOUT  3600.0s       
+  foc_12c_step_qloop           Bzb      real  TIMEOUT   900.0s SUCCESS   384.3s       
+  foc_12c_step_qloop           Ruc-cad  real  TIMEOUT   900.0s TIMEOUT  3600.0s       
+  foc_14_step_vlim             Ax-cad   real  TIMEOUT   900.0s TIMEOUT  3600.0s       
+  foc_14_step_vlim             Bzb      real  TIMEOUT   900.0s TIMEOUT  3600.0s       
+  foc_14_step_vlim             Ruc-cad  real  TIMEOUT   900.0s TIMEOUT  3600.0s       
+  uav_11_step_filters          Z3b              ERROR   440.0s TIMEOUT  3600.0s       
+  uav_12_step_rudder           Z3b              ERROR   712.8s   ERROR   431.6s       
+  uav_13_step_ekf              Cv                 OOM    95.1s TIMEOUT  3600.0s       
+  uav_13_step_ekf              Cvb                OOM   115.5s TIMEOUT  3600.0s       
+  uav_13_step_ekf              Z3               ERROR    79.5s   ERROR    86.0s       
+  uav_13_step_ekf              Z3b              ERROR   141.3s   ERROR   248.3s       
+  uav_14_step_gps              Z3               ERROR   833.2s TIMEOUT  3600.0s       
+  uav_14_step_gps              Z3b              ERROR   239.8s   ERROR   201.6s       
+  uav_15_step_lateral          Z3b              ERROR   181.2s   ERROR   157.1s       
+  uav_16_step_longitudinal     Z3b              ERROR   368.6s   ERROR   495.7s       

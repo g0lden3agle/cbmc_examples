@@ -21,3 +21,5 @@ This machine, 11:19 to 12:01, no other cbmc runs at the time.
 
 Not tested: the other variants' builds (upstream-cad, proto-cad, smt2fix, the CaDiCaL builds, Bitwuzla) and the
 longer suites. The trees and builds are kept in `~/cbmc-bench/repro-e2e` (can be deleted).
+
+*(Note, 2026-12-19 12:36: the trees in ~/cbmc-bench/repro-e2e were deleted at Scott's request; the evidence is in this folder.)*

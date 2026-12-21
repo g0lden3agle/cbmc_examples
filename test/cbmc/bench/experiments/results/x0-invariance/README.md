@@ -13,7 +13,7 @@ R=experiments/results/x0-invariance
 ```
 D is run on today's gotos as a control because cbmc_examples b17b296 moved the X2C sources into `third_party/x2c` after `results.json` was made.
 
-**Result** ([run.out](run.out), [results.json](results.json), [logs/](logs/)):
+**Result** ([run.out](run.out), [results.json](results.json), `logs/` (not in the repository)):
 
 | proof | config | verdict | wall | CNF before 1st SAT call | dyadic statistics | archived D (`../../../results.json`, `../../../logs/<p>/D.log`) |
 |---|---|---|---|---|---|---|

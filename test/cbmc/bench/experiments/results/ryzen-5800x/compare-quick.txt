@@ -1,0 +1,28 @@
+Base: reference (quick)
+
+Ryzen-7-5800X-8-8c16t-30g-20261219-1357: 22 runs, 22 in common with the base
+  proved by both 22, only by the base 0, only here 0, by neither 0
+  wall time here / base, proved by both, base >= 1 s: geometric mean 0.30, median 0.28, range 0.23-0.49 (n=19)
+  proof                        config   var               base             here  ratio
+  uav_01_init                  A0             SUCCESS   163.4s SUCCESS    40.6s   0.25
+  uav_01_init                  Au             SUCCESS   108.0s SUCCESS    36.0s   0.33
+  uav_01_init                  D              SUCCESS   157.0s SUCCESS    41.6s   0.26
+  uav_01_init                  D-cad          SUCCESS   126.8s SUCCESS    38.7s   0.31
+  uav_02_math_blocks           B              SUCCESS    12.8s SUCCESS     3.2s   0.25
+  uav_02_math_blocks           B-cad          SUCCESS    26.5s SUCCESS     7.8s   0.30
+  uav_02_math_blocks           C2-cad         SUCCESS    30.0s SUCCESS     7.9s   0.26
+  uav_04_washout_block         B              SUCCESS     0.1s SUCCESS     0.0s       
+  uav_04_washout_block         B-cad          SUCCESS     0.1s SUCCESS     0.0s       
+  uav_04_washout_block         C2-cad         SUCCESS     0.1s SUCCESS     0.0s       
+  uav_10_step_modes            A0             SUCCESS   114.2s SUCCESS    28.6s   0.25
+  uav_10_step_modes            Au             SUCCESS   119.9s SUCCESS    27.6s   0.23
+  uav_10_step_modes            D              SUCCESS    88.6s SUCCESS    31.0s   0.35
+  uav_10_step_modes            D-cad          SUCCESS   122.7s SUCCESS    31.2s   0.25
+  uav_11_step_filters          D              SUCCESS   115.2s SUCCESS    32.0s   0.28
+  uav_11_step_filters          D-cad          SUCCESS    66.5s SUCCESS    32.7s   0.49
+  uav_12_step_rudder           D              SUCCESS    76.3s SUCCESS    32.1s   0.42
+  uav_12_step_rudder           D-cad          SUCCESS   121.8s SUCCESS    33.4s   0.27
+  uav_14_step_gps              D              SUCCESS   142.6s SUCCESS    38.8s   0.27
+  uav_14_step_gps              D-cad          SUCCESS   140.1s SUCCESS    40.7s   0.29
+  uav_16_step_longitudinal     D              SUCCESS   143.9s SUCCESS    40.5s   0.28
+  uav_16_step_longitudinal     D-cad          SUCCESS   152.2s SUCCESS    63.4s   0.42

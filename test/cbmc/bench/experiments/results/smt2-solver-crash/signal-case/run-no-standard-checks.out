@@ -1,0 +1,7 @@
+prototype diff e0d9566c5c79
+== A preprocessor gcc-kill, --no-standard-checks: exit 0
+   VERIFICATION SUCCESSFUL
+== A preprocessor gcc-real, --no-standard-checks: exit 10
+   [check.assertion.1] line 4 x is non-zero: FAILURE
+   ** 1 of 1 failed (2 iterations)
+   VERIFICATION FAILED

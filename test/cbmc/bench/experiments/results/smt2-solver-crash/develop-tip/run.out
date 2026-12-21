@@ -1,0 +1,110 @@
+start 2026-12-19 10:45:25; develop-tip HEAD a48c7a531c (2026-12-19); modified tracked files: 0
+
+##### A: develop a48c7a531c as is
+build A rc=0 11:05:51, 0 warnings
+6.11.0 (cbmc-6.11.0-378-ga48c7a531c)
+== A solver kill9.sh: exit 6
+   [main.assertion.1] line 1 x is non-zero: ERROR
+   ** 0 of 1 failed (1 iterations)
+   VERIFICATION ERROR
+== A solver abort-msg.sh: exit 6
+   [main.assertion.1] line 1 x is non-zero: ERROR
+   ** 0 of 1 failed (1 iterations)
+   VERIFICATION ERROR
+== A solver fail.sh: exit 6
+   [main.assertion.1] line 1 x is non-zero: ERROR
+   ** 0 of 1 failed (1 iterations)
+   VERIFICATION ERROR
+== A preprocessor gcc-kill: exit 10
+   [main.no-body.check] line 2 no body for callee check: FAILURE
+   ** 1 of 1 failed (2 iterations)
+   VERIFICATION FAILED
+== A preprocessor gcc-exit: exit 6
+   GCC preprocessing failed
+== A preprocessor gcc-real: exit 10
+   [check.assertion.1] line 4 x is non-zero: FAILURE
+   ** 1 of 1 failed (2 iterations)
+   VERIFICATION FAILED
+== A preprocessor gcc-kill-nsc (--no-standard-checks): exit 0
+   VERIFICATION SUCCESSFUL
+== A preprocessor gcc-real-nsc (--no-standard-checks): exit 10
+   [check.assertion.1] line 4 x is non-zero: FAILURE
+   ** 1 of 1 failed (2 iterations)
+   VERIFICATION FAILED
+
+##### B: A + PR #8378
+build B rc=0 11:06:49, 0 warnings
+== B solver kill9.sh: exit 6
+   [main.assertion.1] line 1 x is non-zero: ERROR
+   ** 0 of 1 failed (1 iterations)
+   VERIFICATION ERROR
+== B solver abort-msg.sh: exit 6
+   SMT2 solver returned exit code 0: terminate called after throwing an instance of 'std::bad_alloc'
+   [main.assertion.1] line 1 x is non-zero: ERROR
+   ** 0 of 1 failed (1 iterations)
+   VERIFICATION ERROR
+== B solver fail.sh: exit 6
+   SMT2 solver returned exit code 3: solver: out of memory
+   [main.assertion.1] line 1 x is non-zero: ERROR
+   ** 0 of 1 failed (1 iterations)
+   VERIFICATION ERROR
+== B preprocessor gcc-kill: exit 10
+   [main.no-body.check] line 2 no body for callee check: FAILURE
+   ** 1 of 1 failed (2 iterations)
+   VERIFICATION FAILED
+== B preprocessor gcc-exit: exit 6
+   GCC preprocessing failed
+== B preprocessor gcc-real: exit 10
+   [check.assertion.1] line 4 x is non-zero: FAILURE
+   ** 1 of 1 failed (2 iterations)
+   VERIFICATION FAILED
+== B preprocessor gcc-kill-nsc (--no-standard-checks): exit 0
+   VERIFICATION SUCCESSFUL
+== B preprocessor gcc-real-nsc (--no-standard-checks): exit 10
+   [check.assertion.1] line 4 x is non-zero: FAILURE
+   ** 1 of 1 failed (2 iterations)
+   VERIFICATION FAILED
+
+##### C: B + run() fix
+WEXITSTATUS returns found: 2 (want 2)
+build C rc=0 11:06:52, 0 warnings
+== C solver kill9.sh: exit 6
+   SMT2 solver returned exit code 137
+   [main.assertion.1] line 1 x is non-zero: ERROR
+   ** 0 of 1 failed (1 iterations)
+   VERIFICATION ERROR
+== C solver abort-msg.sh: exit 6
+   SMT2 solver returned exit code 134: terminate called after throwing an instance of 'std::bad_alloc'
+   [main.assertion.1] line 1 x is non-zero: ERROR
+   ** 0 of 1 failed (1 iterations)
+   VERIFICATION ERROR
+== C solver fail.sh: exit 6
+   SMT2 solver returned exit code 3: solver: out of memory
+   [main.assertion.1] line 1 x is non-zero: ERROR
+   ** 0 of 1 failed (1 iterations)
+   VERIFICATION ERROR
+== C preprocessor gcc-kill: exit 6
+   GCC preprocessing failed
+== C preprocessor gcc-exit: exit 6
+   GCC preprocessing failed
+== C preprocessor gcc-real: exit 10
+   [check.assertion.1] line 4 x is non-zero: FAILURE
+   ** 1 of 1 failed (2 iterations)
+   VERIFICATION FAILED
+== C preprocessor gcc-kill-nsc (--no-standard-checks): exit 6
+   GCC preprocessing failed
+== C preprocessor gcc-real-nsc (--no-standard-checks): exit 10
+   [check.assertion.1] line 4 x is non-zero: FAILURE
+   ** 1 of 1 failed (2 iterations)
+   VERIFICATION FAILED
+
+##### restore develop, rebuild, run the draft's shell block verbatim
+modified tracked files after restore: 0
+build A2 rc=0 11:06:56, 0 warnings
+[check.assertion.1] line 4 x is non-zero: FAILURE
+VERIFICATION FAILED
+exit 10
+VERIFICATION SUCCESSFUL
+exit 0
+
+end 2026-12-19 11:06:56

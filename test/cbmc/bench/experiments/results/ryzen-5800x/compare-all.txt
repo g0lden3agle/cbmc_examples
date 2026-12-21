@@ -1,0 +1,420 @@
+Base: reference (all)
+
+Ryzen-7-5800X-8-8c16t-30g-20261220-0819: 460 runs, 414 in common with the base
+  proved by both 157, only by the base 0, only here 10, by neither 247
+  wall time here / base, proved by both, base >= 1 s: geometric mean 0.45, median 0.49, range 0.24-0.80 (n=119)
+  proof                        config   var               base             here  ratio
+  foc_10_step_modes            A                  OOM    20.8s     OOM    11.3s       
+  foc_10_step_modes            A        real  TIMEOUT   900.0s TIMEOUT   900.0s       
+  foc_10_step_modes            Ap-cad             OOM    18.3s     OOM     8.6s       
+  foc_10_step_modes            Ap-cad   real  TIMEOUT   900.0s TIMEOUT   900.0s       
+  foc_10_step_modes            Ax-cad             OOM    17.9s     OOM     9.0s       
+  foc_10_step_modes            Ax-cad   real  TIMEOUT   900.0s TIMEOUT   900.0s       
+  foc_10_step_modes            D                  OOM    20.5s     OOM    12.9s       
+  foc_10_step_modes            D        real  TIMEOUT   900.0s TIMEOUT   900.0s       
+  foc_10_step_modes            Ruc                OOM    19.2s     OOM    10.1s       
+  foc_10_step_modes            Ruc      real  TIMEOUT   900.0s TIMEOUT   900.0s       
+  foc_10b_step_idq             A              TIMEOUT   900.0s TIMEOUT   900.0s       
+  foc_10b_step_idq             A        real  TIMEOUT   900.0s TIMEOUT   900.0s       
+  foc_10b_step_idq             Ap-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  foc_10b_step_idq             Ap-cad   real  TIMEOUT   900.0s TIMEOUT   900.0s       
+  foc_10b_step_idq             Ax-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  foc_10b_step_idq             Ax-cad   real  TIMEOUT   900.0s TIMEOUT   900.0s       
+  foc_10b_step_idq             D              TIMEOUT   900.0s TIMEOUT   900.0s       
+  foc_10b_step_idq             D        real  TIMEOUT   900.0s TIMEOUT   900.0s       
+  foc_10b_step_idq             Ruc            TIMEOUT   900.0s TIMEOUT   900.0s       
+  foc_10b_step_idq             Ruc      real  TIMEOUT   900.0s TIMEOUT   900.0s       
+  foc_11_step_invpark_clarke   A              TIMEOUT   900.0s SUCCESS   668.7s       
+  foc_11_step_invpark_clarke   A        real  TIMEOUT   900.0s TIMEOUT   900.0s       
+  foc_11_step_invpark_clarke   Ap-cad         SUCCESS   264.9s SUCCESS   133.5s   0.50
+  foc_11_step_invpark_clarke   Ap-cad   real  TIMEOUT   900.0s TIMEOUT   900.0s       
+  foc_11_step_invpark_clarke   Ax-cad         SUCCESS   269.5s SUCCESS   129.4s   0.48
+  foc_11_step_invpark_clarke   Ax-cad   real  TIMEOUT   900.0s TIMEOUT   900.0s       
+  foc_11_step_invpark_clarke   D              TIMEOUT   900.0s SUCCESS   782.8s       
+  foc_11_step_invpark_clarke   D        real  TIMEOUT   900.0s TIMEOUT   900.0s       
+  foc_11_step_invpark_clarke   Ruc            TIMEOUT   900.0s SUCCESS   512.5s       
+  foc_11_step_invpark_clarke   Ruc      real  TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_01_init                  A-cad          SUCCESS   146.9s SUCCESS    38.5s   0.26
+  uav_01_init                  A0             SUCCESS   163.4s SUCCESS    43.6s   0.27
+  uav_01_init                  Au             SUCCESS   108.0s SUCCESS    37.6s   0.35
+  uav_01_init                  B              SUCCESS   159.5s SUCCESS    38.3s   0.24
+  uav_01_init                  B-cad          SUCCESS    86.5s SUCCESS    38.3s   0.44
+  uav_01_init                  C              SUCCESS   164.5s SUCCESS    39.2s   0.24
+  uav_01_init                  C-cad          SUCCESS   137.2s SUCCESS    41.4s   0.30
+  uav_01_init                  C1-cad         SUCCESS   103.0s SUCCESS    40.1s   0.39
+  uav_01_init                  C2-cad         SUCCESS   160.2s SUCCESS    42.0s   0.26
+  uav_01_init                  D              SUCCESS   157.0s SUCCESS    42.4s   0.27
+  uav_01_init                  D-cad          SUCCESS   126.8s SUCCESS    42.9s   0.34
+  uav_02_math_blocks           A-cad          TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_02_math_blocks           A0             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_02_math_blocks           Ap             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_02_math_blocks           Ap-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_02_math_blocks           Au             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_02_math_blocks           Ax             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_02_math_blocks           Ax-cad         SUCCESS    13.6s SUCCESS     5.9s   0.44
+  uav_02_math_blocks           B              SUCCESS    12.8s SUCCESS     3.4s   0.27
+  uav_02_math_blocks           B-cad          SUCCESS    26.5s SUCCESS     8.3s   0.31
+  uav_02_math_blocks           Bz             SUCCESS     1.0s SUCCESS     0.5s       
+  uav_02_math_blocks           Bz       nan-t SUCCESS     1.0s SUCCESS     0.6s       
+  uav_02_math_blocks           Bzb            SUCCESS     0.2s SUCCESS     0.2s       
+  uav_02_math_blocks           Bzb      nan-t SUCCESS     0.3s SUCCESS     0.1s       
+  uav_02_math_blocks           Bzbn           SUCCESS     0.3s SUCCESS     0.2s       
+  uav_02_math_blocks           C              TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_02_math_blocks           C-cad          TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_02_math_blocks           C1-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_02_math_blocks           C2-cad         SUCCESS    30.0s SUCCESS     9.0s   0.30
+  uav_02_math_blocks           Cv             SUCCESS     7.6s SUCCESS     4.2s   0.56
+  uav_02_math_blocks           Cv       nan-t SUCCESS     7.8s SUCCESS     3.9s   0.50
+  uav_02_math_blocks           Cvb            SUCCESS     1.1s SUCCESS     0.5s   0.49
+  uav_02_math_blocks           D              TIMEOUT   900.0s SUCCESS   488.6s       
+  uav_02_math_blocks           D        nan-t TIMEOUT   900.0s SUCCESS   493.7s       
+  uav_02_math_blocks           D-cad          SUCCESS     1.6s SUCCESS     0.6s   0.38
+  uav_02_math_blocks           Ms             SUCCESS     2.5s SUCCESS     1.3s   0.50
+  uav_02_math_blocks           Ms       nan-t SUCCESS     2.7s SUCCESS     1.6s   0.61
+  uav_02_math_blocks           Msa              ERROR     0.2s   ERROR     0.1s       
+  uav_02_math_blocks           Ru             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_02_math_blocks           Ruc            SUCCESS   101.7s SUCCESS    54.0s   0.53
+  uav_02_math_blocks           Ruc      nan-t SUCCESS   103.4s SUCCESS    55.8s   0.54
+  uav_02_math_blocks           Ruc-cad        SUCCESS     1.2s SUCCESS     0.6s   0.49
+  uav_02_math_blocks           Z3             SUCCESS    26.0s SUCCESS    17.3s   0.67
+  uav_02_math_blocks           Z3       nan-t SUCCESS    27.0s SUCCESS    18.5s   0.69
+  uav_02_math_blocks           Z3b            TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_03_pi_block              A-cad          TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_03_pi_block              A0             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_03_pi_block              Ap             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_03_pi_block              Ap-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_03_pi_block              Au             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_03_pi_block              Ax             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_03_pi_block              Ax-cad         SUCCESS   242.9s SUCCESS   111.6s   0.46
+  uav_03_pi_block              B              TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_03_pi_block              B-cad          SUCCESS   316.1s SUCCESS   127.5s   0.40
+  uav_03_pi_block              Bz              FAILED     0.6s  FAILED     0.3s       
+  uav_03_pi_block              Bz       nan-t SUCCESS   394.6s SUCCESS   181.2s   0.46
+  uav_03_pi_block              Bzb            SUCCESS   347.9s SUCCESS   175.5s   0.50
+  uav_03_pi_block              Bzb      nan-t SUCCESS   325.4s SUCCESS   159.9s   0.49
+  uav_03_pi_block              Bzbn           SUCCESS   291.8s SUCCESS   151.2s   0.52
+  uav_03_pi_block              C              TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_03_pi_block              C-cad          TIMEOUT   900.0s SUCCESS   528.4s       
+  uav_03_pi_block              C1-cad         TIMEOUT   900.0s SUCCESS   524.6s       
+  uav_03_pi_block              C2-cad         SUCCESS   413.3s SUCCESS   127.0s   0.31
+  uav_03_pi_block              Cv             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_03_pi_block              Cv       nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_03_pi_block              Cvb            TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_03_pi_block              D              SUCCESS     0.7s SUCCESS     0.2s       
+  uav_03_pi_block              D        nan-t SUCCESS     0.9s SUCCESS     0.5s       
+  uav_03_pi_block              D-cad          SUCCESS     0.9s SUCCESS     0.3s       
+  uav_03_pi_block              Ms              FAILED     5.5s  FAILED     2.9s       
+  uav_03_pi_block              Ms       nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_03_pi_block              Msa            TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_03_pi_block              Ru             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_03_pi_block              Ruc            SUCCESS     0.7s SUCCESS     0.5s       
+  uav_03_pi_block              Ruc      nan-t SUCCESS     0.8s SUCCESS     0.4s       
+  uav_03_pi_block              Ruc-cad        SUCCESS     1.0s SUCCESS     0.7s   0.66
+  uav_03_pi_block              Z3              FAILED    13.8s  FAILED     7.9s       
+  uav_03_pi_block              Z3       nan-t SUCCESS    19.7s SUCCESS    10.1s   0.51
+  uav_03_pi_block              Z3b            TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_04_washout_block         A-cad          SUCCESS   597.6s SUCCESS   226.6s   0.38
+  uav_04_washout_block         A0             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_04_washout_block         Ap             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_04_washout_block         Ap-cad         SUCCESS   456.1s SUCCESS   209.8s   0.46
+  uav_04_washout_block         Au             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_04_washout_block         Ax             SUCCESS     0.1s SUCCESS     0.1s       
+  uav_04_washout_block         Ax-cad         SUCCESS     0.1s SUCCESS     0.1s       
+  uav_04_washout_block         B              SUCCESS     0.1s SUCCESS     0.0s       
+  uav_04_washout_block         B-cad          SUCCESS     0.1s SUCCESS     0.1s       
+  uav_04_washout_block         Bz              FAILED     0.3s  FAILED     0.2s       
+  uav_04_washout_block         Bz       nan-t SUCCESS   463.8s SUCCESS   205.5s   0.44
+  uav_04_washout_block         Bzb            SUCCESS     0.1s SUCCESS     0.1s       
+  uav_04_washout_block         Bzb      nan-t SUCCESS   145.3s SUCCESS    69.9s   0.48
+  uav_04_washout_block         Bzbn           SUCCESS     0.1s SUCCESS     0.1s       
+  uav_04_washout_block         C              TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_04_washout_block         C-cad          SUCCESS   888.5s SUCCESS   299.5s   0.34
+  uav_04_washout_block         C1-cad         SUCCESS   759.4s SUCCESS   288.7s   0.38
+  uav_04_washout_block         C2-cad         SUCCESS     0.1s SUCCESS     0.0s       
+  uav_04_washout_block         Cv              FAILED     0.8s  FAILED     0.5s       
+  uav_04_washout_block         Cv       nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_04_washout_block         Cvb            SUCCESS     0.1s SUCCESS     0.1s       
+  uav_04_washout_block         D              SUCCESS     0.1s SUCCESS     0.0s       
+  uav_04_washout_block         D        nan-t SUCCESS     0.1s SUCCESS     0.1s       
+  uav_04_washout_block         D-cad          SUCCESS     0.1s SUCCESS     0.0s       
+  uav_04_washout_block         Ms              FAILED     0.3s  FAILED     0.2s       
+  uav_04_washout_block         Ms       nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_04_washout_block         Msa              ERROR     0.1s   ERROR     0.1s       
+  uav_04_washout_block         Ru             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_04_washout_block         Ruc            SUCCESS     0.1s SUCCESS     0.1s       
+  uav_04_washout_block         Ruc      nan-t SUCCESS     0.3s SUCCESS     0.2s       
+  uav_04_washout_block         Ruc-cad        SUCCESS     0.1s SUCCESS     0.0s       
+  uav_04_washout_block         Z3              FAILED     0.9s  FAILED     0.7s       
+  uav_04_washout_block         Z3       nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_04_washout_block         Z3b            TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_05_autoswitch_model      A-cad          SUCCESS     0.2s SUCCESS     0.1s       
+  uav_05_autoswitch_model      A0             SUCCESS     0.2s SUCCESS     0.1s       
+  uav_05_autoswitch_model      Au             SUCCESS     0.2s SUCCESS     0.1s       
+  uav_05_autoswitch_model      B              SUCCESS     0.6s SUCCESS     0.3s       
+  uav_05_autoswitch_model      B-cad          SUCCESS     0.2s SUCCESS     0.1s       
+  uav_05_autoswitch_model      C              SUCCESS     0.6s SUCCESS     0.3s       
+  uav_05_autoswitch_model      C-cad          SUCCESS     0.2s SUCCESS     0.1s       
+  uav_05_autoswitch_model      C1-cad         SUCCESS     0.2s SUCCESS     0.1s       
+  uav_05_autoswitch_model      C2-cad         SUCCESS     0.2s SUCCESS     0.1s       
+  uav_05_autoswitch_model      D              SUCCESS     0.6s SUCCESS     0.3s       
+  uav_05_autoswitch_model      D-cad          SUCCESS     0.2s SUCCESS     0.1s       
+  uav_10_step_modes            A-cad          SUCCESS   101.2s SUCCESS    35.8s   0.35
+  uav_10_step_modes            A0             SUCCESS   114.2s SUCCESS    40.0s   0.35
+  uav_10_step_modes            Ap             SUCCESS    68.4s SUCCESS    33.8s   0.49
+  uav_10_step_modes            Ap-cad         SUCCESS    73.4s SUCCESS    34.4s   0.47
+  uav_10_step_modes            Au             SUCCESS   119.9s SUCCESS    34.8s   0.29
+  uav_10_step_modes            Ax             SUCCESS    65.9s SUCCESS    34.8s   0.53
+  uav_10_step_modes            Ax-cad         SUCCESS    70.7s SUCCESS    33.7s   0.48
+  uav_10_step_modes            B              SUCCESS    73.6s SUCCESS    34.7s   0.47
+  uav_10_step_modes            B-cad          SUCCESS   116.3s SUCCESS    35.0s   0.30
+  uav_10_step_modes            Bz             SUCCESS    63.2s SUCCESS    35.0s   0.55
+  uav_10_step_modes            Bz       nan-t SUCCESS   120.2s SUCCESS    35.5s   0.30
+  uav_10_step_modes            Bzb            SUCCESS    69.7s SUCCESS    36.9s   0.53
+  uav_10_step_modes            Bzb      nan-t SUCCESS    67.3s SUCCESS    35.4s   0.53
+  uav_10_step_modes            Bzbn           SUCCESS    66.9s SUCCESS    36.5s   0.55
+  uav_10_step_modes            C              SUCCESS   119.5s SUCCESS    34.4s   0.29
+  uav_10_step_modes            C-cad          SUCCESS    97.3s SUCCESS    34.1s   0.35
+  uav_10_step_modes            C1-cad         SUCCESS   116.5s SUCCESS    33.6s   0.29
+  uav_10_step_modes            C2-cad         SUCCESS   116.1s SUCCESS    33.8s   0.29
+  uav_10_step_modes            Cv             SUCCESS    68.1s SUCCESS    35.1s   0.52
+  uav_10_step_modes            Cv       nan-t SUCCESS    65.3s SUCCESS    36.6s   0.56
+  uav_10_step_modes            Cvb            SUCCESS    67.0s SUCCESS    37.1s   0.55
+  uav_10_step_modes            D              SUCCESS    88.6s SUCCESS    34.1s   0.38
+  uav_10_step_modes            D        nan-t SUCCESS    63.8s SUCCESS    36.8s   0.58
+  uav_10_step_modes            D-cad          SUCCESS   122.7s SUCCESS    34.2s   0.28
+  uav_10_step_modes            Ms             SUCCESS    63.6s SUCCESS    35.0s   0.55
+  uav_10_step_modes            Ms       nan-t SUCCESS    64.2s SUCCESS    36.3s   0.57
+  uav_10_step_modes            Msa              ERROR    64.0s   ERROR    37.3s       
+  uav_10_step_modes            Ru             SUCCESS    67.8s SUCCESS    33.4s   0.49
+  uav_10_step_modes            Ruc            SUCCESS    65.5s SUCCESS    34.0s   0.52
+  uav_10_step_modes            Ruc      nan-t SUCCESS    65.0s SUCCESS    35.4s   0.55
+  uav_10_step_modes            Ruc-cad        SUCCESS    64.3s SUCCESS    33.1s   0.51
+  uav_10_step_modes            Z3             SUCCESS    71.9s SUCCESS    39.8s   0.55
+  uav_10_step_modes            Z3       nan-t SUCCESS   108.0s SUCCESS    62.1s   0.57
+  uav_10_step_modes            Z3b            SUCCESS   171.0s SUCCESS    57.9s   0.34
+  uav_11_step_filters          A-cad          TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_11_step_filters          A0             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_11_step_filters          Ap             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_11_step_filters          Ap-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_11_step_filters          Au             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_11_step_filters          Ax             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_11_step_filters          Ax-cad         SUCCESS   352.4s SUCCESS   172.8s   0.49
+  uav_11_step_filters          B              TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_11_step_filters          B-cad          TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_11_step_filters          Bz              FAILED    70.2s  FAILED    40.7s       
+  uav_11_step_filters          Bz       nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_11_step_filters          Bzb            SUCCESS    74.1s SUCCESS    40.1s   0.54
+  uav_11_step_filters          Bzb      nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_11_step_filters          Bzbn           SUCCESS    67.0s SUCCESS    36.8s   0.55
+  uav_11_step_filters          C              TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_11_step_filters          C-cad          TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_11_step_filters          C1-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_11_step_filters          C2-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_11_step_filters          Cv              FAILED    88.4s  FAILED    49.3s       
+  uav_11_step_filters          Cv       nan-t SUCCESS    78.7s SUCCESS    48.3s   0.61
+  uav_11_step_filters          Cvb            TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_11_step_filters          D              SUCCESS   115.2s SUCCESS    37.1s   0.32
+  uav_11_step_filters          D        nan-t SUCCESS    67.3s SUCCESS    39.4s   0.59
+  uav_11_step_filters          D-cad          SUCCESS    66.5s SUCCESS    38.5s   0.58
+  uav_11_step_filters          Ms               ERROR    67.0s   ERROR    40.1s       
+  uav_11_step_filters          Ms       nan-t SUCCESS    76.1s SUCCESS    46.5s   0.61
+  uav_11_step_filters          Msa              ERROR    64.0s   ERROR    37.3s       
+  uav_11_step_filters          Ru             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_11_step_filters          Ruc            SUCCESS    63.7s SUCCESS    32.3s   0.51
+  uav_11_step_filters          Ruc      nan-t SUCCESS    66.1s SUCCESS    37.1s   0.56
+  uav_11_step_filters          Ruc-cad        SUCCESS    65.7s SUCCESS    34.2s   0.52
+  uav_11_step_filters          Z3              FAILED   821.8s  FAILED   533.0s       
+  uav_11_step_filters          Z3       nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_11_step_filters          Z3b              ERROR   440.0s   ERROR   138.7s       
+  uav_12_step_rudder           A-cad          TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_12_step_rudder           A0             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_12_step_rudder           Ap             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_12_step_rudder           Ap-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_12_step_rudder           Au             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_12_step_rudder           Ax             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_12_step_rudder           Ax-cad         SUCCESS   471.8s SUCCESS   240.6s   0.51
+  uav_12_step_rudder           B              TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_12_step_rudder           B-cad          TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_12_step_rudder           Bz              FAILED   176.7s  FAILED    87.3s       
+  uav_12_step_rudder           Bz       nan-t TIMEOUT   900.0s SUCCESS   530.8s       
+  uav_12_step_rudder           Bzb            SUCCESS   158.2s SUCCESS    77.2s   0.49
+  uav_12_step_rudder           Bzb      nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_12_step_rudder           Bzbn           SUCCESS   276.1s SUCCESS   139.9s   0.51
+  uav_12_step_rudder           C              TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_12_step_rudder           C-cad          TIMEOUT   900.0s SUCCESS   678.9s       
+  uav_12_step_rudder           C1-cad         TIMEOUT   900.0s SUCCESS   689.7s       
+  uav_12_step_rudder           C2-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_12_step_rudder           Cv             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_12_step_rudder           Cv       nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_12_step_rudder           Cvb            TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_12_step_rudder           D              SUCCESS    76.3s SUCCESS    38.6s   0.51
+  uav_12_step_rudder           D        nan-t SUCCESS    68.3s SUCCESS    38.3s   0.56
+  uav_12_step_rudder           D-cad          SUCCESS   121.8s SUCCESS    34.3s   0.28
+  uav_12_step_rudder           Ms             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_12_step_rudder           Ms       nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_12_step_rudder           Msa              ERROR    64.4s   ERROR    35.8s       
+  uav_12_step_rudder           Ru             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_12_step_rudder           Ruc            SUCCESS    64.2s SUCCESS    35.1s   0.55
+  uav_12_step_rudder           Ruc      nan-t SUCCESS    64.2s SUCCESS    37.5s   0.58
+  uav_12_step_rudder           Ruc-cad        SUCCESS    64.4s SUCCESS    35.4s   0.55
+  uav_12_step_rudder           Z3              FAILED   168.4s  FAILED    97.3s       
+  uav_12_step_rudder           Z3       nan-t SUCCESS   150.6s SUCCESS    96.6s   0.64
+  uav_12_step_rudder           Z3b              ERROR   712.8s   ERROR   455.3s       
+  uav_13_step_ekf              A-cad          TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_13_step_ekf              A0             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_13_step_ekf              Ap             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_13_step_ekf              Ap-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_13_step_ekf              Au             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_13_step_ekf              Ax             TIMEOUT   900.0s     OOM   879.1s       
+  uav_13_step_ekf              Ax-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_13_step_ekf              B              TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_13_step_ekf              B-cad          TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_13_step_ekf              Bz             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_13_step_ekf              Bz       nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_13_step_ekf              Bzb            TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_13_step_ekf              Bzb      nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_13_step_ekf              Bzbn           TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_13_step_ekf              C              TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_13_step_ekf              C-cad          TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_13_step_ekf              C1-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_13_step_ekf              C2-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_13_step_ekf              Cv                 OOM    95.1s     OOM    55.8s       
+  uav_13_step_ekf              Cv       nan-t     OOM    90.1s     OOM    54.2s       
+  uav_13_step_ekf              Cvb                OOM   115.5s     OOM    74.0s       
+  uav_13_step_ekf              D              SUCCESS   216.5s SUCCESS   109.0s   0.50
+  uav_13_step_ekf              D        nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_13_step_ekf              D-cad          TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_13_step_ekf              Ms             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_13_step_ekf              Ms       nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_13_step_ekf              Msa              ERROR    65.0s   ERROR    39.7s       
+  uav_13_step_ekf              Ru             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_13_step_ekf              Ruc            TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_13_step_ekf              Ruc      nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_13_step_ekf              Ruc-cad        TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_13_step_ekf              Z3               ERROR    79.5s   ERROR    47.0s       
+  uav_13_step_ekf              Z3       nan-t   ERROR    75.2s   ERROR    45.0s       
+  uav_13_step_ekf              Z3b              ERROR   141.3s   ERROR    74.5s       
+  uav_14_step_gps              A-cad          TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              A0             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              Ap             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              Ap-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              Au             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              Ax             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              Ax-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              B              TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              B-cad          TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              Bz             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              Bz       nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              Bzb            TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              Bzb      nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              Bzbn           TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              C              TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              C-cad          TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              C1-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              C2-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              Cv             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              Cv       nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              Cvb            TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              D              SUCCESS   142.6s SUCCESS    54.6s   0.38
+  uav_14_step_gps              D        nan-t SUCCESS    90.5s SUCCESS    55.7s   0.62
+  uav_14_step_gps              D-cad          SUCCESS   140.1s SUCCESS    54.3s   0.39
+  uav_14_step_gps              Ms               ERROR   193.2s   ERROR   121.2s       
+  uav_14_step_gps              Ms       nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              Msa              ERROR    64.8s   ERROR    38.0s       
+  uav_14_step_gps              Ru             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              Ruc            TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              Ruc      nan-t SUCCESS   414.1s SUCCESS   227.4s   0.55
+  uav_14_step_gps              Ruc-cad        TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              Z3               ERROR   833.2s   ERROR   579.1s       
+  uav_14_step_gps              Z3       nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_14_step_gps              Z3b              ERROR   239.8s   ERROR   150.1s       
+  uav_15_step_lateral          A-cad          TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_15_step_lateral          A0             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_15_step_lateral          Ap             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_15_step_lateral          Ap-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_15_step_lateral          Au             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_15_step_lateral          Ax             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_15_step_lateral          Ax-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_15_step_lateral          B              TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_15_step_lateral          B-cad          TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_15_step_lateral          Bz             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_15_step_lateral          Bz       nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_15_step_lateral          Bzb            TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_15_step_lateral          Bzb      nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_15_step_lateral          Bzbn           TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_15_step_lateral          C              TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_15_step_lateral          C-cad          TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_15_step_lateral          C1-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_15_step_lateral          C2-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_15_step_lateral          Cv             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_15_step_lateral          Cv       nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_15_step_lateral          Cvb            TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_15_step_lateral          D              SUCCESS   177.6s SUCCESS    75.9s   0.43
+  uav_15_step_lateral          D        nan-t SUCCESS    90.5s SUCCESS    55.6s   0.61
+  uav_15_step_lateral          D-cad          SUCCESS   281.4s SUCCESS   102.0s   0.36
+  uav_15_step_lateral          Ms               ERROR   235.6s   ERROR   160.5s       
+  uav_15_step_lateral          Ms       nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_15_step_lateral          Msa              ERROR    63.8s   ERROR    36.5s       
+  uav_15_step_lateral          Ru             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_15_step_lateral          Ruc            SUCCESS   115.1s SUCCESS    69.2s   0.60
+  uav_15_step_lateral          Ruc      nan-t SUCCESS   119.0s SUCCESS    68.2s   0.57
+  uav_15_step_lateral          Ruc-cad        SUCCESS   186.4s SUCCESS   105.5s   0.57
+  uav_15_step_lateral          Z3             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_15_step_lateral          Z3       nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_15_step_lateral          Z3b              ERROR   181.2s   ERROR   124.0s       
+  uav_16_step_longitudinal     A-cad          TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     A0             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     Ap             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     Ap-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     Au             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     Ax             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     Ax-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     B              TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     B-cad          TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     Bz             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     Bz       nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     Bzb            TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     Bzb      nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     Bzbn           TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     C              TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     C-cad          TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     C1-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     C2-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     Cv             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     Cv       nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     Cvb            TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     D              SUCCESS   143.9s SUCCESS    58.3s   0.41
+  uav_16_step_longitudinal     D        nan-t SUCCESS    85.6s SUCCESS    64.6s   0.75
+  uav_16_step_longitudinal     D-cad          SUCCESS   152.2s SUCCESS    89.0s   0.59
+  uav_16_step_longitudinal     Ms               ERROR   110.1s   ERROR    74.8s       
+  uav_16_step_longitudinal     Ms       nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     Msa              ERROR    64.4s   ERROR    38.5s       
+  uav_16_step_longitudinal     Ru             TIMEOUT   900.0s     OOM   868.9s       
+  uav_16_step_longitudinal     Ruc            TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     Ruc      nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     Ruc-cad        TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     Z3             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     Z3       nan-t TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_16_step_longitudinal     Z3b              ERROR   368.6s   ERROR   308.6s       
+  uav_20_master_inductive      A-cad          TIMEOUT   900.0s     OOM    41.1s       
+  uav_20_master_inductive      A0             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_20_master_inductive      Au             TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_20_master_inductive      B              TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_20_master_inductive      B-cad          TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_20_master_inductive      C              TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_20_master_inductive      C-cad          TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_20_master_inductive      C1-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_20_master_inductive      C2-cad         TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_20_master_inductive      D              TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_20_master_inductive      D-cad          TIMEOUT   900.0s TIMEOUT   900.0s       
+  uav_30_hand_ub_strict        A-cad          SUCCESS     1.0s SUCCESS     0.4s   0.36
+  uav_30_hand_ub_strict        A0             SUCCESS     4.0s SUCCESS     3.2s   0.80
+  uav_30_hand_ub_strict        Au             SUCCESS     1.0s SUCCESS     0.5s       
+  uav_30_hand_ub_strict        B              SUCCESS     1.0s SUCCESS     0.4s   0.36
+  uav_30_hand_ub_strict        B-cad          SUCCESS     1.0s SUCCESS     0.5s   0.46
+  uav_30_hand_ub_strict        C              SUCCESS     1.0s SUCCESS     0.4s   0.36
+  uav_30_hand_ub_strict        C-cad          SUCCESS     1.0s SUCCESS     0.4s   0.41
+  uav_30_hand_ub_strict        C1-cad         SUCCESS     1.0s SUCCESS     0.4s       
+  uav_30_hand_ub_strict        C2-cad         SUCCESS     1.0s SUCCESS     0.4s   0.41
+  uav_30_hand_ub_strict        D              SUCCESS     0.6s SUCCESS     0.4s       
+  uav_30_hand_ub_strict        D-cad          SUCCESS     1.1s SUCCESS     0.4s   0.35

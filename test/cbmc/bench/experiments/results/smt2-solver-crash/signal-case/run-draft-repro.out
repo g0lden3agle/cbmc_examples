@@ -1,0 +1,6 @@
+prototype diff e0d9566c5c79
+[check.assertion.1] line 4 x is non-zero: FAILURE
+VERIFICATION FAILED
+exit 10
+VERIFICATION SUCCESSFUL
+exit 0

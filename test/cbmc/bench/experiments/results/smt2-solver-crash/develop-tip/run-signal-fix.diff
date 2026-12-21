@@ -1,0 +1,24 @@
+diff --git a/src/util/run.cpp b/src/util/run.cpp
+index 14073bb51b..2a28fff60b 100644
+--- a/src/util/run.cpp
++++ b/src/util/run.cpp
+@@ -433,6 +433,9 @@ int run(
+       if(stderr_fd != STDERR_FILENO)
+         close(stderr_fd);
+ 
++      if(WIFSIGNALED(status))
++        return 128 + WTERMSIG(status); // as shells report it
++
+       return WEXITSTATUS(status);
+     }
+   }
+@@ -643,6 +646,9 @@ int run(
+       if(stderr_fd != STDERR_FILENO)
+         close(stderr_fd);
+ 
++      if(WIFSIGNALED(status))
++        return 128 + WTERMSIG(status); // as shells report it
++
+       return WEXITSTATUS(status);
+     }
+   }

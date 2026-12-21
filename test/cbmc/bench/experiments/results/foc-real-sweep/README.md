@@ -4,7 +4,7 @@
 
 **Setup.** [run.sh](run.sh), [run.out](run.out); 2026-12-19 00:07–02:35. 20 proofs that pass quickly with the abstraction (cone proofs 10a–15c, plus 02g, 02h, 03, 04). Baseline: Ap-cad with the abstraction. Real arithmetic (`run_bench.py --foc-real-arith`, Scott's uncommitted switch, gotos built into `gotos-real/`): Ap-cad (eager, CaDiCaL), Ax-cad (eager + sharing, CaDiCaL), Ruc-cad (`--refine-arithmetic --refine-congruence`, CaDiCaL), Bzb (Bitwuzla 0.11.1, bit-precise via CBMC's Boolector mode). Binary for all four: prototype `~/cbmc-bench/refine-congruence`, diff sha1 `e0d9566c5c79` = **patch v6**; only Ax-cad uses the code v6 changed, and its commutative normalisation found nothing in any of the 20 proofs (0 hits "found only by commutative normalisation" in every Ax-cad log), so these Ax-cad results are what v5 would give. **300 s screening timeout** (not 900 s), `-m 2000`, `-j2`, cbmc_examples `f0b557d`.
 
-**Result** ([results-uf.md](results-uf.md), [results-real.md](results-real.md), logs in [logs-uf/](logs-uf/), [logs-real/](logs-real/); seconds; single runs). No ERROR, OOM or FAILED in the 100 runs.
+**Result** ([results-uf.md](results-uf.md), [results-real.md](results-real.md), logs in `logs-uf/` (not in the repository), `logs-real/` (not in the repository); seconds; single runs). No ERROR, OOM or FAILED in the 100 runs.
 
 | proof | UF, Ap-cad | real, Ap-cad | real, Ax-cad | real, Ruc-cad | real, Bzb |
 |---|---|---|---|---|---|
@@ -47,3 +47,5 @@ With real arithmetic, 12 of the 20 are proved by at least one config; 8 are prov
 *Note 2026-12-19 06:53:* Ax-cad and Bzb at 900 s also time out on all 6 ([others-900](others-900/README.md)). So with real arithmetic, 6 of the 20 need the hand abstraction at 900 s with Ax-cad, Ruc-cad and Bzb. Ap-cad was not given 900 s.
 
 **Caveats.** 300 s screening, single runs, `-j2`, one machine; "needs the abstraction" means "no config proved it within 300 s". The UF baseline used Ap-cad only.
+
+**Update 2026-12-20 (second machine, 3600 s, 8 GB; [../ryzen-5800x](../ryzen-5800x/README.md)).** 4 of the 6 cones left open here are proved with real arithmetic: foc_04 (Ax-cad 1158 s, Bzb 1838 s), foc_10d (Bzb 789 s, Ruc-cad 1887 s, Ax-cad 2545 s), foc_10f (Ax-cad 2482 s), foc_12c (Bzb 384 s). foc_11a and foc_14 still time out under Ax-cad, Bzb and Ruc-cad at 3600 s; X1b (lazy congruence + crosswise lemma) proves both in 2–4 s. So all 20 cones now have a real-arithmetic proof from some configuration. The machine is about 2–4× faster than this one, so these times are not comparable with the 300/900 s tables above.

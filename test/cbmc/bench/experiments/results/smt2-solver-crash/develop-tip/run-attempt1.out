@@ -1,0 +1,22 @@
+start 2026-12-19 10:45:07; develop-tip HEAD a48c7a531c (2026-12-19); modified tracked files: 0
+cmake failed
+-- Adding tests in directory: model_loading
+-- Adding tests in directory: book-examples
+-- Adding tests in directory: snapshot-harness
+-- Adding tests in directory: memory-analyzer
+-- Adding tests in directory: extract_type_header
+-- Adding tests in directory: jbmc
+-- Adding tests in directory: strings-smoke-tests
+-- Adding sharded tests in directory: jbmc-strings
+-- Adding tests in directory: jdiff
+-- Adding tests in directory: janalyzer
+-- Adding tests in directory: janalyzer-taint
+-- Adding tests in directory: jbmc-concurrency
+-- Adding tests in directory: jbmc-inheritance
+-- Adding tests in directory: jbmc-generics
+-- Adding tests in directory: jbmc-json-ui
+CMake Error at jbmc/CMakeLists.txt:19 (find_program):
+  Could not find MAVEN_PROGRAM using the following names: mvn
+
+
+-- Configuring incomplete, errors occurred!

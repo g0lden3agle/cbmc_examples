@@ -1,0 +1,365 @@
+# search run 2026-12-19 10:12:53 EST, 22 queries, repo:diffblue/cbmc, issues and PRs, all states
+## 01 "external-smt2-solver": total_count=10 incomplete=False returned=10
+01	#9068	PR	open	2026-06-18	cprover: add external SMT2 solver backend (--smt2-solver)
+01	#9230	PR	open	2026-10-20	SMT2: compare arrays only on the indices below their size
+01	#8703	PR	open	2025-07-31	Work around Z3 not producing models for some quantified expressions
+01	#9287	PR	closed	2026-10-28	SMT2: pass --arrays-exp, --fp-exp and --no-fmf-bound to cvc5
+01	#9350	issue	closed	2026-10-28	`cbmc --cvc5` reports VERIFICATION ERROR on any `memset` and on `long double`: cvc5 is started without `--arrays-exp` / `--fp-exp`
+01	#9653	PR	closed	2026-12-07	SMT2: flatten non-constant FPA floats to bit-vectors
+01	#8893	PR	closed	2026-03-26	Fix solver option conflict detection in CBMC
+01	#8401	issue	closed	2024-07-31	Conflicting solver selection should make CBMC fail
+01	#8726	PR	closed	2025-11-03	Add --external-smt2-solver for custom solver path or custom options
+01	#5982	issue	closed	2021-03-28	Regression testing infrastructure for the SMT backend
+## 02 external smt2 solver: total_count=35 incomplete=False returned=35
+02	#9672	PR	open	2026-12-10	SMT2: store a Boolean into a Boolean array as a one-bit vector
+02	#9068	PR	open	2026-06-18	cprover: add external SMT2 solver backend (--smt2-solver)
+02	#9019	PR	open	2026-05-28	Rework CBMC's solver-time-limit infrastructure
+02	#8912	PR	open	2026-03-28	[WIP] Floating-point fixes
+02	#9417	PR	open	2026-11-10	SMT2 back-end: declare a quantified logic when quantifiers are emitted
+02	#9230	PR	open	2026-10-20	SMT2: compare arrays only on the indices below their size
+02	#8302	issue	open	2024-05-21	Incorrect result  for --external-sat-solver z3 option
+02	#8703	PR	open	2025-07-31	Work around Z3 not producing models for some quantified expressions
+02	#9653	PR	closed	2026-12-07	SMT2: flatten non-constant FPA floats to bit-vectors
+02	#8214	PR	open	2024-02-20	Make regression tests work when cvc5 is not available
+02	#7941	issue	open	2023-10-08	Destination region writable
+02	#7021	PR	open	2022-07-21	Don't generate unnecessary fresh symbols for the GOTO trace
+02	#9287	PR	closed	2026-10-28	SMT2: pass --arrays-exp, --fp-exp and --no-fmf-bound to cvc5
+02	#9350	issue	closed	2026-10-28	`cbmc --cvc5` reports VERIFICATION ERROR on any `memset` and on `long double`: cvc5 is started without `--arrays-exp` / `--fp-exp`
+02	#8147	issue	closed	2023-12-21	Invariant violation due to float in C union when using SMT2 backend
+02	#8893	PR	closed	2026-03-26	Fix solver option conflict detection in CBMC
+02	#8401	issue	closed	2024-07-31	Conflicting solver selection should make CBMC fail
+02	#8726	PR	closed	2025-11-03	Add --external-smt2-solver for custom solver path or custom options
+02	#8720	issue	closed	2025-10-19	Introduce --prover-option flag for CBMC
+02	#8353	issue	closed	2024-06-20	Unwind Issue: How to make a loop inductive?
+02	#7528	issue	closed	2023-02-07	Incremental Loops ignores `--smt2`
+02	#7641	issue	closed	2023-04-02	CMake error when building cbmc with -Dsat_impl=ipasir-cadical
+02	#7363	PR	closed	2022-11-18	Incremental smt2 backend documentation
+02	#431	issue	closed	2017-01-13	SMT2 formulation of pointer objects
+02	#7071	issue	closed	2022-08-16	JBMC not creating outfile for smt backends
+02	#7005	PR	closed	2022-07-11	Docs for incremental SMT backed
+02	#5982	issue	closed	2021-03-28	Regression testing infrastructure for the SMT backend
+02	#6131	PR	closed	2021-05-19	Add start of foundational work for incremental SMT2 solving support
+02	#522	issue	closed	2017-02-10	SMT2 translations naming conventions
+02	#5792	PR	closed	2021-01-29	Tools overview
+02	#5469	PR	closed	2020-08-20	Allow CBMC to call an external sat solver
+02	#5156	PR	closed	2019-10-08	Support for an external lazy methods driver to control when the `INITIALIZE_FUNCTION` is generated
+02	#4015	PR	closed	2019-01-31	SMT2 strings tests
+02	#3078	PR	closed	2018-10-01	Fix SMT2 parse bug
+02	#2636	PR	closed	2018-07-31	if function is not in the function map, treat as if it has no body
+## 03 "VERIFICATION ERROR" smt2: total_count=36 incomplete=False returned=36
+03	#9672	PR	open	2026-12-10	SMT2: store a Boolean into a Boolean array as a one-bit vector
+03	#9419	PR	open	2026-11-10	SMT2 back-end: only values under `as const' for cvc5
+03	#9700	PR	open	2026-12-12	Symex: define the trace symbols of call arguments instead of constraining them
+03	#9370	issue	open	2026-10-28	SMT2 backends: crashes and solver errors on quantified OBJECT_SIZE, flexible array members, arrays in structs (Yices) and compound literals in quantifiers
+03	#9372	issue	open	2026-10-28	SMT2 backend with FPA but without datatypes emits ill-typed SMT-LIB for arrays of structs with a float member
+03	#9333	issue	open	2026-10-28	floatbv_typecast between enum and floating types is not lowered to the underlying type: SAT backend leaves it unconstrained (spurious counterexamples), SMT2 backends abort with an invariant violation
+03	#9371	issue	open	2026-10-28	SMT2 backend aborts or emits invalid SMT-LIB for several arithmetic conversions
+03	#9147	PR	open	2026-08-01	Fix ill-typed SMT2 for flattened aggregate expressions
+03	#9701	PR	open	2026-12-12	Symex: extend one handle for the assumptions of assertions
+03	#8679	issue	open	2025-07-10	CBMC cannot understand Z3 generating a quantified expression in a counter-example
+03	#6263	issue	open	2021-07-30	MathSAT SMT2 not working
+03	#9137	PR	open	2026-07-28	smt2: do not declare the string/regex built-ins lowered inline
+03	#9787	PR	open	2026-12-17	C front-end: C23 type inference with auto
+03	#9146	issue	open	2026-08-01	SMT2 back-end emits ill-typed terms for flattened aggregates
+03	#8301	issue	open	2024-05-21	CBMC wavefront does not terminate on simple decreases clause in loop
+03	#8302	issue	open	2024-05-21	Incorrect result  for --external-sat-solver z3 option
+03	#9132	PR	open	2026-07-23	goto-symex/slice: keep refined-string solver primitives
+03	#8300	issue	open	2024-05-21	Inconsistency in the results by different SMT solvers
+03	#9350	issue	closed	2026-10-28	`cbmc --cvc5` reports VERIFICATION ERROR on any `memset` and on `long double`: cvc5 is started without `--arrays-exp` / `--fp-exp`
+03	#9369	issue	closed	2026-10-28	SMT2 backend emits an ill-sorted `extract` when casting a wider integer to a pointer
+03	#9287	PR	closed	2026-10-28	SMT2: pass --arrays-exp, --fp-exp and --no-fmf-bound to cvc5
+03	#9101	issue	closed	2026-07-03	`--smt2 --outfile` aborts (flatten2bv: unsupported) on float↔int type-punning that native solving handles
+03	#9297	PR	closed	2026-10-28	SMT2: support _Bool/enum to fixedbv and fixedbv without fraction
+03	#9012	PR	closed	2026-05-22	Fix typing of array expressions within an C ternary ? : operator
+03	#8617	issue	closed	2025-04-03	Huge SMT file and slow proof for simple array function
+03	#8384	issue	closed	2024-07-16	Bitwuzla reports error on simple function verification
+03	#8379	PR	closed	2024-07-12	SMT2 back-end: detect when solver returns unexpected model
+03	#8186	issue	closed	2024-02-05	Some backend SMT solvers failed on a program with an array
+03	#7582	issue	closed	2023-03-07	Spurious verification error due to the use of SMT engine
+03	#5977	issue	closed	2021-03-25	Incorrect (hard-coded) logic for SMT backend
+03	#5970	issue	closed	2021-03-24	SMT solver errors in counterexample extraction over quantified expressions
+03	#6248	PR	closed	2021-07-22	[RFC] Direct CVC4 to use ALL logics
+03	#6005	issue	closed	2021-04-03	CBMC silently ignores syntax errors from SMT solver
+03	#5955	issue	closed	2021-03-18	Memory primitives in `assume` are unchecked
+03	#5904	PR	closed	2021-03-09	Fix a crash during SMT translation of structs
+03	#5297	issue	closed	2020-04-15	CBMC 5.12 crashes on converting structs to SMT2
+## 04 "VERIFICATION ERROR" solver: total_count=35 incomplete=False returned=35
+04	#9672	PR	open	2026-12-10	SMT2: store a Boolean into a Boolean array as a one-bit vector
+04	#9370	issue	open	2026-10-28	SMT2 backends: crashes and solver errors on quantified OBJECT_SIZE, flexible array members, arrays in structs (Yices) and compound literals in quantifiers
+04	#9372	issue	open	2026-10-28	SMT2 backend with FPA but without datatypes emits ill-typed SMT-LIB for arrays of structs with a float member
+04	#9132	PR	open	2026-07-23	goto-symex/slice: keep refined-string solver primitives
+04	#9419	PR	open	2026-11-10	SMT2 back-end: only values under `as const' for cvc5
+04	#9700	PR	open	2026-12-12	Symex: define the trace symbols of call arguments instead of constraining them
+04	#8302	issue	open	2024-05-21	Incorrect result  for --external-sat-solver z3 option
+04	#9701	PR	open	2026-12-12	Symex: extend one handle for the assumptions of assertions
+04	#9663	PR	open	2026-12-09	C front-end: apply default argument promotions to arguments of "..."
+04	#8679	issue	open	2025-07-10	CBMC cannot understand Z3 generating a quantified expression in a counter-example
+04	#9371	issue	open	2026-10-28	SMT2 backend aborts or emits invalid SMT-LIB for several arithmetic conversions
+04	#8301	issue	open	2024-05-21	CBMC wavefront does not terminate on simple decreases clause in loop
+04	#6263	issue	open	2021-07-30	MathSAT SMT2 not working
+04	#8300	issue	open	2024-05-21	Inconsistency in the results by different SMT solvers
+04	#9350	issue	closed	2026-10-28	`cbmc --cvc5` reports VERIFICATION ERROR on any `memset` and on `long double`: cvc5 is started without `--arrays-exp` / `--fp-exp`
+04	#9369	issue	closed	2026-10-28	SMT2 backend emits an ill-sorted `extract` when casting a wider integer to a pointer
+04	#9287	PR	closed	2026-10-28	SMT2: pass --arrays-exp, --fp-exp and --no-fmf-bound to cvc5
+04	#9297	PR	closed	2026-10-28	SMT2: support _Bool/enum to fixedbv and fixedbv without fraction
+04	#9012	PR	closed	2026-05-22	Fix typing of array expressions within an C ternary ? : operator
+04	#8562	PR	closed	2025-01-10	CONTRACTS: allow pointer predicates to fail in `assume` contexts
+04	#8379	PR	closed	2024-07-12	SMT2 back-end: detect when solver returns unexpected model
+04	#8186	issue	closed	2024-02-05	Some backend SMT solvers failed on a program with an array
+04	#7805	issue	closed	2023-07-11	CBMC ran out of memory
+04	#7582	issue	closed	2023-03-07	Spurious verification error due to the use of SMT engine
+04	#7164	issue	closed	2022-09-28	Exception when processing SAT assignment with cryptominisat
+04	#5977	issue	closed	2021-03-25	Incorrect (hard-coded) logic for SMT backend
+04	#6556	issue	closed	2022-01-05	VERIFICATION FAILED when use loop contract
+04	#5970	issue	closed	2021-03-24	SMT solver errors in counterexample extraction over quantified expressions
+04	#6248	PR	closed	2021-07-22	[RFC] Direct CVC4 to use ALL logics
+04	#6005	issue	closed	2021-04-03	CBMC silently ignores syntax errors from SMT solver
+04	#6045	issue	closed	2021-04-20	Memory primitives should handle invalid pointers
+04	#5904	PR	closed	2021-03-09	Fix a crash during SMT translation of structs
+04	#5955	issue	closed	2021-03-18	Memory primitives in `assume` are unchecked
+04	#5297	issue	closed	2020-04-15	CBMC 5.12 crashes on converting structs to SMT2
+04	#416	PR	closed	2017-01-10	Incremental BMC for CEGIS
+## 05 smt2 solver crash: total_count=34 incomplete=False returned=34
+05	#9293	PR	open	2026-10-28	smt2_solver: fix three crash triggers
+05	#9709	PR	open	2026-12-12	SMT2 back-end: flatten nested arrays in bit-vector structs
+05	#9668	PR	open	2026-12-10	Array decision procedure: constrain equalities of nested arrays
+05	#9361	issue	open	2026-10-28	smt2_solver aborts on: assert after check-sat, fp.to_sbv/fp.to_ubv with non-RTZ rounding, out-of-range extract
+05	#9370	issue	open	2026-10-28	SMT2 backends: crashes and solver errors on quantified OBJECT_SIZE, flexible array members, arrays in structs (Yices) and compound literals in quantifiers
+05	#9503	PR	open	2026-11-17	Array decision procedure: fix use-after-free when collecting indices
+05	#9190	issue	open	2026-10-14	`--z3`/`--cvc5`: `map::at` exception (exit status 6) while converting a goto program that contains Rust's `core::fmt::Formatter`
+05	#9372	issue	open	2026-10-28	SMT2 backend with FPA but without datatypes emits ill-typed SMT-LIB for arrays of structs with a float member
+05	#9371	issue	open	2026-10-28	SMT2 backend aborts or emits invalid SMT-LIB for several arithmetic conversions
+05	#9044	PR	open	2026-06-17	smt2_solver: iterate over operands in expand_function_applications
+05	#8895	PR	open	2026-03-26	SMT2 back-end: handle unflatten for arrays when use_as_const is false
+05	#9040	PR	open	2026-06-16	SMT2 parser with explicit work stack
+05	#8637	issue	open	2025-05-11	Printing SMT file with Z3 backend crashes CBMC
+05	#7689	issue	open	2023-04-25	Spurious failure with SMT2 backend
+05	#9236	issue	open	2026-10-25	Invariant violation in `collect_arrays` with `--arrays-uf-always`
+05	#8907	PR	open	2026-03-28	Handle empty type in incremental SMT2 decision procedure
+05	#9138	PR	open	2026-07-28	goto-symex: skip string constant propagation for String-typed applications
+05	#9369	issue	closed	2026-10-28	SMT2 backend emits an ill-sorted `extract` when casting a wider integer to a pointer
+05	#8415	PR	closed	2024-08-15	SMT2 parser with explicit stack
+05	#9031	PR	closed	2026-06-08	smt2: flatten FPA-encoded floats to their IEEE bit pattern
+05	#8326	issue	closed	2024-06-12	Non-termination of proof on simple array copy example
+05	#8329	issue	closed	2024-06-14	CBMC 6.0.0-preview fails with mal-formed SMT
+05	#8353	issue	closed	2024-06-20	Unwind Issue: How to make a loop inductive?
+05	#6348	issue	closed	2021-09-17	SMT2 backend crashes with invariant violation when handling a union with a float member
+05	#4206	issue	closed	2019-02-16	Initialization of a flexible array member leads to cbmc crash or verification failure.
+05	#6270	PR	closed	2021-08-04	Fix quantifiers for arrays only works with Z3 and CVC4
+05	#44	issue	closed	2016-04-01	Extend SMT backend to use string theory
+05	#6240	PR	closed	2021-07-20	Add conversion of incremental smt2 data structures to string
+05	#5904	PR	closed	2021-03-09	Fix a crash during SMT translation of structs
+05	#6040	PR	closed	2021-04-15	[smt2_convt] Fix invalid and NULL pointer handling
+05	#5297	issue	closed	2020-04-15	CBMC 5.12 crashes on converting structs to SMT2
+05	#5947	issue	closed	2021-03-17	SIGSEGV in loop acceleration with z3
+05	#6076	PR	closed	2021-05-04	Ensure locations are updated after inlining
+05	#3549	PR	closed	2018-12-07	smt2-solver: FPA
+## 06 smt2 solver killed: total_count=3 incomplete=False returned=3
+06	#8505	issue	closed	2024-11-14	Unbounded loop proof causes non-termination and giant SMT file
+06	#8353	issue	closed	2024-06-20	Unwind Issue: How to make a loop inductive?
+06	#5977	issue	closed	2021-03-25	Incorrect (hard-coded) logic for SMT backend
+## 07 smt2 solver stderr: total_count=11 incomplete=False returned=11
+07	#9357	issue	open	2026-10-28	smt2_solver: expanding define-fun applications is not capture-avoiding
+07	#9354	issue	open	2026-10-28	smt2_solver: `=` / `distinct` on FloatingPoint compare bit patterns, so two NaNs are unequal
+07	#9353	issue	open	2026-10-28	smt2_solver answers `sat` after dropping assertions it could not parse or encode
+07	#9361	issue	open	2026-10-28	smt2_solver aborts on: assert after check-sat, fp.to_sbv/fp.to_ubv with non-RTZ rounding, out-of-range extract
+07	#9355	issue	open	2026-10-28	smt2_solver: array disequality is not enforced (no extensionality); returned model violates the assertion
+07	#9358	issue	open	2026-10-28	smt2 front end: `bv_division` (bvudiv/bvsdiv) captures a user symbol named "divisor", and bvsdiv by zero ignores the dividend's sign
+07	#9360	issue	open	2026-10-28	smt2_solver: get-model prints quoted symbols unquoted; n-ary bvxnor/bvnand/bvnor accepted with non-standard semantics
+07	#9359	issue	open	2026-10-28	float_utils normalisation shift cannot shift by width-1 when the width is 2^k+1
+07	#8378	PR	open	2024-07-12	SMT2 back-end: report error when invoking solver fails
+07	#9356	issue	closed	2026-10-28	smt2_solver silently ignores push, pop, reset-assertions and reset
+07	#8353	issue	closed	2024-06-20	Unwind Issue: How to make a loop inductive?
+## 08 smt solver exit code: total_count=18 incomplete=False returned=18
+08	#4749	issue	open	2019-06-04	smt2_solver gives incorrect result on multidimensional arrays
+08	#9766	PR	open	2026-12-14	adjust_float_expressions: bind the conversions in floatbv_rem operands
+08	#9019	PR	open	2026-05-28	Rework CBMC's solver-time-limit infrastructure
+08	#8921	PR	open	2026-03-28	Implement quantifier support for incremental SMT2 decision procedure
+08	#8679	issue	open	2025-07-10	CBMC cannot understand Z3 generating a quantified expression in a counter-example
+08	#9222	PR	open	2026-10-20	SMT2: fix struct_tag missing from datatype_map in cycles
+08	#9794	PR	open	2026-12-18	Slicers: keep the calls of functions without a body
+08	#9458	PR	open	2026-11-12	Slicer: ignore GOTO steps over sliced assignments
+08	#9018	PR	closed	2026-05-27	regression/cbmc/array-constraint/test_json: un-KNOWNBUG, fix expectations
+08	#8562	PR	closed	2025-01-10	CONTRACTS: allow pointer predicates to fail in `assume` contexts
+08	#8353	issue	closed	2024-06-20	Unwind Issue: How to make a loop inductive?
+08	#7519	PR	closed	2023-02-04	SMT back-end: add support for Bitwuzla and CVC 5
+08	#6369	issue	closed	2021-09-29	SMT solver does not work if there is a code with floating point number
+08	#4950	PR	closed	2019-07-26	Check for presence of SMT solver
+08	#5977	issue	closed	2021-03-25	Incorrect (hard-coded) logic for SMT backend
+08	#5952	issue	closed	2021-03-18	A soundness bug in SMT encoding of pointer objects
+08	#5904	PR	closed	2021-03-09	Fix a crash during SMT translation of structs
+08	#3421	PR	closed	2018-11-14	SMT2 type checking for define-fun
+## 09 "error running SMT2 solver": total_count=9 incomplete=False returned=9
+09	#8378	PR	open	2024-07-12	SMT2 back-end: report error when invoking solver fails
+09	#8362	issue	closed	2024-06-28	Simple error message if --smt2 set and no Z3 on PATH
+09	#8329	issue	closed	2024-06-14	CBMC 6.0.0-preview fails with mal-formed SMT
+09	#8365	issue	closed	2024-07-01	Non-termination of CBMC on use of size_t as type of a quantified variable
+09	#8353	issue	closed	2024-06-20	Unwind Issue: How to make a loop inductive?
+09	#7785	issue	closed	2023-06-28	CBMC generates illegal SMT2 file from forall quantified expression
+09	#7767	issue	closed	2023-06-15	`get-value` errors with the smt2 backend when assertions have quantifiers 
+09	#5977	issue	closed	2021-03-25	Incorrect (hard-coded) logic for SMT backend
+09	#5970	issue	closed	2021-03-24	SMT solver errors in counterexample extraction over quantified expressions
+## 10 WEXITSTATUS: total_count=1 incomplete=False returned=1
+10	#6779	PR	closed	2022-04-01	run: return interpreted exit code
+## 11 WIFEXITED: total_count=0 incomplete=False returned=0
+## 12 smt2_dec: total_count=3 incomplete=False returned=3
+12	#7703	PR	open	2023-05-08	added forwarding of arguments (in string form) to call of smt2 solvers. ...
+12	#4497	PR	closed	2019-04-08	decision_proceduret interface
+12	#2868	PR	closed	2018-08-30	smt2_dec now uses run() instead of system()
+## 13 smt2 read_result: total_count=3 incomplete=False returned=3
+13	#8378	PR	open	2024-07-12	SMT2 back-end: report error when invoking solver fails
+13	#8927	PR	open	2026-03-29	Add --proof-explanation for word-level proof explanations
+13	#6005	issue	closed	2021-04-03	CBMC silently ignores syntax errors from SMT solver
+## 14 bitwuzla: total_count=51 incomplete=False returned=51
+14	#9215	issue	open	2026-10-16	SMT2 back end: overflow flag and value of a checked multiplication swapped in the flattened (no-datatype) encoding (--bitwuzla)
+14	#9372	issue	open	2026-10-28	SMT2 backend with FPA but without datatypes emits ill-typed SMT-LIB for arrays of structs with a float member
+14	#9672	PR	open	2026-12-10	SMT2: store a Boolean into a Boolean array as a one-bit vector
+14	#9147	PR	open	2026-08-01	Fix ill-typed SMT2 for flattened aggregate expressions
+14	#9146	issue	open	2026-08-01	SMT2 back-end emits ill-typed terms for flattened aggregates
+14	#8388	issue	open	2024-07-17	Run CBMC regression tests with Bitwuzla
+14	#8679	issue	open	2025-07-10	CBMC cannot understand Z3 generating a quantified expression in a counter-example
+14	#8723	issue	open	2025-10-29	[C] False positive result for some solver backends
+14	#8571	issue	open	2025-01-17	Invariant violation with bitwuzla backend due to `ID_infinity`
+14	#9419	PR	open	2026-11-10	SMT2 back-end: only values under `as const' for cvc5
+14	#8637	issue	open	2025-05-11	Printing SMT file with Z3 backend crashes CBMC
+14	#9209	issue	open	2026-10-15	--fpa: signbit() of a negative NaN is always 0
+14	#8503	issue	open	2024-11-11	Performance of framing
+14	#9349	issue	open	2026-10-28	SMT2 backend aborts with an invariant failure on `__builtin_rotateleft32(x, s)` with a non-constant `s`
+14	#8278	issue	open	2024-05-09	Invariant check failed : Condition: it != bv_cache.end() 
+14	#9208	issue	open	2026-10-15	--fpa: bit pattern of a NaN float is unconstrained, so byte-level access to floats gives spurious counterexamples
+14	#8702	issue	open	2025-07-30	`goto-instrument --enforce-contract-rec` does nothing
+14	#8453	issue	open	2024-09-13	CBMC crash if CPROVER_loop_entry is used inside an assertion inside a loop
+14	#7748	issue	open	2023-06-02	Performance of proof of 1 function
+14	#9345	issue	open	2026-10-28	SMT2 backend traces show -0.0 as 0.0 and negative rationals as 0 (unhandled model value syntax in parse_literal)
+14	#8300	issue	open	2024-05-21	Inconsistency in the results by different SMT solvers
+14	#8604	issue	open	2025-03-05	[Question] Syntax Error with `__CPROVER_loop_invariant` in CBMC 6.4.1 Docker
+14	#9144	issue	closed	2026-08-01	SMT2 back-end swaps fields in flattened overflow results
+14	#9145	PR	closed	2026-08-01	Fix flattened overflow_result_exprt field order in SMT2
+14	#6134	issue	open	2021-05-21	[RFC] SMT Plan
+14	#9034	PR	closed	2026-06-12	smt2: fix float-to-integer conversion for values >= 2^53
+14	#9008	issue	closed	2026-05-11	SMT2 back-end emits (select <bit-vector> <index>) — ill-typed formula rejected by Bitwuzla and cvc5
+14	#9031	PR	closed	2026-06-08	smt2: flatten FPA-encoded floats to their IEEE bit pattern
+14	#9011	PR	closed	2026-05-19	Do not use `as const` with Z3 due to soundness issue
+14	#9012	PR	closed	2026-05-22	Fix typing of array expressions within an C ternary ? : operator
+14	#8485	issue	closed	2024-10-27	z3 process continues to run after CBMC process is terminated
+14	#8686	issue	closed	2025-07-20	SMT generated for Bitwuzla is mal-formed and rejected
+14	#8720	issue	closed	2025-10-19	Introduce --prover-option flag for CBMC
+14	#8670	PR	closed	2025-07-02	SMT2 back-end: flatten with_exprt operands
+14	#8652	issue	closed	2025-06-07	[Question] Problems verifying simple linear search using contracts
+14	#8617	issue	closed	2025-04-03	Huge SMT file and slow proof for simple array function
+14	#8560	issue	closed	2025-01-10	Using __CPROVER_is_fresh in disjunctions
+14	#8570	issue	closed	2025-01-16	`__CPROVER_forall` fails when dealing with flattening of nested structure
+14	#8562	PR	closed	2025-01-10	CONTRACTS: allow pointer predicates to fail in `assume` contexts
+14	#8399	issue	closed	2024-07-30	Mal-formed SMT2 generated for Bitwuzla
+14	#8446	issue	closed	2024-09-10	Can CPROVER_loop_entry() be allowed in a CPROVER_assert()?
+14	#8458	PR	closed	2024-09-17	Contracts/DFCC: split conjunctions in loop invariants
+14	#8387	PR	closed	2024-07-17	SMT2 back-end: Bitwuzla does not support lambda expressions
+14	#8384	issue	closed	2024-07-16	Bitwuzla reports error on simple function verification
+14	#8365	issue	closed	2024-07-01	Non-termination of CBMC on use of size_t as type of a quantified variable
+14	#8379	PR	closed	2024-07-12	SMT2 back-end: detect when solver returns unexpected model
+14	#8186	issue	closed	2024-02-05	Some backend SMT solvers failed on a program with an array
+14	#7519	PR	closed	2023-02-04	SMT back-end: add support for Bitwuzla and CVC 5
+14	#5982	issue	closed	2021-03-28	Regression testing infrastructure for the SMT backend
+14	#6050	issue	closed	2021-04-23	solving speedup proposition
+14	#6131	PR	closed	2021-05-19	Add start of foundational work for incremental SMT2 solving support
+## 15 boolector crash: total_count=0 incomplete=False returned=0
+## 16 z3 crash: total_count=37 incomplete=False returned=37
+16	#9190	issue	open	2026-10-14	`--z3`/`--cvc5`: `map::at` exception (exit status 6) while converting a goto program that contains Rust's `core::fmt::Formatter`
+16	#9709	PR	open	2026-12-12	SMT2 back-end: flatten nested arrays in bit-vector structs
+16	#9370	issue	open	2026-10-28	SMT2 backends: crashes and solver errors on quantified OBJECT_SIZE, flexible array members, arrays in structs (Yices) and compound literals in quantifiers
+16	#9515	PR	open	2026-11-18	Add KNOWNBUG tests for array-theory issues
+16	#9361	issue	open	2026-10-28	smt2_solver aborts on: assert after check-sat, fp.to_sbv/fp.to_ubv with non-RTZ rounding, out-of-range extract
+16	#9349	issue	open	2026-10-28	SMT2 backend aborts with an invariant failure on `__builtin_rotateleft32(x, s)` with a non-constant `s`
+16	#8637	issue	open	2025-05-11	Printing SMT file with Z3 backend crashes CBMC
+16	#9333	issue	open	2026-10-28	floatbv_typecast between enum and floating types is not lowered to the underlying type: SAT backend leaves it unconstrained (spurious counterexamples), SMT2 backends abort with an invariant violation
+16	#9371	issue	open	2026-10-28	SMT2 backend aborts or emits invalid SMT-LIB for several arithmetic conversions
+16	#9372	issue	open	2026-10-28	SMT2 backend with FPA but without datatypes emits ill-typed SMT-LIB for arrays of structs with a float member
+16	#8999	issue	open	2026-05-05	crash and wrong smtlib logic
+16	#9236	issue	open	2026-10-25	Invariant violation in `collect_arrays` with `--arrays-uf-always`
+16	#6563	issue	open	2022-01-08	sqrtf appears to be non-deterministic and throwing spurious verification failures
+16	#9671	PR	open	2026-12-10	C front-end: bind the rounding mode of all translation-time evaluations
+16	#7689	issue	open	2023-04-25	Spurious failure with SMT2 backend
+16	#9668	PR	open	2026-12-10	Array decision procedure: constrain equalities of nested arrays
+16	#7861	PR	open	2023-08-21	SMT2 and byte-operator lowering: big-endian layout of union members and partial bytes
+16	#9045	PR	open	2026-06-18	ansi-c: type check the initializer of __auto_type only once and infer its type as GCC does
+16	#9369	issue	closed	2026-10-28	SMT2 backend emits an ill-sorted `extract` when casting a wider integer to a pointer
+16	#9031	PR	closed	2026-06-08	smt2: flatten FPA-encoded floats to their IEEE bit pattern
+16	#8326	issue	closed	2024-06-12	Non-termination of proof on simple array copy example
+16	#8329	issue	closed	2024-06-14	CBMC 6.0.0-preview fails with mal-formed SMT
+16	#8318	PR	closed	2024-06-10	Lower-byte-operators: bv_to_expr should support bool target type
+16	#8353	issue	closed	2024-06-20	Unwind Issue: How to make a loop inductive?
+16	#7442	issue	closed	2022-12-15	Invariant check failure with `--z3`
+16	#7308	issue	closed	2022-11-08	Invariant check fails with `--z3` and `--json-ui`
+16	#4206	issue	closed	2019-02-16	Initialization of a flexible array member leads to cbmc crash or verification failure.
+16	#6348	issue	closed	2021-09-17	SMT2 backend crashes with invariant violation when handling a union with a float member
+16	#6270	PR	closed	2021-08-04	Fix quantifiers for arrays only works with Z3 and CVC4
+16	#44	issue	closed	2016-04-01	Extend SMT backend to use string theory
+16	#6240	PR	closed	2021-07-20	Add conversion of incremental smt2 data structures to string
+16	#5904	PR	closed	2021-03-09	Fix a crash during SMT translation of structs
+16	#5947	issue	closed	2021-03-17	SIGSEGV in loop acceleration with z3
+16	#6022	issue	closed	2021-04-09	Crash during SMT translation of `NULL` pointers
+16	#5297	issue	closed	2020-04-15	CBMC 5.12 crashes on converting structs to SMT2
+16	#1501	PR	closed	2017-10-19	[TG-925] Add command line options for setting up satcheck randomizer
+16	#1944	issue	closed	2018-03-19	CBMC never finishes verification when using --floatbv and --smt2
+## 17 z3 segfault: total_count=1 incomplete=False returned=1
+17	#8324	PR	closed	2024-06-11	Fix support for mathematical types
+## 18 cvc5 crash: total_count=5 incomplete=False returned=5
+18	#9190	issue	open	2026-10-14	`--z3`/`--cvc5`: `map::at` exception (exit status 6) while converting a goto program that contains Rust's `core::fmt::Formatter`
+18	#9709	PR	open	2026-12-12	SMT2 back-end: flatten nested arrays in bit-vector structs
+18	#8999	issue	open	2026-05-05	crash and wrong smtlib logic
+18	#9349	issue	open	2026-10-28	SMT2 backend aborts with an invariant failure on `__builtin_rotateleft32(x, s)` with a non-constant `s`
+18	#9031	PR	closed	2026-06-08	smt2: flatten FPA-encoded floats to their IEEE bit pattern
+## 19 smt2 "out of memory": total_count=11 incomplete=False returned=11
+19	#9505	PR	open	2026-11-17	Incremental SMT2: support floating-point arithmetic
+19	#9701	PR	open	2026-12-12	Symex: extend one handle for the assumptions of assertions
+19	#9491	PR	open	2026-11-14	Incremental SMT2: preserve sharing in the encoding of floats
+19	#8071	issue	open	2023-11-22	Large arrays cause out of memory issues during trace generation with incremental smt2 decision procedure
+19	#9766	PR	open	2026-12-14	adjust_float_expressions: bind the conversions in floatbv_rem operands
+19	#9399	PR	open	2026-11-06	Incremental SMT2: compare arrays only on the indices below their size
+19	#7861	PR	open	2023-08-21	SMT2 and byte-operator lowering: big-endian layout of union members and partial bytes
+19	#9132	PR	open	2026-07-23	goto-symex/slice: keep refined-string solver primitives
+19	#8799	PR	open	2025-12-09	Equality of variable-length arrays; remove obsolete incomplete-array workaround
+19	#6369	issue	closed	2021-09-29	SMT solver does not work if there is a code with floating point number
+19	#6833	PR	closed	2022-04-27	pointer_logic: use mp_integer for numbering objects
+## 20 bad_alloc: total_count=5 incomplete=False returned=5
+20	#9522	issue	open	2026-11-19	`--arrays-uf-always`: `convert_index` allocates `width` unused literals per array symbol, exhausting memory on large arrays
+20	#727	issue	closed	2017-03-29	Core Dump due to minisat running out of memory - Should show out of memory error
+20	#2087	PR	closed	2018-04-18	Small map
+20	#1732	PR	closed	2018-01-13	Catch Minisat/Glucose OutOfMemoryException
+20	#1560	PR	closed	2017-11-03	catch by const ref instead of by value or non-const ref
+## 21 run.cpp signal: total_count=1 incomplete=False returned=1
+21	#9732	PR	open	2026-12-13	`run`: start processes with `posix_spawnp` rather than `fork` and `execvp`
+## 22 solver "no result": total_count=33 incomplete=False returned=33
+22	#9791	PR	open	2026-12-17	Value-set filtering: also filter pointers that are fields of objects
+22	#9068	PR	open	2026-06-18	cprover: add external SMT2 solver backend (--smt2-solver)
+22	#9686	PR	open	2026-12-11	cprover: make simplify_state_expr idempotent
+22	#9700	PR	open	2026-12-12	Symex: define the trace symbols of call arguments instead of constraining them
+22	#9701	PR	open	2026-12-12	Symex: extend one handle for the assumptions of assertions
+22	#9351	issue	open	2026-10-28	SAT backend treats constant shift and rotate distances above INT_MAX as zero
+22	#8852	PR	open	2026-03-06	Formalize solver state machine in propt and decision_proceduret
+22	#9363	issue	open	2026-10-28	Incremental SMT2 backend computes wrong address for &a[i][j] (outer index scaled by inner element size)
+22	#9359	issue	open	2026-10-28	float_utils normalisation shift cannot shift by width-1 when the width is 2^k+1
+22	#8679	issue	open	2025-07-10	CBMC cannot understand Z3 generating a quantified expression in a counter-example
+22	#9373	issue	open	2026-10-28	Float division with a subnormal dividend is rounded incorrectly (CBMC proves a wrong quotient)
+22	#8973	PR	open	2026-04-27	Add CMake option to auto-detect and link tcmalloc or jemalloc
+22	#7013	issue	open	2022-07-18	Performance with temporary variables
+22	#9134	PR	open	2026-07-23	Do not silently wrap pointer offsets in the propositional encoding
+22	#9182	PR	closed	2026-10-12	miniBDD: use a hash table for the unique table
+22	#9287	PR	closed	2026-10-28	SMT2: pass --arrays-exp, --fp-exp and --no-fmf-bound to cvc5
+22	#9350	issue	closed	2026-10-28	`cbmc --cvc5` reports VERIFICATION ERROR on any `memset` and on `long double`: cvc5 is started without `--arrays-exp` / `--fp-exp`
+22	#8503	issue	open	2024-11-11	Performance of framing
+22	#9031	PR	closed	2026-06-08	smt2: flatten FPA-encoded floats to their IEEE bit pattern
+22	#8196	issue	closed	2024-02-07	CBMC reporting incosistently assertion failures
+22	#7767	issue	closed	2023-06-15	`get-value` errors with the smt2 backend when assertions have quantifiers 
+22	#7761	PR	closed	2023-06-12	Allow simplification of singleton interval.
+22	#5977	issue	closed	2021-03-25	Incorrect (hard-coded) logic for SMT backend
+22	#6648	PR	closed	2022-02-08	Regression tests for the SMT bitvector arithmetic operator conversion
+22	#6057	issue	closed	2021-04-23	Warnnings on assumptions that lead to vacuous proofs
+22	#5955	issue	closed	2021-03-18	Memory primitives in `assume` are unchecked
+22	#211	issue	closed	2016-08-22	Memory consumption when modelchecking Java programs
+22	#5129	PR	closed	2019-09-25	Constant propagate string-solver function results
+22	#3461	PR	closed	2018-11-24	SMT2 solver: implement get-value
+22	#2678	PR	closed	2018-08-03	Eval function for string_to_lower/upper_case builtin functions
+22	#2907	PR	closed	2018-09-05	Remove deprecated Java and string options [TG-4282]
+22	#2244	PR	closed	2018-05-26	fix ordering problem in solvers/Makefile
+22	#2125	PR	closed	2018-04-26	Symex: ignore null dereferences when targeting Java

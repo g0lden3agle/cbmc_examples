@@ -1,0 +1,23 @@
+prototype diff touches run.cpp/smt2: 0 lines
+=== cbmc main.c --boolector --external-smt2-solver ./crash.sh
+Running SMT2 QF_AUFBV using Boolector
+
+** Results:
+main.c function main
+[main.assertion.1] line 1 x: ERROR
+
+** 0 of 1 failed (1 iterations)
+VERIFICATION ERROR
+exit 6
+=== cbmc main.c --boolector --external-smt2-solver ./fail.sh
+Running SMT2 QF_AUFBV using Boolector
+
+** Results:
+main.c function main
+[main.assertion.1] line 1 x: ERROR
+
+** 0 of 1 failed (1 iterations)
+VERIFICATION ERROR
+exit 6
+crash.sh at --verbosity 10: 0 lines mentioning an error, signal, status, stderr or the solver's message
+fail.sh at --verbosity 10: 0 lines mentioning an error, signal, status, stderr or the solver's message
