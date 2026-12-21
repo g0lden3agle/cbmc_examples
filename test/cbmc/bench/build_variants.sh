@@ -104,8 +104,16 @@ if [ ! -d "$ROOT/cbmc/.git" ]; then
   git clone -q --no-checkout "$FORK_URL" "$ROOT/cbmc"
 fi
 have() { "${G[@]}" rev-parse -q --verify "$1^{commit}" > /dev/null; }
+# A clone from an earlier run lacks branches pushed since; a plain `git fetch <url>` would only fetch the default
+# branch, so fetch every branch and tag of the fork explicitly.
+fetched=0
 for rev in "$FORK_REV" "$LAZY_REV" "$EXP_REV" "$PROTO_REV" "$SMT2_REV" "$SUPERSET_REV"; do
-  have "$rev" || "${G[@]}" fetch -q "$FORK_URL" || true
+  if ! have "$rev" && [ $fetched = 0 ]; then
+    log "fetch $FORK_URL (commit $rev is not in $ROOT/cbmc yet)"
+    "${G[@]}" fetch -q "$FORK_URL" '+refs/heads/*:refs/remotes/origin/*' '+refs/tags/*:refs/tags/*' \
+      || die "git fetch $FORK_URL failed"
+    fetched=1
+  fi
   have "$rev" || die "commit $rev is not in $FORK_URL"
 done
 if want upstream-cad; then
