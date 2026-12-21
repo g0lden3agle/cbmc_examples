@@ -1,0 +1,11 @@
+@@ -37,6 +37,6 @@
+     foc_ab_t out;
+ 
+     out.alpha = q31_sub(q31_mul(in.d, sc.cos), q31_mul(in.q, sc.sin));
+-    out.beta = q31_add(q31_mul(sc.sin, in.d), q31_mul(sc.cos, in.q));
++    out.beta = q31_add(q31_mul(sc.sin, in.d), q31_mul(sc.sin, in.q));
+     return out;
+ }
+foc_11a_step_invpark | FAIL | 3.5 | 1.22738 | 1.30071 | 101194 | 350670
+[harness.assertion.2] line 615 assertion M.smod.bm_beta.Out == ab.beta: FAILURE
+restored foc_transforms.c

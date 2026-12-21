@@ -1,0 +1,422 @@
+{
+ "foc_10f_step_park|S-dyadic": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/superset/build/bin/cbmc",
+  "config": "S-dyadic",
+  "date": "2026-12-21 01:48:22",
+  "dyadic_stats": "Dyadic MRA ops: int=8, float=9, math=0, total_cells=22, max_depth=63, pure_dyadic=17, circuit_fallback=0, congruence_hits=0, lazy_congruence_lemmas=7, lazy_commutative_lemmas=0",
+  "failed": 0,
+  "first_cnf": [
+   22316,
+   55634
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--share-float-ops",
+   "--share-commutative"
+  ],
+  "log": "experiments/results/upstream-superset/smoke-foc-real-logs/foc_10f_step_park/S-dyadic.log",
+  "max_rss_mb": 36.2,
+  "mem_limit_mb": 2000,
+  "proof": "foc_10f_step_park",
+  "properties": 4,
+  "rc": 0,
+  "refinement_iterations": 5,
+  "runtime": {
+   "convert_ssa": 0.0372786,
+   "decision_procedure": 0.559502,
+   "postprocess_equation": 0.00160171,
+   "solver": 0.521676,
+   "symex": 1.43796
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 2.52
+ },
+ "foc_10f_step_park|S-dyadic-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/superset/bench-cadical/build/bin/cbmc",
+  "config": "S-dyadic-cad",
+  "date": "2026-12-21 01:48:26",
+  "dyadic_stats": "Dyadic MRA ops: int=8, float=9, math=0, total_cells=26, max_depth=34, pure_dyadic=17, circuit_fallback=0, congruence_hits=0, lazy_congruence_lemmas=8, lazy_commutative_lemmas=2",
+  "failed": 0,
+  "first_cnf": [
+   22316,
+   56004
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--share-float-ops",
+   "--share-commutative",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/upstream-superset/smoke-foc-real-logs/foc_10f_step_park/S-dyadic-cad.log",
+  "max_rss_mb": 51.1,
+  "mem_limit_mb": 2000,
+  "proof": "foc_10f_step_park",
+  "properties": 4,
+  "rc": 0,
+  "refinement_iterations": 5,
+  "runtime": {
+   "convert_ssa": 0.0382995,
+   "decision_procedure": 2.41249,
+   "postprocess_equation": 0.00180488,
+   "solver": 2.37377,
+   "symex": 1.46105
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 4.43
+ },
+ "foc_10f_step_park|S-eager-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/superset/bench-cadical/build/bin/cbmc",
+  "config": "S-eager-cad",
+  "date": "2026-12-21 01:53:14",
+  "first_cnf": [
+   87898,
+   397829
+  ],
+  "flags": [
+   "--share-float-ops",
+   "--share-commutative",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/upstream-superset/smoke-foc-real-logs/foc_10f_step_park/S-eager-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10f_step_park",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.188346,
+   "postprocess_equation": 0.00202473,
+   "symex": 1.37537
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10f_step_park|S-refine-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/superset/bench-cadical/build/bin/cbmc",
+  "config": "S-refine-cad",
+  "date": "2026-12-21 01:48:19",
+  "failed": 0,
+  "first_cnf": [
+   22879,
+   57292
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-int-point",
+   "--max-node-refinement",
+   "24",
+   "--refine-trivial-bypass",
+   "--refine-topo-taint",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/upstream-superset/smoke-foc-real-logs/foc_10f_step_park/S-refine-cad.log",
+  "max_rss_mb": 61.3,
+  "mem_limit_mb": 2000,
+  "proof": "foc_10f_step_park",
+  "properties": 4,
+  "rc": 0,
+  "refinement_iterations": 249,
+  "runtime": {
+   "convert_ssa": 0.0366033,
+   "decision_procedure": 3.28935,
+   "postprocess_equation": 0.0019491,
+   "solver": 3.25249,
+   "symex": 1.38214
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 5.23
+ },
+ "foc_11a_step_invpark|S-dyadic": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/superset/build/bin/cbmc",
+  "config": "S-dyadic",
+  "date": "2026-12-21 01:53:19",
+  "dyadic_stats": "Dyadic MRA ops: int=8, float=5, math=0, total_cells=24, max_depth=54, pure_dyadic=13, circuit_fallback=0, congruence_hits=0, lazy_congruence_lemmas=2, lazy_commutative_lemmas=2",
+  "failed": 0,
+  "first_cnf": [
+   19141,
+   44882
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--share-float-ops",
+   "--share-commutative"
+  ],
+  "log": "experiments/results/upstream-superset/smoke-foc-real-logs/foc_11a_step_invpark/S-dyadic.log",
+  "max_rss_mb": 33.2,
+  "mem_limit_mb": 2000,
+  "proof": "foc_11a_step_invpark",
+  "properties": 2,
+  "rc": 0,
+  "refinement_iterations": 4,
+  "runtime": {
+   "convert_ssa": 0.0340483,
+   "decision_procedure": 0.168864,
+   "postprocess_equation": 0.00342034,
+   "solver": 0.134561,
+   "symex": 1.40875
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 2.17
+ },
+ "foc_11a_step_invpark|S-dyadic-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/superset/bench-cadical/build/bin/cbmc",
+  "config": "S-dyadic-cad",
+  "date": "2026-12-21 01:53:22",
+  "dyadic_stats": "Dyadic MRA ops: int=8, float=5, math=0, total_cells=30, max_depth=64, pure_dyadic=13, circuit_fallback=0, congruence_hits=0, lazy_congruence_lemmas=7, lazy_commutative_lemmas=5",
+  "failed": 0,
+  "first_cnf": [
+   19141,
+   45094
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--share-float-ops",
+   "--share-commutative",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/upstream-superset/smoke-foc-real-logs/foc_11a_step_invpark/S-dyadic-cad.log",
+  "max_rss_mb": 54.4,
+  "mem_limit_mb": 2000,
+  "proof": "foc_11a_step_invpark",
+  "properties": 2,
+  "rc": 0,
+  "refinement_iterations": 7,
+  "runtime": {
+   "convert_ssa": 0.036605,
+   "decision_procedure": 1.07073,
+   "postprocess_equation": 0.00239915,
+   "solver": 1.0336,
+   "symex": 1.43151
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 3.07
+ },
+ "foc_11a_step_invpark|S-eager-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/superset/bench-cadical/build/bin/cbmc",
+  "config": "S-eager-cad",
+  "date": "2026-12-21 01:53:26",
+  "first_cnf": [
+   80491,
+   369431
+  ],
+  "flags": [
+   "--share-float-ops",
+   "--share-commutative",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/upstream-superset/smoke-foc-real-logs/foc_11a_step_invpark/S-eager-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_11a_step_invpark",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.1687,
+   "postprocess_equation": 0.00181232,
+   "symex": 1.44097
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_11a_step_invpark|S-refine-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/superset/bench-cadical/build/bin/cbmc",
+  "config": "S-refine-cad",
+  "date": "2026-12-21 01:53:17",
+  "failed": 0,
+  "first_cnf": [
+   19708,
+   46382
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-int-point",
+   "--max-node-refinement",
+   "24",
+   "--refine-trivial-bypass",
+   "--refine-topo-taint",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/upstream-superset/smoke-foc-real-logs/foc_11a_step_invpark/S-refine-cad.log",
+  "max_rss_mb": 55.9,
+  "mem_limit_mb": 2000,
+  "proof": "foc_11a_step_invpark",
+  "properties": 2,
+  "rc": 0,
+  "refinement_iterations": 251,
+  "runtime": {
+   "convert_ssa": 0.0345582,
+   "decision_procedure": 1.07285,
+   "postprocess_equation": 0.00194348,
+   "solver": 1.03783,
+   "symex": 1.43901
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 3.12
+ },
+ "foc_14_step_vlim|S-dyadic": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/superset/build/bin/cbmc",
+  "config": "S-dyadic",
+  "date": "2026-12-21 01:53:52",
+  "dyadic_stats": "Dyadic MRA ops: int=10, float=5, math=0, total_cells=123, max_depth=64, pure_dyadic=15, circuit_fallback=0, congruence_hits=2, lazy_congruence_lemmas=3, lazy_commutative_lemmas=1",
+  "failed": 0,
+  "first_cnf": [
+   22274,
+   76623
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--share-float-ops",
+   "--share-commutative"
+  ],
+  "log": "experiments/results/upstream-superset/smoke-foc-real-logs/foc_14_step_vlim/S-dyadic.log",
+  "max_rss_mb": 40.6,
+  "mem_limit_mb": 2000,
+  "proof": "foc_14_step_vlim",
+  "properties": 2,
+  "rc": 0,
+  "refinement_iterations": 24,
+  "runtime": {
+   "convert_ssa": 0.0541975,
+   "decision_procedure": 1.29279,
+   "postprocess_equation": 0.00188678,
+   "solver": 1.23802,
+   "symex": 1.39467
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 3.27
+ },
+ "foc_14_step_vlim|S-dyadic-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/superset/bench-cadical/build/bin/cbmc",
+  "config": "S-dyadic-cad",
+  "date": "2026-12-21 01:53:57",
+  "dyadic_stats": "Dyadic MRA ops: int=10, float=5, math=0, total_cells=151, max_depth=64, pure_dyadic=15, circuit_fallback=0, congruence_hits=2, lazy_congruence_lemmas=6, lazy_commutative_lemmas=1",
+  "failed": 0,
+  "first_cnf": [
+   22274,
+   78058
+  ],
+  "flags": [
+   "--refine-dyadic",
+   "--share-float-ops",
+   "--share-commutative",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/upstream-superset/smoke-foc-real-logs/foc_14_step_vlim/S-dyadic-cad.log",
+  "max_rss_mb": 75.7,
+  "mem_limit_mb": 2000,
+  "proof": "foc_14_step_vlim",
+  "properties": 2,
+  "rc": 0,
+  "refinement_iterations": 27,
+  "runtime": {
+   "convert_ssa": 0.0526517,
+   "decision_procedure": 3.50552,
+   "postprocess_equation": 0.00162195,
+   "solver": 3.45259,
+   "symex": 1.33334
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 5.43
+ },
+ "foc_14_step_vlim|S-eager-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/superset/bench-cadical/build/bin/cbmc",
+  "config": "S-eager-cad",
+  "date": "2026-12-21 01:58:22",
+  "first_cnf": [
+   96762,
+   466500
+  ],
+  "flags": [
+   "--share-float-ops",
+   "--share-commutative",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/upstream-superset/smoke-foc-real-logs/foc_14_step_vlim/S-eager-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_14_step_vlim",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.214334,
+   "postprocess_equation": 0.00200616,
+   "symex": 1.36268
+  },
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_14_step_vlim|S-refine-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/superset/bench-cadical/build/bin/cbmc",
+  "config": "S-refine-cad",
+  "date": "2026-12-21 01:53:49",
+  "failed": 0,
+  "first_cnf": [
+   22839,
+   79346
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-int-point",
+   "--max-node-refinement",
+   "24",
+   "--refine-trivial-bypass",
+   "--refine-topo-taint",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/upstream-superset/smoke-foc-real-logs/foc_14_step_vlim/S-refine-cad.log",
+  "max_rss_mb": 120.2,
+  "mem_limit_mb": 2000,
+  "proof": "foc_14_step_vlim",
+  "properties": 2,
+  "rc": 0,
+  "refinement_iterations": 190,
+  "runtime": {
+   "convert_ssa": 0.0520069,
+   "decision_procedure": 20.2399,
+   "postprocess_equation": 0.00216538,
+   "solver": 20.1877,
+   "symex": 1.39873
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 22.32
+ }
+}

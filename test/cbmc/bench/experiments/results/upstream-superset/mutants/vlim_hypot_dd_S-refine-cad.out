@@ -1,0 +1,13 @@
+@@ -13,7 +13,7 @@
+ foc_dq_t foc_limit_voltage(foc_dq_t v, q31_t radius)
+ {
+     /* radius / |v| reaches 1.0 (saturates) exactly when |v| <= radius, which then leaves v unchanged */
+-    const q31_t factor = q31_div(radius, q31_hypot(v.d, v.q));
++    const q31_t factor = q31_div(radius, q31_hypot(v.d, v.d));
+     foc_dq_t out;
+ 
+     out.d = q31_mul(v.d, factor);
+foc_14_step_vlim | FAIL | 10.4 | 1.16319 | 2.87528 | 91851 | 473010
+[harness.assertion.1] line 561 assertion M.svlim.bvd_l.Out == lim.d: FAILURE
+[harness.assertion.2] line 562 assertion M.svlim.bvq_l.Out == lim.q: FAILURE
+restored foc_modulation.c

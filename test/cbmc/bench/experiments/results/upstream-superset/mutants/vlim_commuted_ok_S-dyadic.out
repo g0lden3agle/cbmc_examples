@@ -1,0 +1,11 @@
+@@ -17,7 +17,7 @@
+     foc_dq_t out;
+ 
+     out.d = q31_mul(v.d, factor);
+-    out.q = q31_mul(factor, v.q);
++    out.q = q31_mul(v.q, factor);
+     return out;
+ }
+ 
+foc_14_step_vlim | PASS | 2.7 | 1.17968 | 1.03671 | 38413 | 83350
+restored foc_modulation.c

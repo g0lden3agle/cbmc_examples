@@ -1,0 +1,13 @@
+@@ -27,7 +27,7 @@
+ {
+     foc_dq_t out;
+ 
+-    out.d = q31_add(q31_mul(in.alpha, sc.cos), q31_mul(in.beta, sc.sin));
++    out.d = q31_add(q31_mul(in.alpha, sc.sin), q31_mul(in.beta, sc.sin));
+     out.q = q31_sub(q31_mul(in.beta, sc.cos), q31_mul(in.alpha, sc.sin));
+     return out;
+ }
+foc_10f_step_park | FAIL | 3.6 | 1.28663 | 0.64511 | 116508 | 395943
+[harness.assertion.1] line 434 assertion M.spark.bid.Out == i_dq.d: FAILURE
+[harness.assertion.3] line 436 assertion foc_float_same(M.bid_f.Out, q31_to_float(i_dq.d, FOC_Q31_TO_CURRENT)): FAILURE
+restored foc_transforms.c

@@ -1,0 +1,18 @@
+mutation:
+@@ -81,8 +81,7 @@
+ {
+     float y = YAW_DAMPER_B0 * ap->yaw_r_old;
+ 
+-    y = y + (YAW_DAMPER_B1 * r);
+-    y = y - (YAW_DAMPER_A0 * ap->yaw_out_old);
++    y = y + ((YAW_DAMPER_B1 * r) - (YAW_DAMPER_A0 * ap->yaw_out_old));
+ 
+     ap->yaw_r_old = r;
+     ap->yaw_out_old = y;
+running: /home/scott/cbmc-bench/superset/bench-cadical/build/bin/cbmc --refine-arithmetic --refine-congruence --refine-int-point --max-node-refinement 24 --refine-trivial-bypass --refine-topo-taint --sat-solver cadical <proof args> --trace
+** 2 of 68 failed (2 iterations)
+VERIFICATION FAILED
+time 77.13 s, peak 194336 KB
+[harness.assertion.1] line 111 assertion uav_fp_same(mbd.delta_r, hand.delta_r): FAILURE
+[harness.assertion.2] line 112 assertion uav_rudder_coupled(&mbd_post, &hand_post): FAILURE
+cbmc exit 10; full log and trace: /home/scott/cbmc-bench/tmp-exp/uav-mutant-uav_12_step_rudder.T0mgRF/cbmc.log

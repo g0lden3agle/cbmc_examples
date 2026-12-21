@@ -1,0 +1,16 @@
+mutation:
+@@ -111,7 +111,7 @@
+     /* a NaN command carries no decision: keep the previous selection */
+     if (isnan(command) == 0)
+     {
+-        *latched = (command >= threshold);
++        *latched = (command > threshold);
+     }
+ 
+     return *latched;
+running: /home/scott/cbmc-bench/superset/build/bin/cbmc --refine-dyadic --share-float-ops --share-commutative <proof args> --trace
+** 1 of 67 failed (2 iterations)
+VERIFICATION FAILED
+time 68.14 s, peak 113228 KB
+[harness.assertion.1] line 97 assertion uav_modes_coupled(&mbd_post, &hand_post): FAILURE
+cbmc exit 10; full log and trace: /home/scott/cbmc-bench/tmp-exp/uav-mutant-uav_10_step_modes.l6E4Rx/cbmc.log

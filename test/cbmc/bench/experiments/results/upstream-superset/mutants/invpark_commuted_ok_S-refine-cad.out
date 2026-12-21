@@ -1,0 +1,10 @@
+@@ -37,6 +37,6 @@
+     foc_ab_t out;
+ 
+     out.alpha = q31_sub(q31_mul(in.d, sc.cos), q31_mul(in.q, sc.sin));
+-    out.beta = q31_add(q31_mul(sc.sin, in.d), q31_mul(sc.cos, in.q));
++    out.beta = q31_add(q31_mul(in.d, sc.sin), q31_mul(sc.cos, in.q));
+     return out;
+ }
+foc_11a_step_invpark | PASS | 2.4 | 1.24331 | 0.699431 | 20580 | 52686
+restored foc_transforms.c

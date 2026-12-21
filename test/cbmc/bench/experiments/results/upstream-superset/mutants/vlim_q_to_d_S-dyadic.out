@@ -1,0 +1,12 @@
+@@ -17,7 +17,7 @@
+     foc_dq_t out;
+ 
+     out.d = q31_mul(v.d, factor);
+-    out.q = q31_mul(factor, v.q);
++    out.q = q31_mul(factor, v.d);
+     return out;
+ }
+ 
+foc_14_step_vlim | FAIL | 13.2 | 1.1634 | 8.44218 | 166390 | 593184
+[harness.assertion.2] line 562 assertion M.svlim.bvq_l.Out == lim.q: FAILURE
+restored foc_modulation.c

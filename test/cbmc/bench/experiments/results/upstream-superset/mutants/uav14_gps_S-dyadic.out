@@ -1,0 +1,17 @@
+mutation:
+@@ -49,7 +49,7 @@
+         /* propagate one step with the coordinated-turn model */
+         const float vg_floor = (in->vg >= GPS_VG_MIN) ? in->vg : GPS_VG_MIN;
+         const float tan_phi = uav_safe_div(sinf(in->phi), cosf(in->phi));
+-        const float chi_dot = uav_safe_div(tan_phi, vg_floor) * UAV_GRAVITY;
++        const float chi_dot = uav_safe_div(tan_phi * UAV_GRAVITY, vg_floor);
+         const float chi_pred = uav_wrap_angle(gps->chi + (chi_dot * UAV_CTRL_TS));
+         const float pn_pred = gps->pn + ((in->vg * cosf(gps->chi)) * UAV_CTRL_TS);
+         const float pe_pred = gps->pe + ((in->vg * sinf(gps->chi)) * UAV_CTRL_TS);
+running: /home/scott/cbmc-bench/superset/build/bin/cbmc --refine-dyadic --share-float-ops --share-commutative <proof args> --trace
+** 2 of 70 failed (3 iterations)
+VERIFICATION FAILED
+time 170.75 s, peak 278272 KB
+[harness.assertion.3] line 124 assertion uav_fp_same(mbd.est_chi, hand.est_chi): FAILURE
+[harness.assertion.4] line 125 assertion uav_gps_coupled(&mbd_post, &hand_post): FAILURE
+cbmc exit 10; full log and trace: /home/scott/cbmc-bench/tmp-exp/uav-mutant-uav_14_step_gps.SPFloX/cbmc.log

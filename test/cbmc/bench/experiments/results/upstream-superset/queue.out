@@ -1,0 +1,63 @@
+== UAV mutants (S-dyadic, S-refine-cad), 2 at a time 01:13:42
+uav10_latch_S-dyadic rc=0 VERIFICATION FAILED time 68.14 s, peak 113228 KB
+uav10_latch_S-refine-cad rc=0 VERIFICATION FAILED time 70.84 s, peak 193424 KB
+uav12_washout_S-dyadic rc=0 VERIFICATION FAILED time 76.06 s, peak 153732 KB
+uav12_washout_S-refine-cad rc=0 VERIFICATION FAILED time 77.13 s, peak 194336 KB
+uav14_gps_S-dyadic rc=0 VERIFICATION FAILED time 170.75 s, peak 278272 KB
+uav14_gps_S-refine-cad rc=124  
+== FOC mutants (real arithmetic), serial 01:31:17
+park_alpha_cos_to_sin_S-dyadic rc=0 foc_10f_step_park | FAIL | 3.6 | 1.28663 | 0.64511 | 116508 | 395943
+invpark_beta_cos_to_sin_S-dyadic rc=0 foc_11a_step_invpark | FAIL | 3.5 | 1.22738 | 1.30071 | 101194 | 350670
+invpark_beta_d_to_q_S-dyadic rc=0 foc_11a_step_invpark | FAIL | 2.1 | 1.23384 | 0.0808694 | 89114 | 286163
+invpark_commuted_ok_S-dyadic rc=0 foc_11a_step_invpark | PASS | 1.8 | 1.22604 | 0.108452 | 23843 | 38062
+vlim_q_to_d_S-dyadic rc=0 foc_14_step_vlim | FAIL | 13.2 | 1.1634 | 8.44218 | 166390 | 593184
+vlim_hypot_dd_S-dyadic rc=0 foc_14_step_vlim | FAIL | 13.3 | 1.15299 | 11.6237 | 166059 | 581519
+vlim_commuted_ok_S-dyadic rc=0 foc_14_step_vlim | PASS | 2.7 | 1.17968 | 1.03671 | 38413 | 83350
+park_alpha_cos_to_sin_S-refine-cad rc=0 foc_10f_step_park | FAIL | 10.8 | 1.26939 | 3.7903 | 53121 | 237577
+invpark_beta_cos_to_sin_S-refine-cad rc=0 foc_11a_step_invpark | FAIL | 8.6 | 1.43949 | 3.38837 | 62278 | 296879
+invpark_beta_d_to_q_S-refine-cad rc=0 foc_11a_step_invpark | FAIL | 7.6 | 1.24215 | 3.60179 | 76289 | 373913
+invpark_commuted_ok_S-refine-cad rc=0 foc_11a_step_invpark | PASS | 2.4 | 1.24331 | 0.699431 | 20580 | 52686
+vlim_q_to_d_S-refine-cad rc=0 foc_14_step_vlim | FAIL | 26.7 | 1.22113 | 20.1066 | 92051 | 473993
+vlim_hypot_dd_S-refine-cad rc=0 foc_14_step_vlim | FAIL | 10.4 | 1.16319 | 2.87528 | 91851 | 473010
+vlim_commuted_ok_S-refine-cad rc=0 foc_14_step_vlim | PASS | 17.1 | 1.1753 | 15.4098 | 81514 | 414309
+== smoke (300 s, -j2) 01:36:01
+25 runs: 5 proofs x 5 configs, timeout 300s, -j2
+blinky_04_led_inductive      S-default ✓ 1s (sat 0s)
+blinky_04_led_inductive      S-eager-cad ✓ 1s (sat 0s)
+blinky_04_led_inductive      S-dyadic ✓ 1s (sat 0s)
+blinky_04_led_inductive      S-refine-cad ✓ 1s (sat 0s)
+blinky_04_led_inductive      S-dyadic-cad ✓ 1s (sat 0s)
+blinky_05_master_inductive   S-default ✓ 1s (sat 0s)
+blinky_05_master_inductive   S-eager-cad ✓ 1s (sat 0s)
+blinky_05_master_inductive   S-refine-cad ✓ 1s (sat 1s)
+blinky_05_master_inductive   S-dyadic ✓ 1s (sat 0s)
+blinky_05_master_inductive   S-dyadic-cad ✓ 1s (sat 0s)
+uav_02_math_blocks           S-eager-cad ✓ 13s (sat 13s)
+uav_02_math_blocks           S-refine-cad ✓ 1s (sat 1s)
+uav_02_math_blocks           S-default TO (300s)
+uav_02_math_blocks           S-dyadic-cad ✓ 1s (sat 1s)
+uav_02_math_blocks           S-dyadic TO (300s)
+uav_04_washout_block         S-eager-cad ✓ 0s (sat 0s)
+uav_04_washout_block         S-refine-cad ✓ 0s (sat 0s)
+uav_04_washout_block         S-dyadic ✓ 0s (sat 0s)
+uav_04_washout_block         S-dyadic-cad ✓ 0s (sat 0s)
+uav_10_step_modes            S-default ✓ 71s (sat 1s)
+uav_10_step_modes            S-eager-cad ✓ 70s (sat 3s)
+uav_10_step_modes            S-refine-cad ✓ 70s (sat 2s)
+uav_10_step_modes            S-dyadic ✓ 67s (sat 1s)
+uav_04_washout_block         S-default TO (300s)
+uav_10_step_modes            S-dyadic-cad ✓ 60s (sat 1s)
+12 runs: 3 proofs x 4 configs, timeout 300s, -j2
+foc_10f_step_park            S-refine-cad ✓ 5s (sat 3s)
+foc_10f_step_park            S-dyadic ✓ 3s (sat 1s)
+foc_10f_step_park            S-dyadic-cad ✓ 4s (sat 2s)
+foc_10f_step_park            S-eager-cad TO (300s)
+foc_11a_step_invpark         S-refine-cad ✓ 3s (sat 1s)
+foc_11a_step_invpark         S-dyadic ✓ 2s (sat 0s)
+foc_11a_step_invpark         S-dyadic-cad ✓ 3s (sat 1s)
+foc_11a_step_invpark         S-eager-cad TO (300s)
+foc_14_step_vlim             S-refine-cad ✓ 22s (sat 20s)
+foc_14_step_vlim             S-dyadic ✓ 3s (sat 1s)
+foc_14_step_vlim             S-dyadic-cad ✓ 5s (sat 3s)
+foc_14_step_vlim             S-eager-cad TO (300s)
+== done 01:58:23
