@@ -1,0 +1,21 @@
+== EKF mutant under Ruc-gap-cad (900 s) 23:26:14
+ 
+     inno.res = meas - pred;
+     inno.m1 = b->p12 * m->c_theta;
+running: /home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc --refine-arithmetic --refine-congruence --max-node-refinement 24 --refine-trivial-bypass --refine-topo-taint --sat-solver cadical <proof args> --trace
+rc=124
+== pairs + repeat of Ruc-gap-cad (900 s) 23:41:14
+12 runs: 3 proofs x 4 configs, timeout 900s, -j2
+uav_13_step_ekf              Ruc-m24tt-cad TO (900s)
+uav_13_step_ekf              Ruc-m24tb-cad TO (900s)
+uav_13_step_ekf              Ruc-gap-cad ✓ 214s (sat 150s)
+uav_13_step_ekf              Ruc-tbtt-cad TO (900s)
+uav_14_step_gps              Ruc-m24tb-cad TO (900s)
+uav_14_step_gps              Ruc-tbtt-cad ✓ 104s (sat 35s)
+uav_14_step_gps              Ruc-gap-cad ✓ 102s (sat 35s)
+uav_14_step_gps              Ruc-m24tt-cad TO (900s)
+uav_16_step_longitudinal     Ruc-m24tt-cad ✓ 76s (sat 8s)
+uav_16_step_longitudinal     Ruc-m24tb-cad TO (900s)
+uav_16_step_longitudinal     Ruc-tbtt-cad TO (900s)
+uav_16_step_longitudinal     Ruc-gap-cad TO (900s)
+== done 00:48:51

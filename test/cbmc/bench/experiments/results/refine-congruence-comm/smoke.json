@@ -1,0 +1,142 @@
+{
+ "uav_04_washout_block|Rucc-cad": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucc-cad",
+  "date": "2026-12-20 20:36:17",
+  "failed": 0,
+  "first_cnf": [
+   805,
+   969
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-congruence-comm/smoke-logs/uav_04_washout_block/Rucc-cad.log",
+  "max_rss_mb": 15.4,
+  "mem_limit_mb": 2000,
+  "proof": "uav_04_washout_block",
+  "properties": 75,
+  "rc": 0,
+  "refinement_iterations": 1,
+  "runtime": {
+   "convert_ssa": 0.00123267,
+   "decision_procedure": 0.00144772,
+   "solver": 0.000140652,
+   "symex": 0.0114506
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.07
+ },
+ "uav_04_washout_block|Rucci-cad": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucci-cad",
+  "date": "2026-12-20 20:36:17",
+  "failed": 0,
+  "first_cnf": [
+   805,
+   969
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm",
+   "--refine-int-point",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-congruence-comm/smoke-logs/uav_04_washout_block/Rucci-cad.log",
+  "max_rss_mb": 15.5,
+  "mem_limit_mb": 2000,
+  "proof": "uav_04_washout_block",
+  "properties": 75,
+  "rc": 0,
+  "refinement_iterations": 1,
+  "runtime": {
+   "convert_ssa": 0.00122188,
+   "decision_procedure": 0.00154237,
+   "solver": 0.000207349,
+   "symex": 0.0122365
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.07
+ },
+ "uav_10_step_modes|Rucc-cad": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucc-cad",
+  "date": "2026-12-20 20:37:22",
+  "failed": 0,
+  "first_cnf": [
+   130403,
+   262700
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-congruence-comm/smoke-logs/uav_10_step_modes/Rucc-cad.log",
+  "max_rss_mb": 112.9,
+  "mem_limit_mb": 2000,
+  "proof": "uav_10_step_modes",
+  "properties": 1,
+  "rc": 0,
+  "refinement_iterations": 3,
+  "runtime": {
+   "convert_ssa": 0.176221,
+   "decision_procedure": 0.231434,
+   "postprocess_equation": 0.0103043,
+   "solver": 0.0532337,
+   "symex": 64.2578
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 65.32
+ },
+ "uav_10_step_modes|Rucci-cad": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucci-cad",
+  "date": "2026-12-20 20:37:21",
+  "failed": 0,
+  "first_cnf": [
+   130403,
+   262700
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm",
+   "--refine-int-point",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-congruence-comm/smoke-logs/uav_10_step_modes/Rucci-cad.log",
+  "max_rss_mb": 112.7,
+  "mem_limit_mb": 2000,
+  "proof": "uav_10_step_modes",
+  "properties": 1,
+  "rc": 0,
+  "refinement_iterations": 3,
+  "runtime": {
+   "convert_ssa": 0.194161,
+   "decision_procedure": 0.254494,
+   "postprocess_equation": 0.0117546,
+   "solver": 0.0585392,
+   "symex": 62.9562
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 64.07
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "uav_04_washout_block|Ruc": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Ruc",
+  "date": "2026-12-20 20:00:23",
+  "failed": 0,
+  "first_cnf": [
+   805,
+   962
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence"
+  ],
+  "log": "experiments/results/refine-congruence-comm/invariance-v7-logs/uav_04_washout_block/Ruc.log",
+  "max_rss_mb": 15.6,
+  "mem_limit_mb": 2000,
+  "proof": "uav_04_washout_block",
+  "properties": 75,
+  "rc": 0,
+  "refinement_iterations": 1,
+  "runtime": {
+   "convert_ssa": 0.00117736,
+   "decision_procedure": 0.00142968,
+   "solver": 0.000146884,
+   "symex": 0.011469
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.07
+ },
+ "uav_04_washout_block|Ruc-cad": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Ruc-cad",
+  "date": "2026-12-20 20:00:23",
+  "failed": 0,
+  "first_cnf": [
+   805,
+   969
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-congruence-comm/invariance-v7-logs/uav_04_washout_block/Ruc-cad.log",
+  "max_rss_mb": 16.2,
+  "mem_limit_mb": 2000,
+  "proof": "uav_04_washout_block",
+  "properties": 75,
+  "rc": 0,
+  "refinement_iterations": 1,
+  "runtime": {
+   "convert_ssa": 0.00121212,
+   "decision_procedure": 0.00145388,
+   "postprocess_equation": 0.000118809,
+   "solver": 0.000162235,
+   "symex": 0.0113961
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.07
+ },
+ "uav_10_step_modes|Ruc": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Ruc",
+  "date": "2026-12-20 20:01:30",
+  "failed": 0,
+  "first_cnf": [
+   130403,
+   261318
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence"
+  ],
+  "log": "experiments/results/refine-congruence-comm/invariance-v7-logs/uav_10_step_modes/Ruc.log",
+  "max_rss_mb": 107.0,
+  "mem_limit_mb": 2000,
+  "proof": "uav_10_step_modes",
+  "properties": 1,
+  "rc": 0,
+  "refinement_iterations": 3,
+  "runtime": {
+   "convert_ssa": 0.182579,
+   "decision_procedure": 0.641464,
+   "postprocess_equation": 0.0130045,
+   "solver": 0.456949,
+   "symex": 64.8886
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 66.42
+ },
+ "uav_10_step_modes|Ruc-cad": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Ruc-cad",
+  "date": "2026-12-20 20:01:28",
+  "failed": 0,
+  "first_cnf": [
+   130403,
+   262700
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-congruence-comm/invariance-v7-logs/uav_10_step_modes/Ruc-cad.log",
+  "max_rss_mb": 113.4,
+  "mem_limit_mb": 2000,
+  "proof": "uav_10_step_modes",
+  "properties": 1,
+  "rc": 0,
+  "refinement_iterations": 3,
+  "runtime": {
+   "convert_ssa": 0.196333,
+   "decision_procedure": 0.258115,
+   "postprocess_equation": 0.0128675,
+   "solver": 0.0595898,
+   "symex": 63.2212
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 64.37
+ }
+}

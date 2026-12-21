@@ -1,0 +1,105 @@
+== L2 invariance: Ruc on v7 and on the reference build 20:00:03
+4 runs: 2 proofs x 2 configs, timeout 300s, -j2
+uav_04_washout_block         Ruc     ✓ 0s (sat 0s)
+uav_04_washout_block         Ruc-cad ✓ 0s (sat 0s)
+uav_10_step_modes            Ruc-cad ✓ 64s (sat 0s)
+uav_10_step_modes            Ruc     ✓ 66s (sat 0s)
+4 runs: 2 proofs x 2 configs, timeout 300s, -j2
+uav_04_washout_block         Ruc     ✓ 0s (sat 0s)
+uav_04_washout_block         Ruc-cad ✓ 0s (sat 0s)
+uav_10_step_modes            Ruc-cad ✓ 68s (sat 0s)
+uav_10_step_modes            Ruc     ✓ 68s (sat 0s)
+== L2 micro 20:02:59
+15 runs, timeout 120s, -j2
+lazy_comm_float              Rucc     ✓ 0.1s (483/611)
+lazy_comm_float              Rucci    ✓ 0.1s (483/611)
+lazy_comm_float_mutant       Ruc      ✗ 0.3s (579/929)
+lazy_comm_float_mutant       Rucc     ✗ 0.2s (579/929)
+lazy_comm_float_mutant       Rucci    ✗ 0.2s (579/929)
+lazy_comm_float              Ruc      TO 120s
+lazy_comm_int                Ruc      TO 120s
+lazy_comm_int                Rucci    ✓ 0.1s (797/2481)
+lazy_comm_int_mutant         Ruc      ✗ 0.1s (893/2799)
+lazy_comm_int_mutant         Rucc     ✗ 0.1s (893/2799)
+lazy_comm_int_mutant         Rucci    ✗ 0.1s (893/2799)
+lazy_comm_int                Rucc     TO 120s
+lazy_comm_q31                Ruc      TO 120s
+lazy_comm_q31                Rucci    ✓ 0.1s (829/2577)
+lazy_comm_q31                Rucc     TO 120s
+== L2 FOC cones (real arithmetic) 20:08:59
+12 runs: 6 proofs x 2 configs, timeout 300s, -j2
+foc_04_filters               Rucc-cad TO (300s)
+foc_04_filters               Rucci-cad TO (300s)
+foc_10d_step_clarke          Rucc-cad TO (300s)
+foc_10d_step_clarke          Rucci-cad TO (300s)
+foc_10f_step_park            Rucci-cad ✓ 5s (sat 3s)
+foc_10f_step_park            Rucc-cad TO (300s)
+foc_11a_step_invpark         Rucci-cad ✓ 3s (sat 1s)
+foc_11a_step_invpark         Rucc-cad TO (300s)
+foc_12c_step_qloop           Rucc-cad TO (300s)
+foc_12c_step_qloop           Rucci-cad TO (300s)
+foc_14_step_vlim             Rucci-cad ✓ 22s (sat 20s)
+foc_14_step_vlim             Rucc-cad TO (300s)
+3 runs: 3 proofs x 1 configs, timeout 300s, -j2
+foc_11a_step_invpark         Rucci   ✓ 2s (sat 0s)
+foc_10f_step_park            Rucci   ✓ 3s (sat 1s)
+foc_14_step_vlim             Rucci   ✓ 7s (sat 6s)
+== L2 UAV smoke 20:35:57
+4 runs: 2 proofs x 2 configs, timeout 300s, -j2
+uav_04_washout_block         Rucc-cad ✓ 0s (sat 0s)
+uav_04_washout_block         Rucci-cad ✓ 0s (sat 0s)
+uav_10_step_modes            Rucci-cad ✓ 64s (sat 0s)
+uav_10_step_modes            Rucc-cad ✓ 65s (sat 0s)
+== L2 FOC mutants (Rucci-cad) 20:37:22
+-- invpark_beta_cos_to_sin 20:37:22
+foc_11a_step_invpark | FAIL | 6.6 | 1.21802 | 2.5759 | 59425 | 268939
+[harness.assertion.2] line 615 assertion M.smod.bm_beta.Out == ab.beta: FAILURE
+restored foc_transforms.c
+-- invpark_beta_d_to_q 20:37:39
+foc_11a_step_invpark | FAIL | 7.6 | 1.23399 | 4.2999 | 72598 | 340713
+[harness.assertion.2] line 615 assertion M.smod.bm_beta.Out == ab.beta: FAILURE
+restored foc_transforms.c
+-- invpark_commuted_ok 20:37:59
+ }
+foc_11a_step_invpark | PASS | 2.3 | 1.22857 | 0.592139 | 18437 | 44342
+restored foc_transforms.c
+-- vlim_q_to_d 20:38:14
+foc_14_step_vlim | FAIL | 27.7 | 1.1677 | 6.11892 | 82756 | 405524
+[harness.assertion.2] line 562 assertion M.svlim.bvq_l.Out == lim.q: FAILURE
+restored foc_modulation.c
+-- vlim_hypot_dd 20:38:51
+[harness.assertion.1] line 561 assertion M.svlim.bvd_l.Out == lim.d: FAILURE
+[harness.assertion.2] line 562 assertion M.svlim.bvq_l.Out == lim.q: FAILURE
+restored foc_modulation.c
+-- vlim_commuted_ok 20:39:13
+ 
+foc_14_step_vlim | PASS | 14.5 | 1.17301 | 12.827 | 72112 | 347786
+restored foc_modulation.c
+== L3 soundness: washout mutant under Ruc-gap-cad 20:39:38
+[harness.assertion.1] line 30 assertion UAV_REG_SAME(y, blk.Out): FAILURE
+[harness.assertion.3] line 32 assertion UAV_REG_SAME(ap.yaw_out_old, blk.Out): FAILURE
+cbmc exit 10; full log and trace: /home/scott/cbmc-bench/tmp-exp/uav-mutant-uav_04_washout_block.elE7M7/cbmc.log
+rc=0
+4 runs: 2 proofs x 2 configs, timeout 300s, -j2
+uav_04_washout_block         Ruc-gap-cad ✓ 0s (sat 0s)
+uav_04_washout_block         Ruc-gap ✓ 0s (sat 0s)
+uav_10_step_modes            Ruc-gap ✓ 64s (sat 1s)
+uav_10_step_modes            Ruc-gap-cad ✓ 65s (sat 1s)
+== L3 gap proofs, 900 s 20:41:05
+15 runs: 3 proofs x 5 configs, timeout 900s, -j2
+uav_13_step_ekf              Ruc-gap-cad ✓ 216s (sat 149s)
+uav_13_step_ekf              Ruc-m24-cad TO (900s)
+uav_13_step_ekf              Ruc-tb-cad TO (900s)
+uav_13_step_ekf              Ruc-tt-cad TO (900s)
+uav_14_step_gps              Ruc-gap-cad ✓ 104s (sat 35s)
+uav_13_step_ekf              Ruc-gap TO (900s)
+uav_14_step_gps              Ruc-m24-cad TO (900s)
+uav_14_step_gps              Ruc-tb-cad TO (900s)
+uav_14_step_gps              Ruc-tt-cad TO (900s)
+uav_14_step_gps              Ruc-gap TO (900s)
+uav_16_step_longitudinal     Ruc-gap-cad TO (900s)
+uav_16_step_longitudinal     Ruc-m24-cad TO (900s)
+uav_16_step_longitudinal     Ruc-tb-cad TO (900s)
+uav_16_step_longitudinal     Ruc-tt-cad TO (900s)
+uav_16_step_longitudinal     Ruc-gap TO (900s)
+== done 22:28:26

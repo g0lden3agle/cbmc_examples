@@ -1,0 +1,19 @@
+mutation:
+@@ -81,8 +81,7 @@
+ {
+     float y = YAW_DAMPER_B0 * ap->yaw_r_old;
+ 
+-    y = y + (YAW_DAMPER_B1 * r);
+-    y = y - (YAW_DAMPER_A0 * ap->yaw_out_old);
++    y = y + ((YAW_DAMPER_B1 * r) - (YAW_DAMPER_A0 * ap->yaw_out_old));
+ 
+     ap->yaw_r_old = r;
+     ap->yaw_out_old = y;
+running: /home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc --refine-arithmetic --refine-congruence --max-node-refinement 24 --refine-trivial-bypass --refine-topo-taint --sat-solver cadical <proof args> --trace
+** 2 of 797 failed (2 iterations)
+VERIFICATION FAILED
+time 1.39 s, peak 37004 KB
+[harness.assertion.1] line 30 assertion UAV_REG_SAME(y, blk.Out): FAILURE
+[harness.assertion.3] line 32 assertion UAV_REG_SAME(ap.yaw_out_old, blk.Out): FAILURE
+cbmc exit 10; full log and trace: /home/scott/cbmc-bench/tmp-exp/uav-mutant-uav_04_washout_block.elE7M7/cbmc.log
+rc=0

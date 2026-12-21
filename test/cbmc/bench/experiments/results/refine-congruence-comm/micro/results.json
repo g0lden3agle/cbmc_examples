@@ -1,0 +1,627 @@
+{
+ "lazy_comm_float_mutant|Ruc": {
+  "args": [
+   "--no-standard-checks",
+   "--verbosity",
+   "8"
+  ],
+  "as_expected": true,
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Ruc",
+  "date": "2026-12-20 20:02:59",
+  "expect": "FAILED",
+  "failed": 1,
+  "first_cnf": [
+   579,
+   929
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence"
+  ],
+  "log": "experiments/results/refine-congruence-comm/micro/logs/lazy_comm_float_mutant/Ruc.log",
+  "max_rss_mb": 19.7,
+  "mem_limit_mb": 2000,
+  "properties": 1,
+  "rc": 10,
+  "refinement_iterations": 12,
+  "runtime": {
+   "convert_ssa": 0.000752774,
+   "decision_procedure": 0.205953,
+   "solver": 0.205119,
+   "symex": 0.00151174
+  },
+  "sat_backend": "MiniSat",
+  "tags": [
+   "CORE",
+   "broken-smt-backend",
+   "no-new-smt"
+  ],
+  "test": "lazy_comm_float_mutant",
+  "timeout_s": 120.0,
+  "verdict": "FAILED",
+  "wall_s": 0.27
+ },
+ "lazy_comm_float_mutant|Rucc": {
+  "args": [
+   "--no-standard-checks",
+   "--verbosity",
+   "8"
+  ],
+  "as_expected": true,
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucc",
+  "date": "2026-12-20 20:02:59",
+  "expect": "FAILED",
+  "failed": 1,
+  "first_cnf": [
+   579,
+   929
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm"
+  ],
+  "log": "experiments/results/refine-congruence-comm/micro/logs/lazy_comm_float_mutant/Rucc.log",
+  "max_rss_mb": 19.3,
+  "mem_limit_mb": 2000,
+  "properties": 1,
+  "rc": 10,
+  "refinement_iterations": 11,
+  "runtime": {
+   "convert_ssa": 0.000801708,
+   "decision_procedure": 0.0678466,
+   "solver": 0.0669509,
+   "symex": 0.00162507
+  },
+  "sat_backend": "MiniSat",
+  "tags": [
+   "CORE",
+   "broken-smt-backend",
+   "no-new-smt"
+  ],
+  "test": "lazy_comm_float_mutant",
+  "timeout_s": 120.0,
+  "verdict": "FAILED",
+  "wall_s": 0.17
+ },
+ "lazy_comm_float_mutant|Rucci": {
+  "args": [
+   "--no-standard-checks",
+   "--verbosity",
+   "8"
+  ],
+  "as_expected": true,
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucci",
+  "date": "2026-12-20 20:03:00",
+  "expect": "FAILED",
+  "failed": 1,
+  "first_cnf": [
+   579,
+   929
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm",
+   "--refine-int-point"
+  ],
+  "log": "experiments/results/refine-congruence-comm/micro/logs/lazy_comm_float_mutant/Rucci.log",
+  "max_rss_mb": 19.1,
+  "mem_limit_mb": 2000,
+  "properties": 1,
+  "rc": 10,
+  "refinement_iterations": 11,
+  "runtime": {
+   "convert_ssa": 0.00080016,
+   "decision_procedure": 0.0682747,
+   "solver": 0.0673844,
+   "symex": 0.00164292
+  },
+  "sat_backend": "MiniSat",
+  "tags": [
+   "CORE",
+   "broken-smt-backend",
+   "no-new-smt"
+  ],
+  "test": "lazy_comm_float_mutant",
+  "timeout_s": 120.0,
+  "verdict": "FAILED",
+  "wall_s": 0.17
+ },
+ "lazy_comm_float|Ruc": {
+  "args": [
+   "--no-standard-checks",
+   "--verbosity",
+   "8"
+  ],
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Ruc",
+  "date": "2026-12-20 20:04:59",
+  "expect": "SUCCESS",
+  "first_cnf": [
+   483,
+   611
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence"
+  ],
+  "log": "experiments/results/refine-congruence-comm/micro/logs/lazy_comm_float/Ruc.log",
+  "mem_limit_mb": 2000,
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.00063786,
+   "symex": 0.00144225
+  },
+  "sat_backend": "MiniSat",
+  "tags": [
+   "CORE",
+   "broken-smt-backend",
+   "no-new-smt"
+  ],
+  "test": "lazy_comm_float",
+  "timeout_s": 120.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 120.01
+ },
+ "lazy_comm_float|Rucc": {
+  "args": [
+   "--no-standard-checks",
+   "--verbosity",
+   "8"
+  ],
+  "as_expected": true,
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucc",
+  "date": "2026-12-20 20:02:59",
+  "expect": "SUCCESS",
+  "failed": 0,
+  "first_cnf": [
+   483,
+   611
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm"
+  ],
+  "log": "experiments/results/refine-congruence-comm/micro/logs/lazy_comm_float/Rucc.log",
+  "max_rss_mb": 15.9,
+  "mem_limit_mb": 2000,
+  "properties": 1,
+  "rc": 0,
+  "refinement_iterations": 5,
+  "runtime": {
+   "convert_ssa": 0.00058242,
+   "decision_procedure": 0.00324445,
+   "solver": 0.00259794,
+   "symex": 0.00147478
+  },
+  "sat_backend": "MiniSat",
+  "tags": [
+   "CORE",
+   "broken-smt-backend",
+   "no-new-smt"
+  ],
+  "test": "lazy_comm_float",
+  "timeout_s": 120.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.07
+ },
+ "lazy_comm_float|Rucci": {
+  "args": [
+   "--no-standard-checks",
+   "--verbosity",
+   "8"
+  ],
+  "as_expected": true,
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucci",
+  "date": "2026-12-20 20:02:59",
+  "expect": "SUCCESS",
+  "failed": 0,
+  "first_cnf": [
+   483,
+   611
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm",
+   "--refine-int-point"
+  ],
+  "log": "experiments/results/refine-congruence-comm/micro/logs/lazy_comm_float/Rucci.log",
+  "max_rss_mb": 16.2,
+  "mem_limit_mb": 2000,
+  "properties": 1,
+  "rc": 0,
+  "refinement_iterations": 5,
+  "runtime": {
+   "convert_ssa": 0.000640416,
+   "decision_procedure": 0.00350042,
+   "solver": 0.00276206,
+   "symex": 0.00149252
+  },
+  "sat_backend": "MiniSat",
+  "tags": [
+   "CORE",
+   "broken-smt-backend",
+   "no-new-smt"
+  ],
+  "test": "lazy_comm_float",
+  "timeout_s": 120.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.07
+ },
+ "lazy_comm_int_mutant|Ruc": {
+  "args": [
+   "--no-standard-checks",
+   "--verbosity",
+   "8"
+  ],
+  "as_expected": true,
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Ruc",
+  "date": "2026-12-20 20:05:00",
+  "expect": "FAILED",
+  "failed": 1,
+  "first_cnf": [
+   893,
+   2799
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence"
+  ],
+  "log": "experiments/results/refine-congruence-comm/micro/logs/lazy_comm_int_mutant/Ruc.log",
+  "max_rss_mb": 15.6,
+  "mem_limit_mb": 2000,
+  "properties": 1,
+  "rc": 10,
+  "refinement_iterations": 3,
+  "runtime": {
+   "convert_ssa": 0.00145702,
+   "decision_procedure": 0.00416647,
+   "solver": 0.00262289,
+   "symex": 0.000917454
+  },
+  "sat_backend": "MiniSat",
+  "tags": [
+   "CORE",
+   "broken-smt-backend",
+   "no-new-smt"
+  ],
+  "test": "lazy_comm_int_mutant",
+  "timeout_s": 120.0,
+  "verdict": "FAILED",
+  "wall_s": 0.12
+ },
+ "lazy_comm_int_mutant|Rucc": {
+  "args": [
+   "--no-standard-checks",
+   "--verbosity",
+   "8"
+  ],
+  "as_expected": true,
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucc",
+  "date": "2026-12-20 20:05:00",
+  "expect": "FAILED",
+  "failed": 1,
+  "first_cnf": [
+   893,
+   2799
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm"
+  ],
+  "log": "experiments/results/refine-congruence-comm/micro/logs/lazy_comm_int_mutant/Rucc.log",
+  "max_rss_mb": 16.3,
+  "mem_limit_mb": 2000,
+  "properties": 1,
+  "rc": 10,
+  "refinement_iterations": 3,
+  "runtime": {
+   "convert_ssa": 0.00148205,
+   "decision_procedure": 0.00414777,
+   "solver": 0.00257236,
+   "symex": 0.000980661
+  },
+  "sat_backend": "MiniSat",
+  "tags": [
+   "CORE",
+   "broken-smt-backend",
+   "no-new-smt"
+  ],
+  "test": "lazy_comm_int_mutant",
+  "timeout_s": 120.0,
+  "verdict": "FAILED",
+  "wall_s": 0.07
+ },
+ "lazy_comm_int_mutant|Rucci": {
+  "args": [
+   "--no-standard-checks",
+   "--verbosity",
+   "8"
+  ],
+  "as_expected": true,
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucci",
+  "date": "2026-12-20 20:05:00",
+  "expect": "FAILED",
+  "failed": 1,
+  "first_cnf": [
+   893,
+   2799
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm",
+   "--refine-int-point"
+  ],
+  "log": "experiments/results/refine-congruence-comm/micro/logs/lazy_comm_int_mutant/Rucci.log",
+  "max_rss_mb": 16.3,
+  "mem_limit_mb": 2000,
+  "properties": 1,
+  "rc": 10,
+  "refinement_iterations": 3,
+  "runtime": {
+   "convert_ssa": 0.00145249,
+   "decision_procedure": 0.00416321,
+   "solver": 0.00263157,
+   "symex": 0.000941217
+  },
+  "sat_backend": "MiniSat",
+  "tags": [
+   "CORE",
+   "broken-smt-backend",
+   "no-new-smt"
+  ],
+  "test": "lazy_comm_int_mutant",
+  "timeout_s": 120.0,
+  "verdict": "FAILED",
+  "wall_s": 0.07
+ },
+ "lazy_comm_int|Ruc": {
+  "args": [
+   "--no-standard-checks",
+   "--verbosity",
+   "8"
+  ],
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Ruc",
+  "date": "2026-12-20 20:05:00",
+  "expect": "SUCCESS",
+  "first_cnf": [
+   797,
+   2481
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence"
+  ],
+  "log": "experiments/results/refine-congruence-comm/micro/logs/lazy_comm_int/Ruc.log",
+  "mem_limit_mb": 2000,
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.00122654,
+   "symex": 0.000832777
+  },
+  "sat_backend": "MiniSat",
+  "tags": [
+   "CORE",
+   "broken-smt-backend",
+   "no-new-smt"
+  ],
+  "test": "lazy_comm_int",
+  "timeout_s": 120.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 120.0
+ },
+ "lazy_comm_int|Rucc": {
+  "args": [
+   "--no-standard-checks",
+   "--verbosity",
+   "8"
+  ],
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucc",
+  "date": "2026-12-20 20:06:59",
+  "expect": "SUCCESS",
+  "first_cnf": [
+   797,
+   2481
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm"
+  ],
+  "log": "experiments/results/refine-congruence-comm/micro/logs/lazy_comm_int/Rucc.log",
+  "mem_limit_mb": 2000,
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.00146468,
+   "symex": 0.000853237
+  },
+  "sat_backend": "MiniSat",
+  "tags": [
+   "CORE",
+   "broken-smt-backend",
+   "no-new-smt"
+  ],
+  "test": "lazy_comm_int",
+  "timeout_s": 120.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 120.0
+ },
+ "lazy_comm_int|Rucci": {
+  "args": [
+   "--no-standard-checks",
+   "--verbosity",
+   "8"
+  ],
+  "as_expected": true,
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucci",
+  "date": "2026-12-20 20:05:00",
+  "expect": "SUCCESS",
+  "failed": 0,
+  "first_cnf": [
+   797,
+   2481
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm",
+   "--refine-int-point"
+  ],
+  "log": "experiments/results/refine-congruence-comm/micro/logs/lazy_comm_int/Rucci.log",
+  "max_rss_mb": 15.9,
+  "mem_limit_mb": 2000,
+  "properties": 1,
+  "rc": 0,
+  "refinement_iterations": 8,
+  "runtime": {
+   "convert_ssa": 0.00198916,
+   "decision_procedure": 0.0161859,
+   "solver": 0.0140698,
+   "symex": 0.00129558
+  },
+  "sat_backend": "MiniSat",
+  "tags": [
+   "CORE",
+   "broken-smt-backend",
+   "no-new-smt"
+  ],
+  "test": "lazy_comm_int",
+  "timeout_s": 120.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.12
+ },
+ "lazy_comm_q31|Ruc": {
+  "args": [
+   "--no-standard-checks",
+   "--verbosity",
+   "8"
+  ],
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Ruc",
+  "date": "2026-12-20 20:07:00",
+  "expect": "SUCCESS",
+  "first_cnf": [
+   829,
+   2577
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence"
+  ],
+  "log": "experiments/results/refine-congruence-comm/micro/logs/lazy_comm_q31/Ruc.log",
+  "mem_limit_mb": 2000,
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.00137595,
+   "symex": 0.00123443
+  },
+  "sat_backend": "MiniSat",
+  "tags": [
+   "CORE",
+   "broken-smt-backend",
+   "no-new-smt"
+  ],
+  "test": "lazy_comm_q31",
+  "timeout_s": 120.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 120.0
+ },
+ "lazy_comm_q31|Rucc": {
+  "args": [
+   "--no-standard-checks",
+   "--verbosity",
+   "8"
+  ],
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucc",
+  "date": "2026-12-20 20:08:59",
+  "expect": "SUCCESS",
+  "first_cnf": [
+   829,
+   2577
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm"
+  ],
+  "log": "experiments/results/refine-congruence-comm/micro/logs/lazy_comm_q31/Rucc.log",
+  "mem_limit_mb": 2000,
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.00209543,
+   "symex": 0.00189058
+  },
+  "sat_backend": "MiniSat",
+  "tags": [
+   "CORE",
+   "broken-smt-backend",
+   "no-new-smt"
+  ],
+  "test": "lazy_comm_q31",
+  "timeout_s": 120.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 120.0
+ },
+ "lazy_comm_q31|Rucci": {
+  "args": [
+   "--no-standard-checks",
+   "--verbosity",
+   "8"
+  ],
+  "as_expected": true,
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucci",
+  "date": "2026-12-20 20:07:00",
+  "expect": "SUCCESS",
+  "failed": 0,
+  "first_cnf": [
+   829,
+   2577
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm",
+   "--refine-int-point"
+  ],
+  "log": "experiments/results/refine-congruence-comm/micro/logs/lazy_comm_q31/Rucci.log",
+  "max_rss_mb": 16.1,
+  "mem_limit_mb": 2000,
+  "properties": 1,
+  "rc": 0,
+  "refinement_iterations": 67,
+  "runtime": {
+   "convert_ssa": 0.00215649,
+   "decision_procedure": 0.0237911,
+   "solver": 0.0215089,
+   "symex": 0.00181998
+  },
+  "sat_backend": "MiniSat",
+  "tags": [
+   "CORE",
+   "broken-smt-backend",
+   "no-new-smt"
+  ],
+  "test": "lazy_comm_q31",
+  "timeout_s": 120.0,
+  "verdict": "SUCCESS",
+  "wall_s": 0.12
+ }
+}

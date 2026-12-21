@@ -1,0 +1,12 @@
+mutation:
+@@ -179,7 +179,7 @@
+                               bool *accept)
+ {
+     ekf_innovation_t inno;
+-    const float pred = m->h + (m->c_theta * (b->theta - lin->theta));
++    const float pred = m->h;
+ 
+     inno.res = meas - pred;
+     inno.m1 = b->p12 * m->c_theta;
+running: /home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc --refine-arithmetic --refine-congruence --max-node-refinement 24 --refine-trivial-bypass --refine-topo-taint --sat-solver cadical <proof args> --trace
+rc=124

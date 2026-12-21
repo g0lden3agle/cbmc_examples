@@ -1,0 +1,398 @@
+{
+ "uav_13_step_ekf|Ruc-gap-cad": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Ruc-gap-cad",
+  "date": "2026-12-21 00:00:25",
+  "failed": 0,
+  "first_cnf": [
+   157869,
+   342446
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--max-node-refinement",
+   "24",
+   "--refine-trivial-bypass",
+   "--refine-topo-taint",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-gap-ablation/pairs-logs/uav_13_step_ekf/Ruc-gap-cad.log",
+  "max_rss_mb": 550.4,
+  "mem_limit_mb": 2000,
+  "proof": "uav_13_step_ekf",
+  "properties": 3,
+  "rc": 0,
+  "refinement_iterations": 109,
+  "runtime": {
+   "convert_ssa": 0.267408,
+   "decision_procedure": 150.126,
+   "postprocess_equation": 0.012784,
+   "solver": 149.856,
+   "symex": 62.7203
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 213.82
+ },
+ "uav_13_step_ekf|Ruc-m24tb-cad": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Ruc-m24tb-cad",
+  "date": "2026-12-20 23:56:51",
+  "first_cnf": [
+   157869,
+   342446
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--max-node-refinement",
+   "24",
+   "--refine-trivial-bypass",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-gap-ablation/pairs-logs/uav_13_step_ekf/Ruc-m24tb-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_13_step_ekf",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.253401,
+   "postprocess_equation": 0.0129071,
+   "symex": 63.2427
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.01
+ },
+ "uav_13_step_ekf|Ruc-m24tt-cad": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Ruc-m24tt-cad",
+  "date": "2026-12-20 23:56:51",
+  "first_cnf": [
+   149881,
+   310544
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--max-node-refinement",
+   "24",
+   "--refine-topo-taint",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-gap-ablation/pairs-logs/uav_13_step_ekf/Ruc-m24tt-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_13_step_ekf",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.247287,
+   "postprocess_equation": 0.0127174,
+   "symex": 63.3777
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_13_step_ekf|Ruc-tbtt-cad": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Ruc-tbtt-cad",
+  "date": "2026-12-21 00:11:51",
+  "first_cnf": [
+   157869,
+   342446
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-trivial-bypass",
+   "--refine-topo-taint",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-gap-ablation/pairs-logs/uav_13_step_ekf/Ruc-tbtt-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_13_step_ekf",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.258662,
+   "postprocess_equation": 0.0128831,
+   "symex": 62.534
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_14_step_gps|Ruc-gap-cad": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Ruc-gap-cad",
+  "date": "2026-12-21 00:18:51",
+  "failed": 0,
+  "first_cnf": [
+   149648,
+   356798
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--max-node-refinement",
+   "24",
+   "--refine-trivial-bypass",
+   "--refine-topo-taint",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-gap-ablation/pairs-logs/uav_14_step_gps/Ruc-gap-cad.log",
+  "max_rss_mb": 232.7,
+  "mem_limit_mb": 2000,
+  "proof": "uav_14_step_gps",
+  "properties": 4,
+  "rc": 0,
+  "refinement_iterations": 65,
+  "runtime": {
+   "convert_ssa": 0.240084,
+   "decision_procedure": 35.5964,
+   "postprocess_equation": 0.0130187,
+   "solver": 35.3541,
+   "symex": 65.8997
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 102.41
+ },
+ "uav_14_step_gps|Ruc-m24tb-cad": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Ruc-m24tb-cad",
+  "date": "2026-12-21 00:15:25",
+  "first_cnf": [
+   149648,
+   356798
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--max-node-refinement",
+   "24",
+   "--refine-trivial-bypass",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-gap-ablation/pairs-logs/uav_14_step_gps/Ruc-m24tb-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_14_step_gps",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.231156,
+   "postprocess_equation": 0.011725,
+   "symex": 66.8648
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_14_step_gps|Ruc-m24tt-cad": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Ruc-m24tt-cad",
+  "date": "2026-12-21 00:26:51",
+  "first_cnf": [
+   137754,
+   309225
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--max-node-refinement",
+   "24",
+   "--refine-topo-taint",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-gap-ablation/pairs-logs/uav_14_step_gps/Ruc-m24tt-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_14_step_gps",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.200867,
+   "postprocess_equation": 0.0119299,
+   "symex": 68.3888
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_14_step_gps|Ruc-tbtt-cad": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Ruc-tbtt-cad",
+  "date": "2026-12-21 00:17:09",
+  "failed": 0,
+  "first_cnf": [
+   149648,
+   356798
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-trivial-bypass",
+   "--refine-topo-taint",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-gap-ablation/pairs-logs/uav_14_step_gps/Ruc-tbtt-cad.log",
+  "max_rss_mb": 229.5,
+  "mem_limit_mb": 2000,
+  "proof": "uav_14_step_gps",
+  "properties": 4,
+  "rc": 0,
+  "refinement_iterations": 30,
+  "runtime": {
+   "convert_ssa": 0.242838,
+   "decision_procedure": 35.7284,
+   "postprocess_equation": 0.0131501,
+   "solver": 35.4833,
+   "symex": 67.0324
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 103.77
+ },
+ "uav_16_step_longitudinal|Ruc-gap-cad": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Ruc-gap-cad",
+  "date": "2026-12-21 00:48:51",
+  "first_cnf": [
+   123065,
+   251823
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--max-node-refinement",
+   "24",
+   "--refine-trivial-bypass",
+   "--refine-topo-taint",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-gap-ablation/pairs-logs/uav_16_step_longitudinal/Ruc-gap-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_16_step_longitudinal",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.197826,
+   "postprocess_equation": 0.0127077,
+   "symex": 67.7911
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_16_step_longitudinal|Ruc-m24tb-cad": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Ruc-m24tb-cad",
+  "date": "2026-12-21 00:33:51",
+  "first_cnf": [
+   123065,
+   251823
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--max-node-refinement",
+   "24",
+   "--refine-trivial-bypass",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-gap-ablation/pairs-logs/uav_16_step_longitudinal/Ruc-m24tb-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_16_step_longitudinal",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.194356,
+   "postprocess_equation": 0.0122275,
+   "symex": 68.0106
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ },
+ "uav_16_step_longitudinal|Ruc-m24tt-cad": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Ruc-m24tt-cad",
+  "date": "2026-12-21 00:28:07",
+  "failed": 0,
+  "first_cnf": [
+   118858,
+   235002
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--max-node-refinement",
+   "24",
+   "--refine-topo-taint",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-gap-ablation/pairs-logs/uav_16_step_longitudinal/Ruc-m24tt-cad.log",
+  "max_rss_mb": 164.4,
+  "mem_limit_mb": 2000,
+  "proof": "uav_16_step_longitudinal",
+  "properties": 5,
+  "rc": 0,
+  "refinement_iterations": 59,
+  "runtime": {
+   "convert_ssa": 0.184974,
+   "decision_procedure": 8.35455,
+   "postprocess_equation": 0.0126978,
+   "solver": 8.16745,
+   "symex": 67.1356
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 900.0,
+  "verdict": "SUCCESS",
+  "wall_s": 76.39
+ },
+ "uav_16_step_longitudinal|Ruc-tbtt-cad": {
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Ruc-tbtt-cad",
+  "date": "2026-12-21 00:43:08",
+  "first_cnf": [
+   123065,
+   251823
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-trivial-bypass",
+   "--refine-topo-taint",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-gap-ablation/pairs-logs/uav_16_step_longitudinal/Ruc-tbtt-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "uav_16_step_longitudinal",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.19681,
+   "postprocess_equation": 0.0126794,
+   "symex": 66.4753
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 900.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 900.0
+ }
+}

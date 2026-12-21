@@ -1,0 +1,491 @@
+{
+ "foc_04_filters|Rucc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucc-cad",
+  "date": "2026-12-20 20:15:14",
+  "first_cnf": [
+   42496,
+   255050
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-congruence-comm/foc6-logs/foc_04_filters/Rucc-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_04_filters",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.144146,
+   "postprocess_equation": 0.00313429,
+   "symex": 2.40848
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_04_filters|Rucci-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucci-cad",
+  "date": "2026-12-20 20:15:14",
+  "first_cnf": [
+   42496,
+   255050
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm",
+   "--refine-int-point",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-congruence-comm/foc6-logs/foc_04_filters/Rucci-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_04_filters",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.138103,
+   "postprocess_equation": 0.00256732,
+   "symex": 2.52802
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.01
+ },
+ "foc_10d_step_clarke|Rucc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucc-cad",
+  "date": "2026-12-20 20:20:14",
+  "first_cnf": [
+   25971,
+   84042
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-congruence-comm/foc6-logs/foc_10d_step_clarke/Rucc-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10d_step_clarke",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0532804,
+   "postprocess_equation": 0.0020723,
+   "symex": 1.29013
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.01
+ },
+ "foc_10d_step_clarke|Rucci-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucci-cad",
+  "date": "2026-12-20 20:20:14",
+  "first_cnf": [
+   25971,
+   84042
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm",
+   "--refine-int-point",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-congruence-comm/foc6-logs/foc_10d_step_clarke/Rucci-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10d_step_clarke",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0489077,
+   "postprocess_equation": 0.00153753,
+   "symex": 1.28024
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10f_step_park|Rucc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucc-cad",
+  "date": "2026-12-20 20:25:14",
+  "first_cnf": [
+   20830,
+   49170
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-congruence-comm/foc6-logs/foc_10f_step_park/Rucc-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_10f_step_park",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0357912,
+   "postprocess_equation": 0.00152922,
+   "symex": 1.41338
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_10f_step_park|Rucci": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucci",
+  "date": "2026-12-20 20:35:50",
+  "failed": 0,
+  "first_cnf": [
+   20830,
+   48813
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm",
+   "--refine-int-point"
+  ],
+  "log": "experiments/results/refine-congruence-comm/foc6-logs/foc_10f_step_park/Rucci.log",
+  "max_rss_mb": 47.1,
+  "mem_limit_mb": 2000,
+  "proof": "foc_10f_step_park",
+  "properties": 4,
+  "rc": 0,
+  "refinement_iterations": 182,
+  "runtime": {
+   "convert_ssa": 0.032968,
+   "decision_procedure": 1.2709,
+   "postprocess_equation": 0.00162839,
+   "solver": 1.23769,
+   "symex": 1.38826
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 3.22
+ },
+ "foc_10f_step_park|Rucci-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucci-cad",
+  "date": "2026-12-20 20:20:19",
+  "failed": 0,
+  "first_cnf": [
+   20830,
+   49170
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm",
+   "--refine-int-point",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-congruence-comm/foc6-logs/foc_10f_step_park/Rucci-cad.log",
+  "max_rss_mb": 55.5,
+  "mem_limit_mb": 2000,
+  "proof": "foc_10f_step_park",
+  "properties": 4,
+  "rc": 0,
+  "refinement_iterations": 251,
+  "runtime": {
+   "convert_ssa": 0.0351438,
+   "decision_procedure": 3.03451,
+   "postprocess_equation": 0.00153697,
+   "solver": 2.99908,
+   "symex": 1.38471
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 4.98
+ },
+ "foc_11a_step_invpark|Rucc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucc-cad",
+  "date": "2026-12-20 20:25:19",
+  "first_cnf": [
+   17564,
+   38004
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-congruence-comm/foc6-logs/foc_11a_step_invpark/Rucc-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_11a_step_invpark",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0299114,
+   "postprocess_equation": 0.00208775,
+   "symex": 1.43221
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_11a_step_invpark|Rucci": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucci",
+  "date": "2026-12-20 20:35:49",
+  "failed": 0,
+  "first_cnf": [
+   17564,
+   37805
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm",
+   "--refine-int-point"
+  ],
+  "log": "experiments/results/refine-congruence-comm/foc6-logs/foc_11a_step_invpark/Rucci.log",
+  "max_rss_mb": 35.2,
+  "mem_limit_mb": 2000,
+  "proof": "foc_11a_step_invpark",
+  "properties": 2,
+  "rc": 0,
+  "refinement_iterations": 247,
+  "runtime": {
+   "convert_ssa": 0.0281459,
+   "decision_procedure": 0.330502,
+   "postprocess_equation": 0.00142464,
+   "solver": 0.302109,
+   "symex": 1.33862
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 2.22
+ },
+ "foc_11a_step_invpark|Rucci-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucci-cad",
+  "date": "2026-12-20 20:25:17",
+  "failed": 0,
+  "first_cnf": [
+   17564,
+   38004
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm",
+   "--refine-int-point",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-congruence-comm/foc6-logs/foc_11a_step_invpark/Rucci-cad.log",
+  "max_rss_mb": 52.4,
+  "mem_limit_mb": 2000,
+  "proof": "foc_11a_step_invpark",
+  "properties": 2,
+  "rc": 0,
+  "refinement_iterations": 250,
+  "runtime": {
+   "convert_ssa": 0.0320407,
+   "decision_procedure": 0.81753,
+   "postprocess_equation": 0.00220715,
+   "solver": 0.78503,
+   "symex": 1.43564
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 2.82
+ },
+ "foc_12c_step_qloop|Rucc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucc-cad",
+  "date": "2026-12-20 20:30:17",
+  "first_cnf": [
+   28876,
+   95350
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-congruence-comm/foc6-logs/foc_12c_step_qloop/Rucc-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_12c_step_qloop",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0660674,
+   "postprocess_equation": 0.00203089,
+   "symex": 1.55929
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_12c_step_qloop|Rucci-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucci-cad",
+  "date": "2026-12-20 20:30:19",
+  "first_cnf": [
+   28876,
+   95350
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm",
+   "--refine-int-point",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-congruence-comm/foc6-logs/foc_12c_step_qloop/Rucci-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_12c_step_qloop",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0571489,
+   "postprocess_equation": 0.0021982,
+   "symex": 1.48274
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_14_step_vlim|Rucc-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucc-cad",
+  "date": "2026-12-20 20:35:17",
+  "first_cnf": [
+   20977,
+   72684
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-congruence-comm/foc6-logs/foc_14_step_vlim/Rucc-cad.log",
+  "mem_limit_mb": 2000,
+  "proof": "foc_14_step_vlim",
+  "rc": null,
+  "runtime": {
+   "convert_ssa": 0.0534632,
+   "postprocess_equation": 0.00210962,
+   "symex": 1.37502
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "TIMEOUT",
+  "wall_s": 300.0
+ },
+ "foc_14_step_vlim|Rucci": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucci",
+  "date": "2026-12-20 20:35:57",
+  "failed": 0,
+  "first_cnf": [
+   20977,
+   71256
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm",
+   "--refine-int-point"
+  ],
+  "log": "experiments/results/refine-congruence-comm/foc6-logs/foc_14_step_vlim/Rucci.log",
+  "max_rss_mb": 90.8,
+  "mem_limit_mb": 2000,
+  "proof": "foc_14_step_vlim",
+  "properties": 2,
+  "rc": 0,
+  "refinement_iterations": 155,
+  "runtime": {
+   "convert_ssa": 0.0405514,
+   "decision_procedure": 5.55494,
+   "postprocess_equation": 0.001505,
+   "solver": 5.51415,
+   "symex": 1.22657
+  },
+  "sat_backend": "MiniSat",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 7.38
+ },
+ "foc_14_step_vlim|Rucci-cad": {
+  "arith": "real",
+  "binary": "/home/scott/cbmc-bench/exp-bins/refcong-v7/cbmc",
+  "config": "Rucci-cad",
+  "date": "2026-12-20 20:30:41",
+  "failed": 0,
+  "first_cnf": [
+   20977,
+   72684
+  ],
+  "flags": [
+   "--refine-arithmetic",
+   "--refine-congruence",
+   "--refine-congruence-comm",
+   "--refine-int-point",
+   "--sat-solver",
+   "cadical"
+  ],
+  "log": "experiments/results/refine-congruence-comm/foc6-logs/foc_14_step_vlim/Rucci-cad.log",
+  "max_rss_mb": 133.5,
+  "mem_limit_mb": 2000,
+  "proof": "foc_14_step_vlim",
+  "properties": 2,
+  "rc": 0,
+  "refinement_iterations": 156,
+  "runtime": {
+   "convert_ssa": 0.0570459,
+   "decision_procedure": 20.2696,
+   "postprocess_equation": 0.00199193,
+   "solver": 20.212,
+   "symex": 1.38406
+  },
+  "sat_backend": "CaDiCaL",
+  "timeout_s": 300.0,
+  "verdict": "SUCCESS",
+  "wall_s": 22.32
+ }
+}
