@@ -269,6 +269,154 @@
    "foc"
   ]
  },
+ "superset": {
+  "description": "The clean upstream candidate stack (cand/upstream-superset, paper-v1/upstream-superset) end to end: all UAV proofs, the 10 hard UAV proofs NaN-tolerant, all FOC proofs with the UF abstraction, the 20 real-arithmetic FOC cones, the 3 hard FOC monoliths (UF and real), and the Blinky proofs. 900 s (Blinky 300 s).",
+  "timeout_s": 900,
+  "parts": [
+   {
+    "configs": [
+     "S-eager-cad",
+     "S-refine",
+     "S-refine-cad",
+     "S-dyadic",
+     "S-dyadic-cad"
+    ],
+    "proofs": "uav_*"
+   },
+   {
+    "configs": [
+     "S-refine-cad",
+     "S-dyadic",
+     "S-dyadic-cad",
+     "S-bz"
+    ],
+    "proofs": "uav_0[2-4]_*,uav_1[0-6]_*",
+    "flags": [
+     "--nan-tolerant"
+    ]
+   },
+   {
+    "configs": [
+     "S-eager-cad",
+     "S-dyadic-cad"
+    ],
+    "proofs": "foc_*"
+   },
+   {
+    "configs": [
+     "S-eager-cad",
+     "S-refine-cad",
+     "S-dyadic",
+     "S-dyadic-cad"
+    ],
+    "proofs": "foc_02g_q31_mul,foc_02h_q31_gain,foc_03*,foc_04*,foc_10[acdefg]_*,foc_11[ab]_*,foc_12[a-c]_*,foc_13*,foc_14*,foc_15*",
+    "flags": [
+     "--foc-real-arith"
+    ]
+   },
+   {
+    "configs": [
+     "S-eager-cad",
+     "S-refine-cad",
+     "S-dyadic-cad"
+    ],
+    "proofs": "foc_10_step_modes,foc_10b_step_idq,foc_11_step_invpark_clarke"
+   },
+   {
+    "configs": [
+     "S-eager-cad",
+     "S-refine-cad",
+     "S-dyadic-cad"
+    ],
+    "proofs": "foc_10_step_modes,foc_10b_step_idq,foc_11_step_invpark_clarke",
+    "flags": [
+     "--foc-real-arith"
+    ]
+   },
+   {
+    "configs": [
+     "S-default",
+     "S-eager-cad",
+     "S-refine-cad",
+     "S-dyadic",
+     "S-dyadic-cad"
+    ],
+    "proofs": "blinky_*",
+    "timeout_s": 300
+   }
+  ],
+  "reference": []
+ },
+ "paper-ryzen-final": {
+  "description": "One comprehensive pass for the Ryzen 7 5800X: the 'superset' suite, the theory / prototype ablations on the 20 real-arithmetic FOC cones and the 10 hard UAV proofs (900 s), and 3600 s / 8000 MB runs of the 6 hard real-arithmetic FOC cones and uav_13_step_ekf (NaN-tolerant).",
+  "timeout_s": 900,
+  "includes": [
+   "superset"
+  ],
+  "parts": [
+   {
+    "configs": [
+     "XD-comm",
+     "XD-comm-cad",
+     "Rucc-cad",
+     "Rucci-cad",
+     "XD-poly",
+     "XD-shift",
+     "XD-lsb"
+    ],
+    "proofs": "foc_02g_q31_mul,foc_02h_q31_gain,foc_03*,foc_04*,foc_10[acdefg]_*,foc_11[ab]_*,foc_12[a-c]_*,foc_13*,foc_14*,foc_15*",
+    "flags": [
+     "--foc-real-arith"
+    ]
+   },
+   {
+    "configs": [
+     "XD-comm",
+     "XD-comm-cad",
+     "Rucc",
+     "Rucc-cad",
+     "Ruc-m24-cad",
+     "Ruc-gap",
+     "Ruc-gap-cad",
+     "XD-class"
+    ],
+    "proofs": "uav_0[2-4]_*,uav_1[0-6]_*"
+   },
+   {
+    "configs": [
+     "S-eager-cad",
+     "S-refine-cad",
+     "S-dyadic",
+     "S-dyadic-cad",
+     "XD-comm-cad",
+     "Rucci-cad"
+    ],
+    "proofs": "foc_04_filters,foc_10d_step_clarke,foc_10f_step_park,foc_11a_step_invpark,foc_12c_step_qloop,foc_14_step_vlim",
+    "flags": [
+     "--foc-real-arith"
+    ],
+    "timeout_s": 3600,
+    "mem_target_mb": 8000
+   },
+   {
+    "configs": [
+     "S-eager-cad",
+     "S-refine-cad",
+     "S-dyadic",
+     "S-dyadic-cad",
+     "XD-comm-cad",
+     "Rucci-cad"
+    ],
+    "proofs": "uav_13_step_ekf",
+    "flags": [
+     "--nan-tolerant"
+    ],
+    "timeout_s": 3600,
+    "mem_target_mb": 8000
+   }
+  ],
+  "reference": []
+ },
  "theory-smoke": {
   "description": "Change-of-basis experiments (X0): invariance check. XD must reproduce D's CNF size and dyadic statistics; also an overhead check for each new flag.",
   "timeout_s": 300,

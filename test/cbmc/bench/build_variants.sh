@@ -8,16 +8,39 @@
 #   test/cbmc/bench/build_variants.sh --list                   # the table below
 #   source ~/cbmc-repro/bench-env.sh && test/cbmc/bench/run_bench.py --list-configs
 #
-# Variant       tree under $ROOT           commit                                     build dir             configurations
-# fork          cbmc                       9cfe6859de feat/dyadic-mra-refinement      build                 A R B C C1 C2 E0
+# Variant       tree under $ROOT           commit (git tag on the fork)               build dir             configurations
+# fork          cbmc                       $FORK_REV 0f90ec32a1 paper-v1/dyadic-mra   build                 A R B C C1 C2 E0
+#                                          (branch paper/dyadic-mra)
 # fork-cad      cbmc                       (same tree)                                bench-cadical/build   Af-cad R-cad B-cad C-cad C1-cad C2-cad
-# lazy          cbmc-lazy-congruence       b9dcf50190 bench/dyadic-lazy-congruence    build                 D D0 E P Du Pu
+# lazy          cbmc-lazy-congruence       $LAZY_REV b65f0e16ca                       build                 D D0 E P Du Pu
+#                                          paper-v1/dyadic-lazy-congruence
 # lazy-cad      cbmc-lazy-congruence       (same tree)                                bench-cadical/build   D-cad
+# exp           cbmc-exp                   $EXP_REV 304ebf3fb7                        build                 XA XD XA-poly XD-poly XD-shift XD-lsb
+#                                          paper-v1/basis-experiments                                       XD-class XD-comm XD-all XD-dbg
+# exp-cad       cbmc-exp                   (same tree)                                bench-cadical/build   XD-cad XD-comm-cad XD-poly-cad
 # upstream-cad  cbmc-upstream              820ff0f555 diffblue tag cbmc-6.11.0        bench-cadical/build   Au A-cad
-# proto-cad     cbmc-refine-congruence     $PROTO_REV, default 26410a4c15 (v5)        bench-cadical/build   Ru Ruc Ruc-cad Rucn Rucs Ap As
-#                                          bench/refine-congruence                                          Ax Ap-cad Ax-cad Bzb Bzbn Cvb Msb Z3b
-# smt2fix       cbmc-smt2-fpa-struct       df98409328 bench/smt2-fpa-struct           build                 Bz Cv Ms Msa Z3
-# bitwuzla      bitwuzla                   tag 0.11.1, via solvers/build_bitwuzla.sh (BASE=$ROOT)           Bzb Bzbn Bz
+# proto-cad     cbmc-refine-congruence     $PROTO_REV f34cf82a77 (v7)                 bench-cadical/build   Ru Ruc Ruc-cad Rucn Rucs Ap As Ax Ap-cad
+#                                          paper-v1/refine-congruence                                       Ax-cad Bzb Bzbn Cvb Msb Z3b Rucc* Rucci*
+#                                                                                                           Ruc-m24* Ruc-tb-cad Ruc-tt-cad Ruc-gap* Axc-cad
+# smt2fix       cbmc-smt2-fpa-struct       df98409328 paper-v1/smt2-fpa-struct        build                 Bz Cv Ms Msa Z3
+# superset      cbmc-superset              $SUPERSET_REV                             build                 S-default S-eager S-refine S-dyadic S-bz S-bzb
+#                                          paper-v1/upstream-superset
+# superset-cad  cbmc-superset              (same tree)                                bench-cadical/build   S-default-cad S-eager-cad S-refine-cad S-dyadic-cad
+# bitwuzla      bitwuzla                   tag 0.11.1, via solvers/build_bitwuzla.sh (BASE=$ROOT)           Bzb Bzbn Bz S-bz S-bzb
+#
+# Tag names above are on the fork (meowFlute/cbmc); the revisions are pinned by hash, so they work before the tags exist
+# as long as the commits are fetchable (push the paper-v1/* tags and branches, or set FORK_URL to a local clone).
+#
+# Revisions of the first Ryzen 7 5800X run (results/ryzen-5800x), kept so that those results stay explainable:
+#   FORK 9cfe6859de   LAZY b9dcf50190   PROTO 26410a4c15 (v5)   SMT2 df98409328
+# The current FORK and LAZY add a fix for division with a subnormal result under --refine-dyadic
+# (regression/cbmc/Float-div-subnormal); PROTO v7 = the v6 tests + the opt-in flags --share-commutative,
+# --refine-congruence-comm, --refine-int-point, --refine-trivial-bypass, --refine-topo-taint. With those flags off, v7
+# runs the v5 code paths, so Ru/Ruc/Ruc-cad/Ax-cad/Bzb are the same as in the first run.
+#
+# The superset tree is a clean stack of the upstream pull requests on diffblue develop a48c7a531c (bug fixes A1-A5,
+# eager sharing B1-B2, --refine-congruence C1, --refine-dyadic D1-D3). Only cbmc is built by default;
+# `SUPERSET_TESTS=1` additionally builds unit, goto-cc and goto-instrument there, for run_superset_cbmc_tests.sh.
 #
 # A0 is the distribution's cbmc 6.6.0 (/usr/bin/cbmc); it is not built here. The same package's goto-cc builds the
 # goto programs that every configuration analyses.
@@ -29,10 +52,11 @@
 # The trees are git worktrees of one clone of the fork ($ROOT/cbmc). A tree that exists already must be at its
 # pinned commit with no changes to tracked files, otherwise the script stops. It never deletes anything.
 #
-# Prototype versions (PROTO_REV), all on bench/refine-congruence of the fork:
-#   v1 c4fa41a5fd  v2 54cba3cc5a  v3 9d45cf5ea3  v4 83b5d558c2  v5 26410a4c15  v6 17c7683b58
-# The default is v5 because every reference result with --share-float-ops (Ax, Ax-cad) and the Ruc-cad results came
-# from v5, and v5 is the version proposed upstream. The flags that later versions add are off by default, so the
+# Prototype versions, all on bench/refine-congruence of the fork:
+#   v1 c4fa41a5fd  v2 54cba3cc5a  v3 9d45cf5ea3  v4 83b5d558c2  v5 26410a4c15  v6 17c7683b58  v7 f34cf82a77
+# The first run used v5 because every reference result with --share-float-ops (Ax, Ax-cad) and the Ruc-cad results came
+# from v5, and v5 is the version proposed upstream; the default is now v7 (paper-v1/refine-congruence), which gates
+# v6's commutative operand matching behind --share-commutative. The flags that later versions add are off by default, so the
 # configurations without them (Ru, Ruc, Ap, Bzb, ...) run the same code on v1-v6. As needs v4 (from v5 on,
 # --share-float-ops also shares typecasts and integer operations: that is Ax). v6 also matches commutative operands
 # (a*b and b*a); the experiments found no difference on the benchmarks. The branch head adds regression tests only.
@@ -43,13 +67,16 @@ ROOT=${ROOT:-$HOME/cbmc-repro}
 JOBS=${JOBS:-$(nproc)}
 FORK_URL=${FORK_URL:-https://github.com/meowFlute/cbmc.git}
 UPSTREAM_URL=${UPSTREAM_URL:-https://github.com/diffblue/cbmc.git}
-FORK_REV=${FORK_REV:-9cfe6859de17d72466f753657d456407da985362}
-LAZY_REV=${LAZY_REV:-b9dcf501902e7d3e0f5f665e92fc61f0857a758e}
-PROTO_REV=${PROTO_REV:-26410a4c151c4797b3ec330264b28d5e0735f3cb}
-SMT2_REV=${SMT2_REV:-df98409328867d60c3ab95ab452d65a864d73f49}
+FORK_REV=${FORK_REV:-0f90ec32a1e14dadea1eeb248a773a9149ca2a06}    # paper-v1/dyadic-mra (first run: 9cfe6859de)
+LAZY_REV=${LAZY_REV:-b65f0e16cae19cb1fb0891e0705fb817b14be443}    # paper-v1/dyadic-lazy-congruence (first run: b9dcf50190)
+EXP_REV=${EXP_REV:-304ebf3fb71e08b62304227f1221df7a8c14c41f}      # paper-v1/basis-experiments
+PROTO_REV=${PROTO_REV:-f34cf82a77ad9efdb665535b06bf79ef34c3d5ce}  # paper-v1/refine-congruence, v7 (first run: 26410a4c15)
+SMT2_REV=${SMT2_REV:-df98409328867d60c3ab95ab452d65a864d73f49}    # paper-v1/smt2-fpa-struct
+SUPERSET_REV=${SUPERSET_REV:-cec8aa5998ecf973690017320cb069a0dba19cdb}  # paper-v1/upstream-superset (cand/upstream-superset tip, 16 commits on develop a48c7a531c)
 UPSTREAM_TAG=${UPSTREAM_TAG:-cbmc-6.11.0}
 UPSTREAM_REV=${UPSTREAM_REV:-820ff0f555b43fb78e0cd9332e498461bd14244b}
-ALL="fork fork-cad lazy lazy-cad upstream-cad proto-cad smt2fix bitwuzla"
+ALL="fork fork-cad lazy lazy-cad exp exp-cad upstream-cad proto-cad smt2fix superset superset-cad bitwuzla"
+SUPERSET_TESTS=${SUPERSET_TESTS:-0}  # 1: also build unit, goto-cc, goto-instrument in the superset tree
 
 log() { printf '[build_variants %s] %s\n' "$(date +%H:%M:%S)" "$*"; }
 die() { log "error: $*"; exit 1; }
@@ -77,7 +104,7 @@ if [ ! -d "$ROOT/cbmc/.git" ]; then
   git clone -q --no-checkout "$FORK_URL" "$ROOT/cbmc"
 fi
 have() { "${G[@]}" rev-parse -q --verify "$1^{commit}" > /dev/null; }
-for rev in "$FORK_REV" "$LAZY_REV" "$PROTO_REV" "$SMT2_REV"; do
+for rev in "$FORK_REV" "$LAZY_REV" "$EXP_REV" "$PROTO_REV" "$SMT2_REV" "$SUPERSET_REV"; do
   have "$rev" || "${G[@]}" fetch -q "$FORK_URL" || true
   have "$rev" || die "commit $rev is not in $FORK_URL"
 done
@@ -101,9 +128,9 @@ tree() {
   log "tree $dir at $(git -C "$dir" rev-parse --short=10 HEAD)"
 }
 
-# build <tree> <build dir> <sat_impl>
+# build <tree> <build dir> <sat_impl> [extra ninja targets]
 build() {
-  local src=$1 bdir=$1/$2 sat=$3 launcher=()
+  local src=$1 bdir=$1/$2 sat=$3 targets=(cbmc "${@:4}") launcher=()
   command -v ccache > /dev/null && launcher=(-DCMAKE_CXX_COMPILER_LAUNCHER=ccache)
   mkdir -p "$bdir"
   if [ ! -f "$bdir/build.ninja" ]; then
@@ -111,13 +138,15 @@ build() {
     cmake -S "$src" -B "$bdir" -G Ninja -DCMAKE_BUILD_TYPE=Release -DWITH_JBMC=OFF "-Dsat_impl=$sat" "${launcher[@]}" \
       > "$bdir/configure.log" 2>&1 || { tail -n 30 "$bdir/configure.log"; die "configure failed: $bdir/configure.log"; }
   fi
-  log "build $bdir (ninja -j$JOBS cbmc)"
-  ninja -C "$bdir" -j"$JOBS" cbmc > "$bdir/build.log" 2>&1 || { tail -n 30 "$bdir/build.log"; die "build failed: $bdir/build.log"; }
+  log "build $bdir (ninja -j$JOBS ${targets[*]})"
+  ninja -C "$bdir" -j"$JOBS" "${targets[@]}" > "$bdir/build.log" 2>&1 || { tail -n 30 "$bdir/build.log"; die "build failed: $bdir/build.log"; }
   log "built $bdir/bin/cbmc: $("$bdir/bin/cbmc" --version)"
 }
 
 want fork || want fork-cad         && tree "$ROOT/cbmc" "$FORK_REV"
 want lazy || want lazy-cad         && tree "$ROOT/cbmc-lazy-congruence" "$LAZY_REV"
+want exp || want exp-cad           && tree "$ROOT/cbmc-exp" "$EXP_REV"
+want superset || want superset-cad && tree "$ROOT/cbmc-superset" "$SUPERSET_REV"
 want upstream-cad                  && tree "$ROOT/cbmc-upstream" "$UPSTREAM_REV"
 want proto-cad                     && tree "$ROOT/cbmc-refine-congruence" "$PROTO_REV"
 want smt2fix                       && tree "$ROOT/cbmc-smt2-fpa-struct" "$SMT2_REV"
@@ -128,6 +157,10 @@ export CBMC_FORK=$ROOT/cbmc/build/bin/cbmc
 export CBMC_FORK_CADICAL=$ROOT/cbmc/bench-cadical/build/bin/cbmc
 export CBMC_PATCHED=$ROOT/cbmc-lazy-congruence/build/bin/cbmc
 export CBMC_PATCHED_CADICAL=$ROOT/cbmc-lazy-congruence/bench-cadical/build/bin/cbmc
+export CBMC_EXP=$ROOT/cbmc-exp/build/bin/cbmc
+export CBMC_EXP_CADICAL=$ROOT/cbmc-exp/bench-cadical/build/bin/cbmc
+export CBMC_SUPERSET=$ROOT/cbmc-superset/build/bin/cbmc
+export CBMC_SUPERSET_CADICAL=$ROOT/cbmc-superset/bench-cadical/build/bin/cbmc
 export CBMC_UPSTREAM_CADICAL=$ROOT/cbmc-upstream/bench-cadical/build/bin/cbmc
 export CBMC_REFCONG=$ROOT/cbmc-refine-congruence/bench-cadical/build/bin/cbmc
 export CBMC_SMT2FIX=$ROOT/cbmc-smt2-fpa-struct/build/bin/cbmc
@@ -141,8 +174,13 @@ want fork         && build "$ROOT/cbmc" build minisat2
 want fork-cad     && build "$ROOT/cbmc" bench-cadical/build "minisat2;cadical"
 want lazy         && build "$ROOT/cbmc-lazy-congruence" build minisat2
 want lazy-cad     && build "$ROOT/cbmc-lazy-congruence" bench-cadical/build "minisat2;cadical"
+want exp          && build "$ROOT/cbmc-exp" build minisat2
+want exp-cad      && build "$ROOT/cbmc-exp" bench-cadical/build "minisat2;cadical"
 want upstream-cad && build "$ROOT/cbmc-upstream" bench-cadical/build "minisat2;cadical"
 want proto-cad    && build "$ROOT/cbmc-refine-congruence" bench-cadical/build "minisat2;cadical"
 want smt2fix      && build "$ROOT/cbmc-smt2-fpa-struct" build minisat2
+superset_extra=(); [ "$SUPERSET_TESTS" = 1 ] && superset_extra=(unit goto-cc goto-instrument)
+want superset     && build "$ROOT/cbmc-superset" build minisat2 "${superset_extra[@]}"
+want superset-cad && build "$ROOT/cbmc-superset" bench-cadical/build "minisat2;cadical"
 want bitwuzla     && BASE=$ROOT JOBS=$JOBS "$HERE/solvers/build_bitwuzla.sh"
 log "done; next: source $ROOT/bench-env.sh && $HERE/run_bench.py --list-configs"

@@ -95,12 +95,16 @@ the results). On the reference machine itself, `--local-builds` uses the builds 
 | `foc-hard` | 30 | A, Ap-cad, Ax-cad, D, Ruc on the 3 hard FOC proofs, abstracted and real arithmetic | 3.0 |
 | `foc` | 46 | Au on every FOC proof | at most 5.8 (no reference timings) |
 | `all` | 460 | all of the above except `smoke` and `quick` | about 36 |
+| `superset` | 370 | S-default, S-eager-cad, S-refine(-cad), S-dyadic(-cad), S-bz on the clean upstream candidate stack: all UAV, the 10 hard UAV (NaN-tolerant), all FOC (UF), the 30 FOC cones with real arithmetic, the 3 hard FOC monoliths, Blinky; 900 s (Blinky 300 s) | at most 44 at 2 jobs (no reference timings; about 14 at 8 jobs) |
+| `paper-ryzen-final` | 702 | `superset` plus the prototype and experiment ablations (XD-comm, XD-poly, XD-shift, XD-lsb, XD-class, Rucc, Rucci, Ruc-m24, Ruc-gap, with and without CaDiCaL) on the FOC cones and the 10 hard UAV proofs, plus the `open` cells of the real-arithmetic FOC cones and `uav_13_step_ekf` at 3600 s / 8000 MB; the one-shot run for the Ryzen 7 5800X | at most 122 at 2 jobs; about 34 on 8 cores / 32 GB |
 | `open` | 39 | the cells no configuration settled in the reference runs (memory limit hit, or timeout everywhere), at 3600 s and up to 8000 MB per run | at most 39 at one run at a time |
 
 `run_bench.py --list-configs` describes every configuration. The suites are defined in [suites.json](suites.json):
 a suite has a timeout, optionally a memory target (`mem_target_mb`, default 2000) and parts; a part is a list of
-configurations, a proof glob, and optionally its own timeout and run_bench.py flags. `--timeout S` overrides every
-part's timeout.
+configurations, a proof glob, and optionally its own timeout (`timeout_s`), its own memory target (`mem_target_mb`;
+the jobs and limit for that part are then planned separately, e.g. fewer jobs with 8000 MB) and run_bench.py flags.
+A suite with `includes` runs the parts of the listed suites first, then its own. `--timeout S` overrides every
+part's timeout. `plan --suite <name>` lists the parts that have their own memory target.
 
 Ctrl-C stops a run cleanly: the cbmc runs in progress are killed and not recorded, the finished ones are kept, and
 the same command with the same `--tag` resumes.
@@ -161,8 +165,12 @@ answers is wrong, which matters more than any timing.
   to small changes in the formula; the experiments treat differences under 2x as not significant.
 - **Timeouts and memory.** A run near 900 s or near the memory limit can change verdict between machines (`TIMEOUT`
   or `OOM` against `SUCCESS`). That is a difference in speed or memory, not in correctness.
-- **Prototype version.** `build_variants.sh` builds prototype v5 by default, the version behind the Ax, Ax-cad and
-  Ruc-cad reference results. Configuration As is v4's narrower sharing: `PROTO_REV=83b5d558c2 build_variants.sh
+- **Prototype version.** `build_variants.sh` builds prototype v7 (`paper-v1/refine-congruence`) by default. It runs the
+  code of v5, the version behind the Ax, Ax-cad and Ruc-cad reference results, unless one of the new opt-in flags is
+  given (`--share-commutative`, `--refine-congruence-comm`, `--refine-int-point`, `--refine-trivial-bypass`,
+  `--refine-topo-taint`). The first Ryzen 7 5800X run used v5 (`PROTO_REV=26410a4c15`), and FORK 9cfe6859de and LAZY
+  b9dcf50190; the current FORK and LAZY add the fix for division with a subnormal result
+  (`regression/cbmc/Float-div-subnormal`). Configuration As is v4's narrower sharing: `PROTO_REV=83b5d558c2 build_variants.sh
   proto-cad` in a separate `ROOT`. [experiments/README.md](experiments/README.md) lists every version and commit.
 - **Version strings.** cbmc reports the git state of the tree it was built from, so binaries built from a patched
   tree say `-dirty`; `~/cbmc/build` on the reference machine says `a682298e0c-dirty` although its code is 9cfe6859de
@@ -174,13 +182,32 @@ answers is wrong, which matters more than any timing.
 
 | Variant | Source | Configurations |
 |---|---|---|
-| `fork`, `fork-cad` | [meowFlute/cbmc](https://github.com/meowFlute/cbmc) `feat/dyadic-mra-refinement` 9cfe6859de | A, R, B, C, C1, C2, E0; `*-cad` with CaDiCaL |
-| `lazy`, `lazy-cad` | fork `bench/dyadic-lazy-congruence` b9dcf50190 | D, D0, E, P, Du, Pu; D-cad |
+| `fork`, `fork-cad` | [meowFlute/cbmc](https://github.com/meowFlute/cbmc) tag `paper-v1/dyadic-mra` 0f90ec32a1 (branch `paper/dyadic-mra`; first Ryzen run: 9cfe6859de) | A, R, B, C, C1, C2, E0; `*-cad` with CaDiCaL |
+| `lazy`, `lazy-cad` | fork tag `paper-v1/dyadic-lazy-congruence` b65f0e16ca (first Ryzen run: b9dcf50190) | D, D0, E, P, Du, Pu; D-cad |
+| `exp`, `exp-cad` | fork tag `paper-v1/basis-experiments` 304ebf3fb7 (change-of-basis experiments X1 to X6, X1b, each behind its own option) | XA, XD, XA-poly, XD-poly, XD-shift, XD-lsb, XD-class, XD-comm, XD-all, XD-dbg; XD-cad, XD-comm-cad, XD-poly-cad |
 | `upstream-cad` | [diffblue/cbmc](https://github.com/diffblue/cbmc) tag `cbmc-6.11.0` 820ff0f555 | Au, A-cad |
-| `proto-cad` | fork `bench/refine-congruence`, v5 26410a4c15 (v1 to v6 and tests on the branch) | Ru, Ruc, Ruc-cad, Rucn, Rucs, Ap, As, Ax, Ap-cad, Ax-cad, Bzb, Bzbn, Cvb, Msb, Z3b |
-| `smt2fix` | fork `bench/smt2-fpa-struct` df98409328 | Bz, Cv, Ms, Msa, Z3 |
-| `bitwuzla` | Bitwuzla 0.11.1 | Bz, Bzb, Bzbn |
+| `proto-cad` | fork tag `paper-v1/refine-congruence` f34cf82a77 (v7; first Ryzen run: v5 26410a4c15) | Ru, Ruc, Ruc-cad, Rucn, Rucs, Ap, As, Ax, Ap-cad, Ax-cad, Bzb, Bzbn, Cvb, Msb, Z3b, Rucc*, Rucci*, Ruc-m24*, Ruc-tb-cad, Ruc-tt-cad, Ruc-gap*, Axc-cad |
+| `smt2fix` | fork tag `paper-v1/smt2-fpa-struct` df98409328 | Bz, Cv, Ms, Msa, Z3 |
+| `superset`, `superset-cad` | fork tag `paper-v1/upstream-superset` (branch `cand/upstream-superset`; upstream develop a48c7a531c + the clean PR stack; pinned hash is a placeholder until the stack is final) | S-default, S-eager, S-refine, S-dyadic, S-bz, S-bzb; S-default-cad, S-eager-cad, S-refine-cad, S-dyadic-cad |
+| `bitwuzla` | Bitwuzla 0.11.1 | Bz, Bzb, Bzbn, S-bz, S-bzb |
 | (not built) | the distribution's cbmc 6.6.0 | A0 |
 
 `build_variants.sh --list` prints the same table; the commits are pinned in the script and can be overridden
-(`FORK_REV`, `LAZY_REV`, `PROTO_REV`, `SMT2_REV`, `UPSTREAM_REV`).
+(`FORK_REV`, `LAZY_REV`, `EXP_REV`, `PROTO_REV`, `SMT2_REV`, `SUPERSET_REV`, `UPSTREAM_REV`). The commits come
+from `FORK_URL` (meowFlute/cbmc), so the `paper-v1/*` tags and branches must be pushed there first.
+
+## CBMC's own tests on the superset build
+
+`run_superset_cbmc_tests.sh` runs the unit tests (default suite, `[dyadic]`, `[fmul_symmetry]`, and with
+`EXHAUSTIVE=1` the slow `[.fmul_symmetry_exhaustive]`), the `regression/cbmc` CORE suite exactly as CMake registers it,
+the regression directories of the superset's own features, and a differential run of every `Float*` directory under
+S-eager, S-refine and S-dyadic. It needs the superset tree with its test targets built:
+
+```bash
+SUPERSET_TESTS=1 test/cbmc/bench/build_variants.sh superset      # cbmc, unit, goto-cc, goto-instrument
+ROOT=~/cbmc-repro JOBS=8 OUT=test/cbmc/bench/runs/<tag>/superset-cbmc-tests.md test/cbmc/bench/run_superset_cbmc_tests.sh
+```
+
+It writes a Markdown summary (counts per stage, failures listed; differences listed in `KNOWN_DIFFERENT` in the script
+are reported as expected) and exits non-zero on an unexpected failure. `STAGES="unit core"` runs a subset. On 8 cores
+it takes a few minutes.

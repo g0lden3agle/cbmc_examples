@@ -123,6 +123,20 @@ This gives each run up to 8000 MB, when the RAM allows, and 3600 s. These are th
 timed out under every configuration in the reference experiments, so any `SUCCESS` here is new information. To go
 further, add for example `--mem-limit-mb 16000 --timeout 7200` and use a new tag.
 
+**Pass 4 (the Ryzen 7 5800X run for the paper): everything in one command.**
+
+```bash
+SUPERSET_TESTS=1 test/cbmc/bench/build_variants.sh superset       # also unit, goto-cc, goto-instrument
+test/cbmc/bench/reproduce.py plan --suite paper-ryzen-final        # parts, jobs and memory per part
+test/cbmc/bench/reproduce.py --suite paper-ryzen-final --tag Ryzen-7-5800X-paper-v1
+test/cbmc/bench/run_superset_cbmc_tests.sh                         # unit + CORE + differential, a few minutes
+```
+
+`paper-ryzen-final` is the `superset` suite plus the ablation parts and the 3600 s / 8000 MB cells (those parts run
+with fewer parallel jobs, planned from the RAM). It needs all variants built from the `paper-v1/*` tags on the fork
+(`exp`, `exp-cad`, `proto-cad`, `superset`, `superset-cad`, and Bitwuzla); at most about 34 hours on 8 cores. Use the
+same `--tag` to resume. Copy `runs/<tag>/results.json`, `machine.md` and `superset-cbmc-tests.md` back (step 4).
+
 **Optional: interference between parallel runs (about 40 minutes).**
 
 ```bash

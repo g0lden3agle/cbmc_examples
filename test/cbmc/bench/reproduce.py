@@ -56,12 +56,19 @@ VARIANT = {}
 for v, cs in {
     "fork": "A R B C C1 C2 E0", "fork-cad": "Af-cad R-cad B-cad C-cad C1-cad C2-cad",
     "lazy": "D D0 E P Du Pu", "lazy-cad": "D-cad", "upstream-cad": "Au A-cad",
-    "proto-cad": "Ru Ruc Ruc-cad Rucn Rucs Ap As Ax Ap-cad Ax-cad Bzb Bzbn Cvb Msb Z3b",
+    "exp": "XA XD XA-poly XD-poly XD-shift XD-lsb XD-class XD-comm XD-all XD-dbg",
+    "exp-cad": "XD-cad XD-comm-cad XD-poly-cad",
+    "proto-cad": "Ru Ruc Ruc-cad Rucn Rucs Ap As Ax Ap-cad Ax-cad Bzb Bzbn Cvb Msb Z3b "
+                 "Rucc Rucc-cad Rucci Rucci-cad Ruc-m24 Ruc-m24-cad Ruc-tb-cad Ruc-tt-cad Ruc-gap Ruc-gap-cad Axc-cad "
+                 "Ruc-m24tb-cad Ruc-m24tt-cad Ruc-tbtt-cad",
     "smt2fix": "Bz Cv Ms Msa Z3",
+    "superset": "S-default S-eager S-refine S-dyadic S-bz S-bzb",
+    "superset-cad": "S-default-cad S-eager-cad S-refine-cad S-dyadic-cad",
 }.items():
     for c in cs.split():
         VARIANT[c] = v
 SOLVER = {"Bzb": "bitwuzla", "Bzbn": "bitwuzla", "Bz": "bitwuzla", "Cvb": "cvc5", "Cv": "cvc5",
+          "S-bz": "bitwuzla", "S-bzb": "bitwuzla",
           "Msb": "mathsat", "Ms": "mathsat", "Msa": "mathsat", "Z3b": "z3", "Z3": "z3"}
 
 # Reference versions (machine-2026-12-19.md) and install hints (Debian/Ubuntu names first)
@@ -97,17 +104,20 @@ def suite(name):
     if name not in s:
         sys.exit(f"unknown suite {name}; one of: {', '.join(s)}")
     d = s[name]
-    if "includes" in d:
-        parts, refs = [], []
+    mem = d.get("mem_target_mb", REF_MEM_MB)
+    # a part may override the suite's timeout_s and mem_target_mb; mem_target_mb is the per-run memory the part wants
+    parts = [dict(p, timeout_s=p.get("timeout_s", d.get("timeout_s", 900)), mem_target_mb=p.get("mem_target_mb", mem))
+             for p in d.get("parts", [])]
+    refs = list(d.get("reference", []))
+    if "includes" in d:  # the parts of the included suites first, then this suite's own parts
+        inc_parts, inc_refs = [], []
         for sub in d["includes"]:
             t = suite(sub)
-            parts += t["parts"]
-            refs += t["reference"]
-        return {"name": name, "description": d["description"], "parts": parts, "reference": refs,
-                "mem_target_mb": REF_MEM_MB}
-    parts = [dict(p, timeout_s=p.get("timeout_s", d.get("timeout_s", 900))) for p in d["parts"]]
-    return {"name": name, "description": d["description"], "parts": parts, "reference": d.get("reference", []),
-            "mem_target_mb": d.get("mem_target_mb", REF_MEM_MB)}
+            inc_parts += t["parts"]
+            inc_refs += t["reference"]
+        parts, refs = inc_parts + parts, inc_refs + refs
+        mem = REF_MEM_MB if "mem_target_mb" not in d else mem
+    return {"name": name, "description": d["description"], "parts": parts, "reference": refs, "mem_target_mb": mem}
 
 
 def expand(globs):
@@ -132,6 +142,9 @@ def root_env(root):
             "CBMC_UPSTREAM_CADICAL": root / "cbmc-upstream/bench-cadical/build/bin/cbmc",
             "CBMC_REFCONG": root / "cbmc-refine-congruence/bench-cadical/build/bin/cbmc",
             "CBMC_SMT2FIX": root / "cbmc-smt2-fpa-struct/build/bin/cbmc",
+            "CBMC_EXP": root / "cbmc-exp/build/bin/cbmc", "CBMC_EXP_CADICAL": root / "cbmc-exp/bench-cadical/build/bin/cbmc",
+            "CBMC_SUPERSET": root / "cbmc-superset/build/bin/cbmc",
+            "CBMC_SUPERSET_CADICAL": root / "cbmc-superset/bench-cadical/build/bin/cbmc",
             "BITWUZLA": root / "bitwuzla/build/src/main/bitwuzla"}
 
 
@@ -363,10 +376,18 @@ def reference_runs(s):
     return merged
 
 
-def estimate_s(s, jobs):
+def part_plan(args, s, part, plan):
+    """The jobs/memory plan of one part: the suite's, unless the part wants another per-run memory (e.g. 'open')."""
+    return plan if part["mem_target_mb"] == s["mem_target_mb"] else make_plan(args, part["mem_target_mb"])
+
+
+def estimate_s(s, jobs, args=None):
+    """(runs, runs timed from the reference, seconds); jobs per part from args if a part has its own memory target."""
     ref = reference_runs(s)
     total, known, n = 0.0, 0, 0
     for part in s["parts"]:
+        pj = part_plan(args, s, part, {"jobs": jobs})["jobs"] if args is not None else jobs
+        total_before = total
         var = "real" if "--foc-real-arith" in part.get("flags", []) else (
             "nan-tolerant" if "--nan-tolerant" in part.get("flags", []) else "")
         for p in expand(part["proofs"]):
@@ -374,12 +395,13 @@ def estimate_s(s, jobs):
                 n += 1
                 r = ref.get((p, c, var))
                 unsettled_here = r and r["verdict"] != "SUCCESS" and (
-                    part["timeout_s"] > (r.get("timeout_s") or 0) or s["mem_target_mb"] > (r.get("mem_limit_mb") or 0))
+                    part["timeout_s"] > (r.get("timeout_s") or 0) or part["mem_target_mb"] > (r.get("mem_limit_mb") or 0))
                 if r and r.get("wall_s") is not None and not unsettled_here:
                     total += min(r["wall_s"], part["timeout_s"])
                     known += 1
                 else:
                     total += part["timeout_s"]
+        total = total_before + (total - total_before) * jobs / max(1, pj)
     return n, known, total / max(1, jobs)
 
 
@@ -475,8 +497,11 @@ def run(args, s, plan):
                 log(f"part {i}: skipping {c}: {machine_info.tilde(why)}")
         if not cfgs:
             continue
+        pp = part_plan(args, s, part, plan)
+        if pp is not plan:
+            log(f"part {i}: wants {part['mem_target_mb']} MB per run: {pp['jobs']} job(s) x {pp['mem_limit_mb']} MB")
         cmd = [sys.executable, str(HERE / "run_bench.py"), "-c", ",".join(cfgs), "-p", part["proofs"],
-               "-t", str(part["timeout_s"]), "-j", str(plan["jobs"]), "-m", str(plan["mem_limit_mb"]),
+               "-t", str(part["timeout_s"]), "-j", str(pp["jobs"]), "-m", str(pp["mem_limit_mb"]),
                "--out", str(out / "raw" / f"part{i}.json"), "--markdown", str(out / "raw" / f"part{i}.md"),
                "--logdir", str(out / "logs" / f"part{i}"), "--skip-existing"] + part.get("flags", [])
         log(f"part {i}/{len(s['parts'])}: {' '.join(cmd[2:])}")
@@ -631,13 +656,22 @@ def main():
         for name in load_suites():
             t = load(name)
             p = make_plan(a, t["mem_target_mb"])
-            n, known, est = estimate_s(t, p["jobs"])
+            n, known, est = estimate_s(t, p["jobs"], a)
             print(f"{name:17s} {n:4d} runs  ~{est / 3600:5.1f} h at -j{p['jobs']} x {p['mem_limit_mb']} MB ({known} of {n} "
                   f"timed from the reference, the rest at the timeout)\n    {t['description']}\n"
                   f"    configurations: {' '.join(suite_configs(t))}")
         return 0
     if a.command == "plan":
-        print_plan(make_plan(a, s["mem_target_mb"]))
+        p = make_plan(a, s["mem_target_mb"])
+        print_plan(p)
+        n, known, est = estimate_s(s, p["jobs"], a)
+        print(f"Suite {s['name']}: {n} runs ({known} timed from the reference, the rest at the timeout), "
+              f"roughly {est / 3600:.1f} h of wall time at the plan's jobs")
+        for i, part in enumerate(s["parts"], 1):
+            pp = part_plan(a, s, part, p)
+            if pp is not p:
+                print(f"  part {i} ({' '.join(part['configs'])}; {part['proofs']}): {part['timeout_s']} s, "
+                      f"{pp['jobs']} job(s) x {pp['mem_limit_mb']} MB")
         return 0
     ok, variants, need_build = check(s, a, quiet=a.command not in ("all", "check"))
     if a.command == "check":
@@ -650,7 +684,7 @@ def main():
             return 0
     p = make_plan(a, s["mem_target_mb"])
     print_plan(p)
-    n, known, est = estimate_s(s, p["jobs"])
+    n, known, est = estimate_s(s, p["jobs"], a)
     log(f"suite {s['name']}: {n} runs, roughly {est / 60:.0f} min at -j{p['jobs']} on the reference machine's timings")
     run(a, s, p)
     return 0

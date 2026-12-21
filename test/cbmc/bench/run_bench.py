@@ -56,6 +56,14 @@ def binary(env, default):
     return os.environ.get(env, str(default))
 
 
+# Flags of the superset's "refine" configurations (S-refine, S-refine-cad).
+# Headline --refine-arithmetic configuration of the superset build: congruence with crosswise lemmas (C1), integer
+# point lemmas (C2, results/refine-congruence-comm) and the three gap mechanisms that together prove EKF and GPS
+# (C3, C4, --max-node-refinement 24; results/refine-gap-ablation).
+S_REFINE_FLAGS = ["--refine-arithmetic", "--refine-congruence", "--refine-int-point", "--max-node-refinement", "24",
+                  "--refine-trivial-bypass", "--refine-topo-taint"]
+
+
 # name -> (binary, extra flags, description)
 def configs():
     system = binary("CBMC_SYSTEM", "/usr/bin/cbmc")
@@ -137,6 +145,38 @@ def configs():
         "Msa": (smt2fix, ["--mathsat", "--fpa", "--external-smt2-solver", str(SOLVERS / "mathsat-acdcl.sh")],
                 "MathSAT 5.6.20, SMT-LIB FP theory, ACDCL with interval domain (-theory.fp.mode=2)"),
         "Z3": (smt2fix, ["--z3", "--fpa"], "z3 4.13.3, SMT-LIB FP theory"),
+        # paper/refine-congruence (v7 = 68f283592e + opt-in flags, results/refine-congruence-comm and
+        # results/refine-gap-ablation). Every flag is off by default, so the configurations above run the same code.
+        "Rucc": (refcong, ["--refine-arithmetic", "--refine-congruence", "--refine-congruence-comm"],
+                 "Ruc + crosswise commutative congruence lemmas (X1b on the prototype)"),
+        "Rucc-cad": (refcong, ["--refine-arithmetic", "--refine-congruence", "--refine-congruence-comm"] + cad,
+                     "Rucc with CaDiCaL"),
+        "Rucci": (refcong, ["--refine-arithmetic", "--refine-congruence", "--refine-congruence-comm",
+                            "--refine-int-point"],
+                  "Rucc + point lemmas before exact integer multipliers"),
+        "Rucci-cad": (refcong, ["--refine-arithmetic", "--refine-congruence", "--refine-congruence-comm",
+                                "--refine-int-point"] + cad, "Rucci with CaDiCaL"),
+        "Ruc-m24": (refcong, ["--refine-arithmetic", "--refine-congruence", "--max-node-refinement", "24"],
+                    "Ruc with 24 point lemmas per operation before the exact circuit (default 5)"),
+        "Ruc-m24-cad": (refcong, ["--refine-arithmetic", "--refine-congruence", "--max-node-refinement", "24"] + cad,
+                        "Ruc-m24 with CaDiCaL"),
+        "Ruc-tb-cad": (refcong, ["--refine-arithmetic", "--refine-congruence", "--refine-trivial-bypass"] + cad,
+                       "Ruc-cad, trivial float operations (constant 0, 1, powers of two) not abstracted"),
+        "Ruc-tt-cad": (refcong, ["--refine-arithmetic", "--refine-congruence", "--refine-topo-taint"] + cad,
+                       "Ruc-cad, refine upstream approximations first"),
+        "Ruc-m24tb-cad": (refcong, ["--refine-arithmetic", "--refine-congruence", "--max-node-refinement", "24",
+                                    "--refine-trivial-bypass"] + cad, "Ruc-gap-cad without topo taint"),
+        "Ruc-m24tt-cad": (refcong, ["--refine-arithmetic", "--refine-congruence", "--max-node-refinement", "24",
+                                    "--refine-topo-taint"] + cad, "Ruc-gap-cad without trivial bypass"),
+        "Ruc-tbtt-cad": (refcong, ["--refine-arithmetic", "--refine-congruence", "--refine-trivial-bypass",
+                                   "--refine-topo-taint"] + cad, "Ruc-gap-cad without the point-lemma cap of 24"),
+        "Ruc-gap": (refcong, ["--refine-arithmetic", "--refine-congruence", "--max-node-refinement", "24",
+                              "--refine-trivial-bypass", "--refine-topo-taint"],
+                    "Ruc + the three D-vs-Ruc gap mechanisms (m24, trivial bypass, topo taint)"),
+        "Ruc-gap-cad": (refcong, ["--refine-arithmetic", "--refine-congruence", "--max-node-refinement", "24",
+                                  "--refine-trivial-bypass", "--refine-topo-taint"] + cad, "Ruc-gap with CaDiCaL"),
+        "Axc-cad": (refcong, ["--share-float-ops", "--share-commutative"] + cad,
+                    "Ax-cad + commutative operands in the sharing cache (v6 behaviour, now opt-in)"),
         "E0": (fork, dy + ["--max-dyadic-splits", "0"],
                "B without interval lemmas: structural congruence + immediate exact circuits"),
     }
@@ -168,6 +208,32 @@ def configs():
         "XD-comm": (exp, dy + ["--dyadic-lazy-commutative"], "XD + lazy congruence across commuted operands (X1b)"),
         "XD-all": (exp, dy + ["--polynorm", "--polynorm-shifts", "--dyadic-lazy-commutative"], "XD + polynorm + shifts + lazy commutative (X2 follow-up)"),
         "XD-dbg": (exp, dy + ["--polynorm", "--polynorm-shifts", "--polynorm-debug"], "XD-shift with the K-hit listing (X2)"),
+    })
+    exp_cad = binary("CBMC_EXP_CADICAL", HOME / "cbmc-exp/bench-cadical/build/bin/cbmc")
+    table.update({
+        "XD-cad": (exp_cad, dy + cad, "XD with CaDiCaL"),
+        "XD-comm-cad": (exp_cad, dy + ["--dyadic-lazy-commutative"] + cad, "XD-comm with CaDiCaL"),
+        "XD-poly-cad": (exp_cad, dy + ["--polynorm"] + cad, "XD-poly with CaDiCaL"),
+    })
+    # cand/upstream-superset (paper-v1/upstream-superset): upstream develop a48c7a531c + the clean PR stack (bug fixes
+    # A1-A5, eager sharing B1-B2, --refine-congruence C1, --refine-dyadic D1-D3). One binary, every feature opt-in.
+    superset = binary("CBMC_SUPERSET", HOME / "cbmc-bench/superset/build/bin/cbmc")
+    superset_cad = binary("CBMC_SUPERSET_CADICAL", HOME / "cbmc-bench/superset/bench-cadical/build/bin/cbmc")
+    eager = ["--share-float-ops", "--share-commutative"]
+    sdy = dy + eager
+    table.update({
+        "S-default": (superset, [], "superset build, default (eager bit-blasting; only the bug fixes are active)"),
+        "S-default-cad": (superset_cad, cad, "S-default with CaDiCaL"),
+        "S-eager": (superset, eager, "superset build, eager + reuse float, typecast and integer circuits, commutative operands"),
+        "S-eager-cad": (superset_cad, eager + cad, "S-eager with CaDiCaL"),
+        "S-refine": (superset, S_REFINE_FLAGS, "superset build, --refine-arithmetic + congruence (crosswise), int point lemmas, m24, trivial bypass, topo taint"),
+        "S-refine-cad": (superset_cad, S_REFINE_FLAGS + cad, "S-refine with CaDiCaL"),
+        "S-dyadic": (superset, sdy, "superset build, --refine-dyadic with eager sharing (every feature on)"),
+        "S-dyadic-cad": (superset_cad, sdy + cad, "S-dyadic with CaDiCaL"),
+        "S-bzb": (superset, ["--boolector", "--external-smt2-solver", str(SOLVERS / "smt2-bv-bitwuzla.sh")],
+                  "superset build, Bitwuzla 0.11.1, floats bit-blasted by CBMC (Boolector mode, QF_AUFBV)"),
+        "S-bz": (superset, ["--bitwuzla", "--fpa", "--external-smt2-solver", bitwuzla],
+                 "superset build, Bitwuzla 0.11.1, SMT-LIB FP theory"),
     })
     return table
 
