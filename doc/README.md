@@ -1,9 +1,12 @@
-# doc/
+# `doc/` — Documentation, Theoretical Foundations, Paper, & Handoffs
 
-## notes/
-
-Notes that I took in markdown format while I was reading through [this documentation](https://model-checking.github.io/cbmc-training/index.html)
-
-## examples/
-
-Running examples that usually extend a bit beyond what the above documention gets at so I can explore some stuff. For example, `cd examples/quartile && make help` explains what you can do in that quartile example folder
+| Subfolder | Purpose |
+|---|---|
+| [notes/](notes/README.md) | Study notes taken while working through the CBMC training material and use-case design |
+| [examples/](examples/README.md) | Small self-contained exploratory examples (e.g., `examples/quartile/`) |
+| [uav/](uav/controller_interface.md) | Interface and architecture specification for the Float32 fixed-wing UAV autopilot & attitude EKF |
+| [foc/](foc/controller_interface.md) | Interface and architecture specification for the Q31 fixed-point Field-Oriented Motor Controller |
+| [foundations/](foundations/README.md) | **Theoretical & experimental archive:** change-of-basis survey, dyadic MRA / wavelet theory, method specification, references, and experiment logs |
+| [paper/](paper/README.md) | **Research paper workspace (`LaTeX` $\to$ `PDF`):** paper outline, evidence-to-table map, and [future-work.md](paper/future-work.md) |
+| [upstream-drafts/](upstream-drafts/README.md) | Local staging archive of drafted upstream `diffblue/cbmc` bug reports, RFCs, and PR descriptions (held until testing and the paper are finalized) |
+| [handoff/](handoff/ORCHESTRATOR_PROMPT.md) | Autonomous orchestrator prompt and [execution plan](handoff/LOOSE_ENDS_AND_CONSOLIDATION_PLAN.md) for closing final solver loose ends, consolidating workspaces, and tagging for the Ryzen 7 5800X run |
