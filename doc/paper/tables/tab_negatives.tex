@@ -2,19 +2,20 @@
 \begin{table}[t]
 \centering
 \small
-\caption{Ideas that did not pay off: each added to dyadic refinement with commutative matching (MiniSat, 900\,s, Ryzen~7 5800X).}
+\caption{Ideas that paid off little (MiniSat, 900\,s, Ryzen~7 5800X). The four experimental branches build on the dyadic prototype without lazy commutative matching (\texttt{no comm.}); \textsc{FOC} entries also report how many of the 6 hard cones are proved.}
 \label{tab:negatives}
 \begin{tabular}{llc}
 \toprule
 Configuration & Proofs & Proved \\
 \midrule
-Dyadic + commutative (baseline) & 20 FOC cones & 10/20 \\
-+ polynomial normal form over $\mathbb{Z}_{2^w}$ & 20 FOC cones & 10/20 \\
-+ shift quotient/remainder rule & 20 FOC cones & 10/20 \\
-+ exact low-bit (2-adic) multiplier slices & 20 FOC cones & 8/20 \\
+Dyadic + commutative (reference) & 20 FOC cones (6 hard) & 10/20 (3/6) \\
+Dyadic (no comm.) + polynomial normal form & 20 FOC cones (6 hard) & 10/20 (1/6) \\
+Dyadic (no comm.) + shift quotient/remainder & 20 FOC cones (6 hard) & 10/20 (1/6) \\
+Dyadic (no comm.) + low-bit (2-adic) slices & 20 FOC cones (6 hard) & 8/20 (1/6) \\
 \midrule
-Dyadic + commutative (baseline) & 10 hard UAV & 10/10 \\
-+ IEEE class lemmas up front & 10 hard UAV & 9/10 \\
+Dyadic without commutative (baseline) & 10 hard UAV & 10/10 \\
+Dyadic + commutative (reference) & 10 hard UAV & 10/10 \\
+Dyadic (no comm.) + IEEE class lemmas & 10 hard UAV & 9/10 \\
 \bottomrule
 \end{tabular}
 \end{table}

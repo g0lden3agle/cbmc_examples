@@ -9,7 +9,7 @@ The experiments above were spread over several research forks. To make them usab
   \item[Classic refinement (C1--C4):] \flag{--refine-congruence}, \flag{--refine-int-point}, \flag{--refine-trivial-bypass}, \flag{--refine-topo-taint}.
   \item[Dyadic refinement (D1--D4):] \flag{--refine-dyadic}; \texttt{<math.h>} lowering with ULP bounds; lazy congruence with optional commutative matching; and a fix that keeps results from being shared across invalid rounding modes.
 \end{description}
-Experiments that did not pay off (Section~\ref{sec:fruit}) are kept on a separate tag, \texttt{paper-v1/basis-experiments}, and are not part of the branch.
+Experiments that paid off little (Section~\ref{sec:fruit}) are kept on a separate tag, \texttt{paper-v1/basis-experiments}, and are not part of the branch.
 
 \paragraph{Which binary produced which number.} In the frozen branch, \flag{--refine-congruence} always matched commuted products. After the controls of Section~\ref{sec:untangle} showed what that costs, one post-freeze commit (\commit{47639f8d83}) split matching into its own option, \flag{--refine-congruence-comm}. The ``tuned refinement'' columns come from that split build; ``refinement + congruence'' and ``refinement + commutative'' come from the research prototype (\commit{f34cf82a77}), where matching was already separate; everything else comes from the frozen branch. The run files record the exact binary for every cell.
 

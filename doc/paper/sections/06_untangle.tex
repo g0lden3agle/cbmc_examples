@@ -18,7 +18,7 @@ Table~\ref{tab:foc-hard} gives each mechanism an hour on the six hard \textsc{FO
 \begin{itemize}[leftmargin=*,itemsep=2pt]
   \item \textbf{Inverse Park, the voltage limiter and the $q$-axis current loop need commutative matching.} These are exactly the cones with commuted products. Without matching, neither kind of refinement proves any of them in an hour; with it, both do, in seconds to minutes.
   \item \textbf{The speed filters need dyadic enclosures.} Only dyadic refinement proves them within an hour (262\,s), with or without matching. Classic refinement never does. Bit-blasting with sharing and Bitwuzla get there only after 19 and 31 minutes respectively.
-  \item \textbf{The Clarke transform is fastest with dyadic enclosures} (about 320\,s with or without matching), against 22--29 minutes for classic refinement.
+  \item \textbf{The Clarke transform is fastest with dyadic enclosures} (about 320\,s with or without matching), against about 22 minutes for tuned refinement.
   \item \textbf{Park needs neither.} Every refinement configuration proves it in about 2\,s. Its earlier timeouts under classic refinement were caused by missing integer point lemmas, not by missing matching. Unlike the other three cones that matching helps, Park has no commuted product.
 \end{itemize}
 So on the hard fixed-point cones, the two mechanisms are complementary: commutative matching handles the cones whose difficulty is syntactic, and dyadic enclosures handle the filter and transform cones whose difficulty is numerical. Only their combination proves all six.

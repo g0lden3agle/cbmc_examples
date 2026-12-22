@@ -7,7 +7,7 @@
   \item \textbf{Two machines.} All tables come from one 8-core desktop; the 2-core laptop was used for early experiments and for the checks labeled as such.
   \item \textbf{Three examples, one generator.} All three examples are X2C models rewritten in a similar style. Rewrites that change where values are truncated (for example, a different filter structure) or that change the algorithm would need different methods.
   \item \textbf{The unrefuted EKF mutant.} The mutant that drops one EKF term, which differs only at signed zeros and infinities, reaches no verdict under any configuration; non-vacuity of the EKF proof rests on the harness and the other mutants.
-  \item \textbf{binary32 commutativity.} The commutative lemma for \texttt{float32} relies on the exhaustive binary16 check and the shared circuit generator, not on an exhaustive binary32 check (Section~\ref{sec:math}).
+  \item \textbf{binary32 multiplication commutativity.} The commutative lemma for \texttt{float32} multiplication relies on the exhaustive binary16 check and the shared circuit generator, not on a direct binary32 proof (\texttt{float32} addition was proved commutative by SAT; Section~\ref{sec:math}).
 \end{itemize}
 
 \subsection{Conclusions}
