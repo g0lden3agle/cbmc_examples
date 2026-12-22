@@ -450,5 +450,44 @@
    "experiments/results/foc-real-sweep/results-real.json",
    "experiments/results/foc-hard/results-real.json"
   ]
+ },
+ "paper-v1-controls": {
+  "description": "Controls for paper claims after the paper-v1 run: (1) the post-freeze superset (47639f8d83, crosswise congruence split into --refine-congruence-comm) with the recommended Float32 flags S2-refine-cad, and with crosswise switched back on, on the 10 hard UAV proofs; (2) S-dyadic-cad without crosswise lazy congruence on the 6 hard real-arithmetic FOC cones (does dyadic alone prove filters?) and (3) on the NaN-tolerant EKF (does crosswise cost it?).",
+  "timeout_s": 900,
+  "parts": [
+   {
+    "configs": [
+     "S2-refine-cad",
+     "S2-refine-comm-cad",
+     "S2-refine"
+    ],
+    "proofs": "uav_0[2-4]_*,uav_1[0-6]_*"
+   },
+   {
+    "configs": [
+     "S-dyadic-nocomm-cad",
+     "S2-refine-cad"
+    ],
+    "proofs": "foc_04_filters,foc_10d_step_clarke,foc_10f_step_park,foc_11a_step_invpark,foc_12c_step_qloop,foc_14_step_vlim",
+    "flags": [
+     "--foc-real-arith"
+    ],
+    "timeout_s": 3600,
+    "mem_target_mb": 8000
+   },
+   {
+    "configs": [
+     "S-dyadic-nocomm-cad",
+     "S2-refine-cad"
+    ],
+    "proofs": "uav_13_step_ekf",
+    "flags": [
+     "--nan-tolerant"
+    ],
+    "timeout_s": 3600,
+    "mem_target_mb": 8000
+   }
+  ],
+  "reference": []
  }
 }

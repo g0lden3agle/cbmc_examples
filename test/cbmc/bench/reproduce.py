@@ -63,7 +63,8 @@ for v, cs in {
                  "Ruc-m24tb-cad Ruc-m24tt-cad Ruc-tbtt-cad",
     "smt2fix": "Bz Cv Ms Msa Z3",
     "superset": "S-default S-eager S-refine S-dyadic S-bz S-bzb",
-    "superset-cad": "S-default-cad S-eager-cad S-refine-cad S-dyadic-cad",
+    "superset-cad": "S-default-cad S-eager-cad S-refine-cad S-dyadic-cad S-dyadic-nocomm-cad",
+    "split": "S2-refine", "split-cad": "S2-refine-cad S2-refine-comm-cad",
 }.items():
     for c in cs.split():
         VARIANT[c] = v
@@ -145,6 +146,8 @@ def root_env(root):
             "CBMC_EXP": root / "cbmc-exp/build/bin/cbmc", "CBMC_EXP_CADICAL": root / "cbmc-exp/bench-cadical/build/bin/cbmc",
             "CBMC_SUPERSET": root / "cbmc-superset/build/bin/cbmc",
             "CBMC_SUPERSET_CADICAL": root / "cbmc-superset/bench-cadical/build/bin/cbmc",
+            "CBMC_SPLIT": root / "cbmc-superset-split/build/bin/cbmc",
+            "CBMC_SPLIT_CADICAL": root / "cbmc-superset-split/bench-cadical/build/bin/cbmc",
             "BITWUZLA": root / "bitwuzla/build/src/main/bitwuzla"}
 
 
@@ -197,6 +200,7 @@ TREE_OF = {"fork": ("cbmc", "FORK_REV"), "fork-cad": ("cbmc", "FORK_REV"),
            "lazy": ("cbmc-lazy-congruence", "LAZY_REV"), "lazy-cad": ("cbmc-lazy-congruence", "LAZY_REV"),
            "exp": ("cbmc-exp", "EXP_REV"), "exp-cad": ("cbmc-exp", "EXP_REV"),
            "superset": ("cbmc-superset", "SUPERSET_REV"), "superset-cad": ("cbmc-superset", "SUPERSET_REV"),
+           "split": ("cbmc-superset-split", "SPLIT_REV"), "split-cad": ("cbmc-superset-split", "SPLIT_REV"),
            "upstream-cad": ("cbmc-upstream", "UPSTREAM_REV"), "proto-cad": ("cbmc-refine-congruence", "PROTO_REV"),
            "smt2fix": ("cbmc-smt2-fpa-struct", "SMT2_REV")}
 

@@ -26,6 +26,8 @@
 # superset      cbmc-superset              $SUPERSET_REV                             build                 S-default S-eager S-refine S-dyadic S-bz S-bzb
 #                                          paper-v1/upstream-superset
 # superset-cad  cbmc-superset              (same tree)                                bench-cadical/build   S-default-cad S-eager-cad S-refine-cad S-dyadic-cad
+# split         cbmc-superset-split        $SPLIT_REV (superset + crosswise as its own flag) build              S2-refine
+# split-cad     cbmc-superset-split        (same tree)                                bench-cadical/build   S2-refine-cad S2-refine-comm-cad
 # bitwuzla      bitwuzla                   tag 0.11.1, via solvers/build_bitwuzla.sh (BASE=$ROOT)           Bzb Bzbn Bz S-bz S-bzb
 #
 # Tag names above are on the fork (meowFlute/cbmc); the revisions are pinned by hash, so they work before the tags exist
@@ -72,10 +74,11 @@ LAZY_REV=${LAZY_REV:-b65f0e16cae19cb1fb0891e0705fb817b14be443}    # paper-v1/dya
 EXP_REV=${EXP_REV:-304ebf3fb71e08b62304227f1221df7a8c14c41f}      # paper-v1/basis-experiments
 PROTO_REV=${PROTO_REV:-f34cf82a77ad9efdb665535b06bf79ef34c3d5ce}  # paper-v1/refine-congruence, v7 (first run: 26410a4c15)
 SMT2_REV=${SMT2_REV:-df98409328867d60c3ab95ab452d65a864d73f49}    # paper-v1/smt2-fpa-struct
+SPLIT_REV=${SPLIT_REV:-47639f8d83be1cdf2cfeda33c3d224ecadeb89b9}  # cand/upstream-superset after the freeze: --refine-congruence-comm split out of C1
 SUPERSET_REV=${SUPERSET_REV:-cec8aa5998ecf973690017320cb069a0dba19cdb}  # paper-v1/upstream-superset (cand/upstream-superset tip, 16 commits on develop a48c7a531c)
 UPSTREAM_TAG=${UPSTREAM_TAG:-cbmc-6.11.0}
 UPSTREAM_REV=${UPSTREAM_REV:-820ff0f555b43fb78e0cd9332e498461bd14244b}
-ALL="fork fork-cad lazy lazy-cad exp exp-cad upstream-cad proto-cad smt2fix superset superset-cad bitwuzla"
+ALL="fork fork-cad lazy lazy-cad exp exp-cad upstream-cad proto-cad smt2fix superset superset-cad split split-cad bitwuzla"
 SUPERSET_TESTS=${SUPERSET_TESTS:-0}  # 1: also build unit, goto-cc, goto-instrument in the superset tree
 
 log() { printf '[build_variants %s] %s\n' "$(date +%H:%M:%S)" "$*"; }
@@ -107,7 +110,7 @@ have() { "${G[@]}" rev-parse -q --verify "$1^{commit}" > /dev/null; }
 # A clone from an earlier run lacks branches pushed since; a plain `git fetch <url>` would only fetch the default
 # branch, so fetch every branch and tag of the fork explicitly.
 fetched=0
-for rev in "$FORK_REV" "$LAZY_REV" "$EXP_REV" "$PROTO_REV" "$SMT2_REV" "$SUPERSET_REV"; do
+for rev in "$FORK_REV" "$LAZY_REV" "$EXP_REV" "$PROTO_REV" "$SMT2_REV" "$SUPERSET_REV" "$SPLIT_REV"; do
   if ! have "$rev" && [ $fetched = 0 ]; then
     log "fetch $FORK_URL (commit $rev is not in $ROOT/cbmc yet)"
     "${G[@]}" fetch -q "$FORK_URL" '+refs/heads/*:refs/remotes/origin/*' '+refs/tags/*:refs/tags/*' \
@@ -160,6 +163,7 @@ want fork || want fork-cad         && tree "$ROOT/cbmc" "$FORK_REV"
 want lazy || want lazy-cad         && tree "$ROOT/cbmc-lazy-congruence" "$LAZY_REV"
 want exp || want exp-cad           && tree "$ROOT/cbmc-exp" "$EXP_REV"
 want superset || want superset-cad && tree "$ROOT/cbmc-superset" "$SUPERSET_REV"
+want split || want split-cad       && tree "$ROOT/cbmc-superset-split" "$SPLIT_REV"
 want upstream-cad                  && tree "$ROOT/cbmc-upstream" "$UPSTREAM_REV"
 want proto-cad                     && tree "$ROOT/cbmc-refine-congruence" "$PROTO_REV"
 want smt2fix                       && tree "$ROOT/cbmc-smt2-fpa-struct" "$SMT2_REV"
@@ -174,6 +178,8 @@ export CBMC_EXP=$ROOT/cbmc-exp/build/bin/cbmc
 export CBMC_EXP_CADICAL=$ROOT/cbmc-exp/bench-cadical/build/bin/cbmc
 export CBMC_SUPERSET=$ROOT/cbmc-superset/build/bin/cbmc
 export CBMC_SUPERSET_CADICAL=$ROOT/cbmc-superset/bench-cadical/build/bin/cbmc
+export CBMC_SPLIT=$ROOT/cbmc-superset-split/build/bin/cbmc
+export CBMC_SPLIT_CADICAL=$ROOT/cbmc-superset-split/bench-cadical/build/bin/cbmc
 export CBMC_UPSTREAM_CADICAL=$ROOT/cbmc-upstream/bench-cadical/build/bin/cbmc
 export CBMC_REFCONG=$ROOT/cbmc-refine-congruence/bench-cadical/build/bin/cbmc
 export CBMC_SMT2FIX=$ROOT/cbmc-smt2-fpa-struct/build/bin/cbmc
@@ -195,5 +201,7 @@ want smt2fix      && build "$ROOT/cbmc-smt2-fpa-struct" build minisat2
 superset_extra=(); [ "$SUPERSET_TESTS" = 1 ] && superset_extra=(unit goto-cc goto-instrument)
 want superset     && build "$ROOT/cbmc-superset" build minisat2 "${superset_extra[@]}"
 want superset-cad && build "$ROOT/cbmc-superset" bench-cadical/build "minisat2;cadical"
+want split         && build "$ROOT/cbmc-superset-split" build minisat2
+want split-cad     && build "$ROOT/cbmc-superset-split" bench-cadical/build "minisat2;cadical"
 want bitwuzla     && BASE=$ROOT JOBS=$JOBS "$HERE/solvers/build_bitwuzla.sh"
 log "done; next: source $ROOT/bench-env.sh && $HERE/run_bench.py --list-configs"

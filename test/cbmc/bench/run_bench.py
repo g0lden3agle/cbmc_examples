@@ -62,6 +62,9 @@ def binary(env, default):
 # (C3, C4, --max-node-refinement 24; results/refine-gap-ablation).
 S_REFINE_FLAGS = ["--refine-arithmetic", "--refine-congruence", "--refine-int-point", "--max-node-refinement", "24",
                   "--refine-trivial-bypass", "--refine-topo-taint"]
+# The same flags on the post-freeze superset, where they no longer include crosswise congruence.
+S2_REFINE_FLAGS = S_REFINE_FLAGS
+
 
 
 # name -> (binary, extra flags, description)
@@ -219,6 +222,9 @@ def configs():
     # A1-A5, eager sharing B1-B2, --refine-congruence C1, --refine-dyadic D1-D3). One binary, every feature opt-in.
     superset = binary("CBMC_SUPERSET", HOME / "cbmc-bench/superset/build/bin/cbmc")
     superset_cad = binary("CBMC_SUPERSET_CADICAL", HOME / "cbmc-bench/superset/bench-cadical/build/bin/cbmc")
+    # cand/upstream-superset after the freeze (47639f8d83): crosswise congruence is --refine-congruence-comm
+    split = binary("CBMC_SPLIT", HOME / "cbmc-bench/superset-split/build/bin/cbmc")
+    split_cad = binary("CBMC_SPLIT_CADICAL", HOME / "cbmc-bench/superset-split/bench-cadical/build/bin/cbmc")
     eager = ["--share-float-ops", "--share-commutative"]
     sdy = dy + eager
     table.update({
@@ -230,6 +236,13 @@ def configs():
         "S-refine-cad": (superset_cad, S_REFINE_FLAGS + cad, "S-refine with CaDiCaL"),
         "S-dyadic": (superset, sdy, "superset build, --refine-dyadic with eager sharing (every feature on)"),
         "S-dyadic-cad": (superset_cad, sdy + cad, "S-dyadic with CaDiCaL"),
+        # Controls for the paper (suite paper-v1-controls):
+        "S-dyadic-nocomm-cad": (superset_cad, sdy + ["--no-dyadic-lazy-commutative"] + cad,
+                                "S-dyadic-cad without crosswise (commuted) lazy congruence"),
+        "S2-refine": (split, S2_REFINE_FLAGS, "post-freeze superset (47639f8d83): S-refine without crosswise congruence"),
+        "S2-refine-cad": (split_cad, S2_REFINE_FLAGS + cad, "S2-refine with CaDiCaL (the recommended Float32 flags)"),
+        "S2-refine-comm-cad": (split_cad, S2_REFINE_FLAGS + ["--refine-congruence-comm"] + cad,
+                               "S2-refine-cad + --refine-congruence-comm (should match S-refine-cad)"),
         "S-bzb": (superset, ["--boolector", "--external-smt2-solver", str(SOLVERS / "smt2-bv-bitwuzla.sh")],
                   "superset build, Bitwuzla 0.11.1, floats bit-blasted by CBMC (Boolector mode, QF_AUFBV)"),
         "S-bz": (superset, ["--bitwuzla", "--fpa", "--external-smt2-solver", bitwuzla],
