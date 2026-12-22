@@ -1,4 +1,4 @@
-# Benchmark machine, 2026-12-21 08:50:36 EST
+# Benchmark machine, 2026-12-21 19:28:20 EST
 
 ## Hardware and OS
 
@@ -12,7 +12,7 @@
 | L2 / L3 cache | 4 MiB (8 instances) / 32 MiB (1 instance) |
 | Hypervisor | none reported |
 | Frequency governor | powersave |
-| Memory | 30.3 GiB (27.2 GiB available when collected) |
+| Memory | 30.3 GiB (26.6 GiB available when collected) |
 | Swap | 8.0 GiB |
 | /tmp | tmpfs 15.1G |
 
@@ -52,7 +52,7 @@ Distribution packages: cbmc 6.6.0-4ubuntu2, cvc5 1.3.2-1build1, z3 4.13.3-1build
 | /usr/bin/cbmc | 6.6.0 (cbmc-6.6.0) | not in a git tree |  | n/a | A0 |
 | ~/cbmc-repro/cbmc/build/bin/cbmc | 6.11.0 (cbmc-6.11.0-367-g9cfe6859de) | 9cfe6859de | none | CMAKE_BUILD_TYPE=Release WITH_JBMC=OFF sat_impl=minisat2 | A R B C1 C2 C E0 |
 | ~/cbmc-repro/cbmc-lazy-congruence/build/bin/cbmc | 6.11.0 (cbmc-6.11.0-368-gb9dcf50190) | b9dcf50190 | none | CMAKE_BUILD_TYPE=Release WITH_JBMC=OFF sat_impl=minisat2 | D D0 E P Du Pu |
-| ~/cbmc-repro/cbmc-refine-congruence/bench-cadical/build/bin/cbmc | 6.11.0 (cbmc-6.11.0-368-g26410a4c15) | 26410a4c15 | none | CMAKE_BUILD_TYPE=Release WITH_JBMC=OFF sat_impl=minisat2;cadical | Ru Ruc Ruc-cad Rucn Rucs Ap As Ax Ap-cad Ax-cad Bzb Bzbn Cvb Msb Z3b Rucc Rucc-cad Rucci Rucci-cad Ruc-m24 Ruc-m24-cad Ruc-tb-cad Ruc-tt-cad Ruc-m24tb-cad Ruc-m24tt-cad Ruc-tbtt-cad Ruc-gap Ruc-gap-cad Axc-cad |
+| ~/cbmc-repro/cbmc-refine-congruence/bench-cadical/build/bin/cbmc | 6.11.0 (paper-v1/refine-congruence) | f34cf82a77 | none | CMAKE_BUILD_TYPE=Release WITH_JBMC=OFF sat_impl=minisat2;cadical | Ru Ruc Ruc-cad Rucn Rucs Ap As Ax Ap-cad Ax-cad Bzb Bzbn Cvb Msb Z3b Rucc Rucc-cad Rucci Rucci-cad Ruc-m24 Ruc-m24-cad Ruc-tb-cad Ruc-tt-cad Ruc-m24tb-cad Ruc-m24tt-cad Ruc-tbtt-cad Ruc-gap Ruc-gap-cad Axc-cad |
 | ~/cbmc-repro/cbmc-smt2-fpa-struct/build/bin/cbmc | 6.11.0 (cbmc-6.11.0-364-gdf98409328) | df98409328 | none | CMAKE_BUILD_TYPE=Release WITH_JBMC=OFF sat_impl=minisat2 | Bz Cv Ms Msa Z3 |
 | ~/cbmc-repro/cbmc-upstream/bench-cadical/build/bin/cbmc | 6.11.0 (cbmc-6.11.0) | 820ff0f555 | none | CMAKE_BUILD_TYPE=Release WITH_JBMC=OFF sat_impl=minisat2;cadical | Au A-cad |
 | ~/cbmc-repro/cbmc/bench-cadical/build/bin/cbmc | 6.11.0 (cbmc-6.11.0-367-g9cfe6859de) | 9cfe6859de | none | CMAKE_BUILD_TYPE=Release WITH_JBMC=OFF sat_impl=minisat2;cadical | Af-cad R-cad B-cad C1-cad C2-cad C-cad |
