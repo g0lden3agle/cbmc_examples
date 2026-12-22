@@ -131,8 +131,13 @@ tree() {
   elif [ "$dir" != "$ROOT/cbmc" ] && [ ! -e "$dir" ]; then
     "${G[@]}" worktree add -q --detach "$dir" "$rev"
   fi
-  [ "$(git -C "$dir" rev-parse HEAD)" = "$rev" ] || die "$dir is not at $rev"
   [ -z "$(git -C "$dir" status --porcelain --untracked-files=no)" ] || die "$dir has changes to tracked files"
+  if [ "$(git -C "$dir" rev-parse HEAD)" != "$rev" ]; then
+    # a tree from an earlier run at an older pin: move it (its build directories stay; ninja rebuilds what changed)
+    log "tree $dir: $(git -C "$dir" rev-parse --short=10 HEAD) -> ${rev:0:10}"
+    git -C "$dir" checkout -q --detach "$rev" || die "cannot check out $rev in $dir"
+  fi
+  [ "$(git -C "$dir" rev-parse HEAD)" = "$rev" ] || die "$dir is not at $rev"
   log "tree $dir at $(git -C "$dir" rev-parse --short=10 HEAD)"
 }
 

@@ -192,6 +192,36 @@ def version_of(text):
     return m.group(1) if m else None
 
 
+# The source tree of each variant under --root and the build_variants.sh variable that pins it.
+TREE_OF = {"fork": ("cbmc", "FORK_REV"), "fork-cad": ("cbmc", "FORK_REV"),
+           "lazy": ("cbmc-lazy-congruence", "LAZY_REV"), "lazy-cad": ("cbmc-lazy-congruence", "LAZY_REV"),
+           "exp": ("cbmc-exp", "EXP_REV"), "exp-cad": ("cbmc-exp", "EXP_REV"),
+           "superset": ("cbmc-superset", "SUPERSET_REV"), "superset-cad": ("cbmc-superset", "SUPERSET_REV"),
+           "upstream-cad": ("cbmc-upstream", "UPSTREAM_REV"), "proto-cad": ("cbmc-refine-congruence", "PROTO_REV"),
+           "smt2fix": ("cbmc-smt2-fpa-struct", "SMT2_REV")}
+
+
+def pinned_revs():
+    """The commits build_variants.sh pins (VAR=${VAR:-<sha>}), overridden by the same variables in the environment."""
+    text = (HERE / "build_variants.sh").read_text()
+    revs = dict(re.findall(r"^([A-Z0-9_]+_REV)=\$\{\1:-([0-9a-f]{7,40})\}", text, re.M))
+    return {k: os.environ.get(k, v) for k, v in revs.items()}
+
+
+def stale_tree(variant, root):
+    """True if the variant's source tree under root exists but is not at its pinned commit (a tree from an earlier
+    run): its binary then predates the pin and must be rebuilt, even though it exists."""
+    if variant not in TREE_OF:
+        return False
+    sub, var = TREE_OF[variant]
+    rev = pinned_revs().get(var)
+    tree = root / sub
+    if not rev or not (tree / ".git").exists():
+        return False
+    head = subprocess.run(["git", "-C", str(tree), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    return not head.startswith(rev) and not rev.startswith(head or "-")
+
+
 def check(s, args, quiet=False):
     configs = suite_configs(s)
     variants = sorted({VARIANT[c] for c in configs if c in VARIANT})
@@ -200,7 +230,8 @@ def check(s, args, quiet=False):
     apply_env(args)
     table = config_table()
     need_build = [v for v in variants
-                  if not all(Path(table[c][0]).exists() for c in configs if VARIANT.get(c) == v)]
+                  if not all(Path(table[c][0]).exists() for c in configs if VARIANT.get(c) == v)
+                  or (not args.local_builds and stale_tree(v, Path(args.root).expanduser()))]
     rows = []  # (status, name, version, why)
 
     def need(name, why, required=True, ref=None):

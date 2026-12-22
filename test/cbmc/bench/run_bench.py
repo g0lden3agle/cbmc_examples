@@ -395,7 +395,7 @@ def main():
     ap.add_argument("-o", "--out", default=str(HERE / "results.json"))
     ap.add_argument("--markdown", default=str(HERE / "results.md"))
     ap.add_argument("--logdir", default=str(HERE / "logs"))
-    ap.add_argument("--skip-existing", action="store_true", help="skip (proof, config) pairs already in --out")
+    ap.add_argument("--skip-existing", action="store_true", help="skip (proof, config) pairs already in --out (except ERROR results, which are retried)")
     ap.add_argument("--no-goto", action="store_true", help="do not run `make goto` first")
     ap.add_argument("--nan-tolerant", action="store_true",
                     help="use the NaN-tolerant harness variant (make UAV_NAN_TOLERANT=1); needs its own --out")
@@ -444,7 +444,7 @@ def main():
                 return 2
 
     jobs = [(p, c) for p in proofs for c in names
-            if not (a.skip_existing and f"{p}|{c}" in results)]
+            if not (a.skip_existing and f"{p}|{c}" in results and results[f"{p}|{c}"].get("verdict") != "ERROR")]
     print(f"{len(jobs)} runs: {len(proofs)} proofs x {len(names)} configs, timeout {a.timeout:.0f}s, -j{a.jobs}",
           flush=True)
 
