@@ -2,7 +2,7 @@
 \label{sec:superset}
 
 \subsection{One branch on upstream CBMC}
-The experiments above were spread over several research forks. To make them usable, and to prepare upstream contributions, I rebuilt everything that survived as one branch on top of upstream CBMC \texttt{develop} (\commit{a48c7a531c}): \texttt{cand/upstream-superset}, frozen for this paper as tag \texttt{paper-v1/upstream-superset} (\commit{cec8aa5998}, 16 commits). Each feature sits behind its own option, so with no options CBMC behaves exactly as upstream except for the bug fixes.
+The experiments above were spread over several research forks. To make them usable, and to prepare upstream contributions, we rebuilt everything that survived as one branch on top of upstream CBMC \texttt{develop} (\commit{a48c7a531c}): \texttt{cand/upstream-superset}, frozen for this paper as tag \texttt{paper-v1/upstream-superset} (\commit{cec8aa5998}, 16 commits). Each feature sits behind its own option, so with no options CBMC behaves exactly as upstream except for the bug fixes.
 \begin{description}[leftmargin=1.5em,style=nextline,itemsep=3pt]
   \item[Bug fixes, always on (A1--A6):] the six fixes listed below.
   \item[Sharing (B1--B2):] \flag{--share-float-ops}, \flag{--share-commutative}.
