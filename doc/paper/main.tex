@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!70!black]{hyperref}
+
+% Portable semantic macros (easy to swap documentclass for STTT / FMSD / SCP)
+\newcommand{\ok}[1]{\textcolor{green!45!black}{#1}}
+\newcommand{\tmo}{\ensuremath{\text{TO}}}
+\newcommand{\oom}{\textcolor{red!70!black}{OOM}}
+\newcommand{\fail}{\textcolor{purple!70!black}{FAIL}}
+\newcommand{\err}{\textcolor{orange!75!black}{ERR}}
+\newcommand{\pendingcell}{\textit{\textcolor{orange!80!black}{pending}}}
+\newcommand{\pendingcontrol}[2][controls]{%
+  \textcolor{orange!80!black}{\textbf{[PENDING #1:} #2\textbf{]}}%
+}
+\newcommand{\flag}[1]{\texttt{#1}}
+\newcommand{\pfname}[1]{\texttt{#1}}
+\newcommand{\commit}[1]{\texttt{#1}}
+\newcommand{\qfmt}[1]{\ensuremath{\mathrm{Q}{#1}}}
+
+\title{Basis Selection and Abstraction Trade-offs in Bit-Precise Equivalence and Numerical Model Checking:\\
+Three Embedded Controller Case Studies in CBMC}
+
+\author{Scott Christensen\\Independent researcher\thanks{First draft, December 2026. Reproducible benchmark artifacts and source tags accompany the repository (\texttt{paper-v1} dataset; post-freeze control suite \texttt{paper-v1-controls} in progress on AMD Ryzen~7 5800X).}}
+
+\date{First Draft --- December 22, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Proving bit-precise equivalence between controller code generated from model-based designs (X2C) and its hand-written refactoring defeats eager bit-blasting in CBMC and, on many obligations, external SMT solvers. I report an empirical engineering and case-study evaluation, not new decision-procedure theory, of structural sharing, congruence-based abstraction refinement and MSB-first dyadic interval refinement in CBMC, integrated as a 16-commit candidate upstream stack and measured on three embedded controller families: a \qfmt{15} benchmark (\textsc{Blinky}), a \qfmt{31} field-oriented motor controller (\textsc{FOC}) and a \texttt{float32} UAV autopilot with an attitude EKF. Four findings emerge. First, witness-driven congruence is the main lever on these miters, but matching commuted operands is a trade-off: it is required for commuted \qfmt{31} transforms yet costs the EKF proof under classic refinement. Second, the best configuration depends on the arithmetic regime: dyadic refinement with MiniSat proves 13 of 14 UAV obligations, and dyadic refinement with commutative congruence and CaDiCaL proves all 20 real-arithmetic FOC cones within 900\,s. Third, offline trace relation mining and exhaustive bit-parallel CNF simulation diagnose and settle questions that solver tuning could not. Fourth, refinement over CDCL is non-monotone, compositional cuts remain mandatory, and the study uncovered six upstream CBMC defects.
+\end{abstract}
+
+\noindent\textbf{Status note (first draft).}
+All benchmark tables in Section~\ref{sec:eval} are auto-generated from the frozen JSON result files under \texttt{test/cbmc/bench/runs/} via \texttt{scripts/generate\_tables.py}. Cells and conclusions that await the in-progress \texttt{paper-v1-controls} run on the AMD Ryzen~7 5800X are explicitly marked with \textcolor{orange!80!black}{\textbf{[PENDING paper-v1-controls: \dots]}}.
+
+\input{sections/01_intro}
+\input{sections/02_background}
+\input{sections/03_corpus}
+\input{sections/04_diagnostics}
+\input{sections/05_methods}
+\input{sections/06_evaluation}
+\input{sections/07_negatives}
+\input{sections/08_defects}
+\input{sections/09_related}
+\input{sections/10_conclusion}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

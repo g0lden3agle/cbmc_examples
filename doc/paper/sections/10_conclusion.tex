@@ -1,0 +1,47 @@
+\section{Conclusions, Decision Matrix, and Future Work}
+\label{sec:conclusion}
+
+\subsection{Conclusions}
+On equivalence miters between generated and hand-refactored controller code, the decisive change is to stop treating each side's arithmetic as an independent circuit: witness-driven congruence between paired operations, which neither eager bit-blasting nor upstream \flag{--refine-arithmetic} exploits, is what turns timeouts into proofs. Generalizing that congruence across commuted operands is not a free improvement but a scoped trade-off: it is required for the commuted \qfmt{31} transforms and costs the \texttt{float32} EKF proof under classic refinement, which is why it is now a separate opt-in flag. No single configuration is best everywhere; the arithmetic regime (\texttt{float32} miters, \qfmt{31} miters with \texttt{>> 31} rescaling and clamps, or range and \texttt{<math.h>} obligations) determines which combination of refinement, congruence and SAT solver to use. Offline diagnostics answered several questions faster and more decisively than solver tuning, and, at every budget I tried, compositional two-sided cuts remained a precondition for any of these techniques to work at all.
+
+\subsection{Operational Decision Matrix}
+
+Beyond empirical measurements, this study serves as a concrete playbook for engineers and automated MBD-to-hand-C refactoring agents driving CBMC. Table~\ref{tab:decision-matrix} distills these findings into step-by-step recommendations, explicitly noting provenance and pending control validation.
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Operational decision matrix for MBD-to-hand-C equivalence verification using \texttt{cand/upstream-superset} (\commit{47639f8d83}, post-freeze split). Row~2a reflects the prototype \commit{f34cf82a77} evidence (\texttt{Ruc-gap-cad} \ok{119\,s} on EKF) and awaits confirmation on \commit{47639f8d83} via \texttt{paper-v1-controls} Part~1.}
+\label{tab:decision-matrix}
+\begin{tabular}{p{0.19\textwidth}p{0.39\textwidth}p{0.35\textwidth}}
+\toprule
+Obligation / Step & Recommended Action or Flags & Empirical Rationale \\
+\midrule
+0. Harness architecture & \flag{--slice-formula --no-standard-checks}; assumption-free stubs; per-subsystem cones; two-sided cuts at state/estimator boundaries; separate UB proof on hand C alone & Uncut monoliths (\pfname{uav\_20}, \pfname{foc\_10}, \pfname{foc\_10b}) defeat every tested solver at evaluated budgets (900\,s/2\,GB; UF 3600\,s/8\,GB). \\
+\addlinespace
+1. Unproved cone triage & Run native trace miner (\texttt{theory/x5/}) on $10^4$ random inputs & Quickly separates real bugs, commuted products, and \texttt{INT32\_MIN}/clamp wrappers before tuning solver flags. \\
+\addlinespace
+2a. \texttt{float32} miter (no commuted ops) & \flag{--refine-dyadic} (MiniSat) \emph{or} \flag{--refine-arithmetic --refine-congruence --refine-int-point --max-node-refinement 24 --refine-trivial-bypass --refine-topo-taint --sat-solver cadical} \textbf{(keep \flag{--refine-congruence-comm} OFF)} & \texttt{S-dyadic} proves 13/14 \textsc{UAV} (10/10 hard) in one setting. \pendingcontrol[controls Part~1]{Post-split \texttt{S2-refine-cad} on \commit{47639f8d83} awaits \texttt{paper-v1-controls} Part~1 to confirm \texttt{Ruc-gap-cad}'s \ok{119\,s} EKF result.} \\
+\addlinespace
+2b. \qfmt{31} / fixed-point miter (\texttt{>> 31}, commuted ops or clamps) & \flag{--refine-dyadic --share-float-ops --share-commutative --sat-solver cadical} \emph{or} \flag{--refine-arithmetic --refine-congruence --refine-congruence-comm --refine-int-point --sat-solver cadical} & Dyadic+crosswise+CaDiCaL proves 20/20 real-arith \textsc{FOC} cones ($\le 900$\,s) and \pfname{foc\_11} real monolith (137.7\,s, 72.8\,MB RSS); \texttt{Rucci-cad} proves 18/20. \\
+\addlinespace
+2c. \texttt{<math.h>} / range / IIR bounds & \flag{--refine-dyadic --dyadic-libm-ulp 2} ($0$ for CR-\texttt{libm}~\cite{SZG22}) & Sound 1D/2D Haar + $M=2$ shift-and-add linear envelopes where paired circuits do not exist (congruence hits = 0). \\
+\addlinespace
+2d. Narrow ($\le 32$-bit) operator lemma & 256-way bit-parallel CNF simulation (\texttt{fmul\_symmetry.cpp} pattern) & Complete truth-table proof over emitted CNF in minutes when CDCL stalls on small multiplier miters (\texttt{X6}). \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Future Work}
+Several targeted extensions remain deferred past the \texttt{paper-v1} freeze:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Staged class-level floating-point miters (\texttt{H17} proper).} Because flat IEEE class lemmas inside a single SAT call failed on the EKF mutant (\texttt{X4}), a separate Stage-0 class-lattice miter should run first, emitting concrete special-value counterexamples on mismatch before handing normal/subnormal finite domains to Stage-1 dyadic/congruence refinement.
+  \item \textbf{Congruence atoms for fixed-point edge fix-ups.} Guided by \texttt{X5}, lightweight normalization or post-merge e-graph rules targeting \texttt{INT32\_MIN} saturation wrappers and PI/PT1 constant-multiply vs.\ multiply-plus-shift scaling could reduce solver effort on \pfname{filters}, \pfname{clarke}, and \pfname{qloop}.
+  \item \textbf{Full quotient/remainder encoding (\texttt{H15}) on restructured datapaths.} Constructing genuinely restructured fixed-point filters (e.g., Direct Form~I vs.\ Direct Form~II biquads with different truncation points) would meaningfully test $a\cdot b = 2^s q + r$ ($0 \le r < 2^s$) constraints.
+  \item \textbf{Sweldens integer-to-integer lifting monitors.} For non-bit-identical comparisons (e.g., \texttt{float32} reference vs.\ \qfmt{31} port), reversible Haar and CDF~5/3 lifting monitors~\cite{DS98} over sliding $k$-induction windows can express multi-scale trend/detail error bounds without floating-point rounding inside the monitor.
+  \item \textbf{Modular loop acceleration (\texttt{H9}).} Replacing the crashing \texttt{goto-instrument --accelerate} path (Issue~02) with an extended-Euclidean $\mathbb{Z}_{2^w}$ closed-form accelerator would address wrapping phase accumulators such as \textsc{Blinky}'s 631-tick NCO.
+  \item \textbf{Repeats, collision instrumentation, and upstream rollout.} Repeating headline cells on multiple seeds, measuring inactive/unused crosswise congruence lemmas to test my EKF hypothesis (Section~\ref{sec:ekf-tradeoff}), and updating the staged PRs in \texttt{doc/upstream-drafts/} (standalone soundness fixes first, then eager sharing, split congruence, and the dyadic/\texttt{<math.h>} RFC) conclude the research-to-upstream pipeline.
+\end{itemize}
+
+\subsection*{AI-Use Disclosure}
+AI coding and writing assistants were used during model-to-C porting, hand-code refactoring, benchmark/harness scripting, and drafting of this manuscript. All formal verification verdicts, solver benchmarks, mutation tests, and CBMC regression/differential runs reported here were executed and verified mechanically using the accompanying reproduction scripts and pinned tool builds.

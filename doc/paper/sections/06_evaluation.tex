@@ -1,0 +1,70 @@
+\section{Empirical Evaluation}
+\label{sec:eval}
+
+\subsection{Experimental Setup}
+I ran experiments on two Linux~7.0 x86\_64 machines (Ubuntu~26.04.1 LTS, GCC~15.2.0, MiniSat~2.2.1~\cite{ES03}, CaDiCaL~3.0.0~\cite{Bie+24}, Bitwuzla~0.11.1~\cite{NP23}, cvc5~1.3.2~\cite{Bar+22}, MathSAT5~5.6.20~\cite{CGSS13}, Z3~4.13.3~\cite{dMB08}):
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Primary benchmark host (AMD Ryzen~7 5800X):} 8 physical / 16 logical cores, 32\,MiB L3 cache, 30.3\,GiB RAM. All headline tables in this section use data collected on this host (\texttt{runs/paper-v1}, 592 cells; \texttt{all} suite \texttt{20261220-0819}, 460 cells; \texttt{open} suite \texttt{20261219-1411}, 39 cells).
+  \item \textbf{Reference development host (Intel Core~i5-5250U):} 2 physical / 4 logical cores, 3\,MiB L3 cache, 7.7\,GiB RAM. Used for early ablations (\texttt{refine-gap-ablation}, \texttt{nan-tolerant-ekf}, \texttt{repeats}), exhaustive simulation (\texttt{X6}), and the follow-up EKF diagnostic check. Where a result from this machine is cited, I label it explicitly.
+\end{itemize}
+All tables below are generated directly from the frozen JSON output files by \texttt{scripts/generate\_tables.py}. Standard budgets are 900\,s / 2000\,MB per run (300\,s for \textsc{Blinky}), with 3600\,s / 8000\,MB used for the six hard real-arithmetic \textsc{FOC} cones, NaN-tolerant \pfname{uav\_13\_step\_ekf}, and the \texttt{open}-suite monolith UF checks.
+
+\subsection{\textsc{UAV} \texttt{float32} Results and External SMT Baselines}
+Table~\ref{tab:uav-superset} presents the 14 \textsc{UAV} obligations on the Ryzen~7 5800X (\texttt{paper-v1} Parts~1 and~9). Syntactic sharing (\texttt{S-eager-cad}) proves 9/14 total (6/10 hard), matching \texttt{Ax-cad} on the hard subset in the Ryzen \texttt{all} suite (up from 2/10 without sharing under CaDiCaL). With \flag{--refine-dyadic} and MiniSat, \texttt{S-dyadic} proves \textbf{13/14 total and 10/10 hard obligations} in a single configuration, solving \pfname{uav\_13\_step\_ekf} in \ok{124\,s}, \pfname{uav\_14\_step\_gps} in \ok{56\,s}, \pfname{uav\_15\_step\_lateral} in \ok{76\,s}, and \pfname{uav\_16\_step\_longitudinal} in \ok{71\,s}. Under the experimental fork \texttt{XD-comm} (MiniSat), all 10/10 hard proofs likewise succeed.
+
+On the classic refinement path, the build provenance split (Section~\ref{sec:provenance}) is immediately visible: \texttt{S-refine-cad} (frozen \commit{cec8aa5998}, with crosswise matching built in) proves 11/14 total (8/10 hard) and times out on \pfname{uav\_13\_step\_ekf} and \pfname{uav\_16\_step\_longitudinal}. By contrast, prototype \texttt{Ruc-gap-cad} (\commit{f34cf82a77}, omitting crosswise matching and \flag{--refine-int-point}) proves \textbf{9/10 hard obligations}, solving EKF in \ok{119\,s}, GPS in \ok{57\,s}, and lateral in \ok{99\,s}. Notably, the frequently quoted ``10/10 across flag subsets'' result for classic refinement is a \emph{union across configurations combining two machines}: \texttt{Ruc-gap-cad} proves EKF, GPS, and lateral on both hosts, whereas \pfname{uav\_16\_step\_longitudinal} (\ok{76\,s}) was closed only by the pair \flag{--max-node-refinement 24 --refine-topo-taint} (\texttt{m24+tt}) on the 2-core reference machine (lost again when \flag{--refine-trivial-bypass} is added).
+
+Table~\ref{tab:uav-smt-nan} compares CBMC against external SMT back ends on both the default harness (Ryzen \texttt{all} suite) and the NaN-tolerant variant (\texttt{paper-v1} Part~2). On the default harness, bit-precise Bitwuzla (\texttt{Bzb}) proves 6/10 hard obligations, \texttt{Cvb} proves 3/10, and \texttt{Z3b} proves 1/10. On the NaN-tolerant variant (eliminating spurious NaN-payload \fail{} verdicts), \texttt{S-bz} (Bitwuzla FP theory) proves 5/10, \texttt{S-refine-cad} proves 7/10, and both \texttt{S-dyadic} and \texttt{S-dyadic-cad} prove 9/10 (all except \pfname{uav\_13\_step\_ekf}).
+
+\input{tables/tab_uav_superset}
+\input{tables/tab_uav_smt_nan}
+
+\subsection{\textsc{FOC} \qfmt{31} Results: UF Proofs, 20 Real-Arithmetic Cones, and Monoliths}
+On the 46 UF-abstracted \textsc{FOC} proofs (\texttt{paper-v1} Part~3, 900\,s, 2000\,MB), both \texttt{S-eager-cad} and \texttt{S-dyadic-cad} prove 44/46, failing only on the two uncut monoliths \pfname{foc\_10\_step\_modes} (\oom{}) and \pfname{foc\_10b\_step\_idq} (\tmo{}).
+
+Removing the hand UF abstraction (\flag{--foc-real-arith}, Table~\ref{tab:foc-real-900}) sharply separates the configurations. At 900\,s, \texttt{S-eager-cad} proves 12/20 cones, \texttt{S-dyadic} (MiniSat) proves 10/20, \texttt{Rucc-cad} (crosswise without \flag{--refine-int-point}) proves 14/20, \texttt{Rucci-cad} and \texttt{S-refine-cad} (both with crosswise + \flag{--refine-int-point} + CaDiCaL) prove 18/20, and \textbf{both \texttt{S-dyadic-cad} and \texttt{XD-comm-cad} prove 20/20 cones within 900\,s}. Comparing \texttt{Rucc-cad} (14/20) against \texttt{Rucci-cad} (18/20) confirms that classic integer refinement requires \flag{--refine-int-point} to keep 64-bit multipliers abstract past Iteration~1 so crosswise congruence lemmas can fire.
+
+Table~\ref{tab:foc-hard-3600} focuses on the six hardest real-arithmetic cones (plus NaN-tolerant EKF) at 3600\,s / 8000\,MB, incorporating the Ryzen \texttt{open}-suite baselines (\texttt{Ax-cad}, \texttt{Bzb}, \texttt{Ruc-cad}). Three nuances matter for rigorous attribution:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{\pfname{foc\_10f\_step\_park} is not an eager-sharing timeout at 3600\,s.} While \texttt{S-eager-cad} times out at 3600\,s on \pfname{invpark} and \pfname{vlim}, it \emph{proves} \pfname{foc\_10f\_step\_park} in \ok{2406\,s} (and \texttt{Ax-cad} proves it in \ok{2482\,s} in \texttt{open}). The 1--3\,s figures on \pfname{park}, \pfname{invpark}, and \pfname{vlim} belong to the dyadic configurations; classic \texttt{Rucci-cad} takes \ok{2.0\,s}, \ok{1.2\,s}, and \ok{9.1\,s}, respectively.
+  \item \textbf{Attribution for \pfname{filters}, \pfname{clarke}, and \pfname{qloop} is currently confounded.} \texttt{S-dyadic-cad} and \texttt{XD-comm-cad} solve \pfname{foc\_04\_filters} (\ok{262\,s}/\ok{261\,s}), \pfname{foc\_10d\_step\_clarke} (\ok{323\,s}/\ok{322\,s}), and \pfname{foc\_12c\_step\_qloop} (\ok{84\,s}/\ok{83\,s}). However, both combine \emph{three} ingredients: MSB-first dyadic intervals, crosswise lazy congruence, and CaDiCaL. With MiniSat, the same dyadic code (\texttt{S-dyadic}) fails all three at 3600\,s. Moreover, classic refinement with crosswise and CaDiCaL proves both \pfname{clarke} (\texttt{Rucci-cad} \ok{1754\,s}, \texttt{S-refine-cad} \ok{1298\,s}) and \pfname{qloop} (\ok{199\,s}, \ok{71\,s}). Only \pfname{foc\_04\_filters} is solved within 900\,s exclusively by the dyadic+crosswise+CaDiCaL combination (at 3600\,s, \texttt{S-eager-cad}, \texttt{Ax-cad}, and \texttt{Bzb} also solve \pfname{filters} in \ok{1153\,s}, \ok{1158\,s}, and \ok{1838\,s}, respectively). Isolating dyadic intervals from crosswise congruence requires \texttt{paper-v1-controls} Part~2 (Table~\ref{tab:controls}).
+  \item \textbf{Monoliths and \textsc{Blinky} control (Table~\ref{tab:monoliths-blinky}).} With real arithmetic at 900\,s / 2000\,MB, \texttt{S-dyadic-cad} uniquely solves \pfname{foc\_11\_step\_invpark\_clarke} in \ok{138\,s} (72.8\,MB peak RSS), whereas \texttt{S-eager-cad} and \texttt{S-refine-cad} time out. By contrast, \pfname{foc\_10\_step\_modes}, \pfname{foc\_10b\_step\_idq}, and \pfname{uav\_20\_master\_inductive} defeat every configuration tested at 900\,s / 2000\,MB; \pfname{foc\_10} UF and \pfname{foc\_10b} UF likewise fail every tested CBMC configuration at 3600\,s / 8000\,MB (\texttt{open} suite; \texttt{Bzb} hits memory exhaustion on \pfname{foc\_10} UF, and no SMT solver was run on \pfname{foc\_10b} or on real-arithmetic \pfname{foc\_10}). All six \textsc{Blinky} control proofs succeed under every tested configuration in Part~7 (300\,s).
+\end{enumerate}
+
+\input{tables/tab_foc_real_900}
+\input{tables/tab_foc_hard_3600}
+\input{tables/tab_monoliths_blinky}
+
+\subsection{The Crosswise-Congruence Trade-off}
+\label{sec:ekf-tradeoff}
+Comparing \texttt{Ruc-gap-cad} (\ok{119\,s} on \pfname{uav\_13\_step\_ekf}) against \texttt{S-refine-cad} (\tmo{} at 900\,s) motivated a controlled check on the 2-core reference machine (\commit{f34cf82a77} vs.\ frozen \commit{cec8aa5998}, 900\,s, CaDiCaL):
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item Superset \commit{cec8aa5998} with gap flags (crosswise built in) and \emph{no} \flag{--refine-int-point}: \tmo{}.
+  \item Prototype \commit{f34cf82a77} with gap flags + \flag{--refine-congruence-comm}: \tmo{}.
+  \item Prototype \commit{f34cf82a77} with gap flags + \flag{--refine-int-point} (no crosswise): \ok{181\,s}.
+\end{itemize}
+Thus, crosswise congruence—not \flag{--refine-int-point} or the superset reimplementation—is what costs \pfname{uav\_13\_step\_ekf} under CaDiCaL. Consistent with this, \texttt{Rucc-cad} (crosswise added) proves 6/10 hard \textsc{UAV} obligations against 7/10 for \texttt{Ruc-cad} (Table~\ref{tab:uav-superset}, losing \pfname{uav\_15\_step\_lateral}); these are single runs from two different suites on the same host, so this one-cell difference is suggestive rather than conclusive.
+
+\paragraph{Working hypothesis for the mechanism.}
+Unlike syntactic DAG sharing, witness-driven congruence fires on equalities present in \emph{spurious} intermediate SAT models. On \pfname{uav\_13\_step\_ekf} (roughly 350 floating-point operations with no commuted equivalent products), sorting operand value pairs $(v_0, v_1)$ plausibly widens accidental value collisions across unrelated Jacobian axes, emitting sound-but-unhelpful conditional equalities that steer CDCL decisions toward harder refinement sequences. Note that I state this as a \textbf{working hypothesis}: quantifying unused or inactive crosswise lemmas in the final proof (and measuring exact fallback deltas) remains to be instrumented. Similarly, on the NaN-tolerant EKF variant, the earlier 2-core \texttt{D-cad} success (\ok{1956\,s} at 3600\,s, \texttt{nan-tolerant-ekf}) cannot be compared directly against Ryzen \texttt{S-dyadic-cad} (\tmo{} at 3600\,s, Table~\ref{tab:foc-hard-3600}) because both binary and machine differed; \texttt{paper-v1-controls} Part~3 tests \texttt{S-dyadic-nocomm-cad} on the same Ryzen host and binary.
+
+\subsection{Post-Freeze Control Suite (\texttt{paper-v1-controls})}
+\label{sec:controls}
+To resolve the remaining confounded claims identified during review, I defined the three-part suite \texttt{paper-v1-controls} on the AMD Ryzen~7 5800X (Table~\ref{tab:controls}):
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Part~1 (Post-split \commit{47639f8d83} on 10 hard \textsc{UAV} proofs, 900\,s):} Verifies whether \texttt{S2-refine-cad} (the recommended Float32 flags with crosswise off) reproduces \texttt{Ruc-gap-cad}'s \ok{119\,s} EKF proof, and whether re-enabling \flag{--refine-congruence-comm} (\texttt{S2-refine-comm-cad}) reproduces \texttt{S-refine-cad}'s EKF timeout.
+  \item \textbf{Part~2 (6 hard real-arithmetic \textsc{FOC} cones, 3600\,s, 8000\,MB):} Runs \texttt{S-dyadic-nocomm-cad} (\flag{--no-dyadic-lazy-commutative}) and \texttt{S2-refine-cad} to test whether dyadic intervals alone—without crosswise congruence—suffice to prove \pfname{foc\_04\_filters} (and how much crosswise drives \pfname{clarke} and \pfname{qloop}).
+  \item \textbf{Part~3 (NaN-tolerant \pfname{uav\_13\_step\_ekf}, 3600\,s, 8000\,MB):} Runs \texttt{S-dyadic-nocomm-cad} and \texttt{S2-refine-cad} to determine whether disabling crosswise congruence restores a proof on the NaN-tolerant EKF variant on the same Ryzen host.
+\end{enumerate}
+\pendingcontrol[paper-v1-controls]{This suite is currently executing on the Ryzen~7 5800X. Running \texttt{make -C doc/paper tables} after \texttt{runs/paper-v1-controls/results.json} lands will populate Table~\ref{tab:controls} automatically; prose conclusions in Sections~\ref{sec:intro}, \ref{sec:eval}, and~\ref{sec:conclusion} should then be updated accordingly.}
+
+\input{tables/tab_controls}
+
+\subsection{Threats to Validity}
+\label{sec:threats}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Single-run variance and SAT-solver sensitivity.} Most cells in \texttt{runs/paper-v1} are single runs. While an earlier 76-run repeat check (\texttt{repeats}) found zero verdict flips and $\pm 4\%$ wall-time variance for proved \textsc{UAV} cells, borderline cells can flip across hosts or solver choices: for example, \texttt{Ruc-gap} (MiniSat) proved \pfname{uav\_14\_step\_gps} on the Ryzen~7 5800X (\ok{550\,s}) but timed out on the 2-core reference host. MiniSat and CaDiCaL also diverge sharply on \pfname{uav\_13\_step\_ekf} (default and NaN-tolerant). Repeated runs (e.g., $n=3$--$5$) on the six hard \textsc{FOC} cones under \texttt{S-dyadic-cad} and on EKF under \texttt{S-dyadic} would strengthen statistical confidence.
+  \item \textbf{Two-machine and concurrency scope.} Measurements come from only two machines (one 2-core laptop, one 8-core desktop). Earlier `-j3` reference runs slowed \texttt{D}/\texttt{D-cad} wall times by $1.4\text{--}1.9\times$ compared to `-j2` without flipping verdicts; headline tables here therefore draw exclusively from the Ryzen~7 5800X runs unless explicitly noted.
+  \item \textbf{Corpus generalizability.} All three case studies come from X2C-generated embedded controllers refactored into hand C. Restructured datapaths that genuinely change intermediate truncation points (e.g., Direct Form~I vs.\ Direct Form~II biquads) or non-isomorphic algorithms may behave very differently, favoring algebraic or quotient/remainder methods over congruence.
+  \item \textbf{Unrefuted EKF mutant.} As noted in Section~\ref{sec:corpus}, the dropped-term EKF mutant remains timed out at 900\,s across all tested configurations, so non-vacuity for \pfname{uav\_13\_step\_ekf} rests primarily on the remaining UAV mutants and harness construction rather than that specific mutation.
+\end{itemize}

@@ -1,0 +1,25 @@
+\section{Offline Diagnostics and Narrow-Miter Point Bases}
+\label{sec:diagnostics}
+
+Before modifying solver internals, two lightweight diagnostic techniques clarified \emph{why} hard proofs stalled and machine-checked a core soundness assumption that CDCL alone could not discharge.
+
+\subsection{Offline Native Trace Relation Mining (\texttt{X5})}
+\label{sec:x5}
+An initial hypothesis for the six slow real-arithmetic \textsc{FOC} cones was that hand and model code computed \emph{different-but-linearly-related} intermediate signals or regrouped linear maps over $\mathbb{Z}_{2^{64}}$ (which equality-only congruence would miss). To test this hypothesis without spending solver hours, I built an instrumented native C trace pipeline (\texttt{test/cbmc/bench/theory/x5/}) using linker \texttt{-Wl,--wrap} hooks around 22 \texttt{q31\_*} helpers, 15 \texttt{foc\_*} functions, and X2C arithmetic blocks. For each of the six cones, I collected $10{,}000$ assumption-satisfying executions (using the corpus xorshift generator with edge-value injection; 5--7\,s to build and run natively, 9--233\,s to mine with Python/NumPy).
+
+The miner dropped constants, grouped columns by affine equivalence $x = \pm y + c$, searched nullspaces modulo $2^{61}-1$ lifted via rational reconstruction and verified modulo $2^{64}$ on all $10{,}000$ rows, checked float least-squares approximate relations (residuals in $[-2,2]$), and tested 3--4-way Boolean XORs. A sanity check with three planted synthetic relations (exact linear, approximate $\pm 1$, and XOR) recovered all three accurately.
+
+\paragraph{Result.}
+Across all six hard cones, \textbf{zero pure cross-implementation linear, approximate, or XOR relations existed beyond plain equalities} (one apparent linear relation in \pfname{qloop} was an unrecorded local sum equal to the model's pre-limit sum). Every hand intermediate—including wide 64-bit products before \texttt{>> 31}, pre-saturation sums, and saturation flags—matched a model intermediate value-for-value on all $10{,}000$ rows. Instead, trace mining revealed three concrete syntactic barriers:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Four commuted products:} \pfname{invpark} (\texttt{smod.bd\_s}, \texttt{smod.bq\_c}), \pfname{vlim} (\texttt{svlim.bvq\_l}), and \pfname{qloop} (\texttt{scurr.bw\_id}).
+  \item \textbf{Asymmetric \texttt{INT32\_MIN} fix-ups:} the hand code uses a per-call conditional select inside \texttt{mul\_operand()}, whereas X2C's \texttt{Mult\_FiP32} stores the clamped operand in place so subsequent blocks read the modified value.
+  \item \textbf{Different syntactic scaling of integrator updates:} in PI, uI, and PT1 blocks, hand code computes a single constant multiply \texttt{q31\_wide\_mul(ki\_ts, err)} while X2C emits a multiply followed by a shift \texttt{(b0 * In) << (31 - sfr)}.
+\end{enumerate}
+This single diagnostic refuted linear-recombination hypotheses in minutes, explained why syntactic ring normalization (\texttt{X1}, \texttt{X2}) flipped zero \textsc{FOC} cones, and directly motivated crosswise lazy congruence (\texttt{X1b}/\texttt{L2}).
+
+\subsection{Exhaustive 256-Way Bit-Parallel CNF Simulation (\texttt{X6})}
+\label{sec:x6}
+Sharing or congruence-matching commuted floating-point multiplication ($x \cdot y \equiv y \cdot x$) is only sound if CBMC's \emph{actual emitted CNF circuit} for \texttt{float\_utilst::mul} computes a symmetric function across all bit patterns—including signed zeros, subnormals, and NaN canonicalization. When I tried to prove binary16 (\texttt{\_Float16}) multiplication commutativity using CaDiCaL, the solver timed out at 900\,s.
+
+Instead, I exploited the \emph{point basis} directly: I extracted CBMC's own emitted CNF (\texttt{cnf\_clause\_listt}, 917--942 variables and 4,099--4,187 clauses per circuit) and wrote a 256-way bit-parallel unit-propagation simulator in C++ (\texttt{unit/solvers/floatbv/fmul\_symmetry.cpp}). For each operand pair the simulator evaluates both $f(x,y)$ and $f(y,x)$ and compares them, so it suffices to visit the $2^{16}(2^{16}+1)/2 = 2{,}147{,}516{,}416$ unordered pairs $x \le y$; it skips only 256-pair blocks lying entirely below the diagonal and evaluates the blocks that straddle it whole, for 2,155,872,256 pair evaluations per rounding mode. Each pair was verified to be functional (all outputs derived, zero conflicts, residual clauses satisfied) and symmetric. Single-threaded on the 2-core Intel i5-5250U reference machine, all five rounding modes finished with \textbf{zero mismatches and zero non-functional pairs} in 407--526\,s (6.8--8.8\,min) per mode (RNE: 480\,s; RM~1: 526\,s; RM~2: 500\,s; RM~3: 464\,s; \texttt{ROUND\_TO\_AWAY}: 407\,s). As a side effect, random cross-validation against \texttt{ieee\_floatt} uncovered an upstream overflow bug under \texttt{ROUND\_TO\_AWAY} (Issue~01, Section~\ref{sec:defects}).
