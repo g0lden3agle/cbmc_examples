@@ -259,3 +259,15 @@ Plan: [../handoff/LOOSE_ENDS_AND_CONSOLIDATION_PLAN.md](../handoff/LOOSE_ENDS_AN
 ### Task 6: wiring
 - **Pins.** All six revisions are pinned in `build_variants.sh`. They are all reachable in `~/cbmc`.
 - **reproduce.py.** `check` passes for `superset` and `paper-ryzen-final`; only `exp-cad` is unbuilt here, and the Ryzen setup builds it. `plan --suite paper-ryzen-final` gives 592 runs.
+
+## 2026-12-22: Ryzen paper-v1 run folded in; paper-v1.0 freeze
+- **Run.** `runs/paper-v1` has 592 cells and a complete status. The first pass left 87 cells (Rucc, Rucci and Ruc-gap) as ERROR (exit 64): the Ryzen reused a stale refine-congruence build at `26410a4c15`. reproduce.py and build_variants.sh now rebuild a tree that is behind its pin, and resuming retries ERROR cells (`e756a6f`). The rerun used `f34cf82a77`, and the 505 other cells are unchanged.
+- **Headline.** S-dyadic-cad and XD-comm-cad prove all 6 hard real-arithmetic FOC cones, filters, Clarke and qloop included, in 84–421 s.
+  - Rucci-cad proves 18/20 real cones at 900 s, and 5/6 hard cones at 3600 s; filters is never proved.
+  - S-dyadic reproduces D on UAV: 13/14, EKF in 124 s.
+- **CBMC's own tests** on the Ryzen's fresh superset build give the same counts as here.
+- **EKF check (local, 900 s, CaDiCaL).** Crosswise congruence costs EKF under classic refinement:
+  - gap flags + int-point: ✓ 181 s;
+  - gap flags + crosswise: TIMEOUT, in both the prototype and the superset.
+  - To do before upstream: split crosswise out of C1 into its own opt-in flag.
+- **Write-ups updated:** upstream-superset, refine-congruence-comm (correcting its "costs nothing" conclusion), refine-gap-ablation and the results index. cbmc_examples is tagged `paper-v1.0`.

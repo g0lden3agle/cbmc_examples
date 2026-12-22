@@ -61,3 +61,18 @@ So for EKF, non-vacuity rests on the other UAV mutants and on the harness design
 1. **What closes the gap.** The three proofs are closed by the fork's loop heuristics: trivial-operation bypass, topological refinement order, and a higher point-lemma cap, used together and with CaDiCaL. The interval lemmas are not what closes them. This agrees with the earlier E/P ablation: congruence plus keeping operations abstract carries the equivalence proofs.
 2. **The combinations interact.** EKF needs all three mechanisms, and longitudinal is lost when trivial bypass is added to m24 plus topo taint. No single default proves all 10. For the PR series, C3 (`--refine-trivial-bypass`) and C4 (`--refine-topo-taint`) therefore stay **opt-in** switches. The headline `S-refine` configuration uses Ruc-gap's flags plus Task 2's `--refine-int-point`: it proves the most here, 2 of the 3 gap proofs.
 3. **Variance.** Single runs on a 2-core machine. The Ruc-gap-cad repeat agrees within 2 s, but SAT-solver luck could still decide close cells; the Ryzen `paper-ryzen-final` suite reruns all of these.
+
+## Ryzen 7 5800X (`runs/paper-v1`, 2026-12-21)
+
+On the 10 hard UAV proofs at 900 s:
+
+| Configuration | EKF | GPS | Lateral | Longitudinal | Proved |
+|---|---|---|---|---|---|
+| Ruc-gap-cad | ✓ 119 s | ✓ 57 s | ✓ 99 s | TO | 9/10 |
+| Ruc-gap (MiniSat) | TO | ✓ 550 s | ✓ 62 s | TO | 8/10 |
+| Ruc-m24-cad | TO | TO | ✓ 60 s | TO | 7/10 |
+| Rucc-cad (crosswise, no gap flags) | TO | TO | TO | TO | 6/10 |
+
+The 2-core results hold. All three gap flags together with CaDiCaL close EKF and GPS, longitudinal stays open, and m24 alone does not help. One cell differs: Ruc-gap with MiniSat proves GPS here (550 s), where the 2-core machine proved none.
+
+A later check found that adding `--refine-int-point` keeps EKF (181 s), but adding crosswise congruence loses it ([EKF check](../upstream-superset/README.md#follow-up-2026-12-22-why-s-refine-cad-does-not-prove-ekf)).

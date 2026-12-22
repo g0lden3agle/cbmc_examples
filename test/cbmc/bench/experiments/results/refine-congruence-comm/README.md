@@ -89,3 +89,19 @@ These are the same mutants as in X1b ([mutants/](mutants/)):
 2. **Default under `--refine-congruence`.** For PR2 (`cand/upstream-superset` C1), the crosswise lemma is built into `--refine-congruence`; it costs nothing when there are no swapped pairs.
 3. **`--refine-int-point` in the headline configuration.** It is commit C2. It is part of `S-refine` because no measured case got worse. It stays a separate switch, because it changes integer refinement even without congruence.
 4. **What stays unproved.** Filters, Clarke and qloop remain at 300 s under every configuration on this machine. This agrees with X5 and the K-hit listing, which point at the `INT32_MIN` fix-ups and the PI integrator state rather than at algebra.
+
+## Ryzen 7 5800X (`runs/paper-v1`, 2026-12-21) and a correction
+
+The paper-v1 run repeated these cells on the second machine at 900 s, and on the 6 hard cones at 3600 s:
+
+| Real-arithmetic FOC cones | Rucc-cad | Rucci-cad | XD-comm-cad (for comparison) |
+|---|---|---|---|
+| all 20 at 900 s | 14/20 | **18/20** | 20/20 |
+| Park / inverse Park / vlim | TO / TO / TO | ✓ 2 / ✓ 1 / ✓ 12 s | ✓ 2 / ✓ 1 / ✓ 3 s |
+| qloop at 900 s / 3600 s | ✓ 279 s / – | ✓ 265 s / ✓ 199 s | ✓ 94 s / ✓ 83 s |
+| Clarke at 3600 s | – | ✓ 1754 s | ✓ 322 s |
+| filters at 3600 s | – | TO | ✓ 261 s |
+
+- **Two of the conclusions above hold.** Crosswise congruence needs integer point lemmas: without int-point, the cones built on integer `q31_mul` fail. Rucci-cad is faster than XD-comm-cad on several cones, for example duty at 78 s against 235 s.
+- **Conclusion 4 was too pessimistic.** qloop and Clarke are provable with classic refinement when there is more time. Filters is still never proved.
+- **Correction to conclusion 2.** Crosswise congruence is not free. With it, classic refinement no longer proves `uav_13_step_ekf`: Ruc-gap-cad proves it in 119 s on the Ryzen, while the same flags plus crosswise time out, both in the prototype and in the superset ([EKF check](../upstream-superset/README.md#follow-up-2026-12-22-why-s-refine-cad-does-not-prove-ekf)). For upstream, crosswise should be its own opt-in flag rather than built into `--refine-congruence`.

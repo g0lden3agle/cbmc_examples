@@ -110,3 +110,24 @@ On the Ryzen paper-v1 run, Ruc-gap-cad proves `uav_13_step_ekf` in 119 s, but S-
 | prototype, gap flags + `--refine-int-point` | **✓ 181 s** |
 
 Crosswise congruence is what costs EKF, in both implementations, so the superset's reimplementation is not at fault. This is a real trade-off: crosswise is needed for the commuted-product FOC cones (Park, inverse Park, vlim, qloop) and blocks EKF. For upstream, C1 should therefore keep crosswise behind its own opt-in flag (as the prototype's `--refine-congruence-comm` does) rather than always on inside `--refine-congruence`.
+
+## Ryzen 7 5800X: the `paper-ryzen-final` suite (`runs/paper-v1`, 2026-12-21)
+
+**CBMC's own tests** ([superset-cbmc-tests.md](../../../runs/paper-v1/superset-cbmc-tests.md), 16 jobs) give the same counts as above on a tree built from scratch at `cec8aa5998`: unit 673/673, CORE 1379/1379, Float* differential 0 differences in all 4 modes.
+
+**Benchmarks** (592 cells; S-* rows proved / run):
+
+| Part | S-default | S-eager-cad | S-refine(-cad) | S-dyadic | S-dyadic-cad |
+|---|---|---|---|---|---|
+| UAV, all 14 (900 s) | | 9 | 10 / 11 | **13** | 12 |
+| UAV NaN-tolerant, 10 hard (900 s) | | | – / 7 | 9 | 9 |
+| FOC, 46 with UF (900 s) | | 44 | | | 44 |
+| FOC real arithmetic, 20 cones (900 s) | | 12 | – / 18 | 10 | **20** |
+| FOC 6 hard real cones (3600 s, 8 GB) | | 3 | – / 5 | 3 | **6** |
+| FOC 3 monoliths, UF / real (900 s) | | 1 / 0 | – / 1, 0 (cad) | | 1 / 1 |
+| Blinky, 6 (300 s) | 6 | 6 | – / 6 | 6 | 6 |
+
+- **S-dyadic-cad proves all 6 hard real-arithmetic FOC cones.** Filters takes 262 s, Clarke 323 s and qloop 84 s. The previous best on these three was 384–1838 s (Bzb, Ax-cad), and they had been open until now.
+- **S-dyadic reproduces fork D on UAV.** It proves 13 of 14, with EKF in 124 s against D's 109 s.
+- **Still open:** EKF with the NaN-tolerant harness (nothing proves it, even at 3600 s), `uav_20_master_inductive`, `foc_10_step_modes` and `foc_10b_step_idq`.
+- **S-refine-cad loses EKF because of crosswise congruence.** See the follow-up above.
