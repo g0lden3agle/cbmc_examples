@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Generate LaTeX booktabs tables for doc/paper/ directly from frozen JSON results.
+"""Generate the paper's LaTeX tables directly from the frozen benchmark JSON.
 
-Zero hand-copied numbers: every cell is read from test/cbmc/bench/runs/*.json.
-If test/cbmc/bench/runs/paper-v1-controls/results.json does not exist yet,
-tab_controls.tex is emitted with clean \\pendingcell placeholders and will
-auto-populate when re-run after the Ryzen control suite finishes.
+No number in a table is typed by hand: every cell is read from
+test/cbmc/bench/runs/*/results.json.  Tables use plain-English names for
+configurations and proofs; the mapping from each plain name to the exact
+run (data set, suite part, configuration code) is kept in this file, and
+Table tab:configs lists the CBMC flags behind every plain name.
 """
 
 from __future__ import annotations
@@ -12,22 +13,68 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 
 PAPER_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = PAPER_DIR.parent.parent
 RUNS_DIR = REPO_ROOT / "test" / "cbmc" / "bench" / "runs"
 TABLES_DIR = PAPER_DIR / "tables"
 
-PAPER_V1_JSON = RUNS_DIR / "paper-v1" / "results.json"
-RYZEN_ALL_JSON = RUNS_DIR / "Ryzen-7-5800X-8-8c16t-30g-20261220-0819" / "results.json"
-RYZEN_OPEN_JSON = RUNS_DIR / "Ryzen-7-5800X-8-8c16t-30g-20261219-1411" / "results.json"
-CONTROLS_JSON = RUNS_DIR / "paper-v1-controls" / "results.json"
+DATASETS = {
+    # Ryzen 7 5800X, frozen paper-v1 suite (superset cec8aa5998 + prototypes)
+    "P": RUNS_DIR / "paper-v1" / "results.json",
+    # Ryzen 7 5800X, post-freeze controls (split superset 47639f8d83)
+    "C": RUNS_DIR / "paper-v1-controls" / "results.json",
+    # Ryzen 7 5800X, earlier 'all' suite (upstream-style baselines, SMT solvers)
+    "A": RUNS_DIR / "Ryzen-7-5800X-8-8c16t-30g-20261220-0819" / "results.json",
+    # Ryzen 7 5800X, earlier 'open' suite (3600 s baselines on the hard FOC cones)
+    "O": RUNS_DIR / "Ryzen-7-5800X-8-8c16t-30g-20261219-1411" / "results.json",
+}
+
+# A column source: (data set, suite part, configuration code)
+Src = Tuple[str, int, str]
+
+PROOF_NAMES = {
+    "uav_02_math_blocks": "Math blocks",
+    "uav_03_pi_block": "PI block",
+    "uav_04_washout_block": "Washout filter block",
+    "uav_10_step_modes": "Mode logic",
+    "uav_11_step_filters": "Sensor filters",
+    "uav_12_step_rudder": "Rudder / yaw damper",
+    "uav_13_step_ekf": "Attitude EKF",
+    "uav_14_step_gps": "GPS smoother",
+    "uav_15_step_lateral": "Lateral autopilot",
+    "uav_16_step_longitudinal": "Longitudinal autopilot",
+    "foc_02g_q31_mul": "Q31 multiply",
+    "foc_02h_q31_gain": "Q31 gain",
+    "foc_03_pi_block": "PI block",
+    "foc_04_filters": "Speed filters",
+    "foc_10a_step_startup": "Start-up sequencing",
+    "foc_10c_step_fault": "Fault handling",
+    "foc_10d_step_clarke": "Clarke transform",
+    "foc_10e_step_trig": "Sine/cosine lookup",
+    "foc_10f_step_park": "Park transform",
+    "foc_10g_step_speed": "Speed estimate",
+    "foc_11a_step_invpark": "Inverse Park",
+    "foc_11b_step_invclarke": "Inverse Clarke",
+    "foc_12a_step_radius": "Voltage radius",
+    "foc_12b_step_dloop": "d-axis current loop",
+    "foc_12c_step_qloop": "q-axis current loop",
+    "foc_13_step_speedpi": "Speed PI loop",
+    "foc_14_step_vlim": "Voltage limiter",
+    "foc_15a_step_buscomp": "Bus-voltage compensation",
+    "foc_15b_step_minmax": "Min-max modulation",
+    "foc_15c_step_duty": "Duty-cycle output",
+}
+
+_cache: Dict[str, Optional[List[dict]]] = {}
 
 
-def load_json(path: Path) -> dict:
-    with path.open("r", encoding="utf-8") as f:
-        return json.load(f)
+def runs_of(ds: str) -> Optional[List[dict]]:
+    if ds not in _cache:
+        p = DATASETS[ds]
+        _cache[ds] = json.loads(p.read_text())["runs"] if p.exists() else None
+    return _cache[ds]
 
 
 def part_of(run: dict) -> int:
@@ -35,465 +82,213 @@ def part_of(run: dict) -> int:
     return int(m.group(1)) if m else -1
 
 
-def tex_escape(s: str) -> str:
+def cell_runs(src: Src) -> Dict[str, dict]:
+    ds, part, cfg = src
+    out: Dict[str, dict] = {}
+    for r in runs_of(ds) or []:
+        if part_of(r) == part and r["config"] == cfg:
+            out[r["proof"]] = r
+    return out
+
+
+def esc(s: str) -> str:
     return s.replace("_", r"\_")
 
 
-def fmt_cell(run: Optional[dict], show_rss: bool = False) -> str:
+def fmt(run: Optional[dict]) -> str:
     if run is None:
-        return r"--"
-    v = run.get("verdict", "")
-    t = run.get("wall_s")
-    rss = run.get("max_rss_mb")
+        return "--"
+    v, t = run.get("verdict", ""), run.get("wall_s")
     if v == "SUCCESS":
-        t_str = f"{t:.1f}" if t is not None and t < 10 else (f"{t:.0f}" if t is not None else "?")
-        if show_rss and rss is not None:
-            return rf"\ok{{{t_str}s}} ({rss:.0f}\,MB)"
-        return rf"\ok{{{t_str}s}}"
-    if v == "TIMEOUT":
-        return r"\tmo{}"
-    if v == "OOM":
-        return r"\oom{}"
-    if v == "FAILED":
-        return r"\fail{}"
-    if v == "ERROR":
-        return r"\err{}"
-    return tex_escape(v)
+        return rf"\ok{{{t:.1f}}}" if t < 10 else rf"\ok{{{t:.0f}}}"
+    return {"TIMEOUT": r"\tmo{}", "OOM": r"\oom{}", "FAILED": r"\fail{}",
+            "ERROR": r"\err{}"}.get(v, esc(v))
 
 
-def short_proof(name: str) -> str:
-    # Compact readable name preserving identifier clarity
-    return tex_escape(name)
+def proved(runs: Dict[str, dict], proofs: Sequence[str]) -> int:
+    return sum(1 for p in proofs if p in runs and runs[p]["verdict"] == "SUCCESS")
 
 
-def index_runs(data: dict, filter_part: Optional[int] = None) -> Dict[Tuple[str, str], dict]:
-    out: Dict[Tuple[str, str], dict] = {}
-    for r in data.get("runs", []):
-        if filter_part is not None and part_of(r) != filter_part:
-            continue
-        out[(r["proof"], r["config"])] = r
-    return out
+def head(label: str) -> str:
+    return r"\shortstack{" + label + "}"
 
 
-def index_runs_with_flag(data: dict, want_flag: Optional[str]) -> Dict[Tuple[str, str], dict]:
-    """Index runs from a non-part-numbered suite (like Ryzen 'all' or 'open')."""
-    out: Dict[Tuple[str, str], dict] = {}
-    for r in data.get("runs", []):
-        flags = r.get("flags", [])
-        # Distinguish nan-tolerant / real-arith via log path or flags
-        log = r.get("log", "")
-        has_flag = want_flag in flags or (want_flag == "--nan-tolerant" and "nan-tolerant" in log)
-        if want_flag is None:
-            if "nan-tolerant" in log or "--nan-tolerant" in flags:
-                continue
-            out[(r["proof"], r["config"])] = r
-        elif has_flag:
-            out[(r["proof"], r["config"])] = r
-    return out
-
-
-def write_table(filename: str, content: str) -> None:
+def write(name: str, lines: List[str]) -> None:
     TABLES_DIR.mkdir(parents=True, exist_ok=True)
-    path = TABLES_DIR / filename
-    path.write_text(content.rstrip() + "\n", encoding="utf-8")
+    (TABLES_DIR / name).write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
 
 
-def gen_uav_superset(p1: dict) -> None:
-    p1_idx = index_runs(p1, filter_part=1)
-    p9_idx = index_runs(p1, filter_part=9)
-    proofs = sorted({k[0] for k in p1_idx})
-    hard_proofs = sorted({k[0] for k in p9_idx})
-
-    cols = [
-        ("S-eager-cad", p1_idx, r"\shortstack{S-eager\\[-1pt]-cad}"),
-        ("S-refine", p1_idx, r"\shortstack{S-refine\\[-1pt](MS)}"),
-        ("S-refine-cad", p1_idx, r"\shortstack{S-refine\\[-1pt]-cad}"),
-        ("S-dyadic", p1_idx, r"\shortstack{S-dyadic\\[-1pt](MS)}"),
-        ("S-dyadic-cad", p1_idx, r"\shortstack{S-dyadic\\[-1pt]-cad}"),
-        ("Ruc-gap-cad", p9_idx, r"\shortstack{Ruc-gap\\[-1pt]-cad$^\dagger$}"),
-        ("Rucc-cad", p9_idx, r"\shortstack{Rucc\\[-1pt]-cad$^\dagger$}"),
-        ("XD-comm", p9_idx, r"\shortstack{XD-comm\\[-1pt](MS)$^\ddagger$}"),
-    ]
-
+def grid(name: str, label: str, caption: str, proofs: Sequence[str],
+         cols: Sequence[Tuple[str, Src]], wide: bool = True) -> None:
+    data = [cell_runs(src) for _, src in cols]
+    env = "table*" if wide else "table"
     lines = [
-        r"% Auto-generated by scripts/generate_tables.py from runs/paper-v1/results.json",
-        r"\begin{table*}[t]",
-        r"\centering",
-        r"\small",
-        r"\caption{UAV Float32 equivalence obligations (14 total; 10 hard marked with $\star$) on the AMD Ryzen~7 5800X (900\,s, 2000\,MB per run; \texttt{runs/paper-v1}, Parts~1 and~9). \texttt{S-*} configurations use the frozen \texttt{paper-v1/upstream-superset} build (\texttt{cec8aa5998}), where crosswise congruence is built into \texttt{--refine-congruence}. $^\dagger$Prototype \texttt{f34cf82a77} (10 hard proofs only; \texttt{Ruc-gap-cad} omits crosswise congruence and \texttt{--refine-int-point}). $^\ddagger$Experimental fork \texttt{304ebf3fb7} (10 hard proofs only). MS = MiniSat~2.2.1; \texttt{-cad} = CaDiCaL~3.0.0.}",
-        r"\label{tab:uav-superset}",
-        r"\begin{tabular}{l" + "c" * len(cols) + r"}",
-        r"\toprule",
-        "Proof & " + " & ".join(lbl for _, _, lbl in cols) + r" \\",
-        r"\midrule",
+        "% Auto-generated by scripts/generate_tables.py; do not edit by hand.",
+        rf"\begin{{{env}}}[t]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{3pt}",
+        rf"\caption{{{caption}}}", rf"\label{{{label}}}",
+        (r"\resizebox{\textwidth}{!}{" if len(cols) >= 7 else "") + r"\begin{tabular}{l" + "c" * len(cols) + "}", r"\toprule",
+        "Proof & " + " & ".join(head(h) for h, _ in cols) + r" \\", r"\midrule",
     ]
-
-    for pf in proofs:
-        mark = r"$^\star$" if pf in hard_proofs else ""
-        row = [short_proof(pf) + mark]
-        for cfg, idx, _ in cols:
-            row.append(fmt_cell(idx.get((pf, cfg))))
-        lines.append(" & ".join(row) + r" \\")
-
+    for p in proofs:
+        lines.append(" & ".join([PROOF_NAMES.get(p, esc(p))] + [fmt(d.get(p)) for d in data]) + r" \\")
     lines.append(r"\midrule")
-    # Totals (all 14 or 10 hard)
-    tot_all = [r"\textbf{Proved / run (all)}"]
-    tot_hard = [r"\textbf{Proved / 10 hard$^\star$}"]
-    for cfg, idx, _ in cols:
-        all_p = [pf for pf in proofs if (pf, cfg) in idx]
-        all_ok = sum(1 for pf in all_p if idx[(pf, cfg)]["verdict"] == "SUCCESS")
-        hard_p = [pf for pf in hard_proofs if (pf, cfg) in idx]
-        hard_ok = sum(1 for pf in hard_p if idx[(pf, cfg)]["verdict"] == "SUCCESS")
-        tot_all.append(rf"\textbf{{{all_ok}/{len(all_p)}}}" if all_p else "--")
-        tot_hard.append(rf"\textbf{{{hard_ok}/{len(hard_p)}}}" if hard_p else "--")
-    lines.append(" & ".join(tot_all) + r" \\")
-    lines.append(" & ".join(tot_hard) + r" \\")
-    lines.extend([r"\bottomrule", r"\end{tabular}", r"\end{table*}"])
-    write_table("tab_uav_superset.tex", "\n".join(lines))
+    lines.append(" & ".join([r"\textbf{Proved}"] + [
+        rf"\textbf{{{proved(d, proofs)}/{len(proofs)}}}" if d else "--" for d in data]) + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}" + ("}" if len(cols) >= 7 else ""), rf"\end{{{env}}}"]
+    write(name, lines)
 
 
-def gen_uav_smt_nan(p1: dict, rall: dict) -> None:
-    p2_idx = index_runs(p1, filter_part=2)
-    hard_proofs = sorted({k[0] for k in p2_idx})
+UAV_HARD = ["uav_02_math_blocks", "uav_03_pi_block", "uav_04_washout_block",
+            "uav_10_step_modes", "uav_11_step_filters", "uav_12_step_rudder",
+            "uav_13_step_ekf", "uav_14_step_gps", "uav_15_step_lateral",
+            "uav_16_step_longitudinal"]
+FOC_HARD = ["foc_04_filters", "foc_10d_step_clarke", "foc_10f_step_park",
+            "foc_11a_step_invpark", "foc_12c_step_qloop", "foc_14_step_vlim"]
 
-    # In Ryzen 'all' suite (20261220-0819), Part 3 is uav-smt (default harness),
-    # whereas Part 4 is uav-nan-tolerant. Index Part 3 explicitly.
-    smt_default = index_runs(rall, filter_part=3)
 
-    cols_smt = ["Bzb", "Cvb", "Z3b", "Bz", "Cv", "Ms", "Z3"]
-    cols_nan = ["S-refine-cad", "S-dyadic", "S-dyadic-cad", "S-bz"]
+def gen_uav() -> None:
+    grid("tab_uav.tex", "tab:uav",
+         r"The ten hard \textsc{UAV} \texttt{float32} equivalence proofs, seconds to proof "
+         r"(900\,s, 2000\,MB, Ryzen~7 5800X). \tmo{} = no verdict within the budget. "
+         r"Configurations are defined in Table~\ref{tab:configs}; MS = MiniSat, CaD = CaDiCaL.",
+         UAV_HARD, [
+             (r"Bit-blast\\+ sharing\\(CaD)", ("P", 1, "S-eager-cad")),
+             (r"Upstream\\refinement\\(MS)", ("A", 2, "Ru")),
+             (r"Refinement\\+ congruence\\(CaD)", ("A", 2, "Ruc-cad")),
+             (r"Tuned\\refinement\\(CaD)", ("C", 1, "S2-refine-cad")),
+             (r"Tuned refin.\\+ commutative\\(CaD)", ("C", 1, "S2-refine-comm-cad")),
+             (r"Dyadic\\intervals\\(MS)", ("P", 1, "S-dyadic")),
+             (r"Dyadic\\intervals\\(CaD)", ("P", 1, "S-dyadic-cad")),
+             (r"Bitwuzla\\(bit-precise)", ("A", 3, "Bzb")),
+         ])
 
+
+def gen_foc_real() -> None:
+    proofs = sorted({r["proof"] for r in runs_of("P") or [] if part_of(r) == 4})
+    grid("tab_foc_real.tex", "tab:foc-real",
+         r"The twenty \textsc{FOC} \qfmt{31} proofs with genuine 64-bit multiplication "
+         r"(no hand abstraction), seconds to proof (900\,s, 2000\,MB, Ryzen~7 5800X). "
+         r"Configurations are defined in Table~\ref{tab:configs}.",
+         proofs, [
+             (r"Bit-blast\\+ sharing\\(CaD)", ("P", 4, "S-eager-cad")),
+             (r"Refinement\\+ commutative\\(CaD)", ("P", 8, "Rucc-cad")),
+             (r"Refin. + comm.\\+ int.\ points\\(CaD)", ("P", 8, "Rucci-cad")),
+             (r"Dyadic\\intervals\\(MS)", ("P", 4, "S-dyadic")),
+             (r"Dyadic\\intervals\\(CaD)", ("P", 4, "S-dyadic-cad")),
+         ])
+
+
+def gen_foc_hard() -> None:
+    grid("tab_foc_hard.tex", "tab:foc-hard",
+         r"Who proves the six hardest \textsc{FOC} cones, given an hour "
+         r"(3600\,s, 8000\,MB, Ryzen~7 5800X, CaDiCaL unless noted). "
+         r"The \emph{without}/\emph{with} commutative columns isolate what matching "
+         r"commuted products contributes on top of each kind of refinement.",
+         FOC_HARD, [
+             (r"Bit-blast\\+ sharing", ("P", 10, "S-eager-cad")),
+             (r"Bitwuzla\\(bit-precise)", ("O", 6, "Bzb")),
+             (r"Tuned refin.\\without\\commutative", ("C", 2, "S2-refine-cad")),
+             (r"Refinement\\with\\commutative", ("P", 10, "Rucci-cad")),
+             (r"Dyadic\\without\\commutative", ("C", 2, "S-dyadic-nocomm-cad")),
+             (r"Dyadic\\with\\commutative", ("P", 10, "S-dyadic-cad")),
+         ])
+
+
+def gen_ekf() -> None:
+    rows = [
+        ("Default harness (900\\,s)", [("C", 1, "S2-refine-cad"), ("C", 1, "S2-refine-comm-cad"),
+                                      ("P", 1, "S-dyadic"), ("P", 1, "S-dyadic-cad"), None]),
+        ("NaN-tolerant harness (3600\\,s)", [("C", 3, "S2-refine-cad"), ("P", 11, "S-refine-cad"),
+                                            ("P", 11, "S-dyadic"), ("P", 11, "S-dyadic-cad"),
+                                            ("C", 3, "S-dyadic-nocomm-cad")]),
+    ]
+    heads = [r"Tuned refin.\\without\\commutative (CaD)", r"Tuned refin.\\with\\commutative (CaD)",
+             r"Dyadic\\with comm.\\(MS)", r"Dyadic\\with comm.\\(CaD)", r"Dyadic\\without comm.\\(CaD)"]
     lines = [
-        r"% Auto-generated by scripts/generate_tables.py",
-        r"\begin{table*}[t]",
-        r"\centering",
-        r"\small",
-        r"\caption{External SMT baselines (default harness, Ryzen \texttt{all} suite \texttt{20261220-0819}, 900\,s, 2000\,MB) and the NaN-tolerant harness variant (\texttt{runs/paper-v1} Part~2, \texttt{cec8aa5998}, 900\,s, 2000\,MB) on the 10 hard UAV obligations. Bit-blasted SMT (\texttt{Bzb}/\texttt{Cvb}/\texttt{Z3b}) uses CBMC's Boolector/Z3 BV path; FP-theory SMT (\texttt{Bz}/\texttt{Cv}/\texttt{Ms}/\texttt{Z3}, \texttt{S-bz}) uses SMT-LIB FloatingPoint. Note that \texttt{FAILED} in default-harness FP-theory solvers reflects the NaN-payload harness difference, not a bug in the controller.}",
-        r"\label{tab:uav-smt-nan}",
-        r"\begin{tabular}{l" + "c" * len(cols_smt) + "c" * len(cols_nan) + r"}",
-        r"\toprule",
-        r" & \multicolumn{" + str(len(cols_smt)) + r"}{c}{Default harness (SMT baselines)} & \multicolumn{" + str(len(cols_nan)) + r"}{c}{NaN-tolerant (\texttt{paper-v1} Part~2)} \\",
-        r"\cmidrule(lr){2-" + str(1 + len(cols_smt)) + r"}\cmidrule(lr){" + str(2 + len(cols_smt)) + r"-" + str(1 + len(cols_smt) + len(cols_nan)) + r"}",
-        "Proof & " + " & ".join(cols_smt) + " & " + " & ".join(
-            [r"S-ref-cad", r"S-dyad", r"S-dyad-cad", r"S-bz"]
-        ) + r" \\",
-        r"\midrule",
+        "% Auto-generated by scripts/generate_tables.py; do not edit by hand.",
+        r"\begin{table*}[t]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{3pt}",
+        r"\caption{The cost of commutative matching on the attitude EKF (\pfname{uav\_13\_step\_ekf}), "
+        r"seconds to proof on the Ryzen~7 5800X. Turning matching \emph{off} is what lets the proof "
+        r"finish, under both kinds of refinement. The NaN-tolerant ``with commutative'' refinement "
+        r"cell uses the frozen superset, where matching was built into \flag{--refine-congruence}.}",
+        r"\label{tab:ekf}",
+        r"\begin{tabular}{l" + "c" * len(heads) + "}", r"\toprule",
+        "EKF harness & " + " & ".join(head(h) for h in heads) + r" \\", r"\midrule",
     ]
-
-    for pf in hard_proofs:
-        row = [short_proof(pf)]
-        for c in cols_smt:
-            row.append(fmt_cell(smt_default.get((pf, c))))
-        for c in cols_nan:
-            row.append(fmt_cell(p2_idx.get((pf, c))))
-        lines.append(" & ".join(row) + r" \\")
-
-    lines.append(r"\midrule")
-    tot = [r"\textbf{Proved / 10}"]
-    for c in cols_smt:
-        ok = sum(1 for pf in hard_proofs if (pf, c) in smt_default and smt_default[(pf, c)]["verdict"] == "SUCCESS")
-        tot.append(rf"\textbf{{{ok}/10}}")
-    for c in cols_nan:
-        ok = sum(1 for pf in hard_proofs if (pf, c) in p2_idx and p2_idx[(pf, c)]["verdict"] == "SUCCESS")
-        tot.append(rf"\textbf{{{ok}/10}}")
-    lines.append(" & ".join(tot) + r" \\")
-    lines.extend([r"\bottomrule", r"\end{tabular}", r"\end{table*}"])
-    write_table("tab_uav_smt_nan.tex", "\n".join(lines))
+    for label, srcs in rows:
+        cells = [fmt(cell_runs(s).get("uav_13_step_ekf")) if s else "--" for s in srcs]
+        lines.append(" & ".join([label] + cells) + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table*}"]
+    write("tab_ekf.tex", lines)
 
 
-def gen_foc_real_900(p1: dict) -> None:
-    p4_idx = index_runs(p1, filter_part=4)
-    p8_idx = index_runs(p1, filter_part=8)
-    proofs = sorted({k[0] for k in p4_idx})
-
-    cols = [
-        ("S-eager-cad", p4_idx, r"\shortstack{S-eager\\[-1pt]-cad}"),
-        ("S-refine-cad", p4_idx, r"\shortstack{S-refine\\[-1pt]-cad}"),
-        ("S-dyadic", p4_idx, r"\shortstack{S-dyadic\\[-1pt](MS)}"),
-        ("S-dyadic-cad", p4_idx, r"\shortstack{S-dyadic\\[-1pt]-cad}"),
-        ("Rucc-cad", p8_idx, r"\shortstack{Rucc\\[-1pt]-cad$^\dagger$}"),
-        ("Rucci-cad", p8_idx, r"\shortstack{Rucci\\[-1pt]-cad$^\dagger$}"),
-        ("XD-comm", p8_idx, r"\shortstack{XD-comm\\[-1pt](MS)$^\ddagger$}"),
-        ("XD-comm-cad", p8_idx, r"\shortstack{XD-comm\\[-1pt]-cad$^\ddagger$}"),
+def gen_solvers() -> None:
+    rows = [
+        ("CBMC, bit-blast + sharing (MiniSat)", "default", ("A", 2, "Ax")),
+        ("CBMC, bit-blast + sharing (CaDiCaL)", "default", ("A", 2, "Ax-cad")),
+        ("Bitwuzla, bit-precise", "default", ("A", 3, "Bzb")),
+        ("cvc5, bit-precise", "default", ("A", 3, "Cvb")),
+        ("Z3, bit-precise", "default", ("A", 3, "Z3b")),
+        ("Bitwuzla, FP theory", "NaN-tolerant", ("P", 2, "S-bz")),
+        ("cvc5, FP theory", "NaN-tolerant", ("A", 4, "Cv")),
+        ("MathSAT, FP theory", "NaN-tolerant", ("A", 4, "Ms")),
+        ("Z3, FP theory", "NaN-tolerant", ("A", 4, "Z3")),
+        ("CBMC, tuned refinement + commutative (CaDiCaL)", "NaN-tolerant", ("P", 2, "S-refine-cad")),
+        ("CBMC, dyadic intervals (MiniSat)", "NaN-tolerant", ("P", 2, "S-dyadic")),
+        ("CBMC, dyadic intervals (CaDiCaL)", "NaN-tolerant", ("P", 2, "S-dyadic-cad")),
     ]
-
     lines = [
-        r"% Auto-generated by scripts/generate_tables.py from runs/paper-v1/results.json",
-        r"\begin{table*}[t]",
-        r"\centering",
-        r"\small",
-        r"\caption{The 20 real-arithmetic Q31 FOC cones (\texttt{--foc-real-arith}, no hand UF abstraction) on the AMD Ryzen~7 5800X (900\,s, 2000\,MB per run; \texttt{runs/paper-v1}, Parts~4 and~8). \texttt{S-*}: frozen \texttt{cec8aa5998}; $^\dagger$prototype \texttt{f34cf82a77}; $^\ddagger$experimental fork \texttt{304ebf3fb7}. Note that \texttt{S-dyadic-cad} and \texttt{XD-comm-cad} combine dyadic intervals, crosswise lazy congruence, and CaDiCaL.}",
-        r"\label{tab:foc-real-900}",
-        r"\begin{tabular}{l" + "c" * len(cols) + r"}",
-        r"\toprule",
-        "FOC cone & " + " & ".join(lbl for _, _, lbl in cols) + r" \\",
-        r"\midrule",
+        "% Auto-generated by scripts/generate_tables.py; do not edit by hand.",
+        r"\begin{table}[t]", r"\centering", r"\small",
+        r"\caption{Ten hard \textsc{UAV} proofs: how many each solver proves in 900\,s "
+        r"(Ryzen~7 5800X). FP-theory solvers equate all NaNs, so they are compared on the "
+        r"NaN-tolerant harness.}",
+        r"\label{tab:solvers}",
+        r"\begin{tabular}{llc}", r"\toprule", r"Solver & Harness & Proved \\", r"\midrule",
     ]
-
-    for pf in proofs:
-        row = [short_proof(pf)]
-        for cfg, idx, _ in cols:
-            row.append(fmt_cell(idx.get((pf, cfg))))
-        lines.append(" & ".join(row) + r" \\")
-
-    lines.append(r"\midrule")
-    tot = [r"\textbf{Proved / 20}"]
-    for cfg, idx, _ in cols:
-        ok = sum(1 for pf in proofs if (pf, cfg) in idx and idx[(pf, cfg)]["verdict"] == "SUCCESS")
-        tot.append(rf"\textbf{{{ok}/20}}")
-    lines.append(" & ".join(tot) + r" \\")
-    lines.extend([r"\bottomrule", r"\end{tabular}", r"\end{table*}"])
-    write_table("tab_foc_real_900.tex", "\n".join(lines))
+    for name, harness, src in rows:
+        d = cell_runs(src)
+        lines.append(rf"{name} & {harness} & {proved(d, UAV_HARD)}/10 \\" if d else rf"{name} & {harness} & -- \\")
+    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    write("tab_solvers.tex", lines)
 
 
-def gen_foc_hard_3600(p1: dict, ropen: dict) -> None:
-    p10_idx = index_runs(p1, filter_part=10)
-    p11_idx = index_runs(p1, filter_part=11)
-    open_idx = index_runs(ropen)
-
-    hard_foc = sorted({k[0] for k in p10_idx})
-    cols_p = [
-        ("S-eager-cad", r"\shortstack{S-eager\\[-1pt]-cad}"),
-        ("S-refine-cad", r"\shortstack{S-refine\\[-1pt]-cad}"),
-        ("S-dyadic", r"\shortstack{S-dyadic\\[-1pt](MS)}"),
-        ("S-dyadic-cad", r"\shortstack{S-dyadic\\[-1pt]-cad}"),
-        ("XD-comm-cad", r"\shortstack{XD-comm\\[-1pt]-cad$^\ddagger$}"),
-        ("Rucci-cad", r"\shortstack{Rucci\\[-1pt]-cad$^\dagger$}"),
+def gen_negatives() -> None:
+    foc = sorted({r["proof"] for r in runs_of("P") or [] if part_of(r) == 8})
+    rows = [
+        ("Dyadic + commutative (baseline)", "20 FOC cones", ("P", 8, "XD-comm"), foc),
+        ("+ polynomial normal form over $\\mathbb{Z}_{2^w}$", "20 FOC cones", ("P", 8, "XD-poly"), foc),
+        ("+ shift quotient/remainder rule", "20 FOC cones", ("P", 8, "XD-shift"), foc),
+        ("+ exact low-bit (2-adic) multiplier slices", "20 FOC cones", ("P", 8, "XD-lsb"), foc),
+        ("Dyadic + commutative (baseline)", "10 hard UAV", ("P", 9, "XD-comm"), UAV_HARD),
+        ("+ IEEE class lemmas up front", "10 hard UAV", ("P", 9, "XD-class"), UAV_HARD),
     ]
-    cols_open = [
-        ("Ax-cad", r"\shortstack{Ax-cad\\[-1pt](open)}"),
-        ("Bzb", r"\shortstack{Bzb\\[-1pt](open)}"),
-        ("Ruc-cad", r"\shortstack{Ruc-cad\\[-1pt](open)}"),
-    ]
-
     lines = [
-        r"% Auto-generated by scripts/generate_tables.py from runs/paper-v1 and runs/...-1411 (open)",
-        r"\begin{table*}[t]",
-        r"\centering",
-        r"\small",
-        r"\caption{The six hard real-arithmetic FOC cones (\texttt{runs/paper-v1} Part~10 and Ryzen \texttt{open} suite \texttt{20261219-1411}) and the NaN-tolerant \texttt{uav\_13\_step\_ekf} (Part~11) at 3600\,s, 8000\,MB on the AMD Ryzen~7 5800X. \texttt{S-*}: \texttt{cec8aa5998}; $^\dagger$prototype \texttt{f34cf82a77}; $^\ddagger$fork \texttt{304ebf3fb7}. Note that \texttt{S-eager-cad} proves \texttt{foc\_10f\_step\_park} at 3600\,s; on \texttt{foc\_04\_filters}, only \texttt{S-dyadic-cad}/\texttt{XD-comm-cad} finish within 900\,s (Table~\ref{tab:foc-real-900}), while \texttt{S-eager-cad}, \texttt{Ax-cad}, and \texttt{Bzb} finish at 3600\,s (controlled for crosswise congruence in Table~\ref{tab:controls}).}",
-        r"\label{tab:foc-hard-3600}",
-        r"\begin{tabular}{l" + "c" * (len(cols_p) + len(cols_open)) + r"}",
-        r"\toprule",
-        "Proof & " + " & ".join(lbl for _, lbl in cols_p + cols_open) + r" \\",
-        r"\midrule",
-    ]
-
-    for pf in hard_foc:
-        row = [short_proof(pf)]
-        for cfg, _ in cols_p:
-            row.append(fmt_cell(p10_idx.get((pf, cfg))))
-        for cfg, _ in cols_open:
-            row.append(fmt_cell(open_idx.get((pf, cfg))))
-        lines.append(" & ".join(row) + r" \\")
-
-    lines.append(r"\midrule")
-    pf = "uav_13_step_ekf"
-    row = [short_proof(pf) + r" (NaN-tol.)"]
-    for cfg, _ in cols_p:
-        row.append(fmt_cell(p11_idx.get((pf, cfg))))
-    for cfg, _ in cols_open:
-        row.append("--")
-    lines.append(" & ".join(row) + r" \\")
-    lines.extend([r"\bottomrule", r"\end{tabular}", r"\end{table*}"])
-    write_table("tab_foc_hard_3600.tex", "\n".join(lines))
-
-
-def gen_monoliths_blinky(p1: dict, ropen: dict) -> None:
-    p5_idx = index_runs(p1, filter_part=5)
-    p6_idx = index_runs(p1, filter_part=6)
-    p7_idx = index_runs(p1, filter_part=7)
-    open_idx = index_runs(ropen)
-
-    monoliths = ["foc_10_step_modes", "foc_10b_step_idq", "foc_11_step_invpark_clarke"]
-    cfgs = ["S-eager-cad", "S-refine-cad", "S-dyadic-cad"]
-
-    lines = [
-        r"% Auto-generated by scripts/generate_tables.py",
-        r"\begin{table*}[t]",
-        r"\centering",
-        r"\small",
-        r"\caption{Uncut FOC monoliths on the AMD Ryzen~7 5800X (\texttt{runs/paper-v1} Parts~5 and~6, 900\,s, 2000\,MB, build \texttt{cec8aa5998}) with peak RSS reported for successes, alongside \texttt{open}-suite 3600\,s / 8000\,MB UF runs (\texttt{20261219-1411}). No external SMT solver was run on \texttt{foc\_10b\_step\_idq} or on real-arithmetic \texttt{foc\_10\_step\_modes}. The \texttt{uav\_20\_master\_inductive} monolith (Table~\ref{tab:uav-superset}) likewise timed out or OOM'd at 900\,s / 2000\,MB; all six Blinky Q15/Q30 proofs (\texttt{paper-v1} Part~7, 300\,s) succeeded under every tested configuration (\texttt{S-default}, \texttt{S-eager-cad}, \texttt{S-refine-cad}, \texttt{S-dyadic}, \texttt{S-dyadic-cad}).}",
-        r"\label{tab:monoliths-blinky}",
-        r"\begin{tabular}{llccc}",
-        r"\toprule",
-        r"Monolith & Mode (budget) & S-eager-cad & S-refine-cad & S-dyadic-cad \\",
-        r"\midrule",
-    ]
-
-    for pf in monoliths:
-        row_uf = [short_proof(pf), r"UF (900\,s, 2\,GB)"]
-        for c in cfgs:
-            row_uf.append(fmt_cell(p5_idx.get((pf, c)), show_rss=True))
-        lines.append(" & ".join(row_uf) + r" \\")
-
-        row_re = ["", r"Real arith. (900\,s, 2\,GB)"]
-        for c in cfgs:
-            row_re.append(fmt_cell(p6_idx.get((pf, c)), show_rss=True))
-        lines.append(" & ".join(row_re) + r" \\")
-
-        if pf in ("foc_10_step_modes", "foc_10b_step_idq"):
-            extra_parts = []
-            for oc in ("A", "Ap-cad", "Ax-cad", "D", "Ruc", "Bzb"):
-                r = open_idx.get((pf, oc))
-                if r is not None:
-                    extra_parts.append(f"{oc}: {r['verdict']}")
-            lines.append(
-                r" & \multicolumn{4}{l}{\footnotesize \textit{3600\,s / 8\,GB UF (\texttt{open}):} "
-                + ", ".join(extra_parts)
-                + r"} \\"
-            )
-
-    # Blinky summary
-    blinky_cfgs = ["S-default", "S-eager-cad", "S-refine-cad", "S-dyadic", "S-dyadic-cad"]
-    blinky_proofs = sorted({k[0] for k in p7_idx})
-    parts = []
-    for c in blinky_cfgs:
-        ok = sum(1 for pf in blinky_proofs if (pf, c) in p7_idx and p7_idx[(pf, c)]["verdict"] == "SUCCESS")
-        max_t = max(p7_idx[(pf, c)]["wall_s"] for pf in blinky_proofs if (pf, c) in p7_idx)
-        parts.append(f"{c}: {ok}/{len(blinky_proofs)} ($\\le${max_t:.0f}\\,s)")
-    lines.append(r"\midrule")
-    lines.append(
-        r"\multicolumn{5}{l}{\footnotesize \textbf{Blinky control} (Part~7, 300\,s): "
-        + "; ".join(parts)
-        + r".} \\"
-    )
-    lines.extend([r"\bottomrule", r"\end{tabular}", r"\end{table*}"])
-    write_table("tab_monoliths_blinky.tex", "\n".join(lines))
-
-
-def gen_negatives(p1: dict) -> None:
-    p8_idx = index_runs(p1, filter_part=8)
-    p9_idx = index_runs(p1, filter_part=9)
-    foc_proofs = sorted({k[0] for k in p8_idx})
-    uav_proofs = sorted({k[0] for k in p9_idx})
-
-    foc_rows = [
-        ("X1 (Z$_{2^w}$ polynorm)", "XD-poly", r"\texttt{--polynorm}"),
-        ("X2 (shift q/r rule)", "XD-shift", r"\texttt{--polynorm --polynorm-shifts}"),
-        ("X3 (2-adic LSB cells)", "XD-lsb", r"\texttt{--dyadic-lsb-cells}"),
-        ("Baseline (X1b comm, MS)", "XD-comm", r"\texttt{--dyadic-lazy-commutative}"),
-    ]
-
-    lines = [
-        r"% Auto-generated by scripts/generate_tables.py from runs/paper-v1 Parts 8 & 9",
-        r"\begin{table}[t]",
-        r"\centering",
-        r"\small",
-        r"\caption{Controlled negative and neutral basis experiments on the AMD Ryzen~7 5800X (900\,s, 2000\,MB; \texttt{runs/paper-v1} Parts~8 and~9; experimental fork \texttt{304ebf3fb7}, all with \texttt{--refine-dyadic} and MiniSat).}",
+        "% Auto-generated by scripts/generate_tables.py; do not edit by hand.",
+        r"\begin{table}[t]", r"\centering", r"\small",
+        r"\caption{Ideas that did not pay off: each added to dyadic refinement with commutative "
+        r"matching (MiniSat, 900\,s, Ryzen~7 5800X).}",
         r"\label{tab:negatives}",
-        r"\begin{tabular}{llcc}",
-        r"\toprule",
-        r"Experiment & Config & Suite & Proved \\",
-        r"\midrule",
+        r"\begin{tabular}{llc}", r"\toprule", r"Configuration & Proofs & Proved \\", r"\midrule",
     ]
-    for label, cfg, _ in foc_rows:
-        ok = sum(1 for pf in foc_proofs if (pf, cfg) in p8_idx and p8_idx[(pf, cfg)]["verdict"] == "SUCCESS")
-        lines.append(f"{label} & \\texttt{{{cfg}}} & 20 FOC (real) & {ok}/{len(foc_proofs)} \\\\")
-
-    ok_cls = sum(1 for pf in uav_proofs if (pf, "XD-class") in p9_idx and p9_idx[(pf, "XD-class")]["verdict"] == "SUCCESS")
-    ok_base = sum(1 for pf in uav_proofs if (pf, "XD-comm") in p9_idx and p9_idx[(pf, "XD-comm")]["verdict"] == "SUCCESS")
-    lines.append(r"\midrule")
-    lines.append(f"X4 (flat IEEE class lemmas) & \\texttt{{XD-class}} & 10 UAV (hard) & {ok_cls}/{len(uav_proofs)} \\\\")
-    lines.append(f"Baseline (X1b comm, MS) & \\texttt{{XD-comm}} & 10 UAV (hard) & {ok_base}/{len(uav_proofs)} \\\\")
-    lines.extend([r"\bottomrule", r"\end{tabular}", r"\end{table}"])
-    write_table("tab_negatives.tex", "\n".join(lines))
-
-
-def gen_controls() -> None:
-    has_data = CONTROLS_JSON.exists()
-    ctrl = load_json(CONTROLS_JSON) if has_data else None
-    p1_idx = index_runs(ctrl, filter_part=1) if ctrl else {}
-    p2_idx = index_runs(ctrl, filter_part=2) if ctrl else {}
-    p3_idx = index_runs(ctrl, filter_part=3) if ctrl else {}
-
-    uav10 = [
-        "uav_02_math_blocks", "uav_03_pi_block", "uav_04_washout_block",
-        "uav_10_step_modes", "uav_11_step_filters", "uav_12_step_rudder",
-        "uav_13_step_ekf", "uav_14_step_gps", "uav_15_step_lateral",
-        "uav_16_step_longitudinal",
-    ]
-    foc6 = [
-        "foc_04_filters", "foc_10d_step_clarke", "foc_10f_step_park",
-        "foc_11a_step_invpark", "foc_12c_step_qloop", "foc_14_step_vlim",
-    ]
-
-    status_note = (
-        r"Populated from \texttt{runs/paper-v1-controls/results.json}."
-        if has_data
-        else r"\textbf{PENDING:} suite \texttt{paper-v1-controls} is currently running on the AMD Ryzen~7 5800X; re-run \texttt{make -C doc/paper tables} once finished to auto-populate all cells."
-    )
-
-    lines = [
-        r"% Auto-generated by scripts/generate_tables.py (paper-v1-controls)",
-        r"\begin{table*}[t]",
-        r"\centering",
-        r"\small",
-        r"\caption{Post-freeze control suite \texttt{paper-v1-controls} (AMD Ryzen~7 5800X): Part~1 tests the post-split superset \texttt{47639f8d83} (crosswise congruence split into \texttt{--refine-congruence-comm}) on the 10 hard UAV proofs (900\,s); Part~2 tests \texttt{S-dyadic-cad} without crosswise lazy congruence (\texttt{cec8aa5998}) and \texttt{S2-refine-cad} on the 6 hard real-arithmetic FOC cones (3600\,s, 8000\,MB); Part~3 tests the same pair on the NaN-tolerant \texttt{uav\_13\_step\_ekf} (3600\,s, 8000\,MB). " + status_note + r"}",
-        r"\label{tab:controls}",
-        r"\begin{tabular}{lccc}",
-        r"\toprule",
-        r"\multicolumn{4}{l}{\textbf{Part 1: Post-split superset (\texttt{47639f8d83}) on 10 hard UAV proofs (900\,s)}} \\",
-        r"Proof & S2-refine-cad & S2-refine-comm-cad & S2-refine (MS) \\",
-        r"\midrule",
-    ]
-
-    for pf in uav10:
-        if has_data:
-            row = [short_proof(pf), fmt_cell(p1_idx.get((pf, "S2-refine-cad"))),
-                   fmt_cell(p1_idx.get((pf, "S2-refine-comm-cad"))),
-                   fmt_cell(p1_idx.get((pf, "S2-refine")))]
-        else:
-            row = [short_proof(pf), r"\pendingcell{}", r"\pendingcell{}", r"\pendingcell{}"]
-        lines.append(" & ".join(row) + r" \\")
-
-    lines.extend([
-        r"\midrule",
-        r"\multicolumn{4}{l}{\textbf{Part 2: 6 hard real-arithmetic FOC cones (3600\,s, 8000\,MB)}} \\",
-        r"Proof & S-dyadic-nocomm-cad & S2-refine-cad & -- \\",
-        r"\midrule",
-    ])
-    for pf in foc6:
-        if has_data:
-            row = [short_proof(pf), fmt_cell(p2_idx.get((pf, "S-dyadic-nocomm-cad"))),
-                   fmt_cell(p2_idx.get((pf, "S2-refine-cad"))), "--"]
-        else:
-            row = [short_proof(pf), r"\pendingcell{}", r"\pendingcell{}", "--"]
-        lines.append(" & ".join(row) + r" \\")
-
-    lines.extend([
-        r"\midrule",
-        r"\multicolumn{4}{l}{\textbf{Part 3: NaN-tolerant EKF (3600\,s, 8000\,MB)}} \\",
-        r"Proof & S-dyadic-nocomm-cad & S2-refine-cad & -- \\",
-        r"\midrule",
-    ])
-    if has_data:
-        row = [short_proof("uav_13_step_ekf") + r" (NaN-tol.)",
-               fmt_cell(p3_idx.get(("uav_13_step_ekf", "S-dyadic-nocomm-cad"))),
-               fmt_cell(p3_idx.get(("uav_13_step_ekf", "S2-refine-cad"))), "--"]
-    else:
-        row = [short_proof("uav_13_step_ekf") + r" (NaN-tol.)", r"\pendingcell{}", r"\pendingcell{}", "--"]
-    lines.append(" & ".join(row) + r" \\")
-
-    lines.extend([r"\bottomrule", r"\end{tabular}", r"\end{table*}"])
-    write_table("tab_controls.tex", "\n".join(lines))
+    for i, (name, suite, src, proofs) in enumerate(rows):
+        if i == 4:
+            lines.append(r"\midrule")
+        lines.append(rf"{name} & {suite} & {proved(cell_runs(src), proofs)}/{len(proofs)} \\")
+    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    write("tab_negatives.tex", lines)
 
 
 def main() -> None:
-    p1 = load_json(PAPER_V1_JSON)
-    rall = load_json(RYZEN_ALL_JSON)
-    ropen = load_json(RYZEN_OPEN_JSON)
-
-    gen_uav_superset(p1)
-    gen_uav_smt_nan(p1, rall)
-    gen_foc_real_900(p1)
-    gen_foc_hard_3600(p1, ropen)
-    gen_monoliths_blinky(p1, ropen)
-    gen_negatives(p1)
-    gen_controls()
-
-    status = "POPULATED" if CONTROLS_JSON.exists() else "PENDING placeholders"
-    print(f"Generated 7 LaTeX tables in {TABLES_DIR} (tab_controls.tex: {status})")
+    for old in TABLES_DIR.glob("*.tex"):
+        old.unlink()
+    gen_uav()
+    gen_foc_real()
+    gen_foc_hard()
+    gen_ekf()
+    gen_solvers()
+    gen_negatives()
+    print("tables written to", TABLES_DIR)
 
 
 if __name__ == "__main__":

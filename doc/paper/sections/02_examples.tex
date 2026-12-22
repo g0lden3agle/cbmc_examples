@@ -1,0 +1,28 @@
+\section{The Examples}
+\label{sec:examples}
+
+All three examples follow the same recipe. An X2C~\cite{X2C} model is drawn in Scilab/Xcos and its C code is generated; the generated code is then rewritten by hand into readable embedded C; finally, CBMC proof harnesses state that the two produce identical outputs. Harnesses follow the AWS CBMC starter-kit layout~\cite{AWS-CBMC}. The generated code, the hand code, the models and the proofs are all in the accompanying public repository.
+
+\authornote{Planned addition: for each example, a figure of the model and a short description of what each block or subsystem does within the larger controller, so that readers can relate each proof below to its place in the model.}
+
+\subsection{\textsc{Blinky}: a fixed-point warm-up (6 proofs)}
+\textsc{Blinky} is adapted from the X2C \texttt{FiP16} (\qfmt{15}) blinky example for the Arduino Due. A sine generator, a three-phase sine generator, an integrator, a negation and an auto-switch drive an LED. It has six proofs: initialization, oscillator start-up, a full 221-step oscillator cycle, inductive steps for the LED logic and for the whole model, and an undefined-behavior check on the hand code. Its 16-bit multipliers are cheap to bit-blast, so every configuration in this paper proves all six within seconds. \textsc{Blinky} is therefore a control: any change that broke it would be a regression.
+
+\subsection{\textsc{UAV}: a \texttt{float32} autopilot and attitude estimator (14 proofs)}
+The \textsc{UAV} example follows the autopilot and attitude extended Kalman filter (EKF) of Beard and McLain's \emph{Small Unmanned Aircraft}~\cite{BM12} and its companion simulator. The controller is built from \texttt{float32} X2C blocks: math blocks, PI controllers, a washout filter, mode logic, sensor filters, a rudder/yaw damper, the attitude EKF (about 350 floating-point operations per step), a GPS smoother and the lateral and longitudinal autopilots. Its 14 proofs cover initialization, three individual blocks, seven per-step subsystems, a model check of the auto-switch, an uncut whole-step proof, and an undefined-behavior check on the hand code. The ten block and subsystem proofs are the \emph{hard \textsc{UAV} set} used throughout.
+
+\paragraph{NaN-tolerant variant.} CBMC compares floats bit-for-bit, so two NaNs with different payloads count as different. SMT-LIB's floating-point theory treats all NaNs as one value. To compare solvers fairly I also run a \emph{NaN-tolerant} version of the ten hard proofs, which accepts any NaN on either side as equal.
+
+\subsection{\textsc{FOC}: a \qfmt{31} field-oriented motor controller (46 + 20 + 3 proofs)}
+The \textsc{FOC} example is a \texttt{FiP32} (\qfmt{31}) field-oriented motor controller: Clarke and Park transforms and their inverses, a voltage-vector limiter, $d$- and $q$-axis current PI loops, speed filters and a speed PI loop, sine and square-root lookup tables, and min-max modulation. A \qfmt{31} multiply forms a 64-bit product of two 32-bit values and shifts it right by 31, with saturation; this is the operation that makes the example hard.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{46 abstracted proofs.} Multiplication and division are replaced on both sides by the same uninterpreted function, so the proofs check the surrounding logic and data flow.
+  \item \textbf{20 real-arithmetic cones.} The abstraction is removed and the solver must reason about genuine 64-bit products and \texttt{>> 31} rescaling. Six of them resisted every configuration in early screening: the speed filters, Clarke, Park, inverse Park, the $q$-axis current loop and the voltage limiter. These six are the \emph{hard \textsc{FOC} cones}.
+  \item \textbf{3 uncut whole-step proofs}, each with and without the abstraction.
+\end{itemize}
+
+\subsection{How the proofs are cut}
+Proving a whole controller step at once defeats every solver I tried (Section~\ref{sec:untangle}). Instead each proof covers one \emph{cone}: it assumes that the two implementations agree on the values flowing into a subsystem (state, estimator outputs, upstream signals) and proves that they agree on that subsystem's outputs. Separate proofs discharge each boundary, so the cones compose into a proof of the whole step~\cite{GS09}. All equivalence proofs use \flag{--slice-formula --no-standard-checks}; undefined behavior (overflow, division by zero, invalid floating-point operations) is checked separately on the hand code alone.
+
+\subsection{Guarding against vacuous proofs}
+An equivalence proof can succeed for the wrong reason, for example because an assumption is contradictory. Every configuration I recommend was therefore also run on deliberately broken hand code (\emph{mutants}): \texttt{alpha*cos} changed to \texttt{alpha*sin} in Park, \texttt{cos*q} to \texttt{sin*q} in inverse Park, \texttt{factor*q} to \texttt{factor*d} in the voltage limiter, \texttt{>} for \texttt{>=} in the UAV mode logic, a regrouped washout filter, and others. Each mutant must fail. Correct variants that only swap operand order must still pass. One mutant remains unrefuted: dropping a term from the EKF that only matters at signed zeros and infinities times out under every configuration (Section~\ref{sec:conclusion}).

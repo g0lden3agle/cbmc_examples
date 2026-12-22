@@ -131,3 +131,16 @@ Crosswise congruence is what costs EKF, in both implementations, so the superset
 - **S-dyadic reproduces fork D on UAV.** It proves 13 of 14, with EKF in 124 s against D's 109 s.
 - **Still open:** EKF with the NaN-tolerant harness (nothing proves it, even at 3600 s), `uav_20_master_inductive`, `foc_10_step_modes` and `foc_10b_step_idq`.
 - **S-refine-cad loses EKF because of crosswise congruence.** See the follow-up above.
+
+## Post-freeze controls (`runs/paper-v1-controls`, Ryzen 7 5800X)
+
+44 single runs, no errors. Binaries: frozen superset `cec8aa5998` (dyadic) and split superset `47639f8d83` (S2-*).
+
+| Question | Result |
+|---|---|
+| Do the recommended Float32 flags work on the split build? | S2-refine-cad proves 9/10 hard UAV (EKF 115 s, GPS 51 s, lateral 91 s; longitudinal times out). S2-refine (MiniSat) 8/10. |
+| Does commutative matching cost EKF on the split build? | Yes: S2-refine-comm-cad times out on EKF at 900 s. |
+| Which hard FOC cones need dyadic, which need matching? (3600 s) | Dyadic without matching: filters 262 s, Clarke 317 s, Park 2 s; inverse Park, qloop, vlim time out. S2-refine-cad: Clarke 1308 s, Park 2 s; the rest time out. |
+| NaN-tolerant EKF without matching (3600 s) | Dyadic without matching proves it in 1089 s; S2-refine-cad times out. Every paper-v1 configuration with matching timed out. |
+
+So commutative matching costs EKF under both classic and dyadic refinement, and the dyadic enclosures (not matching) are what prove filters and Clarke.

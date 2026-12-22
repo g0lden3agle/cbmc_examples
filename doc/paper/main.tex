@@ -20,40 +20,42 @@
 \newcommand{\oom}{\textcolor{red!70!black}{OOM}}
 \newcommand{\fail}{\textcolor{purple!70!black}{FAIL}}
 \newcommand{\err}{\textcolor{orange!75!black}{ERR}}
-\newcommand{\pendingcell}{\textit{\textcolor{orange!80!black}{pending}}}
-\newcommand{\pendingcontrol}[2][controls]{%
-  \textcolor{orange!80!black}{\textbf{[PENDING #1:} #2\textbf{]}}%
-}
+\newcommand{\llbracket}{[\![}
+\newcommand{\rrbracket}{]\!]}
+\newcommand{\authornote}[1]{\par\noindent\textcolor{orange!80!black}{\textbf{[Author note:} #1\textbf{]}}\par}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
 \newcommand{\flag}[1]{\texttt{#1}}
 \newcommand{\pfname}[1]{\texttt{#1}}
 \newcommand{\commit}[1]{\texttt{#1}}
 \newcommand{\qfmt}[1]{\ensuremath{\mathrm{Q}{#1}}}
 
-\title{Basis Selection and Abstraction Trade-offs in Bit-Precise Equivalence and Numerical Model Checking:\\
-Three Embedded Controller Case Studies in CBMC}
+\title{Proving Hand-Written Controller Code Equivalent to Model-Generated Code:\\
+A Journey Through Abstraction Refinement in CBMC}
 
-\author{Scott Christensen\\Independent researcher\thanks{First draft, December 2026. Reproducible benchmark artifacts and source tags accompany the repository (\texttt{paper-v1} dataset; post-freeze control suite \texttt{paper-v1-controls} in progress on AMD Ryzen~7 5800X).}}
+\author{Scott Christensen\\Independent researcher\thanks{Second draft, December 2026. Benchmarks, tools and proofs: the \texttt{paper-v1} data set and tags in the accompanying public repositories, plus the post-freeze \texttt{paper-v1-controls} runs.}}
 
-\date{First Draft --- December 22, 2026}
+\date{Second Draft --- December 22, 2026}
 
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Proving bit-precise equivalence between controller code generated from model-based designs (X2C) and its hand-written refactoring defeats eager bit-blasting in CBMC and, on many obligations, external SMT solvers. I report an empirical engineering and case-study evaluation, not new decision-procedure theory, of structural sharing, congruence-based abstraction refinement and MSB-first dyadic interval refinement in CBMC, integrated as a 16-commit candidate upstream stack and measured on three embedded controller families: a \qfmt{15} benchmark (\textsc{Blinky}), a \qfmt{31} field-oriented motor controller (\textsc{FOC}) and a \texttt{float32} UAV autopilot with an attitude EKF. Four findings emerge. First, witness-driven congruence is the main lever on these miters, but matching commuted operands is a trade-off: it is required for commuted \qfmt{31} transforms yet costs the EKF proof under classic refinement. Second, the best configuration depends on the arithmetic regime: dyadic refinement with MiniSat proves 13 of 14 UAV obligations, and dyadic refinement with commutative congruence and CaDiCaL proves all 20 real-arithmetic FOC cones within 900\,s. Third, offline trace relation mining and exhaustive bit-parallel CNF simulation diagnose and settle questions that solver tuning could not. Fourth, refinement over CDCL is non-monotone, compositional cuts remain mandatory, and the study uncovered six upstream CBMC defects.
+Rewriting code generated from a model-based design into readable hand-written C is a common source of subtle bugs. A bounded model checker can rule them out by proving that both versions produce bit-for-bit identical outputs, but on realistic controllers these equivalence proofs defeat CBMC's default encoding and several state-of-the-art SMT solvers. I built three open-source examples (a \qfmt{15} LED blinker, a \texttt{float32} UAV autopilot with an attitude estimator, and a \qfmt{31} motor controller) and report what it took to prove them. A first hypothesis, lazy interval enclosures over cells defined by an operand's leading bits, proved all ten hard UAV obligations but not the hardest fixed-point ones. The largest gains came from recognizing that both implementations compute the same values: shared circuits and congruence lemmas between twin operations. Controlled experiments show that matching commuted operands is essential for some proofs and costs others, and that interval enclosures are what close the numerical filter cones. I state every kind of lemma used and prove it valid, integrate the useful techniques as one branch on upstream CBMC together with fixes for six upstream defects, and give guidelines for choosing a configuration by the kind of code a proof covers.
 \end{abstract}
 
-\noindent\textbf{Status note (first draft).}
-All benchmark tables in Section~\ref{sec:eval} are auto-generated from the frozen JSON result files under \texttt{test/cbmc/bench/runs/} via \texttt{scripts/generate\_tables.py}. Cells and conclusions that await the in-progress \texttt{paper-v1-controls} run on the AMD Ryzen~7 5800X are explicitly marked with \textcolor{orange!80!black}{\textbf{[PENDING paper-v1-controls: \dots]}}.
-
 \input{sections/01_intro}
-\input{sections/02_background}
-\input{sections/03_corpus}
-\input{sections/04_diagnostics}
-\input{sections/05_methods}
-\input{sections/06_evaluation}
-\input{sections/07_negatives}
-\input{sections/08_defects}
+\input{sections/02_examples}
+\input{sections/03_math}
+\input{sections/04_dyadic}
+\input{sections/05_fruit}
+\input{sections/06_untangle}
+\input{sections/07_superset}
+\input{sections/08_guidelines}
 \input{sections/09_related}
 \input{sections/10_conclusion}
 
