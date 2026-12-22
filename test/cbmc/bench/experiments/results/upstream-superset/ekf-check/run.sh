@@ -1,0 +1,8 @@
+#!/bin/bash
+# EKF check: why S-refine-cad times out on uav_13_step_ekf while Ruc-gap-cad proves it (Ryzen paper-v1 run).
+cd /home/scott/cbmc_examples/test/cbmc/proofs/uav_13_step_ekf; export TMPDIR=$HOME/cbmc-bench/tmp-exp
+r() { n=$1; shift; ( ulimit -v 2048000; /usr/bin/time -f "BENCH_TIME %e %M" timeout 900 "$@" --slice-formula --no-standard-checks --flush --object-bits 8 --unwindset initRamTables.0:44,initTableStruct.0:3,mbd_uav_set_switch_group.0:12,mbd_uav_switch_group_consistent.0:12 --unwind 1 --unwinding-assertions --verbosity 8 /home/scott/cbmc_examples/test/cbmc/proofs/uav_13_step_ekf/gotos/uav_13_step_ekf_harness.goto ) > /home/scott/cbmc_examples/test/cbmc/bench/experiments/results/upstream-superset/ekf-check/$n.out 2>&1; echo "$n rc=$? $(grep -m1 '^VERIFICATION' /home/scott/cbmc_examples/test/cbmc/bench/experiments/results/upstream-superset/ekf-check/$n.out) $(grep BENCH_TIME /home/scott/cbmc_examples/test/cbmc/bench/experiments/results/upstream-superset/ekf-check/$n.out)"; }
+r a-superset-gap-crosswise /home/scott/cbmc-bench/superset/bench-cadical/build/bin/cbmc --refine-arithmetic --refine-congruence --max-node-refinement 24 --refine-trivial-bypass --refine-topo-taint --sat-solver cadical &
+r b-proto-gap-crosswise /home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc --refine-arithmetic --refine-congruence --max-node-refinement 24 --refine-trivial-bypass --refine-topo-taint --sat-solver cadical --refine-congruence-comm &
+wait
+r c-proto-gap-intpoint /home/scott/cbmc-bench/refine-congruence/bench-cadical/build/bin/cbmc --refine-arithmetic --refine-congruence --max-node-refinement 24 --refine-trivial-bypass --refine-topo-taint --sat-solver cadical --refine-int-point

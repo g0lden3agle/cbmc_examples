@@ -1,0 +1,3 @@
+b-proto-gap-crosswise rc=124  BENCH_TIME 900.05 684148
+a-superset-gap-crosswise rc=124  BENCH_TIME 900.06 683748
+c-proto-gap-intpoint rc=0 VERIFICATION SUCCESSFUL BENCH_TIME 180.65 572164

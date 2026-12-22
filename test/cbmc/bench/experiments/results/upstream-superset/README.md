@@ -98,3 +98,15 @@ test/cbmc/bench/run_superset_cbmc_tests.sh                      # CBMC's own tes
 test/cbmc/bench/reproduce.py --suite superset                   # the benchmark suite (592 runs with paper-ryzen-final)
 test/cbmc/bench/theory/superset_queue.sh                        # the mutants and smoke runs above (paths are this machine's)
 ```
+
+## Follow-up (2026-12-22): why S-refine-cad does not prove EKF
+
+On the Ryzen paper-v1 run, Ruc-gap-cad proves `uav_13_step_ekf` in 119 s, but S-refine-cad times out. S-refine-cad has the same flags plus crosswise congruence and int-point. I checked EKF on this machine at 900 s with CaDiCaL ([ekf-check/](ekf-check/)):
+
+| Binary and flags | Result |
+|---|---|
+| superset, gap flags (crosswise built into `--refine-congruence`), no int-point | TIMEOUT |
+| prototype `f34cf82a77`, gap flags + `--refine-congruence-comm` (crosswise) | TIMEOUT |
+| prototype, gap flags + `--refine-int-point` | **✓ 181 s** |
+
+Crosswise congruence is what costs EKF, in both implementations, so the superset's reimplementation is not at fault. This is a real trade-off: crosswise is needed for the commuted-product FOC cones (Park, inverse Park, vlim, qloop) and blocks EKF. For upstream, C1 should therefore keep crosswise behind its own opt-in flag (as the prototype's `--refine-congruence-comm` does) rather than always on inside `--refine-congruence`.
